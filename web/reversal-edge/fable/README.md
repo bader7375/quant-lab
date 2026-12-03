@@ -118,8 +118,12 @@ RE_WORK=<work folder> python3 research/r84/r84_nocut.py          # the US 200 te
 - 2020-26 was not a blind test for the swing's exit: earlier rounds had already reported that selling at stretch Z 0 held up there.
 - The price panel holds only stocks listed today (survivorship bias).
 - US 200: the list is today's options favourites, so every US number is flattered by the choice; the swing there lost money in 2001-09
-  and one US stock can lose 40-70% in a few sessions (worst US swing trade -72%). Yahoo sometimes leaves a day empty (SNDK on 20 and
-  23 Nov 2026): such a stock drops out of the scanner until Yahoo fills it.
+  and one US stock can lose 40-70% in a few sessions (worst US swing trade -72%). Yahoo sometimes leaves a day empty (SNDK has had
+  no bars since 19 Nov 2026): such a stock drops out of the scanner until Yahoo fills it.
+- Yahoo can also drop a stock's past. On 3 Dec 2026 it returned one day for PSNL (2 Dec, no volume) and the refresh overwrote the
+  stored history before this was caught; there was no other copy. PSNL is out of the US view (182 tested stocks, not 183) until
+  Yahoo serves its history again. The replay still gives exactly round 84's trades (same count, win rate, average and worst trade in
+  every period). fetch_us.py now keeps the stored file whenever Yahoo's history is much shorter or starts later, and says so.
 - A fresh refit of the ML ranker and the market model moves the yearly figures by about 0.2 point and can change a few past
   signals (round 71). The `days/` record exists so that what you were told on a day stays what it was.
 - The market model is refit every day, so a past signal that sat on its line can flip between two daily runs (round 71,

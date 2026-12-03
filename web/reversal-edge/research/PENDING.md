@@ -7,7 +7,9 @@ through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2
    the swing on them (no history cut, the honest version) -0.7% / +1.4% / +5.8% a year in 2001-09 / 2010-19 / 2020-26, worst trade -72%;
    both indicators descriptive at best. The Fable terminal has a Saudi | US 200 switch (scanner, charts, paper book), data to the
    2026-11-23 close. OPEN: the US view does not refresh by itself; refreshing it daily needs a new scheduled task or a change to an
-   existing one, and either needs the user's yes. Nothing US is traded.
+   existing one, and either needs the user's yes. Nothing US is traded. Refreshed by hand on 2026-12-03 (US close of 2 Dec): Yahoo
+   now has one day for PSNL, its stored history was overwritten before this was caught, so PSNL is out (182 tested stocks); the replay
+   still matches round 84 exactly; fetch_us.py now refuses to shrink a stored history.
 16. BUILT 2026-11-23 at the user's request ("Yes add it" to Hold Edge in the live list; "refresh it and update it"): round 83 rebuilt Rebound
    Edge and Hold Edge for the live plan's own sale (a fixed 40-session hold; r83/RESULTS.md). Both DESCRIPTIVE; weaker than the swing
    versions (abroad rank link 0.13 vs 0.22); in Saudi 2023-26 alone neither separates. Selling early on Hold Edge 40: 2013-19 +2.6% vs +3.1%

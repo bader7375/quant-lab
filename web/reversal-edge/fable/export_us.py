@@ -93,7 +93,9 @@ for j in shown:
 scan.sort(key=lambda r: (r["z"] if r["z"] is not None else 9))
 missing = sorted(set(LST["list"]) - {r["sym"] for r in scan}); why_missing = {}
 for s in missing:
-    if s not in cols: why_missing[s] = "too little price history for a stretch Z"
+    if s not in cols:                                                          # say what Yahoo has: a new listing, or a stock whose past Yahoo dropped
+        f_ = os.path.join(FOLDER, s + ".csv"); x = pd.read_csv(f_) if os.path.exists(f_) else None; x = x[x.close > 0] if x is not None else None
+        why_missing[s] = "no prices from Yahoo" if x is None or not len(x) else f"Yahoo has only {len(x)} day{'s' if len(x) > 1 else ''} of prices (from {x.date.iloc[0]}): too few for a stretch Z"
     else: j = cols.index(s); k = int(np.where(np.isfinite(Cl[:, j]))[0].max()); why_missing[s] = f"no price from Yahoo since {fdate(d[k])}"
 scan_sum = dict(n=len(scan), inzone=int(sum(r["inz"] for r in scan)), crossed=int(sum(r["cross"] for r in scan)), cands=len(s_cand), near=int(sum(r["st"] == "near" for r in scan)), window=bool(wx[i] in SR.WPLAN),
                 tested=int(sum(not r["new"] for r in scan)), new=int(sum(r["new"] for r in scan)), missing=[dict(sym=s, why=why_missing[s]) for s in missing])
