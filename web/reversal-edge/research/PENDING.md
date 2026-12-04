@@ -22,6 +22,10 @@ Improvement loop (the user, 2026-12-04: "Now let's do a loop of trying to improv
    81% / 88% winners) but in 2004-12 the late signals were falling knives (extra trades 40% winners, -6.2% each): fails. Extra slots
    after the market turn: fails. Round 85 (r85/RESULTS.md, open offer 13): a 25% calm-near-the-high sleeve for the idle money adds
    about 2 points a year and passes 2004-12, but in 2020-26 bigger plan positions beat it at the same drawdown: fails.
+   Round 86 (r86/RESULTS.md): removing one part at a time - every part earns its place (the market model most: without it 2013-19
+   +1.39% vs +3.10%); the loss filter (the user's rule) costs 0.29 points a year in 2020-26, information only. Round 87
+   (r87/RESULTS.md): the SAR 3m liquidity bar and the 40-session hold stay; in 2004-12 the hold curve is steep around 40.
+   Loop conclusion: keep the live plan unchanged; the flip-flops need the decision log (open), not a rule change.
 Round 76 (r76/RESULTS.md, the user: "a model that do a million rounds to understand the market and features ... with out overfitting"):
    2.9 million price-and-volume rules per search on Saudi 2013-19, judged against 20 searches on time-scrambled data (60.7 million rule
    tests). No rule beats luck (one by a hair, then it failed the honest check); nothing reached confirmation. Description only: the best
