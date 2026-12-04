@@ -26,6 +26,10 @@ Improvement loop (the user, 2026-12-04: "Now let's do a loop of trying to improv
    +1.39% vs +3.10%); the loss filter (the user's rule) costs 0.29 points a year in 2020-26, information only. Round 87
    (r87/RESULTS.md): the SAR 3m liquidity bar and the 40-session hold stay; in 2004-12 the hold curve is steep around 40.
    Loop conclusion: keep the live plan unchanged; the flip-flops need the decision log (open), not a rule change.
+   Round 88 (r88/RESULTS.md, the user: "I want to risk less, more reward, more signals"): no version gives all three in every
+   period at one size. 14. OFFERED 2026-12-04, two of the three: G3 (10 slots, at most 2 new buys a day, Z lines -2.22 / -1.87,
+   2.5% each) = less risk and about 1.8x the trades, about 0.65 points a year less growth in 2020-26; or the plan plus round 85's
+   calm-stock sleeve = more growth and many more trades, about double the worst drawdown in 2013-26. Waiting for the user.
 Round 76 (r76/RESULTS.md, the user: "a model that do a million rounds to understand the market and features ... with out overfitting"):
    2.9 million price-and-volume rules per search on Saudi 2013-19, judged against 20 searches on time-scrambled data (60.7 million rule
    tests). No rule beats luck (one by a hair, then it failed the honest check); nothing reached confirmation. Description only: the best
