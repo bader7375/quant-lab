@@ -50,6 +50,7 @@ MS = (_mr.rolling(60, min_periods=48).sum() / (_msd.shift(60) * np.sqrt(60))).va
 VOLD = _r.rolling(60, min_periods=40).std().values                            # round 66: 60-day volatility (daily sd of returns)
 VOLP = pd.DataFrame(VOLD).where(LIQ).rank(axis=1, pct=True).values            # its rank among the liquid stocks that day (1 = most volatile)
 from opt7 import settings as _o7s
+PB_SLOTS = 5                                                                  # plan A (Market returned): 5 slots
 ZORDER = _o7s()["zscore_order"]                                               # "volatility" (round 66) or "ml"
 def _vt(i, j): return f", vol {100 * VOLD[i, j]:.1f}%/day (rank {100 * VOLP[i, j]:.0f}%)" if np.isfinite(VOLD[i, j]) and np.isfinite(VOLP[i, j]) else ""
 WLINE = -2.08
@@ -169,15 +170,22 @@ def live():
     from opt7 import settings as o7settings
     SET = o7settings(); O7 = T.get("opt7"); mron = bool(SET["market_returned"]) and O7 is not None
     PLAN = SET["plan"]; KIND = "Z" if PLAN == "Z" else "A"
+    STR = SET["strategies"][SET["strategy"]] if KIND == "Z" else None             # 2026-12-04: named Z score strategies (Bader strategy, Strategy A)
+    NSL = int(STR["slots"]) if STR else PB_SLOTS; PDAY = (STR or {}).get("per_day")
     msv = float(MS[i]); cand = ranked(i, pct, pmv, msv, wk_ok, None if (SET["zscore"] and PLAN not in ("A", "Z")) else np.zeros(len(cols), bool)); top = cand[:3]   # in a plan the book section owns the Z score signals
     import planbook as PB                                                            # round 68: the tested rule replayed to this close
     assert PB.T_ == T_ and list(PB.cols) == list(cols) and PB.dates[-1] == last, 'plan book and list use different data'
-    psz = SET["z_size"] if KIND == "Z" else SET["mr_size"]; mrsz = f"{100 * psz:.0f}%"; lab = "Z score" if KIND == "Z" else "Market returned"
-    ST = PB.state(loss=True, week_complete=bool(wk_ok), start=SET["plan_start"] or None, kind=KIND)
-    REC = PB.record(kind=KIND, w=psz) if PLAN in ("A", "Z") else None             # round 71: the record recomputed from the data on every run
+    psz = SET["z_size"] if KIND == "Z" else SET["mr_size"]; mrsz = f"{100 * psz:g}%"; lab = "Z score" if KIND == "Z" else "Market returned"
+    ST = (PB.state_live(SET, loss=True, week_complete=bool(wk_ok)) if KIND == "Z" else
+          PB.state(loss=True, week_complete=bool(wk_ok), start=SET["plan_start"] or None, kind=KIND))   # Z: the strategy periods (positions keep their size)
+    REC = (PB.record_s(STR) if KIND == "Z" else PB.record(kind=KIND, w=psz)) if PLAN in ("A", "Z") else None   # round 71: the record recomputed from the data on every run
+    ZFS = PB.touches(STR["zline"], STR["wline"])[0] if KIND == "Z" else ZFIRST    # daily touches at the current strategy's line (weekly otherwise)
+    SNAMES = {k: v["name"] for k, v in SET["strategies"].items()}
+    sdesc = lambda S_: (f"{int(S_['slots'])} positions of {100 * float(S_['size']):g}%" + (f", at most {S_['per_day']} new buys a day" if S_.get("per_day") else "")
+                        + f", stretch-Z lines {S_['zline']:.2f} daily / {S_['wline']:.2f} weekly")
     cand = [(j, t) for j, t in cand if not (t == 1 and j in ST["blocked"])]; top = cand[:3]   # a signal while the stock's paper trade is open is not a new trade
     FA = accounts(); half = pmv <= 0; size = "2.5%" if half else "5%"
-    L = [f"**Saudi {dict(A='plan A list', Z='Z score list').get(PLAN, 'top 3')} for {day.strftime('%A %d %b %Y')}** (prices to the {fmt_d(last)} close; buy at the 10:00 open)", ""]
+    L = [f"**Saudi {dict(A='plan A list', Z='Z score list · ' + STR['name'] if STR else 'Z score list').get(PLAN, 'top 3')} for {day.strftime('%A %d %b %Y')}** (prices to the {fmt_d(last)} close; buy at the 10:00 open)", ""]
     if last < day - BD: L += [f"Warning: the newest close in the data is {fmt_d(last)}, not {fmt_d(day - BD)} (Yahoo has not published it yet or the market was closed).", ""]
     L.append(f"Market model: {pc(pmv, 2)} expected 20-day market move -> " + ("**positive**, normal size." if not half else
              "**negative**: the system would hold cash today. If you trade anyway, use half size; Z-swing entries are switched off on such days."))
@@ -190,9 +198,16 @@ def live():
                   "hold 40 sessions, no stop. Keep all idle money in a SAR money-market fund. ML leaders and breakouts are shown at the end for reference only. "
                   f"Tested on the whole account (idle money at T-bill interest, recomputed today): {REC['acct']}."]
     elif PLAN == "Z":
-        L += ["", f"**Your plan: Z score** (stretch Z with ML): buy the **Z score** signals, **{mrsz} of the account each**, at most 5 at once (most volatile first), "
+        L += ["", f"**Your plan: {STR['name']}** (Z score: stretch Z with ML): buy the **Z score** signals, **{mrsz} of the account each**, at most {NSL} at once"
+                  + (f" and at most {PDAY} new buys a day" if PDAY else "") + " (most volatile first), "
                   "hold 40 sessions, no stop. Keep idle money in a SAR money-market fund. ML leaders and breakouts are shown at the end for reference only. "
                   f"Tested on the whole account (idle money at T-bill interest, recomputed today): {REC['acct']}."]
+        _per = SET["periods"]
+        if len(_per) > 1:
+            _f = pd.Timestamp(_per[-1][1]); _prev = SNAMES.get(_per[-2][0], _per[-2][0])
+            L += ["", f"**{STR['name']} since the {fmt_d(_f)} close** (first buys at the {fmt_d(_f + BD)} open); before that the {_prev}. "
+                      "Positions bought before the switch keep their size until their own sale."]
+        L += ["", "Saved strategies (switch back any time): " + " · ".join(f"**{v['name']}**{' (live)' if k == SET['strategy'] else ''}: {sdesc(v)}" for k, v in SET["strategies"].items()) + "."]
     elif not SET["zscore"]: L += ["", "Z score signals are switched off (settings.json): the list below has no Z score picks."]
     L0 = L; L = []
     L += ["", "| # | Stock | Setup | Last close | Plan | Latest accounts |", "|---|---|---|---|---|---|"]
@@ -229,10 +244,13 @@ def live():
               + (f"turn window **open** since {fdt(O7.get('window_start'))}, until about {fdt(O7.get('window_end'))}." if O7["gate"] else
                  "turn window **closed**" + (": no market-returned buys" if KIND == "A" else "") + " (it opens on a close 4% above the 20-day low after a fall of 10% or more)."))
         if KIND == "A": L += ["", "**Market returned signals** (Z score signals taken only after the market turns; at most 5 positions, most volatile first)", "", turn]
-        else: L += ["", "**Z score signals** (first close at stretch Z -2.62 daily / -2.08 weekly, ML rank 50%+, market model positive, market momentum -1.18 or lower, "
-                    "profitable company; at most 5 positions, most volatile first)"] + (["", turn + " For the Z score plan this is context only."] if turn else [])
+        else: L += ["", f"**Z score signals** (first close at stretch Z {STR['zline']:.2f} daily / {STR['wline']:.2f} weekly, ML rank 50%+, market model positive, market momentum -1.18 or lower, "
+                    f"profitable company; at most {NSL} positions" + (f", at most {PDAY} new buys a day" if PDAY else "") + ", most volatile first)"] + (["", turn + " For the Z score plan this is context only."] if turn else [])
         keep, due_p = ST["keep"], ST["due"]; tierk = 1 if KIND == "Z" else 4
-        L += ["", f"Plan book: **{len(keep)} of {PB.SLOTS} slots in use**, {ST['free']} free" + (f" (your plan started on {fdt(SET['plan_start'])})" if SET["plan_start"] else "") + "."]
+        _szc = lambda r: f"{100 * getattr(r, 'w', psz):g}%" + (f" ({SNAMES.get(r.strat, r.strat)})" if KIND == "Z" and getattr(r, "strat", SET.get("strategy")) != SET.get("strategy") else "")
+        _used = ST.get("used", len(keep)); _old = [r for r in keep.itertuples() if abs(getattr(r, "w", psz) - psz) > 1e-9]
+        L += ["", f"Plan book: **{_used:g} of {NSL} slots in use**, {ST['free']} free" + (f" (your plan started on {fdt(SET['plan_start'])})" if SET["plan_start"] else "") + "."
+              + ("".join(f" {cols[r.j]} was bought at {100 * r.w:g}% ({SNAMES.get(r.strat, r.strat)}), so it counts as {r.w / psz:g} slots." for r in _old) if _old else "")]
         if len(keep):
             try: import rebound_edge as _HE                                         # round 83, the user's yes on 2026-11-23: a Hold Edge column; it changes no signal or exit
             except Exception: _HE = None
@@ -242,19 +260,20 @@ def live():
                     j_ = int(r.j); g_ = bool(np.nan_to_num(PB.PCTv[i, j_], nan=-1) >= .5 and PB.PMv[i] > 0 and not PB.LOSS[i, j_])
                     return _HE.hold_cell(float(ZC.iloc[i, j_]), float(PB.MS[i]), int(i - r.d1 + 1), float(PB.VOL[i, j_]), g_)
                 except Exception: return "n/a"
-            L += ["", "| Held | Bought at the open of | Entry | Last close | So far | Hold Edge | Sell at the open of |", "|---|---|---|---|---|---|---|"]
+            L += ["", "| Held | Size | Bought at the open of | Entry | Last close | So far | Hold Edge | Sell at the open of |", "|---|---|---|---|---|---|---|---|"]
             for r in keep.sort_values("d1").itertuples():
-                e = Of[r.d1, r.j]; L.append(f"| **{cols[r.j]}** {nm.get(cols[r.j], '')[:24]} | {fmt_d(dates[r.d1])} | {e:.2f} | {Cl[i, r.j]:.2f} | {pc(Cl[i, r.j] / e - 1)} | {_hc(r)} | {fmt_d(day + (r.xo - T_) * BD)} |")
+                e = Of[r.d1, r.j]; L.append(f"| **{cols[r.j]}** {nm.get(cols[r.j], '')[:24]} | {_szc(r)} | {fmt_d(dates[r.d1])} | {e:.2f} | {Cl[i, r.j]:.2f} | {pc(Cl[i, r.j] / e - 1)} | {_hc(r)} | {fmt_d(day + (r.xo - T_) * BD)} |")
             if _HE is not None: L += ["", _HE.HOLD_NOTE]
         if len(due_p): L += ["", "**SELL at today's open** (40 sessions done): " + "; ".join(f"**{cols[r.j]}** {nm.get(cols[r.j], '')[:18]} ({pc(Cl[i, r.j] / Of[r.d1, r.j] - 1)} so far)" for r in due_p.itertuples()) + "."]
         buys = [j for j, a in ST["new"] if a == "buy"]; nos = [j for j, a in ST["new"] if a == "noslot"]; wait = [j for j, a in ST["new"] if a == "wait"]; held_back = [j for j, a in ST["new"] if a == "rule"]
+        held_new = [j for j, a in ST["new"] if a == "held"]                           # a new signal in a stock still held from before the switch
         if buys:
             try: import rebound_edge as _RE                                         # round 80, the user's yes on 2026-11-14: one extra column; it changes no signal
             except Exception: _RE = None
             _rc = lambda j_: (_RE.cell(float(ZC.iloc[i, j_]), float(PB.MS[i]), float(PB.VOL[i, j_])) if _RE is not None else "n/a")
             L += ["", "**BUY at today's open:**", "", "| # | Stock | Setup | Last close | Rebound Edge | Plan | Latest accounts |", "|---|---|---|---|---|---|---|"]
             for n, j in enumerate(buys, 1):
-                s_ = cols[j]; wk_ = not ZFIRST[i, j]
+                s_ = cols[j]; wk_ = not ZFS[i, j]
                 try: re_ = _rc(j)
                 except Exception: re_ = "n/a"
                 setup = (f"{lab} (weekly candles): weekly stretch Z {ZWV[i, j]:.2f}" if wk_ else f"{lab}: stretch Z {ZC.iloc[i, j]:.2f}") + f", ML {100 * PB.PCTv[i, j]:.0f}%" + _vt(i, j)
@@ -263,8 +282,10 @@ def live():
                 log_rows.append(dict(signal=str(last.date()), sym=s_, tier=tierk, close=round(float(Cl[i, j]), 4), atr=round(float(A[i, j]), 4), ml=round(float(PB.PCTv[i, j]), 3), pm=round(pmv, 5)))
             if _RE is not None: L += ["", _RE.NOTE]
         elif ST["gate"]: L += ["", f"No new {'Z score' if KIND == 'Z' else 'market-returned'} signal at this close."]
-        if nos: L += ["", f"Not bought, no free slot ({PB.SLOTS} positions is the tested limit): " + ", ".join(nmj(j) for j in nos) + "."]
-        if held_back: L += ["", "Not bought, held back by the plan's own limits: " + ", ".join(nmj(j) for j in held_back) + "."]
+        if nos: L += ["", f"Not bought, no free slot ({NSL} positions is the tested limit): " + ", ".join(nmj(j) for j in nos) + "."]
+        if held_back: L += ["", (f"Not bought, at most {PDAY} new buys a day ({STR['name']}; the most volatile were taken): " if KIND == "Z" and PDAY else
+                                 "Not bought, held back by the plan's own limits: ") + ", ".join(nmj(j) for j in held_back) + "."]
+        if held_new: L += ["", "Signal in a stock you already hold: keep it, no second buy: " + ", ".join(nmj(j) for j in held_new) + "."]
         if wait: L += ["", "Z score signals at this close, not bought (the market has not turned; each stays blocked for 40 sessions): " + ", ".join(nmj(j) for j in wait) + "."]
         for kind, txt in (("held", "Signal again in a stock you hold: keep holding, no second buy (the tested rule ignores it)"),
                           ("repeat", "Skipped, it signalled before and was not bought then (no second signal within its 40 sessions)"),
@@ -277,8 +298,11 @@ def live():
                   "(April 2025) and lost in late 2015. No stop: 36 stop rules were tested (round 69) and none improved the plan; a position typically "
                   "closes about 6% below its entry at some point before it ends, and the plan's worst periods were about -10% of the account."]
         else:
-            L += ["", f"Plan record as traded (5 slots, most volatile first): {REC['trades']}. Trades in every year since 2014 (1 to 10 a year). About 3 in 10 trades lose. "
-                  "Round 71 tested 8 more stretch-style indicators (own, sector, overnight, panic, liquidity shock, limit-down, breadth, oil): none improved the plan."]
+            L += ["", f"Plan record as traded ({NSL} slots of {mrsz}" + (f", at most {PDAY} new buys a day" if PDAY else "") + f", most volatile first): {REC['trades']}. "
+                  + ("Trades in every year since 2014 (1 to 10 a year). About 3 in 10 trades lose. Round 71 tested 8 more stretch-style indicators (own, sector, "
+                     "overnight, panic, liquidity shock, limit-down, breadth, oil): none improved the plan." if SET["strategy"] == "bader" else
+                     "Round 88 compared it with the Bader strategy: a lower worst drawdown in 2013-19, 2020-26 and 2004-12 and about twice the trades, "
+                     "for about 0.6 points a year less growth in 2020-26 (fast rebounds favour buying everything on the first day).")]
     MRB = L
     L = L0 + (MRB + ["", "---", "", "**For reference only, not in your plan** (ML leaders / breakouts: they add losing years and deeper drawdowns, round 67):"] + TOPB
               if PLAN in ("A", "Z") else TOPB + MRB)
@@ -300,7 +324,7 @@ def live():
     if due: L += ["", "Exits due at today's open (earlier picks, if you bought them): " + "; ".join(due) + "."]
     if still: L += ["", f"{still} earlier pick(s) are still inside their holding rule."]
     L += ["", "Research signals, not financial advice. About 4 in 10 picks lose, so keep each position small"
-          + (f"; your plan: at most 5 {lab} positions of {mrsz} (at most {5 * 100 * psz:.0f}% of the account in stocks), the rest in the money-market fund." if PLAN in ("A", "Z") else
+          + (f"; your plan: at most {NSL} {lab} positions of {mrsz} (at most {NSL * 100 * psz:g}% of the account in stocks), the rest in the money-market fund." if PLAN in ("A", "Z") else
              "; keep at most 5 Z score positions open at once, taking them from the top (as tested; with the market-momentum gate the worst Z-swing trade lost about 23%)." if any(t == 1 for _, t in top) else ".")]
     md = "\n".join(L); open(os.path.join(H, f"out/{last.date()}.md"), "w").write(md)
     pd.concat([old, pd.DataFrame(log_rows)]).to_csv(lf, index=False); print(md)

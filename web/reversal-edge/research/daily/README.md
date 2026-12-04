@@ -91,3 +91,9 @@ own sale (a fixed 40-session hold; rounds 80 and 82 had used the swing's earlier
 the formula's value. Tested (r83 on the research branch): both separate in 2013-19 and 2020-26, neither ranks better than market
 momentum alone, neither separated reliably in 2023-26 alone; selling early on Hold Edge did not improve the plan. No signal, size,
 exit, setting or export changes; a failure reads "n/a" and the list is written as before.
+
+## Named strategies (v34, 2026-12-04)
+The Z score plan runs as a named strategy (settings.json "strategies", "strategy", "periods"). Bader strategy = 5 positions of 5%, stretch-Z
+lines -2.62 / -2.08 (live 2026-11-10 to the 2026-12-03 close). Strategy A = 10 positions of 2.5%, at most 2 new buys a day, lines -2.22 /
+-1.87 (round 88, live from the 2026-12-03 close). Positions keep the size they were bought with. Switch with `python3 switch.py bader` (or A),
+then rebuild the export and the list (see switch.py).

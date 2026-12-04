@@ -1,1 +1,38 @@
-{"zscore": true, "market_returned": true, "zscore_order": "volatility", "mr_size": 0.1, "z_size": 0.05, "plan": "Z", "plan_start": "2026-11-10"}
+{
+ "zscore": true,
+ "market_returned": true,
+ "zscore_order": "volatility",
+ "mr_size": 0.1,
+ "z_size": 0.025,
+ "plan": "Z",
+ "plan_start": "2026-11-10",
+ "strategy": "A",
+ "periods": [
+  [
+   "bader",
+   "2026-11-10"
+  ],
+  [
+   "A",
+   "2026-12-03"
+  ]
+ ],
+ "strategies": {
+  "bader": {
+   "name": "Bader strategy",
+   "slots": 5,
+   "size": 0.05,
+   "per_day": null,
+   "zline": -2.62,
+   "wline": -2.08
+  },
+  "A": {
+   "name": "Strategy A",
+   "slots": 10,
+   "size": 0.025,
+   "per_day": 2,
+   "zline": -2.22,
+   "wline": -1.87
+  }
+ }
+}

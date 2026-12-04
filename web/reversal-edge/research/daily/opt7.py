@@ -17,7 +17,24 @@ def settings():
     if isinstance(f.get("plan"), str): d["plan"] = f["plan"]
     if isinstance(f.get("plan_start"), str): d["plan_start"] = f["plan_start"]   # first signal date of the plan account (round 68)
     if f.get("zscore_order") in ("volatility", "ml"): d["zscore_order"] = f["zscore_order"]
+    # 2026-12-04, the user: "Let's name the current strategy (bader strategy) and we can go back to whenever we want. ... move to A.
+    # Keep the stock that we hold with their %". Named Z score strategies; "periods" = [strategy, first signal close it governs] in order.
+    # Positions keep the size they were bought with until their own exit (switch.py changes strategy and adds a period).
+    d["strategies"] = {k: dict(v) for k, v in STRATEGIES.items()}
+    for k, v in (f.get("strategies") or {}).items():
+        if isinstance(v, dict): d["strategies"].setdefault(k, {}).update({a: b for a, b in v.items() if a in ("name", "slots", "size", "per_day", "zline", "wline", "note")})
+    d["strategy"] = f.get("strategy") if f.get("strategy") in d["strategies"] else "bader"
+    per = [p for p in (f.get("periods") or []) if isinstance(p, (list, tuple)) and len(p) == 2 and p[0] in d["strategies"]]
+    d["periods"] = sorted([(str(a), str(b)) for a, b in per], key=lambda p: p[1]) or [(d["strategy"], d["plan_start"] or "2013-01-01")]
+    if d["periods"][-1][0] != d["strategy"]: d["periods"].append((d["strategy"], d["periods"][-1][1]))
+    S_ = d["strategies"][d["strategy"]]; d["z_size"] = float(S_["size"])            # the current strategy's position size
     return d
+# Named Z score strategies (same signal and gates: stretch-Z first touch, ML rank 50%+, market model positive, market momentum -1.18 or
+# lower, profitable company, liquid; most volatile first; hold 40 sessions; no stop). Round 88 tested A as G3.
+STRATEGIES = {"bader": dict(name="Bader strategy", slots=5, size=0.05, per_day=None, zline=-2.62, wline=-2.08,
+                            note="the Z score plan live from 2026-11-10 to 2026-12-03: 5 positions of 5%"),
+              "A": dict(name="Strategy A", slots=10, size=0.025, per_day=2, zline=-2.22, wline=-1.87,
+                        note="round 88 (G3): 10 positions of 2.5%, at most 2 new buys a day, Z lines at the 3% quantile")}
 def market_turn(C, VAL, elig):
     """Same numbers as r47/mk47.py measures() and zswing.g4_mask(): idx, low20, bounce, dd250, turn, gate per date."""
     C = C.where(C > 0); r = np.log(C).diff().clip(-.25, .25); el = elig & (VAL.rolling(60, min_periods=20).median() >= 3e6) & C.notna()

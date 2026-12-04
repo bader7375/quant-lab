@@ -29,7 +29,10 @@ Improvement loop (the user, 2026-12-04: "Now let's do a loop of trying to improv
    Round 88 (r88/RESULTS.md, the user: "I want to risk less, more reward, more signals"): no version gives all three in every
    period at one size. 14. OFFERED 2026-12-04, two of the three: G3 (10 slots, at most 2 new buys a day, Z lines -2.22 / -1.87,
    2.5% each) = less risk and about 1.8x the trades, about 0.65 points a year less growth in 2020-26; or the plan plus round 85's
-   calm-stock sleeve = more growth and many more trades, about double the worst drawdown in 2013-26. Waiting for the user.
+   calm-stock sleeve = more growth and many more trades, about double the worst drawdown in 2013-26.
+   DONE 2026-12-04 (the user: "Let's name the current strategy (bader strategy) and we can go back to whenever we want. ... move to A.
+   Keep the stock that we hold with their %"): Strategy A is live from the 2026-12-03 close (first buys at the Sun 06 Dec open); the
+   Bader strategy (5 x 5%, -2.62 / -2.08) is saved in daily/settings.json; 4001 stays at 5% until its sale on Wed 20 Jan. v34/README.md.
 Round 76 (r76/RESULTS.md, the user: "a model that do a million rounds to understand the market and features ... with out overfitting"):
    2.9 million price-and-volume rules per search on Saudi 2013-19, judged against 20 searches on time-scrambled data (60.7 million rule
    tests). No rule beats luck (one by a hair, then it failed the honest check); nothing reached confirmation. Description only: the best

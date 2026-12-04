@@ -49,11 +49,21 @@ def loss_mask():
             a = np.searchsorted(dates.values, np.datetime64(pd.Timestamp(k) + pd.Timedelta(days=91))); M[a:, j] = ni[k] <= 0
     return M
 LOSS = loss_mask()
-def signals(loss=True, week_complete=True, ml=.5):
+_TOUCH = {}
+def touches(zline=ZLINE, wline=WLINE):
+    """first daily / weekly stretch-Z touches at these lines (bool T x N each); the live lines return ZFIRST / WFIRST themselves."""
+    k = (round(float(zline), 4), round(float(wline), 4))
+    if k not in _TOUCH:
+        if k == (round(ZLINE, 4), round(WLINE, 4)): _TOUCH[k] = (ZFIRST, WFIRST)
+        else:
+            zf = _first(ZC, zline).values; wf_ = _first(ZW, wline); ix = np.searchsorted(dates.values, wf_.index.values)
+            wf = np.zeros((T_, N_), bool); wf[ix] = wf_.reindex(columns=cols).fillna(False).values; _TOUCH[k] = (zf, wf)
+    return _TOUCH[k]
+def signals(loss=True, week_complete=True, ml=.5, zline=ZLINE, wline=WLINE):
     """Z score signals at each close (bool T x N): first daily touch or first weekly touch, ML rank, market model, market momentum, liquid."""
-    W = WFIRST.copy()
+    ZF, WF = touches(zline, wline); W = WF.copy()
     if not week_complete: W[-1] = False                                    # the last week's bar is still forming
-    S_ = (ZFIRST | W) & (PMv > 0)[:, None] & (MS <= MS_GATE)[:, None] & (np.nan_to_num(PCTv, nan=-1) >= ml) & EL
+    S_ = (ZF | W) & (PMv > 0)[:, None] & (MS <= MS_GATE)[:, None] & (np.nan_to_num(PCTv, nan=-1) >= ml) & EL
     return S_ & ~LOSS if loss else S_
 ALL = np.ones(T_, bool)
 def zexit_fn(zt=0.0, cap=60):
@@ -79,7 +89,7 @@ def shadow(SIG, hold=HOLD, exit_fn=None, renew=False, cap=120):
             if d1 < T_ and not (np.isfinite(Of[d1, j]) and Of[d1, j] > 0): continue
             cur = [i, j, d1, exit_fn(i, j, d1) if exit_fn is not None else d1 + hold, 0, i]; out.append(cur)
     return pd.DataFrame(out, columns=["i", "j", "d1", "ex", "nr", "il"]).astype(int)
-def plan(SH, gate=None, slots=SLOTS, rank=None, start=None, stop=None, reuse=True, pre_cap=None, pace=None, half=None):
+def plan(SH, gate=None, slots=SLOTS, rank=None, start=None, stop=None, reuse=True, pre_cap=None, pace=None, half=None, per_day=None):
     """SH -> plan trades: in-window shadow trades, slots, most volatile first. stop(i, j, d1, ex) -> (exit open index, fill price or nan,
     reason) lets a plan position leave early (the shadow trade keeps its 40 sessions). start: first signal date of the plan account.
     pre_cap: at most this many positions bought before the market turn (signal outside the turn window) at once; pace: at least this
@@ -92,13 +102,14 @@ def plan(SH, gate=None, slots=SLOTS, rank=None, start=None, stop=None, reuse=Tru
         r_ = [stop(int(a), int(b), int(c), int(d)) for a, b, c, d in zip(T.i, T.j, T.d1, T.ex)]
         T["xo"] = [x[0] for x in r_]; T["fill"] = [x[1] for x in r_]; T["why"] = [x[2] for x in r_]; T["intraday"] = [bool(x[3]) if len(x) > 3 else False for x in r_]
     if half is not None and len(T): T["xh"] = [min(int(half(int(a), int(b), int(c), int(e))), int(e)) for a, b, c, e in zip(T.i, T.j, T.d1, T.xo)]
-    T = T.sort_values(["d1", "rk"], ascending=[True, False]); held = []; take = []; last = None
+    T = T.sort_values(["d1", "rk"], ascending=[True, False]); held = []; take = []; last = None; cnt = {}
     for idx, d1, xo, pre in zip(T.index, T.d1.values, (T.xo if reuse else T.ex).values, T.pre.values):   # reuse=False: a stopped position's slot stays empty until its 40 sessions end
         held = [f for f in held if f[0] > d1]
         if len(held) >= slots: continue
         if pre_cap is not None and pre and sum(1 for f in held if f[1]) >= pre_cap: continue
         if pace is not None and last is not None and d1 - last < pace: continue
-        held.append((xo, bool(pre))); take.append(idx); last = d1
+        if per_day is not None and cnt.get(d1, 0) >= per_day: continue                # round 88 / Strategy A: at most per_day new buys a day
+        held.append((xo, bool(pre))); take.append(idx); last = d1; cnt[d1] = cnt.get(d1, 0) + 1
     T["taken"] = T.index.isin(take); return T
 def state(loss=True, week_complete=True, start=None, slots=SLOTS, stop=None, at=None, kind="A", pre_cap=None, pace=None):
     """The books at a close (the last one, or index `at` for a replay), for the list of the next session (open index n = close + 1).
@@ -122,6 +133,55 @@ def state(loss=True, week_complete=True, start=None, slots=SLOTS, stop=None, at=
     rep = [(int(j), "held" if int(j) in held else ("repeat" if (kind != "A" or blocked[int(j)][1]) else "blocked"), blocked[int(j)][0])
            for j in np.where(SIG[i])[0] if int(j) in blocked]                # this close's signals in stocks whose paper trade is open
     return dict(SIG=SIG, SH=SH, PL=PL, i=i, gate=bool(g[i]), turn=bool(GATE[i]), kind=kind, keep=keep, due=due, free=free, new=rows, rep=rep, blocked=blocked)
+# ---------------------------------------------------------------- named strategies over time (2026-12-04: Bader strategy, then Strategy A)
+def live_book(SET, loss=True, week_complete=True, at=None):
+    """The Z score plan across strategy periods (SET from opt7.settings(): "periods" = [(strategy, first signal close)], "strategies").
+    Each period's signals use its own strategy (stretch-Z lines, position size, slots, daily cap), each with its own paper book. A position
+    keeps the size it was bought with until its own exit (40 sessions). A new buy needs room under the CURRENT period's money limit
+    (slots x size: a 5% position uses two 2.5% slots) and its daily cap; a stock already held is not bought again.
+    Returns the candidate table (one row per paper trade in a period) with taken, w (size) and why (buy / held / noslot / rule)."""
+    i = T_ - 1 if at is None else int(at); per = list(SET["periods"]); rows = []; SHs = {}
+    for k, (key, f) in enumerate(per):
+        st = SET["strategies"][key]; b = per[k + 1][1] if k + 1 < len(per) else None
+        if key not in SHs:
+            SIG = signals(loss, week_complete if at is None else True, zline=st["zline"], wline=st["wline"]); SH = shadow(SIG); SHs[key] = (SIG, SH[SH.i <= i])
+        SH = SHs[key][1]; d_ = dates[SH.i.values]; m = d_ >= pd.Timestamp(f)
+        if b is not None: m &= d_ < pd.Timestamp(b)
+        rows.append(SH[m].assign(strat=key, w=float(st["size"]), cap=float(st["slots"]) * float(st["size"]), per_day=int(st["per_day"] or 0)))
+    T = pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(columns=["i", "j", "d1", "ex", "nr", "il", "strat", "w", "cap", "per_day"])
+    T["rk"] = np.nan_to_num(VOL, nan=-9e9)[T.i.values.astype(int), T.j.values.astype(int)] if len(T) else []
+    T["xo"] = T.ex; T["fill"] = np.nan; T["pre"] = ~GATE[T.i.values.astype(int)] if len(T) else []
+    T = T.sort_values(["d1", "rk"], ascending=[True, False]); held = []; why = {}; cnt = {}
+    for r in T.itertuples():
+        held = [h for h in held if h[0] > r.d1]
+        if any(h[2] == r.j for h in held): why[r.Index] = "held"; continue
+        if sum(h[1] for h in held) + r.w > r.cap + 1e-9: why[r.Index] = "noslot"; continue
+        if r.per_day and cnt.get(r.d1, 0) >= r.per_day: why[r.Index] = "rule"; continue
+        held.append((r.xo, r.w, r.j)); why[r.Index] = "buy"; cnt[r.d1] = cnt.get(r.d1, 0) + 1
+    T["why"] = T.index.map(why); T["taken"] = T.why == "buy"; return T, SHs
+def state_live(SET, loss=True, week_complete=True, at=None):
+    """state() for the strategy periods: the same keys, plus the current strategy (S, key), positions with their size (column w),
+    slots used (money held / current size) and free slots under the current strategy."""
+    i = T_ - 1 if at is None else int(at); n = i + 1; key = SET["periods"][-1][0]; S_ = SET["strategies"][key]
+    PLn, SHs = live_book(SET, loss, week_complete, at); SIG, SH = SHs[key]
+    PL = PLn[PLn.i < i]; open_sh = SH[(SH.ex >= n) & (SH.i < i)]
+    pos = PL[PL.taken & (PL.xo >= n)]; due = pos[pos.xo == n]; keep = pos[pos.xo > n]
+    used = float(keep.w.sum()) / float(S_["size"]); free = int(np.floor(int(S_["slots"]) - used + 1e-9))
+    held = set(int(j) for j in pos.j); now = PLn[PLn.i == i]; act = {int(r.j): r.why for r in now.itertuples() if r.strat == key}
+    rows = [(j, act.get(j, "before")) for j in sorted([int(j) for j in SH[SH.i == i].j], key=lambda j: -np.nan_to_num(VOL[i, j], nan=-9e9))]
+    blocked = {int(j): (int(a), bool(GATE[a])) for a, j in zip(open_sh.i, open_sh.j)}
+    rep = [(int(j), "held" if int(j) in held else "repeat", blocked[int(j)][0]) for j in np.where(SIG[i])[0] if int(j) in blocked]
+    return dict(SIG=SIG, SH=SH, PL=PL, i=i, gate=True, turn=bool(GATE[i]), kind="Z", keep=keep, due=due, free=free, new=rows, rep=rep, blocked=blocked,
+                key=key, S=S_, used=used, PLn=PLn)
+def record_s(S_, loss=True):
+    """record() for a named strategy: its own rule replayed from 2013 (closed paper trades), account at its size, as text."""
+    i0 = np.searchsorted(dates.values, np.datetime64("2013-01-01")); SH = shadow(signals(loss, zline=S_["zline"], wline=S_["wline"])); SH = SH[(SH.ex < T_) & (SH.i >= i0)]
+    PL = plan(SH, gate=ALL, slots=int(S_["slots"]), per_day=S_["per_day"] or None); eq = account(PL, w=float(S_["size"])); tk = PL[PL.taken]; n = trade_net(tk); y = dates[tk.i.values].year; parts = []
+    for a, b in (("2013", "2019"), ("2020", "2026")):
+        o = perf(eq, f"{a}-01-01", f"{b}-12-31"); m = (y >= int(a)) & (y <= int(b)); x = n[m]
+        parts.append((f"{a}-{b[2:]} {100 * o['cagr']:+.1f}% a year, worst drawdown {100 * o['dd']:.1f}%",
+                      f"{a}-{b[2:]} {m.sum()} trades, {100 * (x > 0).mean():.0f}% winners, {100 * x.mean():+.1f}% per trade, worst {100 * x.min():+.1f}%"))
+    return dict(acct="; ".join(p[0] for p in parts), trades="; ".join(p[1] for p in parts))
 def account(PL, w=.10, side=.002, cash=True, a=None, b=None):
     """Whole-account curve for the taken plan trades: each position is bought with w x (account value at the previous close), held as
     shares (no rebalancing), sold at its exit; 0.20% per side; idle money earns the T-bill yield. PL needs i, j, d1, xo (open index from

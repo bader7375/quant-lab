@@ -22,15 +22,19 @@ pm = float(mkt.predict(M.loc[[last], FE["market"]])[0]); hist = pd.Series(mkt.pr
 _pmw = pd.read_parquet("pm27.parquet").pm_old.dropna()                      # round 68: the walk-forward market model the tests used (mkt27.py, refit each January)
 if len(_pmw) and pd.Timestamp(_pmw.index[-1]) == pd.Timestamp(last): pm_fresh = pm; pm = float(_pmw.iloc[-1]); hist = _pmw.iloc[-60:]
 F = pd.read_pickle("F27y.pkl"); fl = F["zc"].index[-1]; assert pd.Timestamp(fl) == pd.Timestamp(last), (fl, last)
-dm = F["divmonth"].loc[fl]; zc = F["zc"].loc[fl]; zc0 = F["zc"].iloc[-2]; zcx = (zc <= -2.62) & (zc0 > -2.62)
+try:   # 2026-12-04: the current named Z score strategy (daily/settings.json) sets the stretch-Z lines (Bader strategy -2.62 / -2.08, Strategy A -2.22 / -1.87)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../daily")); from opt7 import settings as _o7s0
+    _S0 = _o7s0(); _STR = dict(_S0["strategies"][_S0["strategy"]], key=_S0["strategy"]); ZL, WLINE = float(_STR["zline"]), float(_STR["wline"])
+except Exception as ex:
+    print("strategy lines failed:", ex); _STR = None; ZL, WLINE = -2.62, -2.08
+dm = F["divmonth"].loc[fl]; zc = F["zc"].loc[fl]; zc0 = F["zc"].iloc[-2]; zcx = (zc <= ZL) & (zc0 > ZL)
 sys.path.insert(0, "../strat"); from sectors import industry
 # round 31: market momentum (market stretch) = equal-weight market 60-day log return / (its daily sd before those 60 days x sqrt 60); Z swing only at or below -1.18
 from base import yahoo as _yahoo
 _P = _yahoo(); _r = np.log(_P["C"]).diff().clip(-.25, .25); _mr = _r.where(_P["elig"]).mean(1); _msd = _mr.rolling(60, min_periods=40).std()
 MSER = _mr.rolling(60, min_periods=48).sum() / (_msd.shift(60) * np.sqrt(60)); MS_GATE = -1.18
 ms_now = float(MSER.loc[pd.Timestamp(last)]); assert pd.Timestamp(MSER.index[-1]) == pd.Timestamp(last)
-# round 33: weekly stretch Z (same formula on weekly bars ending Thursday); weekly Z swing = first weekly close <= -2.08 + the Z-swing filters
-WLINE = -2.08
+# round 33: weekly stretch Z (same formula on weekly bars ending Thursday); weekly Z swing = first weekly close at or below the weekly line (WLINE above) + the Z-swing filters
 def _zcb(Cb):
     r_ = np.log(Cb).diff().clip(-.6, .6); sd_ = r_.rolling(60, min_periods=40).std()
     z_ = [r_.rolling(k, min_periods=int(.8 * k)).sum() / (sd_.shift(k) * np.sqrt(k)) for k in (10, 20, 60)]
@@ -70,14 +74,23 @@ try:
     import planbook as PB
     from core import P as PP
     assert pd.Timestamp(PB.dates[-1]) == pd.Timestamp(last), (PB.dates[-1], last)
-    _set = o7settings(); _kind = "Z" if _set["plan"] == "Z" else "A"; ST = PB.state(loss=True, week_complete=bool(wk_done), start=_set["plan_start"] or None, kind=_kind); _T = PB.T_; _i = _T - 1; _ds = PB.dates; _c = PB.cols
+    _set = o7settings(); _kind = "Z" if _set["plan"] == "Z" else "A"; _T = PB.T_; _i = _T - 1; _ds = PB.dates; _c = PB.cols
+    ST = (PB.state_live(_set, loss=True, week_complete=bool(wk_done)) if _kind == "Z" else
+          PB.state(loss=True, week_complete=bool(wk_done), start=_set["plan_start"] or None, kind=_kind))   # Z: the strategy periods (positions keep their size)
+    _ZFS = PB.touches(ZL, WLINE)[0] if _kind == "Z" else PB.ZFIRST
     _sh = ST["SH"]; _op = _sh[(_sh.ex >= _T) & (_sh.i < _i)]; _held = set(int(x) for x in ST["keep"].j) | set(int(x) for x in ST["due"].j)
     zact = [dict(sym=_c[r.j], signal=str(_ds[r.i].date()), entry=round(float(PB.Of[r.d1, r.j]), 3), ret=round(float(PB.Cl[_i, r.j] / PB.Of[r.d1, r.j] - 1), 4),
-                 left=int(r.ex - _T + 1), ml=round(float(PB.PCTv[r.i, r.j]), 3), g=bool(PB.GATE[r.i]), plan=int(r.j) in _held, **({} if PB.ZFIRST[r.i, r.j] else {"tf": "W"}))
+                 left=int(r.ex - _T + 1), ml=round(float(PB.PCTv[r.i, r.j]), 3), g=bool(PB.GATE[r.i]), plan=int(r.j) in _held, **({} if _ZFS[r.i, r.j] else {"tf": "W"}))
             for r in _op.sort_values(["i", "j"]).itertuples()]
     MT = PB.MT; O7B = sorted(_c[j] for j, v in ST["blocked"].items() if not v[1])          # paper trade opened before the turn: blocked until it ends
-    _pos = lambda r: dict(sym=_c[r.j], signal=str(_ds[r.i].date()), bought=str(_ds[r.d1].date()), entry=round(float(PB.Of[r.d1, r.j]), 3), ret=round(float(PB.Cl[_i, r.j] / PB.Of[r.d1, r.j] - 1), 4), left=int(r.xo - _T))
-    BOOK = dict(kind=_kind, size=_set["z_size"] if _kind == "Z" else _set["mr_size"], slots=PB.SLOTS, free=int(ST["free"]), start=_set["plan_start"], held=[_pos(r) for r in ST["keep"].sort_values("d1").itertuples()], due=[_pos(r) for r in ST["due"].itertuples()],
+    _psz = _set["z_size"] if _kind == "Z" else _set["mr_size"]
+    _pos = lambda r: dict(sym=_c[r.j], signal=str(_ds[r.i].date()), bought=str(_ds[r.d1].date()), entry=round(float(PB.Of[r.d1, r.j]), 3), ret=round(float(PB.Cl[_i, r.j] / PB.Of[r.d1, r.j] - 1), 4), left=int(r.xo - _T),
+                          w=float(getattr(r, "w", _psz)), **({"strat": _set["strategies"][r.strat]["name"]} if hasattr(r, "strat") and r.strat != _set.get("strategy") else {}))
+    _SD = _set["strategies"][_set["strategy"]] if _kind == "Z" else None
+    BOOK = dict(kind=_kind, size=_psz, slots=int(_SD["slots"]) if _SD else PB.SLOTS, free=int(ST["free"]), start=_set["plan_start"], held=[_pos(r) for r in ST["keep"].sort_values("d1").itertuples()], due=[_pos(r) for r in ST["due"].itertuples()],
+                **({"strategy": _SD["name"], "key": _set["strategy"], "per_day": _SD.get("per_day"), "zline": float(_SD["zline"]), "wline": float(_SD["wline"]), "used": round(float(ST["used"]), 3),
+                    "since": _set["periods"][-1][1], "saved": [dict(key=k, name=v["name"], slots=int(v["slots"]), size=float(v["size"]), per_day=v.get("per_day"), zline=float(v["zline"]), wline=float(v["wline"]))
+                                                             for k, v in _set["strategies"].items()]} if _SD else {}),
                 today=[dict(sym=_c[j], act=a) for j, a in ST["new"]] + [dict(sym=_c[j], act=a, since=str(_ds[s0].date())) for j, a, s0 in ST["rep"]])
     PA = {x["sym"]: x for x in BOOK["today"]}
     _sp = MT.iloc[-90:]; _b0 = float(_sp.idx.dropna().iloc[0])
@@ -108,7 +121,7 @@ def _ztm(Zdf, L=250):   # round 60: stretch-Z level touches in the last L sessio
     return U, Dn, ok
 try:   # round 61 tool: Z bands - the close at the next session (daily) or at the next weekly close that puts the stretch Z on a line
     from zbands import band_next
-    _Cd = _P["C"]; BD = band_next(_Cd, -2.62).iloc[-1]; B0 = band_next(_Cd, 0.0).iloc[-1]
+    _Cd = _P["C"]; BD = band_next(_Cd, ZL).iloc[-1]; B0 = band_next(_Cd, 0.0).iloc[-1]
     _Cwb = _Cw if wk_done else _Cw.iloc[:-1]; BW = band_next(_Cwb, WLINE, clip=.6).iloc[-1]; ZWprev = ZWK.loc[_Cwb.index[-1]]
 except Exception as ex:
     print("z bands failed:", ex); BD = B0 = BW = ZWprev = None
@@ -121,13 +134,13 @@ try:
     wfl = WF.iloc[-1] if pd.Timestamp(WF.index[-1]) == pd.Timestamp(last) else pd.Series(dtype=bool)
     tv = today.set_index("sym")
     order = zc.dropna().sort_values()
-    fresh = [s_ for s_, z_ in order.items() if (z_ <= -2.62 and zc0.get(s_, np.nan) > -2.62) or (wk_done and wfl.get(s_, False))]
+    fresh = [s_ for s_, z_ in order.items() if (z_ <= ZL and zc0.get(s_, np.nan) > ZL) or (wk_done and wfl.get(s_, False))]
     rest = [s_ for s_ in order.index if s_ not in fresh]
     _vk = lambda x: -float(VOLL.get(x, np.nan)) if ZORDER == "volatility" and VOLL is not None and np.isfinite(VOLL.get(x, np.nan)) else (0.0 if ZORDER == "volatility" and VOLL is not None else -float(tv.loc[x, "pct"]))
     for s_ in sorted(fresh, key=lambda x: ((x in LOSSY) or float(tv.loc[x, "pct"]) < .5, _vk(x)) if x in tv.index else (True, 0)) + rest:   # round 66: buyable ones most volatile first   # buyable fresh touches first, then skipped ones, then the most stretched
         z_ = float(order[s_])
         if s_ not in tv.index or tv.loc[s_, "val"] < 3e6: continue
-        r = tv.loc[s_]; first_d = bool(z_ <= -2.62 and zc0.get(s_, np.nan) > -2.62); first_w = bool(wk_done and wfl.get(s_, False))
+        r = tv.loc[s_]; first_d = bool(z_ <= ZL and zc0.get(s_, np.nan) > ZL); first_w = bool(wk_done and wfl.get(s_, False))
         zscan.append({"sym": s_, "close": round(float(c1.get(s_, np.nan)), 3), "chg": round(float(c1.get(s_, np.nan) / c0.get(s_, np.nan) - 1), 4), "zc": round(float(z_), 2),
                       "zw": round(float(zw_last.get(s_, np.nan)), 2) if s_ in zw_last.index else None, "fd": first_d, "fw": first_w, "pct": round(float(r.pct), 3),
                       "loss": s_ in LOSSY, "val_m": round(float(r.val) / 1e6, 1), "sector": industry(s_), "b7": s_ in O7B})
@@ -139,7 +152,7 @@ try:
             zscan[-1].update(tm=tu[0] + 2 * tu[1] + 3 * tu[2] - td[0] - 2 * td[1] - 3 * td[2], tu=tu, td=td)
         if BD is not None:
             cl_ = float(c1.get(s_, np.nan)); f_ = lambda x: round(float(x), 3) if np.isfinite(x) else None
-            zscan[-1].update(bd=f_(BD.get(s_, np.nan)) if z_ > -2.62 else None, b0=f_(B0.get(s_, np.nan)),
+            zscan[-1].update(bd=f_(BD.get(s_, np.nan)) if z_ > ZL else None, b0=f_(B0.get(s_, np.nan)),
                              bw=f_(BW.get(s_, np.nan)) if float(ZWprev.get(s_, np.nan)) > WLINE else None, bw_week=str(pd.Timestamp(_Cwb.index[-1]).date()), wk_next=bool(wk_done))
         if len(zscan) >= max(25, len(fresh) + 10): break
 except Exception as ex:
@@ -148,7 +161,7 @@ old = json.load(open("../ml26/today.json"))
 T = {"date": str(pd.Timestamp(last).date()), "model": PICK, "pm": pm, "pm_hist": {str(k.date()): round(float(v), 5) for k, v in hist.items()}, "universe": int(len(liq)),
      "picks": [{"sym": r.sym, "rank": int(r["rank"]), "score": round(float(r.score), 4), "val_m": round(float(r.val) / 1e6, 1), "div": bool(r["div"]), **{c: round(float(r[c]) + .5, 3) for c in cols}} for _, r in liq.head(30).iterrows()],
      "ranks": {r.sym: round(float(r.pct), 3) for _, r in today.iterrows()}, "ranked": int(len(today)),
-     "div": sorted(today[today["div"]].sym.tolist()), "zx": zx, "zline": -2.62, "zactive": zact, "zhold": 40, "ms": round(ms_now, 3), "ms_gate": MS_GATE, "ms_deep": -2.53, "zwx": zwx, "wline": WLINE, "wk_done": bool(wk_done), "fin": FIN, "zscan": zscan, "opt7": OPT7, "zorder": ZORDER}
+     "div": sorted(today[today["div"]].sym.tolist()), "zx": zx, "zline": ZL, "zactive": zact, "zhold": 40, "ms": round(ms_now, 3), "ms_gate": MS_GATE, "ms_deep": -2.53, "zwx": zwx, "wline": WLINE, "wk_done": bool(wk_done), "fin": FIN, "zscan": zscan, "opt7": OPT7, "zorder": ZORDER, "strategy": _STR}
 for k in ("record", "summary", "filter_test"):
     if k in old: T[k] = old[k]
 if os.path.exists("record27.json"): T.update(json.load(open("record27.json")))
