@@ -33,6 +33,13 @@ Improvement loop (the user, 2026-12-04: "Now let's do a loop of trying to improv
    DONE 2026-12-04 (the user: "Let's name the current strategy (bader strategy) and we can go back to whenever we want. ... move to A.
    Keep the stock that we hold with their %"): Strategy A is live from the 2026-12-03 close (first buys at the Sun 06 Dec open); the
    Bader strategy (5 x 5%, -2.62 / -2.08) is saved in daily/settings.json; 4001 stays at 5% until its sale on Wed 20 Jan. v34/README.md.
+Improvement loop 2, on Strategy A (the user, 2026-12-04: "Do another loop to improve the strategy"):
+   Round 89 (r89/RESULTS.md): Strategy A is not fragile - smooth surfaces; data revisions move its yearly growth by about 0.2 points.
+   Closest miss: Z lines at the 2.75% quantile (-2.31 / -1.91) were better in all three periods, but the next value (2.5%) was 0.06
+   points below A in 2020-26, so it fails the plateau check. Round 90 (r90/RESULTS.md): four ways to use the 2-a-day cap (weekly
+   signals first, 4 buys on a sell-off's first day, skipped signals wait 5 sessions, skipped stocks not blocked) - none passes; late
+   buys were good in 2013-19 and poor in 2020-26. Round 91 (r91/RESULTS.md): bigger positions in narrow sell-offs - fails; which
+   sell-offs gave the better trades flips between eras. Loop conclusion: keep Strategy A unchanged.
 Round 76 (r76/RESULTS.md, the user: "a model that do a million rounds to understand the market and features ... with out overfitting"):
    2.9 million price-and-volume rules per search on Saudi 2013-19, judged against 20 searches on time-scrambled data (60.7 million rule
    tests). No rule beats luck (one by a hair, then it failed the honest check); nothing reached confirmation. Description only: the best
