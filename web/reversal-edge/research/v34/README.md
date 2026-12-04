@@ -16,3 +16,5 @@ we hold with their %" (round 88's option A).
 - Terminal v34 (patch_v34.py, applied to the live v33 page): the chart bands, colours, scanner, plan text and research notes use the live
   strategy's lines, size and slots from the export. Published 2026-12-04.
 - daily/switch.py: `python3 switch.py bader` (or A) switches the live strategy from the last close on.
+- v34/top3_live.py: the exact list code the scheduled runs use (Strategy A, without the Hold Edge column of commit 0ecef1b, which waits
+  for the user's yes in this session). After a machine reset, rebuild with daily/bootstrap.sh and copy this file over daily/top3.py.
