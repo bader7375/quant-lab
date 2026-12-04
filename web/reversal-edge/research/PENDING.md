@@ -12,6 +12,12 @@ Round 71 (r71/RESULTS.md, the user asked for another indicator like stretch Z): 
 12. OFFERED 2026-11-13 (round 71): compute traded value from the raw close instead of the dividend-adjusted close (removes a mild
    look-ahead in the liquidity filter and stops old signals changing after dividends); needs the ranker and the market model refit;
    first estimate: 2013-19 drawdown 7.6% instead of 6.1%, 2020-26 unchanged. Waiting for the user.
+Improvement loop (the user, 2026-12-04: "Now let's do a loop of trying to improve the strategy. Take all tokens needed and time."):
+   Round 77 (r77/RESULTS.md): the live rule is not fragile - flat threshold surfaces, 4 of 72 trades on a knife-edge, data revisions
+   move yearly growth by under 0.6 points. The 6004 / 4321 flip-flops are a reporting problem; a decision log would fix them (open).
+   Round 78 (r78/RESULTS.md): market exit, pre-turn cap 3, deep sizing, hold 60, two tranches - none passes; hold 60 and the market
+   exit collapse in 2004-12 (+0.5% a year vs +5.6%). Round 79 (r79/RESULTS.md): one account with the US sell-off swing, SPY tranches
+   or the SPY dip - none passes; the US sleeves beat bigger Saudi positions but deepen 2008 (27% vs 18%) and lower the 2020-26 ratio.
 Round 76 (r76/RESULTS.md, the user: "a model that do a million rounds to understand the market and features ... with out overfitting"):
    2.9 million price-and-volume rules per search on Saudi 2013-19, judged against 20 searches on time-scrambled data (60.7 million rule
    tests). No rule beats luck (one by a hair, then it failed the honest check); nothing reached confirmation. Description only: the best
