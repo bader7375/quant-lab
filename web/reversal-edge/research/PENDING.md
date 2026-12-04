@@ -18,6 +18,10 @@ Improvement loop (the user, 2026-12-04: "Now let's do a loop of trying to improv
    Round 78 (r78/RESULTS.md): market exit, pre-turn cap 3, deep sizing, hold 60, two tranches - none passes; hold 60 and the market
    exit collapse in 2004-12 (+0.5% a year vs +5.6%). Round 79 (r79/RESULTS.md): one account with the US sell-off swing, SPY tranches
    or the SPY dip - none passes; the US sleeves beat bigger Saudi positions but deepen 2008 (27% vs 18%) and lower the 2020-26 ratio.
+   Round 84 (r84/RESULTS.md): 3 extra slots for signals from session 6 of a sell-off - the best 2013-26 result of the loop (extra trades
+   81% / 88% winners) but in 2004-12 the late signals were falling knives (extra trades 40% winners, -6.2% each): fails. Extra slots
+   after the market turn: fails. Round 85 (r85/RESULTS.md, open offer 13): a 25% calm-near-the-high sleeve for the idle money adds
+   about 2 points a year and passes 2004-12, but in 2020-26 bigger plan positions beat it at the same drawdown: fails.
 Round 76 (r76/RESULTS.md, the user: "a model that do a million rounds to understand the market and features ... with out overfitting"):
    2.9 million price-and-volume rules per search on Saudi 2013-19, judged against 20 searches on time-scrambled data (60.7 million rule
    tests). No rule beats luck (one by a hair, then it failed the honest check); nothing reached confirmation. Description only: the best
