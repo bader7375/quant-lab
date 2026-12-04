@@ -20,6 +20,7 @@ scheduled tasks are untouched.
 | `export.py` | the daily export: weather, orders, the three books, the scanner, chart documents, the edge map, ranges, the scorecard |
 | `brief.py` | the daily brief in plain sentences, written from that export |
 | `run.sh` | export + brief, after the live pipeline has refreshed the data |
+| `upload_plan.py`, `check_live.py`, `daily_note.py` | the daily refresh: which documents to write (and which to skip), the check against your live list, the reply's table |
 | `terminal/reversal-edge-fable.html` | the phone terminal (a Claude artifact): https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 |
 | `../pine/fable_swing.pine`, `../pine/fable_ladder.pine` | TradingView: market weather behind the price, the buys and sales of each rule, the buy-line and sell-level prices |
 | `../pine/rebound_edge.pine` | TradingView: the Rebound Edge pane, its table and its cone. Written by `pine/make_rebound_edge.py` from the model file |
@@ -80,14 +81,14 @@ Nothing in the US view is traded. Rebound Edge and Hold Edge there use formulas 
 ## How the terminal gets its data
 The terminal reads from its own database: `fable/latest` (the export), `chart/market` and `chart/c0` ... `chart/c13` (380 sessions
 of candles, lines and trades for 12 stocks each), and `days/<close date>` (a small record of what the list said that day, never rewritten).
-- So far they were written by hand from the research session (last: the 2026-11-11 close). **The terminal does not update itself yet.**
-- Proposed, **waiting for your yes** (it adds one scheduled task and changes none of the three existing ones): a task at 16:55
-  Riyadh, Sunday to Thursday, in the same session as the 16:41 run. It copies this folder from the branch, runs `run.sh` on the
-  work folder the 16:41 run has just refreshed, writes the documents, and replies with the brief. The exact task text is in
-  `SCHEDULE.md`.
-
-The US view reads `us/latest`, `uschart/market` and `uschart/c0` ... `uschart/c19` (10 stocks each), written by hand from
-`fable/run_us.sh` (last: the 2026-11-23 New York close). **It does not refresh by itself** either: no scheduled task was added.
+The US view reads `us/latest`, `uschart/market` and `uschart/c0` ... `uschart/c19` (10 stocks each).
+- **Daily refresh** (since 2026-12-04, your yes: "Yes refresh by themselves each day"): one scheduled task, every day at 16:55
+  Riyadh, in the Fable research session with its own work folder (not the live session). It takes this folder from the branch,
+  runs its own copy of the live pipeline, `run.sh` and `run_us.sh`, uploads only a market whose close moved (`upload_plan.py`),
+  checks this view's copy of your live plan against your live list (`check_live.py`, read only), and replies with a short table
+  (`daily_note.py`). The three live tasks are unchanged. The task text, timing and cost are in `SCHEDULE.md`.
+- From mid-March to early November (US summer time) the New York open is 16:30 Riyadh, so the US list arrives after the open
+  and says so. The US book is a replay on paper; its trades do not depend on when the list is read.
 
 ## Running it by hand
 ```

@@ -188,14 +188,14 @@ In the terminal: a Saudi | US 200 switch on the Scanner and the Chart, a US 200 
 |---|---|---|
 | Fable terminal: Today, Scanner, Chart, Books, Research | published, filled by hand to the 2026-11-11 close. The chart did not load prices in the first version (my error: the page tried to change read-only data); fixed and retested with read-only data | a daily feed (below) |
 | Daily export and brief (`fable/run.sh`) | working, about 10 seconds after the live run | |
-| Daily feed: one new scheduled task at 16:55 Riyadh (`fable/SCHEDULE.md`) | written, **not created**: you said no on 2026-11-13 | nothing; the terminal is filled by hand |
+| Daily feed: one new scheduled task at 16:55 Riyadh, both markets (`fable/SCHEDULE.md`) | **created 2026-12-04** after your yes (you said no to the first version on 2026-11-13); the three live tasks are unchanged | nothing |
 | Rebound Edge: terminal (chart pane, cone, card, scanner), brief, `pine/rebound_edge.pine` | built and tested; verdict descriptive | paste the Pine script into TradingView and send me any error |
 | Rebound Edge column in the LIVE daily list | installed by your live session on 2026-11-14 ("indicator only") | |
 | Hold Edge column in the LIVE daily list, and both columns rebuilt for the 40-session hold | commit 0ecef1b on the live branch; your live session asks you to confirm before it copies the files | your yes in the live session |
 | Hold Edge: terminal (Books, chart card, Research), brief, `pine/hold_edge.pine` | built and tested; verdict descriptive, not an exit | paste the Pine script into TradingView and send me any error |
 | The swing as your live rule | confirmed against live; on paper since the 2026-11-11 close | your yes, later. I suggest watching it on paper through one sell-off first |
 | The ladder | on paper | nothing now |
-| US 200 in the terminal (scanner, charts, paper book, research) | published, data to the 2026-11-23 New York close; not refreshed by itself | a refresh by hand (`fable/run_us.sh` + upload), or your yes to a scheduled task |
+| US 200 in the terminal (scanner, charts, paper book, research) | published; refreshed every day by the 16:55 task | nothing |
 | Pacing 3 sessions apart (round 70 offer) | failed abroad | my advice: close it with a no |
 | TradingView scripts `pine/fable_swing.pine`, `pine/fable_ladder.pine` | written; logic checked in Python; not compiled from here | paste into TradingView and send me any error |
 
