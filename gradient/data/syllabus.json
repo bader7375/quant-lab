@@ -1,0 +1,2200 @@
+{
+ "brainEvidenceNote": "Brain-training games reliably make you better at the game you practise, and sometimes at very similar tasks (near transfer). The large critical review by Simons and colleagues (2016, Psychological Science in the Public Interest) found little convincing evidence that they improve unrelated abilities or everyday performance (far transfer). The ACTIVE trial (Ball et al., 2002, JAMA) randomized about 2,800 older adults to memory, reasoning or speed-of-processing training and found durable gains on the trained abilities, some still detectable at 10 years. Its effects on everyday function were modest and mostly self-reported. That is why Gradient does not present its games as IQ training. It uses them as a short, consistent daily sharpness check logged next to your sleep, so you can see your own pattern (for example, slower reactions after a short night), and you should compare scores with your own recent baseline, because practice alone will raise them over the first weeks.",
+ "builtAt": "2026-10-11",
+ "chapters": [
+  {
+   "guidelines": [
+    {
+     "name": "Standards of Care in Diabetes - 2026",
+     "org": "American Diabetes Association (ADA)",
+     "year": "2026"
+    },
+    {
+     "name": "Management of Hyperglycemia in Type 2 Diabetes: Consensus Report",
+     "org": "ADA/EASD",
+     "year": "2022"
+    },
+    {
+     "name": "Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease",
+     "org": "KDIGO",
+     "year": "2022"
+    },
+    {
+     "name": "Diabetes and Ramadan: Practical Guidelines 2021",
+     "org": "IDF and DAR International Alliance",
+     "year": "2021"
+    }
+   ],
+   "id": "ch01",
+   "n": 1,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Diagnosis, individualised A1C targets and the ADA 2026 treatment framework (cardiorenal risk first, then glucose and weight)"
+    },
+    {
+     "n": 2,
+     "title": "Metformin, sulfonylureas, DPP-4 inhibitors and pioglitazone: efficacy, renal dosing, adverse effects and where each still fits"
+    },
+    {
+     "n": 3,
+     "title": "SGLT2 inhibitors: heart failure and CKD benefit, eGFR thresholds, genital infections, sick-day rules and euglycaemic DKA"
+    },
+    {
+     "n": 4,
+     "title": "GLP-1 receptor agonists and tirzepatide: cardiovascular, kidney and weight outcomes, dose titration, GI effects and perioperative holding"
+    },
+    {
+     "n": 5,
+     "title": "Ramadan fasting and diabetes: IDF-DAR risk stratification and practical medication adjustments"
+    }
+   ],
+   "system": "Endocrinology / Diabetes",
+   "title": "Type 2 diabetes pharmacotherapy"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Standards of Care in Diabetes - 2026, Section 16: Diabetes Care in the Hospital",
+     "org": "American Diabetes Association (ADA)",
+     "year": "2026"
+    },
+    {
+     "name": "Management of Hyperglycemia in Hospitalized Adult Patients in Non-Critical Care Settings",
+     "org": "Endocrine Society",
+     "year": "2022"
+    },
+    {
+     "name": "List of High-Alert Medications in Acute Care Settings",
+     "org": "ISMP",
+     "year": "2024"
+    }
+   ],
+   "id": "ch02",
+   "n": 2,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Insulin products and pharmacokinetics: basal, rapid-acting, premixed and concentrated insulins (U-200, U-300, U-500)"
+    },
+    {
+     "n": 2,
+     "title": "Starting and intensifying insulin in type 2 diabetes: basal titration, basal-plus, and fixed-ratio GLP-1 RA combinations"
+    },
+    {
+     "n": 3,
+     "title": "Inpatient hyperglycaemia: glucose targets, basal-bolus-correction vs sliding-scale-only regimens, and IV insulin in the ICU"
+    },
+    {
+     "n": 4,
+     "title": "Special inpatient situations: glucocorticoid-induced hyperglycaemia, enteral/parenteral nutrition, perioperative care and discharge transition"
+    },
+    {
+     "n": 5,
+     "title": "Hypoglycaemia: recognition, treatment protocols and insulin as a high-alert medication"
+    }
+   ],
+   "system": "Endocrinology / Diabetes",
+   "title": "Insulin therapy and inpatient glycaemic control"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Hyperglycemic Crises in Adults With Diabetes: A Consensus Report",
+     "org": "ADA/EASD/JBDS/AACE/DTS",
+     "year": "2024"
+    },
+    {
+     "name": "ISPAD Clinical Practice Consensus Guidelines 2022: Diabetic Ketoacidosis and Hyperglycemic Hyperosmolar State",
+     "org": "ISPAD",
+     "year": "2022"
+    },
+    {
+     "name": "Standards of Care in Diabetes - 2026",
+     "org": "American Diabetes Association (ADA)",
+     "year": "2026"
+    }
+   ],
+   "id": "ch03",
+   "n": 3,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Diagnosis and severity under the 2024 consensus criteria, including euglycaemic DKA with SGLT2 inhibitors"
+    },
+    {
+     "n": 2,
+     "title": "Fluid resuscitation and potassium replacement: what to give first and why insulin waits for potassium"
+    },
+    {
+     "n": 3,
+     "title": "IV insulin infusion protocols, adding dextrose, and the transition to subcutaneous basal-bolus insulin"
+    },
+    {
+     "n": 4,
+     "title": "HHS vs DKA, complications (hypokalaemia, hypophosphataemia, cerebral oedema) and the bicarbonate debate"
+    }
+   ],
+   "system": "Endocrinology / Diabetes",
+   "title": "Diabetic emergencies: DKA and HHS"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults",
+     "org": "AHA/ACC (multisociety)",
+     "year": "2025"
+    },
+    {
+     "name": "Guidelines for the Management of Elevated Blood Pressure and Hypertension",
+     "org": "ESC",
+     "year": "2024"
+    }
+   ],
+   "id": "ch04",
+   "n": 4,
+   "sections": [
+    {
+     "n": 1,
+     "title": "BP measurement, diagnostic thresholds, risk estimation and treatment targets under the 2025 AHA/ACC guideline"
+    },
+    {
+     "n": 2,
+     "title": "First-line drug classes, single-pill combinations and how to build a regimen"
+    },
+    {
+     "n": 3,
+     "title": "Compelling indications: diabetes, CKD, heart failure, post-stroke and older adults"
+    },
+    {
+     "n": 4,
+     "title": "Resistant hypertension: adherence, interfering drugs, spironolactone and primary aldosteronism screening"
+    },
+    {
+     "n": 5,
+     "title": "Hypertensive urgency vs emergency: IV nicardipine, clevidipine, labetalol and esmolol, and how fast to lower BP"
+    }
+   ],
+   "system": "Cardiology",
+   "title": "Hypertension and hypertensive emergencies"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Guideline for the Management of Heart Failure",
+     "org": "AHA/ACC/HFSA",
+     "year": "2022"
+    },
+    {
+     "name": "ESC Guidelines for the Management of Heart Failure",
+     "org": "ESC",
+     "year": "2026"
+    },
+    {
+     "name": "Expert Consensus Decision Pathway for Treatment of Heart Failure With Reduced Ejection Fraction",
+     "org": "ACC",
+     "year": "2024"
+    },
+    {
+     "name": "Expert Consensus Decision Pathway on Management of Heart Failure With Preserved Ejection Fraction (update of 2023 version)",
+     "org": "ACC",
+     "year": "2026"
+    }
+   ],
+   "id": "ch05",
+   "n": 5,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Definitions, stages and EF phenotypes: 2022 AHA/ACC/HFSA vs the 2026 ESC reclassification (HFmrEF removed)"
+    },
+    {
+     "n": 2,
+     "title": "The four pillars of HFrEF therapy: ARNI/ACEi/ARB, evidence-based beta-blockers, MRAs and SGLT2 inhibitors"
+    },
+    {
+     "n": 3,
+     "title": "Rapid initiation and titration of GDMT: managing hypotension, hyperkalaemia, rising creatinine and bradycardia"
+    },
+    {
+     "n": 4,
+     "title": "HFpEF and HF with improved EF: SGLT2 inhibitors, MRAs including finerenone, and GLP-1-based therapy in obesity"
+    },
+    {
+     "n": 5,
+     "title": "Add-on therapies (ivabradine, vericiguat, hydralazine-isosorbide dinitrate, digoxin, IV iron) and drugs that worsen HF"
+    }
+   ],
+   "system": "Cardiology",
+   "title": "Chronic heart failure (HFrEF and HFpEF)"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Guideline for the Management of Heart Failure",
+     "org": "AHA/ACC/HFSA",
+     "year": "2022"
+    },
+    {
+     "name": "ESC Guidelines for the Management of Heart Failure",
+     "org": "ESC",
+     "year": "2026"
+    },
+    {
+     "name": "Position statement on the use of diuretics in heart failure with congestion",
+     "org": "Heart Failure Association of the ESC",
+     "year": "2019"
+    }
+   ],
+   "id": "ch06",
+   "n": 6,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Clinical profiles (warm/cold, wet/dry) and the initial pharmacological approach"
+    },
+    {
+     "n": 2,
+     "title": "Loop diuretics: IV dose selection, bolus vs infusion, monitoring and decongestion targets"
+    },
+    {
+     "n": 3,
+     "title": "Diuretic resistance: sequential nephron blockade with thiazides, acetazolamide and MRAs"
+    },
+    {
+     "n": 4,
+     "title": "Vasodilators and inotropes: nitroglycerin, nitroprusside, dobutamine and milrinone; the pharmacist in cardiogenic shock"
+    },
+    {
+     "n": 5,
+     "title": "Continuing and starting GDMT during admission, and discharge medication reconciliation"
+    }
+   ],
+   "system": "Cardiology",
+   "title": "Acute decompensated heart failure"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Expert Consensus Decision Pathway on Management of Bleeding in Patients on Oral Anticoagulants",
+     "org": "ACC",
+     "year": "2020"
+    },
+    {
+     "name": "Perioperative Management of Antithrombotic Therapy",
+     "org": "CHEST",
+     "year": "2022"
+    },
+    {
+     "name": "Guideline for Reversal of Antithrombotics in Intracranial Hemorrhage",
+     "org": "NCS/SCCM",
+     "year": "2016"
+    },
+    {
+     "name": "ASH Guidelines for Management of Venous Thromboembolism: Heparin-Induced Thrombocytopenia",
+     "org": "ASH",
+     "year": "2018"
+    }
+   ],
+   "id": "ch07",
+   "n": 7,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Warfarin: initiation, INR management, drug and food interactions, and supratherapeutic INR"
+    },
+    {
+     "n": 2,
+     "title": "Unfractionated heparin and LMWH: weight-based dosing, aPTT vs anti-Xa monitoring, obesity and renal impairment"
+    },
+    {
+     "n": 3,
+     "title": "DOACs: pharmacology, renal and weight dosing, P-gp/CYP3A4 interactions and missed doses"
+    },
+    {
+     "n": 4,
+     "title": "Bleeding and reversal (vitamin K, 4F-PCC, idarucizumab, andexanet alfa, protamine) and periprocedural interruption and bridging"
+    },
+    {
+     "n": 5,
+     "title": "Heparin-induced thrombocytopenia: 4Ts score, testing, and choosing argatroban, bivalirudin, fondaparinux or a DOAC"
+    }
+   ],
+   "system": "Cardiology / Haematology",
+   "title": "Anticoagulant pharmacology, monitoring, reversal and HIT"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Guideline for the Diagnosis and Management of Atrial Fibrillation",
+     "org": "ACC/AHA/ACCP/HRS",
+     "year": "2023"
+    },
+    {
+     "name": "ESC Guidelines for the Management of Atrial Fibrillation",
+     "org": "ESC",
+     "year": "2024"
+    },
+    {
+     "name": "Guideline for Management of Patients With Ventricular Arrhythmias and Prevention of Sudden Cardiac Death",
+     "org": "AHA/ACC/HRS",
+     "year": "2017"
+    },
+    {
+     "name": "Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care",
+     "org": "AHA",
+     "year": "2025"
+    }
+   ],
+   "id": "ch08",
+   "n": 8,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Stroke and bleeding risk: CHA2DS2-VASc (ACC/AHA 2023) vs CHA2DS2-VA (ESC 2024), and DOAC vs warfarin selection"
+    },
+    {
+     "n": 2,
+     "title": "Rate control: beta-blockers, diltiazem/verapamil, digoxin and IV options in rapid AF"
+    },
+    {
+     "n": 3,
+     "title": "Rhythm control: cardioversion anticoagulation and antiarrhythmics (amiodarone, dronedarone, flecainide, propafenone, sotalol, dofetilide) with safety monitoring"
+    },
+    {
+     "n": 4,
+     "title": "Ventricular arrhythmias, drug-induced QT prolongation and torsades de pointes"
+    },
+    {
+     "n": 5,
+     "title": "Cardiac arrest pharmacology: epinephrine, amiodarone and lidocaine, and post-arrest care"
+    }
+   ],
+   "system": "Cardiology",
+   "title": "Atrial fibrillation and other arrhythmias"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Antithrombotic Therapy for VTE Disease: Second Update of the CHEST Guideline and Expert Panel Report",
+     "org": "CHEST",
+     "year": "2021"
+    },
+    {
+     "name": "ASH Guidelines for Management of VTE: Treatment of Deep Vein Thrombosis and Pulmonary Embolism",
+     "org": "ASH",
+     "year": "2020"
+    },
+    {
+     "name": "ASH Guidelines for Management of VTE: Prophylaxis for Hospitalized and Nonhospitalized Medical Patients",
+     "org": "ASH",
+     "year": "2018"
+    },
+    {
+     "name": "ASH Guidelines for Management of VTE: Prevention and Treatment in Patients With Cancer",
+     "org": "ASH",
+     "year": "2021"
+    }
+   ],
+   "id": "ch09",
+   "n": 9,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Hospital VTE prophylaxis: risk assessment (Padua, Caprini) and choosing UFH, LMWH, fondaparinux or mechanical methods"
+    },
+    {
+     "n": 2,
+     "title": "Acute DVT and PE: initial anticoagulant choice, DOAC lead-in regimens and outpatient treatment"
+    },
+    {
+     "n": 3,
+     "title": "Duration: provoked vs unprovoked VTE, extended therapy and reduced-dose DOACs"
+    },
+    {
+     "n": 4,
+     "title": "Special populations: cancer-associated thrombosis, obesity, severe renal impairment, antiphospholipid syndrome and pregnancy"
+    },
+    {
+     "n": 5,
+     "title": "High-risk PE: systemic thrombolysis, catheter-directed therapy and the pharmacist's alteplase checklist"
+    }
+   ],
+   "system": "Cardiology / Haematology",
+   "title": "Venous thromboembolism: prevention and treatment"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Guideline for the Management of Patients With Acute Coronary Syndromes",
+     "org": "ACC/AHA/ACEP/NAEMSP/SCAI",
+     "year": "2025"
+    },
+    {
+     "name": "ESC Guidelines for the Management of Acute Coronary Syndromes",
+     "org": "ESC",
+     "year": "2023"
+    }
+   ],
+   "id": "ch10",
+   "n": 10,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Early pharmacotherapy in NSTE-ACS and STEMI: aspirin, P2Y12 loading, parenteral anticoagulants, nitrates, beta-blockers and oxygen"
+    },
+    {
+     "n": 2,
+     "title": "P2Y12 inhibitor choice (clopidogrel, prasugrel, ticagrelor), DAPT duration, de-escalation and high-bleeding-risk strategies"
+    },
+    {
+     "n": 3,
+     "title": "Reperfusion pharmacology: fibrinolytics in STEMI, contraindications and PCI adjuncts"
+    },
+    {
+     "n": 4,
+     "title": "Secondary prevention at discharge: intensive lipid lowering, ACEi/ARB, beta-blockers, MRAs and cardiac rehabilitation"
+    },
+    {
+     "n": 5,
+     "title": "AF plus PCI: triple vs dual antithrombotic therapy and how to shorten aspirin exposure"
+    }
+   ],
+   "system": "Cardiology",
+   "title": "Acute coronary syndromes"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Guideline on the Management of Dyslipidemia",
+     "org": "ACC/AHA (multisociety)",
+     "year": "2026"
+    },
+    {
+     "name": "Focused Update of the 2019 ESC/EAS Guidelines for the Management of Dyslipidaemias",
+     "org": "ESC/EAS",
+     "year": "2025"
+    }
+   ],
+   "id": "ch11",
+   "n": 11,
+   "sections": [
+    {
+     "n": 1,
+     "title": "The 2026 ACC/AHA guideline: PREVENT-ASCVD risk, restored LDL-C and non-HDL-C goals, ApoB and universal Lp(a) testing"
+    },
+    {
+     "n": 2,
+     "title": "Statins: intensity, pharmacokinetic differences, drug interactions and statin-associated muscle symptoms"
+    },
+    {
+     "n": 3,
+     "title": "Non-statin LDL lowering: ezetimibe, PCSK9 monoclonal antibodies, inclisiran and bempedoic acid"
+    },
+    {
+     "n": 4,
+     "title": "Hypertriglyceridaemia (icosapent ethyl, fibrates), Lp(a), and lipid lowering in diabetes and CKD"
+    }
+   ],
+   "system": "Cardiology",
+   "title": "Dyslipidaemia and ASCVD prevention"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Implementing an Antibiotic Stewardship Program",
+     "org": "IDSA/SHEA",
+     "year": "2016"
+    },
+    {
+     "name": "Core Elements of Hospital Antibiotic Stewardship Programs",
+     "org": "CDC",
+     "year": "2019"
+    },
+    {
+     "name": "Drug Allergy: A 2022 Practice Parameter Update",
+     "org": "AAAAI/ACAAI Joint Task Force on Practice Parameters",
+     "year": "2022"
+    }
+   ],
+   "id": "ch12",
+   "n": 12,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Stewardship core elements: prospective audit and feedback, de-escalation, IV-to-oral switch and short-course therapy"
+    },
+    {
+     "n": 2,
+     "title": "PK/PD: time- vs concentration-dependent killing, extended and continuous beta-lactam infusions, augmented renal clearance"
+    },
+    {
+     "n": 3,
+     "title": "Reading microbiology: Gram stain, susceptibility reports, MIC interpretation, rapid diagnostics and the antibiogram"
+    },
+    {
+     "n": 4,
+     "title": "Beta-lactam allergy: risk stratification, side-chain cross-reactivity, direct oral challenge and graded dosing"
+    }
+   ],
+   "system": "Infectious diseases",
+   "title": "Antimicrobial stewardship, PK/PD and beta-lactam allergy"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections",
+     "org": "IDSA",
+     "year": "2026"
+    },
+    {
+     "name": "Guidelines for the Treatment of Infections Caused by Multidrug-Resistant Gram-Negative Bacilli",
+     "org": "ESCMID",
+     "year": "2022"
+    }
+   ],
+   "id": "ch13",
+   "n": 13,
+   "sections": [
+    {
+     "n": 1,
+     "title": "ESBL-producing Enterobacterales: carbapenems, oral step-down options and the revised place of piperacillin-tazobactam for UTI"
+    },
+    {
+     "n": 2,
+     "title": "AmpC-producing organisms: which species carry clinically relevant risk and when cefepime is acceptable"
+    },
+    {
+     "n": 3,
+     "title": "Carbapenem-resistant Enterobacterales: mechanism-based choice among ceftazidime-avibactam, meropenem-vaborbactam, imipenem-relebactam, cefiderocol and aztreonam-based regimens for metallo-beta-lactamase producers"
+    },
+    {
+     "n": 4,
+     "title": "Difficult-to-treat Pseudomonas aeruginosa, carbapenem-resistant Acinetobacter (sulbactam-durlobactam) and Stenotrophomonas maltophilia"
+    }
+   ],
+   "system": "Infectious diseases",
+   "title": "Resistant gram-negative infections"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Clinical Practice Guidelines for the Treatment of MRSA Infections in Adults and Children",
+     "org": "IDSA",
+     "year": "2011"
+    },
+    {
+     "name": "ESC Guidelines for the Management of Endocarditis",
+     "org": "ESC",
+     "year": "2023"
+    },
+    {
+     "name": "Infective Endocarditis in Adults: Diagnosis, Antimicrobial Therapy and Management of Complications (Scientific Statement)",
+     "org": "AHA",
+     "year": "2015"
+    }
+   ],
+   "id": "ch14",
+   "n": 14,
+   "sections": [
+    {
+     "n": 1,
+     "title": "S. aureus bacteraemia bundle: ID consult, repeat blood cultures, echocardiography, source control and duration"
+    },
+    {
+     "n": 2,
+     "title": "MSSA vs MRSA therapy: cefazolin or antistaphylococcal penicillin vs vancomycin, daptomycin and salvage options"
+    },
+    {
+     "n": 3,
+     "title": "Enterococcal infections and VRE: ampicillin-ceftriaxone synergy, linezolid and high-dose daptomycin"
+    },
+    {
+     "n": 4,
+     "title": "Infective endocarditis: Duke-ISCVID criteria, native vs prosthetic valve regimens, aminoglycoside and rifampin roles, partial oral therapy"
+    }
+   ],
+   "system": "Infectious diseases",
+   "title": "S. aureus bacteraemia, MRSA/VRE and infective endocarditis"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Diagnosis and Management of Community-Acquired Pneumonia (update of 2019 guideline; IDSA did not endorse)",
+     "org": "ATS",
+     "year": "2025"
+    },
+    {
+     "name": "Diagnosis and Treatment of Adults with Community-Acquired Pneumonia",
+     "org": "ATS/IDSA",
+     "year": "2019"
+    },
+    {
+     "name": "Management of Adults With Hospital-Acquired and Ventilator-Associated Pneumonia",
+     "org": "IDSA/ATS",
+     "year": "2016"
+    },
+    {
+     "name": "International Guidelines for the Management of Hospital-Acquired and Ventilator-Associated Pneumonia",
+     "org": "ERS/ESICM/ESCMID/ALAT",
+     "year": "2017"
+    },
+    {
+     "name": "Focused Update: Guidelines on Use of Corticosteroids in Sepsis, ARDS and Community-Acquired Pneumonia",
+     "org": "SCCM",
+     "year": "2024"
+    }
+   ],
+   "id": "ch15",
+   "n": 15,
+   "sections": [
+    {
+     "n": 1,
+     "title": "CAP severity assessment (CURB-65, PSI, ATS/IDSA severe criteria) and site of care"
+    },
+    {
+     "n": 2,
+     "title": "CAP empiric therapy: outpatient vs inpatient regimens, MRSA and Pseudomonas risk factors, and influenza antivirals"
+    },
+    {
+     "n": 3,
+     "title": "CAP duration, corticosteroids in severe CAP, and the ATS 2025 vs IDSA disagreement on virus-positive CAP"
+    },
+    {
+     "n": 4,
+     "title": "HAP and VAP: MDR risk factors, empiric regimens built from the local antibiogram, and when to double-cover Pseudomonas"
+    },
+    {
+     "n": 5,
+     "title": "De-escalation, 7-day courses, procalcitonin and aspiration pneumonia"
+    }
+   ],
+   "system": "Infectious diseases",
+   "title": "Pneumonia: CAP, HAP and VAP"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026",
+     "org": "SCCM/ESICM",
+     "year": "2026"
+    },
+    {
+     "name": "Focused Update: Guidelines on Use of Corticosteroids in Sepsis, ARDS and Community-Acquired Pneumonia",
+     "org": "SCCM",
+     "year": "2024"
+    }
+   ],
+   "id": "ch16",
+   "n": 16,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Recognition, screening and timing of antimicrobials under the 2026 Surviving Sepsis Campaign guideline"
+    },
+    {
+     "n": 2,
+     "title": "Empiric antimicrobial selection, MRSA/MDR coverage decisions and optimised beta-lactam dosing (loading doses, prolonged infusions)"
+    },
+    {
+     "n": 3,
+     "title": "Initial fluid resuscitation, crystalloid choice, albumin, and fluid removal after resuscitation"
+    },
+    {
+     "n": 4,
+     "title": "Adjuncts: hydrocortisone in septic shock, the vitamin C and thiamine evidence, glucose control, and VTE and stress-ulcer prophylaxis"
+    },
+    {
+     "n": 5,
+     "title": "De-escalation, treatment duration and post-sepsis continuity of care"
+    }
+   ],
+   "system": "Infectious diseases / Critical care",
+   "title": "Sepsis and septic shock"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Clinical Practice Guideline on Management and Treatment of Complicated Urinary Tract Infections",
+     "org": "IDSA",
+     "year": "2025"
+    },
+    {
+     "name": "International Clinical Practice Guidelines for Treatment of Acute Uncomplicated Cystitis and Pyelonephritis in Women",
+     "org": "IDSA/ESCMID",
+     "year": "2011"
+    },
+    {
+     "name": "Clinical Practice Guideline for the Management of Asymptomatic Bacteriuria",
+     "org": "IDSA",
+     "year": "2019"
+    }
+   ],
+   "id": "ch17",
+   "n": 17,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Asymptomatic bacteriuria and candiduria: when not to treat, and the exceptions (pregnancy, urologic procedures)"
+    },
+    {
+     "n": 2,
+     "title": "Uncomplicated cystitis: nitrofurantoin, fosfomycin, TMP-SMX, pivmecillinam and local resistance"
+    },
+    {
+     "n": 3,
+     "title": "Complicated UTI and pyelonephritis under the 2025 IDSA guideline: definitions, empiric choice, oral step-down and 7-day courses"
+    },
+    {
+     "n": 4,
+     "title": "Catheter-associated UTI, UTI in men and acute prostatitis, and UTI in pregnancy"
+    }
+   ],
+   "system": "Infectious diseases",
+   "title": "Urinary tract infections"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections",
+     "org": "IDSA",
+     "year": "2014"
+    },
+    {
+     "name": "Guidelines on the Diagnosis and Treatment of Diabetes-Related Foot Infections",
+     "org": "IWGDF/IDSA",
+     "year": "2023"
+    },
+    {
+     "name": "Clinical Practice Guidelines for Native Vertebral Osteomyelitis in Adults",
+     "org": "IDSA",
+     "year": "2015"
+    }
+   ],
+   "id": "ch18",
+   "n": 18,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Non-purulent vs purulent SSTI: streptococcal vs MRSA coverage and oral options"
+    },
+    {
+     "n": 2,
+     "title": "Abscess drainage, adjunctive antibiotics and recurrent SSTI"
+    },
+    {
+     "n": 3,
+     "title": "Necrotising soft tissue infection: a surgical emergency, broad empiric therapy and clindamycin for toxin suppression"
+    },
+    {
+     "n": 4,
+     "title": "Diabetic foot infection: IWGDF/IDSA severity classification, empiric choice and duration"
+    },
+    {
+     "n": 5,
+     "title": "Osteomyelitis and prosthetic joint infection: oral vs IV therapy, bone penetration and rifampin combinations"
+    }
+   ],
+   "system": "Infectious diseases",
+   "title": "Skin and soft tissue, diabetic foot and bone infections"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Clinical Practice Guideline Update on Complicated Intra-abdominal Infections: Risk Assessment, Diagnostic Imaging and Microbiological Evaluation",
+     "org": "IDSA",
+     "year": "2024"
+    },
+    {
+     "name": "Diagnosis and Management of Complicated Intra-abdominal Infection in Adults and Children",
+     "org": "SIS/IDSA",
+     "year": "2010"
+    },
+    {
+     "name": "Revised Guidelines on the Management of Intra-Abdominal Infection",
+     "org": "Surgical Infection Society (SIS)",
+     "year": "2017"
+    }
+   ],
+   "id": "ch19",
+   "n": 19,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Classifying complicated IAI: community vs healthcare-associated, severity scoring and the 2024 IDSA risk-assessment recommendations"
+    },
+    {
+     "n": 2,
+     "title": "Empiric regimens: anaerobic coverage, and when to cover Enterococcus, Candida and resistant gram-negatives"
+    },
+    {
+     "n": 3,
+     "title": "Source control and short fixed-duration therapy after adequate source control"
+    },
+    {
+     "n": 4,
+     "title": "Biliary infections, appendicitis, diverticulitis, and secondary vs tertiary peritonitis"
+    }
+   ],
+   "system": "Infectious diseases",
+   "title": "Intra-abdominal infections"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Practice Guidelines for the Management of Bacterial Meningitis",
+     "org": "IDSA",
+     "year": "2004"
+    },
+    {
+     "name": "Clinical Practice Guidelines for Healthcare-Associated Ventriculitis and Meningitis",
+     "org": "IDSA",
+     "year": "2017"
+    },
+    {
+     "name": "Guideline: Diagnosis and Treatment of Acute Bacterial Meningitis",
+     "org": "ESCMID",
+     "year": "2016"
+    },
+    {
+     "name": "Guidelines on Meningitis Diagnosis, Treatment and Care",
+     "org": "WHO",
+     "year": "2025"
+    }
+   ],
+   "id": "ch20",
+   "n": 20,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Community-acquired bacterial meningitis: empiric regimens by age and risk, and adjunctive dexamethasone timing"
+    },
+    {
+     "n": 2,
+     "title": "CNS drug penetration and meningitic dosing of ceftriaxone, vancomycin, ampicillin and meropenem"
+    },
+    {
+     "n": 3,
+     "title": "Healthcare-associated ventriculitis and shunt infections, including intraventricular antibiotics"
+    },
+    {
+     "n": 4,
+     "title": "HSV encephalitis and brain abscess: acyclovir dosing weight, nephrotoxicity prevention and abscess regimens"
+    }
+   ],
+   "system": "Infectious diseases",
+   "title": "Central nervous system infections"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Clinical Practice Guideline for the Management of Candidiasis",
+     "org": "IDSA",
+     "year": "2016"
+    },
+    {
+     "name": "Practice Guidelines for the Diagnosis and Management of Aspergillosis",
+     "org": "IDSA",
+     "year": "2016"
+    },
+    {
+     "name": "Global Guideline for the Diagnosis and Management of Candidiasis",
+     "org": "ECMM/ISHAM/ASM",
+     "year": "2025"
+    },
+    {
+     "name": "Global Guideline for the Diagnosis and Management of Mucormycosis",
+     "org": "ECMM/MSG ERC",
+     "year": "2019"
+    }
+   ],
+   "id": "ch21",
+   "n": 21,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Candidaemia: echinocandin first, fluconazole step-down, catheter removal, eye examination and duration"
+    },
+    {
+     "n": 2,
+     "title": "Candida auris, azole and echinocandin resistance, and empiric antifungals in the ICU"
+    },
+    {
+     "n": 3,
+     "title": "Invasive aspergillosis and mucormycosis: voriconazole, isavuconazole, posaconazole and amphotericin B"
+    },
+    {
+     "n": 4,
+     "title": "Antifungal pharmacology: azole TDM, CYP interactions, amphotericin formulations and nephrotoxicity"
+    }
+   ],
+   "system": "Infectious diseases",
+   "title": "Invasive fungal infections"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Focused Update Guidelines on Management of Clostridioides difficile Infection in Adults",
+     "org": "IDSA/SHEA",
+     "year": "2021"
+    },
+    {
+     "name": "Clinical Guidelines: Prevention, Diagnosis and Treatment of Clostridioides difficile Infections",
+     "org": "ACG",
+     "year": "2021"
+    }
+   ],
+   "id": "ch22",
+   "n": 22,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Testing algorithms and severity classification (non-severe, severe, fulminant)"
+    },
+    {
+     "n": 2,
+     "title": "Initial episode: fidaxomicin vs oral vancomycin, and why metronidazole is no longer first line"
+    },
+    {
+     "n": 3,
+     "title": "Recurrent and fulminant CDI: tapered-pulsed vancomycin, faecal microbiota-based therapy, and IV metronidazole plus rectal vancomycin in ileus"
+    },
+    {
+     "n": 4,
+     "title": "Prevention: antibiotic and PPI stewardship, infection control, and managing antibiotics that must continue"
+    }
+   ],
+   "system": "Infectious diseases",
+   "title": "Clostridioides difficile infection"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Clinical Practice Guidelines for Prevention and Management of Pain, Agitation/Sedation, Delirium, Immobility and Sleep Disruption in Adult ICU Patients (PADIS)",
+     "org": "SCCM",
+     "year": "2018"
+    },
+    {
+     "name": "Focused Update to the PADIS Guideline (adds anxiety)",
+     "org": "SCCM",
+     "year": "2025"
+    },
+    {
+     "name": "Clinical Practice Guidelines for Sustained Neuromuscular Blockade in the Adult Critically Ill Patient",
+     "org": "SCCM",
+     "year": "2016"
+    },
+    {
+     "name": "Clinical Practice Guideline on Alcohol Withdrawal Management",
+     "org": "ASAM",
+     "year": "2020"
+    }
+   ],
+   "id": "ch23",
+   "n": 23,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Analgesia-first sedation: opioid choice, multimodal adjuncts and pain assessment tools (CPOT, BPS)"
+    },
+    {
+     "n": 2,
+     "title": "Sedatives: propofol vs dexmedetomidine vs benzodiazepines, light sedation targets (RASS) and propofol infusion syndrome"
+    },
+    {
+     "n": 3,
+     "title": "Delirium: CAM-ICU screening, prevention bundles and the limited role of antipsychotics"
+    },
+    {
+     "n": 4,
+     "title": "Neuromuscular blockade in ARDS, and alcohol withdrawal in the ICU (benzodiazepines vs phenobarbital)"
+    }
+   ],
+   "system": "Critical care",
+   "title": "ICU pain, agitation/sedation and delirium (PADIS)"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026",
+     "org": "SCCM/ESICM",
+     "year": "2026"
+    },
+    {
+     "name": "Consensus on Circulatory Shock and Hemodynamic Monitoring",
+     "org": "ESICM",
+     "year": "2014"
+    },
+    {
+     "name": "Focused Update: Guidelines on Use of Corticosteroids in Sepsis, ARDS and Community-Acquired Pneumonia",
+     "org": "SCCM",
+     "year": "2024"
+    }
+   ],
+   "id": "ch24",
+   "n": 24,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Shock types and haemodynamic targets, including MAP targets in older adults"
+    },
+    {
+     "n": 2,
+     "title": "Norepinephrine first, then vasopressin; roles of epinephrine, phenylephrine, angiotensin II and dopamine"
+    },
+    {
+     "n": 3,
+     "title": "Inotropes in cardiogenic and septic shock: dobutamine, milrinone and levosimendan"
+    },
+    {
+     "n": 4,
+     "title": "Practical issues: peripheral administration, extravasation management, weaning order and steroid adjuncts"
+    }
+   ],
+   "system": "Critical care",
+   "title": "Vasopressors, inotropes and shock"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Clinical Practice Guideline on Fluid Therapy in Adult Critically Ill Patients, Part 1: Choice of Resuscitation Fluids",
+     "org": "ESICM",
+     "year": "2024"
+    },
+    {
+     "name": "Clinical Practice Guideline on Diagnosis and Treatment of Hyponatraemia",
+     "org": "ESE/ESICM/ERBP",
+     "year": "2014"
+    },
+    {
+     "name": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026",
+     "org": "SCCM/ESICM",
+     "year": "2026"
+    }
+   ],
+   "id": "ch25",
+   "n": 25,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Resuscitation fluids: balanced crystalloids vs 0.9% saline, albumin, and the traumatic brain injury exception"
+    },
+    {
+     "n": 2,
+     "title": "Hyponatraemia and hypernatraemia: classification, hypertonic saline, correction limits and osmotic demyelination"
+    },
+    {
+     "n": 3,
+     "title": "Potassium: emergency treatment of hyperkalaemia, potassium binders and safe hypokalaemia replacement"
+    },
+    {
+     "n": 4,
+     "title": "Magnesium, calcium and phosphate replacement"
+    },
+    {
+     "n": 5,
+     "title": "Fluid stewardship: maintenance fluids, fluid overload and de-resuscitation"
+    }
+   ],
+   "system": "Critical care",
+   "title": "Fluids and electrolytes"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Diagnosis and Management of Metabolic Acidosis: Guidelines From a French Expert Panel",
+     "org": "SRLF/SFMU",
+     "year": "2019"
+    },
+    {
+     "name": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026",
+     "org": "SCCM/ESICM",
+     "year": "2026"
+    },
+    {
+     "name": "Hyperglycemic Crises in Adults With Diabetes: A Consensus Report",
+     "org": "ADA/EASD/JBDS/AACE/DTS",
+     "year": "2024"
+    }
+   ],
+   "id": "ch26",
+   "n": 26,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Stepwise ABG interpretation: primary disorder, expected compensation, anion gap and delta ratio"
+    },
+    {
+     "n": 2,
+     "title": "High anion gap acidosis: lactic acidosis, ketoacidosis, toxic alcohols and drug causes (metformin, propylene glycol, 5-oxoproline)"
+    },
+    {
+     "n": 3,
+     "title": "Normal anion gap acidosis and when sodium bicarbonate helps, including severe acidosis with AKI"
+    },
+    {
+     "n": 4,
+     "title": "Metabolic alkalosis and respiratory disorders: chloride-responsive alkalosis, acetazolamide and drug-induced causes"
+    }
+   ],
+   "system": "Critical care",
+   "title": "Acid-base disorders"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Guideline for the Prevention of Stress-Related Gastrointestinal Bleeding in Critically Ill Adults",
+     "org": "SCCM/ASHP",
+     "year": "2024"
+    },
+    {
+     "name": "Recommendations for Stress Ulcer Prophylaxis in Critically Ill Adults: A Contextualized Clinical Practice Guideline",
+     "org": "Saudi Critical Care Society/SSAI (endorsed by Kuwait Anesthesia and Critical Care Society)",
+     "year": "2026"
+    },
+    {
+     "name": "Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding",
+     "org": "ACG",
+     "year": "2021"
+    },
+    {
+     "name": "Clinical Guideline: Management of Patients With Acute Lower Gastrointestinal Bleeding",
+     "org": "ACG",
+     "year": "2023"
+    },
+    {
+     "name": "Clinical Practice Guideline for Management of Anticoagulants and Antiplatelets During Acute GI Bleeding and the Periendoscopic Period",
+     "org": "ACG/CAG",
+     "year": "2022"
+    },
+    {
+     "name": "Clinical Guideline: Treatment of Helicobacter pylori Infection",
+     "org": "ACG",
+     "year": "2024"
+    }
+   ],
+   "id": "ch27",
+   "n": 27,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Stress ulcer prophylaxis: who benefits (coagulopathy, shock, chronic liver disease), PPI vs H2RA, and stopping at ICU discharge"
+    },
+    {
+     "n": 2,
+     "title": "Acute upper GI bleeding: risk scores, restrictive transfusion, pre-endoscopy erythromycin and high-dose PPI after haemostasis"
+    },
+    {
+     "n": 3,
+     "title": "Managing antiplatelets and anticoagulants around GI bleeding and endoscopy"
+    },
+    {
+     "n": 4,
+     "title": "Lower GI bleeding, and H. pylori eradication after peptic ulcer bleeding"
+    }
+   ],
+   "system": "Critical care / Gastroenterology",
+   "title": "Stress ulcer prophylaxis and acute GI bleeding"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "KDIGO Clinical Practice Guideline for Acute Kidney Injury",
+     "org": "KDIGO",
+     "year": "2012"
+    },
+    {
+     "name": "KDIGO Clinical Practice Guideline for AKI and Acute Kidney Disease (public review draft; final not yet published)",
+     "org": "KDIGO",
+     "year": "2026 (draft)"
+    },
+    {
+     "name": "KDIGO Clinical Practice Guideline for the Evaluation and Management of CKD",
+     "org": "KDIGO",
+     "year": "2024"
+    }
+   ],
+   "id": "ch28",
+   "n": 28,
+   "sections": [
+    {
+     "n": 1,
+     "title": "AKI definitions and staging: KDIGO 2012 and what the 2026 AKI/AKD draft proposes"
+    },
+    {
+     "n": 2,
+     "title": "Estimating kidney function for dosing: Cockcroft-Gault vs eGFR (CKD-EPI 2021, cystatin C), unstable creatinine and augmented renal clearance"
+    },
+    {
+     "n": 3,
+     "title": "Drug-induced nephrotoxicity: aminoglycosides, vancomycin with piperacillin-tazobactam, NSAIDs, contrast and calcineurin inhibitors"
+    },
+    {
+     "n": 4,
+     "title": "Dosing in kidney replacement therapy: intermittent haemodialysis, CRRT effluent rate and SLED"
+    }
+   ],
+   "system": "Nephrology",
+   "title": "Acute kidney injury and drug dosing in kidney impairment"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "KDIGO Clinical Practice Guideline for the Evaluation and Management of CKD",
+     "org": "KDIGO",
+     "year": "2024"
+    },
+    {
+     "name": "KDIGO Clinical Practice Guideline for Anemia in CKD",
+     "org": "KDIGO",
+     "year": "2026"
+    },
+    {
+     "name": "KDIGO Clinical Practice Guideline Update for CKD-Mineral and Bone Disorder",
+     "org": "KDIGO",
+     "year": "2017"
+    },
+    {
+     "name": "KDIGO Clinical Practice Guideline for Diabetes Management in CKD",
+     "org": "KDIGO",
+     "year": "2022"
+    },
+    {
+     "name": "Joint guideline on cardiovascular disease and chronic kidney disease",
+     "org": "ESC/ERA",
+     "year": "2026"
+    }
+   ],
+   "id": "ch29",
+   "n": 29,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Slowing progression: RAAS blockade, SGLT2 inhibitors, finerenone and GLP-1 RA under KDIGO 2024"
+    },
+    {
+     "n": 2,
+     "title": "Anaemia of CKD: iron indices, IV iron, ESA targets and HIF-PH inhibitors under KDIGO 2026"
+    },
+    {
+     "n": 3,
+     "title": "CKD-mineral bone disorder: phosphate binders, active vitamin D and calcimimetics"
+    },
+    {
+     "n": 4,
+     "title": "Hyperkalaemia and metabolic acidosis in CKD, and medication review in dialysis patients"
+    }
+   ],
+   "system": "Nephrology",
+   "title": "Chronic kidney disease and its complications"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Therapeutic Monitoring of Vancomycin for Serious MRSA Infections: A Revised Consensus Guideline",
+     "org": "ASHP/IDSA/PIDS/SIDP",
+     "year": "2020"
+    }
+   ],
+   "id": "ch30",
+   "n": 30,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Vancomycin PK/PD: why AUC/MIC 400-600 replaced trough-only monitoring"
+    },
+    {
+     "n": 2,
+     "title": "Calculating AUC: two-level first-order equations vs Bayesian software, with worked examples"
+    },
+    {
+     "n": 3,
+     "title": "Loading doses and dosing in obesity, unstable renal function, haemodialysis and CRRT"
+    },
+    {
+     "n": 4,
+     "title": "Continuous infusion, nephrotoxicity risk factors, and paediatric and CNS considerations"
+    }
+   ],
+   "system": "Therapeutic drug monitoring",
+   "title": "Vancomycin therapeutic drug monitoring"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "M100 Performance Standards for Antimicrobial Susceptibility Testing, 33rd ed. (revised aminoglycoside breakpoints)",
+     "org": "CLSI",
+     "year": "2023"
+    },
+    {
+     "name": "Antimicrobial Therapeutic Drug Monitoring in Critically Ill Adult Patients: A Position Paper",
+     "org": "ESICM/ESCMID/IATDMCT/ISAC",
+     "year": "2020"
+    },
+    {
+     "name": "Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections",
+     "org": "IDSA",
+     "year": "2026"
+    }
+   ],
+   "id": "ch31",
+   "n": 31,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Aminoglycoside PK/PD: concentration-dependent killing, post-antibiotic effect, nephro- and ototoxicity"
+    },
+    {
+     "n": 2,
+     "title": "Extended-interval (Hartford nomogram) vs traditional dosing and interpreting levels"
+    },
+    {
+     "n": 3,
+     "title": "Synergy dosing, the 2023 CLSI breakpoint changes, and why aminoglycoside monotherapy is discouraged for systemic infection"
+    },
+    {
+     "n": 4,
+     "title": "Beta-lactam, linezolid and azole TDM in critically ill patients"
+    }
+   ],
+   "system": "Therapeutic drug monitoring",
+   "title": "Aminoglycosides and other antimicrobial TDM"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Diagnosis, Evaluation and Management of Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome",
+     "org": "AASLD",
+     "year": "2021"
+    },
+    {
+     "name": "Hepatic Encephalopathy in Chronic Liver Disease",
+     "org": "AASLD/EASL",
+     "year": "2014"
+    },
+    {
+     "name": "Portal Hypertensive Bleeding in Cirrhosis: 2016 Practice Guidance",
+     "org": "AASLD",
+     "year": "2016"
+    },
+    {
+     "name": "Baveno VII: Renewing Consensus in Portal Hypertension",
+     "org": "Baveno Cooperation",
+     "year": "2022"
+    },
+    {
+     "name": "Best practice advice on ascites, hepatic hydrothorax, volume overload and hyponatraemia in cirrhosis",
+     "org": "AGA",
+     "year": "2025"
+    }
+   ],
+   "id": "ch32",
+   "n": 32,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Ascites: sodium restriction, spironolactone-furosemide ratio, large-volume paracentesis with albumin, and drugs to avoid in cirrhosis"
+    },
+    {
+     "n": 2,
+     "title": "Spontaneous bacterial peritonitis: empiric therapy, albumin, and primary vs secondary prophylaxis"
+    },
+    {
+     "n": 3,
+     "title": "Hepatic encephalopathy: precipitants, lactulose titration and rifaximin"
+    },
+    {
+     "n": 4,
+     "title": "Variceal bleeding and portal hypertension: octreotide, antibiotic prophylaxis and non-selective beta-blockers (carvedilol)"
+    },
+    {
+     "n": 5,
+     "title": "Hepatorenal syndrome-AKI: terlipressin or norepinephrine with albumin"
+    }
+   ],
+   "system": "Hepatology",
+   "title": "Cirrhosis and its complications"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Clinical Guideline: Diagnosis and Management of Idiosyncratic Drug-Induced Liver Injury",
+     "org": "ACG",
+     "year": "2021"
+    },
+    {
+     "name": "Practice Guidance on Drug, Herbal and Dietary Supplement-Induced Liver Injury",
+     "org": "AASLD",
+     "year": "2023"
+    },
+    {
+     "name": "Clinical Guideline: Alcohol-Associated Liver Disease",
+     "org": "ACG",
+     "year": "2024"
+    },
+    {
+     "name": "Practice Guidance on Acute-on-Chronic Liver Failure and Management of Critically Ill Patients With Cirrhosis",
+     "org": "AASLD",
+     "year": "2024"
+    }
+   ],
+   "id": "ch33",
+   "n": 33,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Drug dosing in hepatic impairment: Child-Pugh limits, hepatic extraction, protein binding and what labels say"
+    },
+    {
+     "n": 2,
+     "title": "Drug-induced liver injury: patterns and R ratio, causality assessment, and common culprits (amoxicillin-clavulanate, anti-TB drugs, herbal products)"
+    },
+    {
+     "n": 3,
+     "title": "Acute liver failure and ACLF: acetylcysteine in acetaminophen and non-acetaminophen ALF, coagulopathy, cerebral oedema and infection"
+    },
+    {
+     "n": 4,
+     "title": "Alcohol-associated hepatitis: MELD and Maddrey scoring, prednisolone and the Lille score, and AUD pharmacotherapy"
+    }
+   ],
+   "system": "Hepatology",
+   "title": "Acute liver failure, drug-induced liver injury and hepatic dosing"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Clinical Practice Guideline for Prescribing Opioids for Pain - United States, 2022",
+     "org": "CDC",
+     "year": "2022"
+    },
+    {
+     "name": "National Practice Guideline for the Treatment of Opioid Use Disorder: 2020 Focused Update",
+     "org": "ASAM",
+     "year": "2020"
+    },
+    {
+     "name": "Consensus Guidelines on the Use of Intravenous Ketamine Infusions for Acute Pain Management",
+     "org": "ASRA/AAPM/ASA",
+     "year": "2018"
+    }
+   ],
+   "id": "ch34",
+   "n": 34,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Multimodal analgesia: acetaminophen, NSAIDs (renal, GI and CV risk), gabapentinoids and ketamine"
+    },
+    {
+     "n": 2,
+     "title": "Opioid pharmacology: metabolism (codeine, tramadol, morphine metabolites in AKI) and equianalgesic conversion with cross-tolerance reduction"
+    },
+    {
+     "n": 3,
+     "title": "Opioid safety: respiratory depression, naloxone dosing, PCA settings and constipation prophylaxis"
+    },
+    {
+     "n": 4,
+     "title": "Acute pain in opioid-tolerant patients and inpatients with opioid use disorder: buprenorphine and methadone"
+    },
+    {
+     "n": 5,
+     "title": "Neuropathic and cancer pain basics, and opioid prescribing and tapering at discharge"
+    }
+   ],
+   "system": "Pain",
+   "title": "Pain management and opioids"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Evidence-Based Guideline: Treatment of Convulsive Status Epilepticus in Children and Adults",
+     "org": "American Epilepsy Society (AES)",
+     "year": "2016"
+    },
+    {
+     "name": "Guidelines for the Evaluation and Management of Status Epilepticus",
+     "org": "Neurocritical Care Society (NCS)",
+     "year": "2012"
+    },
+    {
+     "name": "NG217 Epilepsies in Children, Young People and Adults (status epilepticus chapter updated 2025)",
+     "org": "NICE",
+     "year": "2022"
+    }
+   ],
+   "id": "ch35",
+   "n": 35,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Status epilepticus timeline: benzodiazepines first (IV lorazepam, IM midazolam) and common underdosing errors"
+    },
+    {
+     "n": 2,
+     "title": "Second-line agents: levetiracetam, fosphenytoin and valproate, loading doses and adverse effects"
+    },
+    {
+     "n": 3,
+     "title": "Refractory status epilepticus: midazolam, propofol, ketamine and pentobarbital infusions"
+    },
+    {
+     "n": 4,
+     "title": "Antiseizure medication pharmacology: enzyme induction and inhibition, phenytoin albumin correction, pregnancy, renal and hepatic impairment"
+    }
+   ],
+   "system": "Neurology",
+   "title": "Seizures and status epilepticus"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Guideline for the Early Management of Patients With Acute Ischemic Stroke",
+     "org": "AHA/ASA",
+     "year": "2026"
+    },
+    {
+     "name": "Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage",
+     "org": "AHA/ASA",
+     "year": "2022"
+    },
+    {
+     "name": "Guideline for the Prevention of Stroke in Patients With Stroke and TIA",
+     "org": "AHA/ASA",
+     "year": "2021"
+    },
+    {
+     "name": "Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage",
+     "org": "AHA/ASA",
+     "year": "2023"
+    }
+   ],
+   "id": "ch36",
+   "n": 36,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Acute ischaemic stroke: alteplase vs tenecteplase dosing, eligibility and the pre-thrombolysis BP checklist under the 2026 AHA/ASA guideline"
+    },
+    {
+     "n": 2,
+     "title": "After thrombolysis or thrombectomy: BP targets, antithrombotic timing, and DAPT for minor stroke or TIA"
+    },
+    {
+     "n": 3,
+     "title": "Intracerebral haemorrhage: acute BP lowering, anticoagulant reversal and seizure management"
+    },
+    {
+     "n": 4,
+     "title": "Subarachnoid haemorrhage (nimodipine) and secondary stroke prevention: antiplatelets, anticoagulation timing in AF, statins"
+    }
+   ],
+   "system": "Neurology",
+   "title": "Stroke and intracranial haemorrhage"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Practice Guideline for the Treatment of Patients With Schizophrenia",
+     "org": "American Psychiatric Association (APA)",
+     "year": "2020"
+    },
+    {
+     "name": "2023 Update on Clinical Guidelines for Management of Major Depressive Disorder in Adults",
+     "org": "CANMAT",
+     "year": "2023"
+    },
+    {
+     "name": "Guidelines for the Management of Patients With Bipolar Disorder",
+     "org": "CANMAT/ISBD",
+     "year": "2018"
+    },
+    {
+     "name": "Clinical Practice Guideline on Alcohol Withdrawal Management",
+     "org": "ASAM",
+     "year": "2020"
+    }
+   ],
+   "id": "ch37",
+   "n": 37,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Antidepressants: selection, serotonin syndrome, hyponatraemia, QT effects and switching strategies"
+    },
+    {
+     "n": 2,
+     "title": "Antipsychotics: metabolic and QT risk, neuroleptic malignant syndrome and clozapine monitoring"
+    },
+    {
+     "n": 3,
+     "title": "Lithium and mood stabilisers: toxicity, interactions (NSAIDs, ACEi, thiazides), valproate and carbamazepine issues"
+    },
+    {
+     "n": 4,
+     "title": "Acute agitation and alcohol withdrawal on the ward: CIWA-Ar, symptom-triggered benzodiazepines and thiamine"
+    }
+   ],
+   "system": "Psychiatry",
+   "title": "Psychiatry essentials for hospital practice"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Global Strategy for Asthma Management and Prevention (2026 Strategy Report)",
+     "org": "GINA",
+     "year": "2026"
+    },
+    {
+     "name": "2020 Focused Updates to the Asthma Management Guidelines",
+     "org": "NAEPP/NHLBI",
+     "year": "2020"
+    }
+   ],
+   "id": "ch38",
+   "n": 38,
+   "sections": [
+    {
+     "n": 1,
+     "title": "GINA 2026 treatment tracks: why SABA-only treatment is discouraged and how ICS-formoterol reliever/MART works"
+    },
+    {
+     "n": 2,
+     "title": "Stepwise therapy: ICS dose equivalence, LAMA add-on, assessing control and remission as a goal"
+    },
+    {
+     "n": 3,
+     "title": "Acute asthma in the ED and ward: SABA and ipratropium, systemic corticosteroids and IV magnesium"
+    },
+    {
+     "n": 4,
+     "title": "Severe asthma biologics (anti-IgE, anti-IL-5/5R, anti-IL-4R, anti-TSLP), inhaler technique and adherence"
+    }
+   ],
+   "system": "Pulmonology",
+   "title": "Asthma"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Global Strategy for Prevention, Diagnosis and Management of COPD (2026 Report)",
+     "org": "GOLD",
+     "year": "2026"
+    },
+    {
+     "name": "Management of COPD Exacerbations: ERS/ATS Guideline",
+     "org": "ERS/ATS",
+     "year": "2017"
+    }
+   ],
+   "id": "ch39",
+   "n": 39,
+   "sections": [
+    {
+     "n": 1,
+     "title": "GOLD 2026 assessment: disease activity, exacerbation risk and why a single moderate exacerbation now matters"
+    },
+    {
+     "n": 2,
+     "title": "Maintenance inhalers: LAMA/LABA first, when ICS helps (blood eosinophils), and triple therapy"
+    },
+    {
+     "n": 3,
+     "title": "Acute exacerbations: bronchodilators, 5-day prednisone, antibiotic selection and NIV"
+    },
+    {
+     "n": 4,
+     "title": "Add-on options (azithromycin, roflumilast, dupilumab, ensifentrine), vaccines and oxygen"
+    }
+   ],
+   "system": "Pulmonology",
+   "title": "COPD"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Guidelines for the Treatment of Hypothyroidism",
+     "org": "American Thyroid Association (ATA)",
+     "year": "2014"
+    },
+    {
+     "name": "Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis",
+     "org": "American Thyroid Association (ATA)",
+     "year": "2016"
+    },
+    {
+     "name": "Guidelines for the Diagnosis and Management of Thyroid Disease During Pregnancy and the Postpartum",
+     "org": "American Thyroid Association (ATA)",
+     "year": "2017"
+    }
+   ],
+   "id": "ch40",
+   "n": 40,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Hypothyroidism: levothyroxine dosing, absorption interactions, monitoring and subclinical disease"
+    },
+    {
+     "n": 2,
+     "title": "Hyperthyroidism: methimazole vs PTU (pregnancy), beta-blockers, agranulocytosis and hepatotoxicity monitoring"
+    },
+    {
+     "n": 3,
+     "title": "Thyroid storm and myxoedema coma: inpatient emergency regimens"
+    },
+    {
+     "n": 4,
+     "title": "Drug-induced thyroid dysfunction: amiodarone, lithium, immune checkpoint inhibitors and iodinated contrast"
+    }
+   ],
+   "system": "Endocrinology",
+   "title": "Thyroid disorders"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Diagnosis and Treatment of Primary Adrenal Insufficiency",
+     "org": "Endocrine Society",
+     "year": "2016"
+    },
+    {
+     "name": "Clinical Practice Guideline on Glucocorticoid-Induced Adrenal Insufficiency",
+     "org": "ESE/Endocrine Society",
+     "year": "2024"
+    },
+    {
+     "name": "Guideline for the Prevention and Treatment of Glucocorticoid-Induced Osteoporosis",
+     "org": "ACR",
+     "year": "2022"
+    },
+    {
+     "name": "Focused Update: Guidelines on Use of Corticosteroids in Sepsis, ARDS and Community-Acquired Pneumonia",
+     "org": "SCCM",
+     "year": "2024"
+    }
+   ],
+   "id": "ch41",
+   "n": 41,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Corticosteroid pharmacology: potency equivalence, mineralocorticoid activity and duration of action"
+    },
+    {
+     "n": 2,
+     "title": "Adrenal insufficiency and adrenal crisis: hydrocortisone dosing and sick-day rules"
+    },
+    {
+     "n": 3,
+     "title": "Glucocorticoid-induced adrenal insufficiency: perioperative stress dosing and tapering long-term steroids"
+    },
+    {
+     "n": 4,
+     "title": "Steroid adverse effects: hyperglycaemia, bone protection, PJP prophylaxis and GI protection"
+    }
+   ],
+   "system": "Endocrinology",
+   "title": "Adrenal disorders and corticosteroid therapy"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Clinical Practice Guidelines on the Gastrointestinal Evaluation of Iron Deficiency Anemia",
+     "org": "AGA",
+     "year": "2020"
+    },
+    {
+     "name": "Guidelines for Sickle Cell Disease: Management of Acute and Chronic Pain",
+     "org": "ASH",
+     "year": "2020"
+    },
+    {
+     "name": "Red Blood Cell Transfusion: 2023 AABB International Guidelines",
+     "org": "AABB",
+     "year": "2023"
+    },
+    {
+     "name": "KDIGO Clinical Practice Guideline for Anemia in CKD",
+     "org": "KDIGO",
+     "year": "2026"
+    }
+   ],
+   "id": "ch42",
+   "n": 42,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Iron deficiency anaemia: diagnosis, alternate-day oral iron, IV iron products and hypophosphataemia with ferric carboxymaltose"
+    },
+    {
+     "n": 2,
+     "title": "Macrocytic anaemias: vitamin B12 and folate deficiency and drug causes"
+    },
+    {
+     "n": 3,
+     "title": "Sickle cell disease: vaso-occlusive crisis analgesia, hydroxyurea, and G6PD deficiency drug safety"
+    },
+    {
+     "n": 4,
+     "title": "Red cell transfusion thresholds, patient blood management and drug-induced haemolysis"
+    }
+   ],
+   "system": "Haematology",
+   "title": "Anaemia, sickle cell disease and transfusion"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Antiemetics: ASCO Guideline Update",
+     "org": "ASCO",
+     "year": "2020"
+    },
+    {
+     "name": "MASCC-ESMO Antiemetic Guideline Update",
+     "org": "MASCC/ESMO",
+     "year": "2023"
+    },
+    {
+     "name": "Outpatient Management of Fever and Neutropenia in Adults Treated for Malignancy",
+     "org": "ASCO/IDSA",
+     "year": "2018"
+    },
+    {
+     "name": "Clinical Practice Guideline for the Use of Antimicrobial Agents in Neutropenic Patients With Cancer",
+     "org": "IDSA",
+     "year": "2010"
+    },
+    {
+     "name": "Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy",
+     "org": "ASCO",
+     "year": "2021"
+    }
+   ],
+   "id": "ch43",
+   "n": 43,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Chemotherapy-induced nausea and vomiting: emetic risk and NK1/5-HT3/dexamethasone/olanzapine regimens"
+    },
+    {
+     "n": 2,
+     "title": "Febrile neutropenia: MASCC risk assessment, empiric antipseudomonal therapy and G-CSF use"
+    },
+    {
+     "n": 3,
+     "title": "Tumour lysis syndrome: allopurinol vs rasburicase (G6PD screening), hydration and electrolyte management"
+    },
+    {
+     "n": 4,
+     "title": "Immune checkpoint inhibitor toxicities and steroid management; extravasation and safe handling of hazardous drugs"
+    }
+   ],
+   "system": "Oncology",
+   "title": "Oncology supportive care"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "KDIGO Clinical Practice Guideline for the Care of Kidney Transplant Recipients",
+     "org": "KDIGO",
+     "year": "2009"
+    },
+    {
+     "name": "Third International Consensus Guidelines on the Management of Cytomegalovirus in Solid-Organ Transplantation",
+     "org": "The Transplantation Society CMV Consensus Group",
+     "year": "2018"
+    },
+    {
+     "name": "Cytomegalovirus in Solid Organ Transplant Recipients: Guidelines of the AST Infectious Diseases Community of Practice",
+     "org": "AST",
+     "year": "2019"
+    }
+   ],
+   "id": "ch44",
+   "n": 44,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Immunosuppression: induction and maintenance agents (tacrolimus, mycophenolate, steroids, mTOR inhibitors, belatacept) and their toxicities"
+    },
+    {
+     "n": 2,
+     "title": "Tacrolimus TDM and interactions (azoles, macrolides, rifampin, diltiazem, grapefruit)"
+    },
+    {
+     "n": 3,
+     "title": "Opportunistic infection prophylaxis: PJP, CMV (valganciclovir, letermovir) and fungal"
+    },
+    {
+     "n": 4,
+     "title": "Recognising rejection, vaccination in recipients and safe brand/generic switching"
+    }
+   ],
+   "system": "Transplant",
+   "title": "Solid organ transplant basics"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Guidelines for the Provision of Nutrition Support Therapy in the Adult Critically Ill Patient",
+     "org": "ASPEN",
+     "year": "2022"
+    },
+    {
+     "name": "Guidelines for the Provision and Assessment of Nutrition Support Therapy in the Adult Critically Ill Patient",
+     "org": "SCCM/ASPEN",
+     "year": "2016"
+    },
+    {
+     "name": "ESPEN Guideline on Clinical Nutrition in the Intensive Care Unit",
+     "org": "ESPEN",
+     "year": "2023"
+    },
+    {
+     "name": "Consensus Recommendations for Refeeding Syndrome",
+     "org": "ASPEN",
+     "year": "2020"
+    }
+   ],
+   "id": "ch45",
+   "n": 45,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Nutrition assessment, choosing EN vs PN and timing of EN in the ICU"
+    },
+    {
+     "n": 2,
+     "title": "Energy and protein targets in critical illness, obesity, and kidney or liver disease"
+    },
+    {
+     "n": 3,
+     "title": "Parenteral nutrition components, compounding, stability and line issues"
+    },
+    {
+     "n": 4,
+     "title": "Refeeding syndrome, PN complications (hyperglycaemia, liver disease) and drug-nutrient interactions with tube feeds"
+    }
+   ],
+   "system": "Nutrition",
+   "title": "Nutrition support"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Clinical Practice Guideline: Evaluation and Management of Well-Appearing Febrile Infants 8 to 60 Days Old",
+     "org": "American Academy of Pediatrics (AAP)",
+     "year": "2021"
+    },
+    {
+     "name": "ISPAD Clinical Practice Consensus Guidelines 2022: Diabetic Ketoacidosis and Hyperglycemic Hyperosmolar State",
+     "org": "ISPAD",
+     "year": "2022"
+    },
+    {
+     "name": "ASH/ISTH Guidelines for Treatment of Pediatric Venous Thromboembolism (update)",
+     "org": "ASH/ISTH",
+     "year": "2025"
+    }
+   ],
+   "id": "ch46",
+   "n": 46,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Developmental pharmacokinetics: absorption, distribution, metabolism and renal maturation from neonate to adolescent"
+    },
+    {
+     "n": 2,
+     "title": "Weight- and BSA-based dosing, maximum doses and preventing tenfold dosing errors"
+    },
+    {
+     "n": 3,
+     "title": "Common paediatric inpatient problems: febrile young infants, dehydration and fluids, and paediatric DKA"
+    },
+    {
+     "n": 4,
+     "title": "Paediatric anticoagulation and antimicrobial dosing, and drugs to avoid in children (codeine, tramadol, aspirin, ceftriaxone with calcium in neonates)"
+    }
+   ],
+   "system": "Special populations",
+   "title": "Paediatric pharmacotherapy principles"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "AGS 2023 Updated Beers Criteria for Potentially Inappropriate Medication Use in Older Adults",
+     "org": "American Geriatrics Society (AGS)",
+     "year": "2023"
+    },
+    {
+     "name": "STOPP/START Criteria for Potentially Inappropriate Prescribing in Older People, Version 3",
+     "org": "European expert Delphi panel",
+     "year": "2023"
+    }
+   ],
+   "id": "ch47",
+   "n": 47,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Age-related PK/PD changes and estimating renal function in older adults"
+    },
+    {
+     "n": 2,
+     "title": "Potentially inappropriate medications: the 2023 AGS Beers Criteria"
+    },
+    {
+     "n": 3,
+     "title": "Deprescribing in practice: STOPP/START version 3, anticholinergic burden and falls-risk drugs"
+    },
+    {
+     "n": 4,
+     "title": "Delirium-causing drugs, polypharmacy and medication reconciliation at transitions of care"
+    }
+   ],
+   "system": "Special populations",
+   "title": "Geriatric pharmacotherapy"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Pregnancy and Lactation Labeling Rule (PLLR)",
+     "org": "US FDA",
+     "year": "2014"
+    },
+    {
+     "name": "Practice Bulletin No. 203: Chronic Hypertension in Pregnancy",
+     "org": "ACOG",
+     "year": "2019"
+    },
+    {
+     "name": "Practice Bulletin No. 196: Thromboembolism in Pregnancy",
+     "org": "ACOG",
+     "year": "2018"
+    },
+    {
+     "name": "Standards of Care in Diabetes - 2026, Section 15: Management of Diabetes in Pregnancy",
+     "org": "American Diabetes Association (ADA)",
+     "year": "2026"
+    },
+    {
+     "name": "Guidelines for the Diagnosis and Management of Thyroid Disease During Pregnancy and the Postpartum",
+     "org": "American Thyroid Association (ATA)",
+     "year": "2017"
+    }
+   ],
+   "id": "ch48",
+   "n": 48,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Pregnancy physiology and PK changes, and reading the PLLR label format instead of letter categories"
+    },
+    {
+     "n": 2,
+     "title": "Hypertension (labetalol, nifedipine, methyldopa), magnesium sulfate in preeclampsia, and gestational diabetes (insulin vs metformin)"
+    },
+    {
+     "n": 3,
+     "title": "Anticoagulation, thyroid disease, epilepsy and infections in pregnancy; teratogens to avoid (warfarin, valproate, ACEi/ARBs, mycophenolate)"
+    },
+    {
+     "n": 4,
+     "title": "Lactation: milk transfer principles (relative infant dose, M/P ratio) and compatible drug choices"
+    }
+   ],
+   "system": "Special populations",
+   "title": "Pregnancy and lactation"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement",
+     "org": "America's Poison Centers/AACT/ACMT/CAPCC",
+     "year": "2023"
+    },
+    {
+     "name": "Extracorporeal Treatment for Lithium Poisoning: Systematic Review and Recommendations",
+     "org": "EXTRIP Workgroup",
+     "year": "2015"
+    },
+    {
+     "name": "Extracorporeal Treatment for Salicylate Poisoning: Systematic Review and Recommendations",
+     "org": "EXTRIP Workgroup",
+     "year": "2015"
+    }
+   ],
+   "id": "ch49",
+   "n": 49,
+   "sections": [
+    {
+     "n": 1,
+     "title": "Approach to the poisoned patient: toxidromes, activated charcoal and enhanced elimination (EXTRIP)"
+    },
+    {
+     "n": 2,
+     "title": "Acetaminophen poisoning: the Rumack-Matthew nomogram, acetylcysteine regimens and special cases from the 2023 consensus"
+    },
+    {
+     "n": 3,
+     "title": "Salicylates, toxic alcohols (fomepizole) and lithium"
+    },
+    {
+     "n": 4,
+     "title": "Cardiotoxic overdoses: beta-blockers, calcium channel blockers (high-dose insulin), digoxin (Fab) and tricyclics (bicarbonate)"
+    },
+    {
+     "n": 5,
+     "title": "Organophosphates (atropine, pralidoxime), scorpion and snake envenomation, and antidote stocking"
+    }
+   ],
+   "system": "Toxicology",
+   "title": "Clinical toxicology"
+  },
+  {
+   "guidelines": [
+    {
+     "name": "List of High-Alert Medications in Acute Care Settings",
+     "org": "ISMP",
+     "year": "2024"
+    },
+    {
+     "name": "Guidelines on Preventing Medication Errors in Hospitals",
+     "org": "ASHP",
+     "year": "2018"
+    },
+    {
+     "name": "Global Patient Safety Challenge: Medication Without Harm",
+     "org": "WHO",
+     "year": "2017"
+    }
+   ],
+   "id": "ch50",
+   "n": 50,
+   "sections": [
+    {
+     "n": 1,
+     "title": "High-alert medications and independent double checks: the ISMP 2024 acute care list (tranexamic acid added)"
+    },
+    {
+     "n": 2,
+     "title": "Look-alike/sound-alike drugs, error-prone abbreviations, smart pumps, barcode scanning and concentrated electrolytes"
+    },
+    {
+     "n": 3,
+     "title": "Medication reconciliation and transitions of care"
+    },
+    {
+     "n": 4,
+     "title": "Adverse drug reaction assessment (Naranjo), pharmacovigilance reporting to the SFDA, root cause analysis and just culture"
+    }
+   ],
+   "system": "Medication safety",
+   "title": "Medication safety"
+  }
+ ]
+}

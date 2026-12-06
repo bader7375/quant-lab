@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Amiri+Quran&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
 <style>
-/* Layout: a survey map of one life on top; beneath it, six morning stations read like a field notebook; the Lab holds the instruments. */
+/* Layout: a ten-minute path beside the survey map of one life; beneath it, optional extras read like a field notebook; the Lab holds the instruments. */
 :root{
   --ground:#0c1517; --surface:#111d20; --raise:#172629; --rule:#24373b;
   --ink:#e3ece8; --muted:#8ba29e; --faint:#7b918c;
@@ -87,15 +87,42 @@ header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:spac
 .banner{border:1px dashed var(--warn);color:var(--warn);border-radius:6px;padding:8px 12px;font-size:13px}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
 @media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 .map{position:relative;border:1px solid var(--rule);border-radius:4px;background:var(--surface);min-height:320px;aspect-ratio:1.55/1;max-width:100%;overflow:hidden}
 .map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .map .legend{position:absolute;left:12px;bottom:10px;right:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:10.5px/1.3 var(--f-mono);color:var(--faint);pointer-events:none}
 .map .sheet{position:absolute;left:12px;top:10px;font:10.5px/1.3 var(--f-mono);color:var(--faint);letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
 @media (max-width:560px){.map{aspect-ratio:1/1.05}.map .legend{display:none}}
+.map{container-type:inline-size}
+@container (max-width:640px){.map .legend{display:none}}
 .today{display:flex;flex-direction:column;gap:14px;min-width:0}
 .today .headline{font:italic 500 clamp(22px,2.4vw,29px)/1.22 var(--f-display)}
+/* the 10-minute core: five steps, one open at a time */
+.core{display:grid;gap:14px;min-width:0;align-content:start}
+.core .headline{font:italic 500 clamp(21px,2.3vw,27px)/1.25 var(--f-display)}
+.core .meter{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.core .meter i{height:5px;border-radius:3px;background:var(--rule)}
+.core .meter i.on{background:var(--glass)}
+.steps-core{display:grid;border-top:1px solid var(--rule)}
+.step{border-bottom:1px solid var(--rule);display:grid;min-width:0}
+.step > button.sh{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 2px;background:none;border:0;text-align:left;cursor:pointer;width:100%}
+.step > button.sh:hover{background:var(--raise)}
+.step .n{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--c,var(--muted));display:grid;place-items:center;font:600 12px/1 var(--f-mono);color:var(--c,var(--muted))}
+.step.done .n{background:var(--c,var(--glass));color:var(--ground);border-color:transparent}
+.step .t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.step .t b{font-weight:600}
+.step .t small{color:var(--faint);font-size:12.5px}
+.step .min{font:12px var(--f-mono);color:var(--faint)}
+.step .sb{display:grid;gap:12px;padding:2px 2px 18px 38px;min-width:0;overflow-wrap:break-word}
+@media (max-width:520px){.step .sb{padding-left:2px}}
+.step.cur > button.sh .t b{color:var(--c,var(--ink))}
+.core .finish{border:1px solid var(--glass);border-radius:10px;padding:14px 16px;display:grid;gap:8px}
+.extras-head{display:grid;gap:6px;border-top:1px solid var(--rule);padding-top:22px}
+.extras-head h2{font:italic 600 30px/1.1 var(--f-display)}
+.station.shut{padding-block:16px}
+.station.shut > .body{display:none}
+.station .toggle{justify-self:start}
 .itinerary{display:grid;border-top:1px solid var(--rule)}
 .itinerary a{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
 .itinerary a:hover{background:var(--raise)}
@@ -288,7 +315,6 @@ footer{font:11.5px/1.5 var(--f-mono);color:var(--faint);border-top:1px solid var
       <span class="sub" id="dateLine">—</span>
     </div>
     <div class="topright">
-      <div class="seg" role="group" aria-label="Your energy this morning" id="energy"></div>
       <div class="alt" title="Altitude: days you showed up, last 21 days">
         <span class="label">Altitude · <span id="streak">0</span>d streak</span>
         <div class="ticks" id="ticks"></div>
@@ -300,16 +326,17 @@ footer{font:11.5px/1.5 var(--f-mono);color:var(--faint);border-top:1px solid var
   <div id="banner"></div>
 
   <section class="hero">
+    <div class="core" id="core" aria-label="Today, about ten minutes"></div>
     <div class="map" id="map">
       <canvas id="terrain" aria-label="Contour map of your five life domains. Peak height is your latest pulse; the dashed line points to today's highest-leverage domain."></canvas>
       <div class="sheet">Sheet <span id="sheetNo">—</span> · survey of one life</div>
       <div class="legend"><span>Contour interval 0.5 · index contour every 2.5</span><span>Peak height = latest pulse · ridges = coupling</span></div>
     </div>
-    <div class="today" id="today"></div>
   </section>
 
   <section id="examSlot"></section>
-  <section class="stations" id="stations" aria-label="This morning"></section>
+  <div class="extras-head"><span class="label">Optional</span><h2>Extras</h2><p class="muted" style="max-width:70ch">Everything beyond the ten minutes: the full adhkar, the paper, the other lesson, brain games, cases and drills. Open what you feel like; skip the rest without guilt.</p></div>
+  <section class="stations" id="stations" aria-label="Extras"></section>
 
   <section id="lab" style="display:grid;gap:14px">
     <div class="lab-head"><span class="label">Instruments</span><h2>The Lab</h2></div>
@@ -319,7 +346,7 @@ footer{font:11.5px/1.5 var(--f-mono);color:var(--faint);border-top:1px solid var
 
   <footer>
     Gradient keeps your history in this page's private store, which only you can read, and asks Claude through your own claude.ai account.
-    New papers, articles, chapters and Quran content are prepared each morning by a scheduled Claude research session with web access.
+    Each morning is prepared when you open the page: first from the verified research mornings saved earlier, then by Claude from the syllabus once those run out.
     Clinical content is for professional learning. Check doses and decisions against your hospital's protocols and current guidelines.
   </footer>
 </div>
@@ -345,14 +372,26 @@ const DOMAINS = [
 ];
 const DK = DOMAINS.map(d=>d.k);
 const dn = k => (DOMAINS.find(d=>d.k===k)||{n:k||"General"}).n;
+/* Extras: everything beyond the ten-minute core, collapsed until opened. */
 const STATIONS = [
-  {k:"focus", d:"glass", n:"Focus", sub:"Two to five minutes of guided breathing to arrive before you start."},
-  {k:"spirit", d:"spirit", n:"الروح", sub:"آية وتفسير، فائدة، وأذكار الصباح", rtl:true},
-  {k:"career", d:"career", n:"Pharmacy", sub:"A new paper, today's chapter section with its exam, and ideas."},
-  {k:"presence", d:"growth", n:"Presence", sub:"Harvey Specter-level presence: body language and eye contact every day, plus a technique with a drill."},
-  {k:"mind", d:"health", n:"Mind", sub:"Sharp, present, intelligent: games, a clinical case, a puzzle, and the science."},
-  {k:"quant", d:"finance", n:"Quant", sub:"One strategy concept a day, from RSI(2) to probability and sizing, tied to your quant-lab."},
+  {k:"career", d:"career", n:"Pharmacy", sub:"The full section and its exam, the paper, ideas, and catch-up."},
+  {k:"quant", d:"finance", n:"Quant", sub:"The full strategy lesson tied to your quant-lab, or add one on a pharmacy day."},
+  {k:"presence", d:"growth", n:"Presence", sub:"Today's technique with a drill and coaching, and the other daily drill."},
+  {k:"mind", d:"health", n:"Mind", sub:"Brain games, untimed pharmacy calculations, a clinical case and a puzzle."},
+  {k:"spirit", d:"spirit", n:"الروح", sub:"أذكار الصباح كاملة والمسبحة، واختيار أذكارك اليومية", rtl:true},
+  {k:"focus", d:"glass", n:"Focus", sub:"Longer breathing: two to five minutes, three patterns."},
 ];
+/* The ten-minute core. Friday swaps lesson, drill and questions for the weekly exam. */
+const CORE_STEPS = [
+  {k:"breathe", n:"Breathe", min:1, c:"glass"},
+  {k:"spirit", n:"الروح", min:3, c:"spirit", rtl:true},
+  {k:"lesson", n:"Today's lesson", min:3, c:"career"},
+  {k:"drill", n:"Presence drill", min:2, c:"growth"},
+  {k:"questions", n:"Three questions", min:2, c:"ember"},
+];
+const CORE_FRIDAY = [CORE_STEPS[0], CORE_STEPS[1], {k:"exam", n:"Weekly exam", min:7, c:"ember"}];
+/* Default core adhkar: short, strongly authenticated morning adhkar; the person can change the set. */
+const CORE_ADHKAR = ["ayat-al-kursi","al-ikhlas","al-falaq","an-nas","sayyid-al-istighfar","bismillah-alladhi-la-yadurr"];
 const ENERGY = {
   low:{n:"Low", min:"~15 min + adhkar", lvl:1, breath:120},
   steady:{n:"Steady", min:"~30 min", lvl:2, breath:180},
@@ -388,9 +427,9 @@ const S = {
   mornings:[], answers:{}, exams:[], brain:[], day:null, spiritDoc:null, spiritLocal:{},
   tab:"exams", drafts:{}, revealed:false, recallPick:null, chat:[], sparMode:"open", chatBusy:false,
   outputs:{}, showAll:{}, examIdx:{}, caseStart:null, puzzleShown:false, freePhrase:0, freeTarget:33,
-  breathKey:"sigh", breathLen:null,
+  breathKey:"sigh", breathLen:null, progress:null, coreOpen:null, openSt:{}, prepErr:null, adding:null,
 };
-try{ S.tab = localStorage.getItem("gradient.tab") || "exams"; const b=localStorage.getItem("gradient.breath"); if(BREATHS[b]) S.breathKey=b; }catch(e){}
+try{ S.tab = localStorage.getItem("gradient.tab") || "exams"; const b=localStorage.getItem("gradient.breath"); if(BREATHS[b]) S.breathKey=b; S.openSt = JSON.parse(localStorage.getItem("gradient.open")||"{}")||{}; }catch(e){}
 const MCQS = {};
 
 /* ---------- utils ---------- */
@@ -459,9 +498,10 @@ async function bump(kind){
 }
 
 /* ---------- derived ---------- */
-const energy = () => (S.day && ENERGY[S.day.energy]) ? S.day.energy : "steady";
-const lvl = () => ENERGY[energy()].lvl;
-const shows = (station, need) => S.showAll[station] || lvl() >= need;
+/* Energy levels are retired: the core is fixed and extras show everything once opened. */
+const energy = () => "steady";
+const lvl = () => 3;
+const shows = () => true;
 const morningToday = () => S.mornings.find(m=>m.date===today()) || null;
 const lastMorning = () => S.mornings[0] || null;
 function latestScores(){
@@ -552,15 +592,13 @@ function stationProgress(k){
   if(k==="spirit"){ const list=adhkar(); if(!list.length) return 0; const c=spiritCounts(); return list.filter(x=>(c[x.id]||0)>=x.count).length/list.length; }
   return 0;
 }
-/* Daily body-language and eye-contact drills: today's morning may carry them; otherwise the program advances one per day. */
-const CHARISMA_START = "2026-10-20";
+/* Daily body-language and eye-contact drills: today's morning carries them; otherwise the next one you have not done yet. */
+function charismaList(kind){ return (S.charismaProg && Array.isArray(S.charismaProg[kind])) ? S.charismaProg[kind].filter(x=>x&&x.title) : []; }
 function charismaToday(kind){
   const m = morningToday(), own = m && m.presence && m.presence[kind];
   if(own && typeof own==="object" && own.title) return own;
-  const list = (S.charismaProg && Array.isArray(S.charismaProg[kind])) ? S.charismaProg[kind].filter(x=>x&&x.title) : [];
-  if(!list.length) return null;
-  const start = (S.charismaProg && S.charismaProg.startDate) || CHARISMA_START;
-  const i = Math.round((new Date(today()+"T12:00:00") - new Date(start+"T12:00:00"))/864e5);
+  const list = charismaList(kind); if(!list.length) return null;
+  const i = +((S.progress||{})[kind==="bodyLanguage"?"body":"eye"]) || 0;
   return list[((i % list.length) + list.length) % list.length];
 }
 function quantConcepts(){ return (S.quantProg && Array.isArray(S.quantProg.concepts)) ? S.quantProg.concepts.filter(c=>c&&c.id) : []; }
@@ -598,6 +636,314 @@ function openExam(){
   if(ex && !ex.done) return {fri, ex, label:"Friday's exam is still open", live:true};
   if(!ex && examPool(fri).length && today()<=addDays(fri,2)) return {fri, ex:null, label:"You missed Friday's exam. It's still open", live:true};
   return {fri:nextFriday(), ex:null, label:"Next exam", live:false};
+}
+
+/* ---------- the ten-minute core ---------- */
+const isFriday = () => dow(today())===5;
+const EXAM_N = 10;
+const coreSteps = () => isFriday() ? CORE_FRIDAY : CORE_STEPS;
+function coreAdhkar(){
+  const pins = (S.profile && Array.isArray(S.profile.coreAdhkar)) ? S.profile.coreAdhkar : CORE_ADHKAR, list = adhkar();
+  return pins.map(id=>list.find(x=>x.id===id)).filter(Boolean);
+}
+/* The day's one lesson: whichever kind the morning was prepared for. */
+function coreLesson(m){
+  if(!m) return null;
+  const want = m.core && m.core.lesson, C = m.career && m.career.chapter, Q = m.quant;
+  const okC = C && C.sectionTitle, okQ = Q && Q.title;
+  if(want==="quant" && okQ) return {kind:"quant", Q};
+  if(want==="pharmacy" && okC) return {kind:"pharmacy", C};
+  if(!want && okC) return {kind:"pharmacy", C};
+  if(!want && okQ) return {kind:"quant", Q};
+  return null;
+}
+/* Two or three questions from the lesson, plus one missed question that is due (fixed when the morning was made). */
+function coreQuestions(m){
+  const L = coreLesson(m); if(!L) return [];
+  const list = L.kind==="quant"
+    ? arr(L.Q.mcqs).filter(validQ).map(q=>({qid:qkey(m.date,"quant",q.id), m:q, src:"Quant: "+L.Q.title}))
+    : arr(L.C.mcqs).filter(validQ).map(q=>({qid:qkey(m.date,"chapter",q.id), m:q, src:"Chapter "+L.C.chapterTitle+" §"+L.C.section}));
+  const rid = m.core && m.core.recall, card = rid && S.cards.find(c=>c.id===rid && c.type==="mcq" && validQ(c.mcq));
+  const out = list.slice(0, card ? 2 : 3);
+  if(card) out.push({qid:qkey(m.date,"recall",card.id), m:card.mcq, src:"Missed before", cardId:card.id});
+  return out;
+}
+function coreDone(m){
+  const d = S.day||{}, c = d.core||{}, out = {}, counts = spiritCounts(), ca = coreAdhkar();
+  out.breathe = !!(c.breathe || d.focus);
+  out.spirit = !!(c.spirit || (ca.length && ca.every(x=>(counts[x.id]||0)>=x.count)));
+  const qs = coreQuestions(m);
+  out.questions = qs.length>0 && qs.every(x=>S.answers[x.qid]);
+  out.lesson = !!(c.lesson || out.questions);
+  const dk = (m && m.core && m.core.drill) || "body";
+  out.drill = !!(c.drill || (dk==="eye" ? d.eye : d.body));
+  if(isFriday()){ const o = openExam(); out.exam = !!(c.exam || (o.ex && o.ex.done)); }
+  return out;
+}
+function coreComplete(){ const m = morningToday(), done = coreDone(m); return !!m && coreSteps().every(s=>done[s.k]); }
+/* Called after anything that can finish a step: logs the day once when every step is done. */
+async function afterCoreChange(){
+  if(S.demo || S.coreLogging) return;
+  /* Steps finished by counting or answering are saved as done, so a later change (a newly pinned dhikr) can't undo them. */
+  const m = morningToday(); if(!m) return;
+  const done = coreDone(m), saved = (S.day && S.day.core) || {}, add = {};
+  for(const s of coreSteps()) if(done[s.k] && !saved[s.k]) add[s.k] = true;
+  const all = coreSteps().every(s=>done[s.k]);
+  if(all && !saved.doneAt) add.doneAt = new Date().toISOString();
+  if(!Object.keys(add).length) return;
+  S.coreLogging = true;
+  try{ await saveDay({core:Object.assign({}, saved, add)}, add.doneAt ? "core" : null); }
+  finally{ S.coreLogging = false; }
+}
+function defaultHeadline(m){
+  const L = coreLesson(m);
+  if(isFriday()) return "Friday: breathe, your adhkar, then this week's exam.";
+  if(L && L.kind==="pharmacy") return "Ten minutes: breathe, your adhkar, "+L.C.sectionTitle.replace(/[.:]\s*$/,"")+", one drill, three questions.";
+  if(L) return "Ten minutes: breathe, your adhkar, "+L.Q.title.replace(/[.:]\s*$/,"")+", one drill, three questions.";
+  return "Ten minutes: breathe, your adhkar, one lesson, one drill, three questions.";
+}
+function stepSub(k, m){
+  const L = coreLesson(m), dk = (m && m.core && m.core.drill) || "body";
+  if(k==="breathe") return BREATHS[S.breathKey].n;
+  if(k==="spirit") return "آية وأذكارك";
+  if(k==="lesson") return L ? (L.kind==="quant" ? "Quant · "+L.Q.title : "Pharmacy · "+L.C.sectionTitle) : (S.preparing ? "preparing…" : "");
+  if(k==="drill"){ const d = charismaToday(dk==="eye"?"eyeContact":"bodyLanguage"); return d ? (dk==="eye"?"Eye contact · ":"Body language · ")+d.title : ""; }
+  if(k==="questions"){ const qs = coreQuestions(m); return qs.length ? qs.filter(x=>S.answers[x.qid]).length+" of "+qs.length+" answered" : ""; }
+  if(k==="exam"){ const o = openExam(); return o.ex ? (o.ex.done ? "Done: "+o.ex.score+"/"+o.ex.total : Object.keys(o.ex.answers||{}).length+" of "+(o.ex.questions||[]).length+" answered") : Math.min(examPool(o.fri).length, EXAM_N)+" questions"; }
+  return "";
+}
+function renderCore(){
+  const el = $("core"); if(!el) return;
+  if(!S.ready){ el.innerHTML = `<div class="empty"><span class="label">Loading</span>Reading your survey…</div>`; return; }
+  const m = morningToday(), steps = coreSteps(), done = coreDone(m);
+  const n = steps.filter(s=>done[s.k]).length, left = steps.filter(s=>!done[s.k]).reduce((a,s)=>a+s.min,0), cur = steps.find(s=>!done[s.k]);
+  const open = S.coreOpen==="__none" ? null : (S.coreOpen && steps.some(s=>s.k===S.coreOpen)) ? S.coreOpen : (cur ? cur.k : null);
+  const up = S.day && S.day.update;
+  const headline = (up && up.headline) || defaultHeadline(m);
+  let h = `<span class="label">${esc(new Date().toLocaleDateString("en-GB",{weekday:"long"}))} · today · about ten minutes</span>
+    <p class="headline">${esc(headline)}</p>
+    <div class="meter" style="grid-template-columns:repeat(${steps.length},1fr)" role="img" aria-label="${n} of ${steps.length} steps done">${steps.map(s=>`<i class="${done[s.k]?"on":""}"></i>`).join("")}</div>
+    <span class="mono faint" style="font-size:12px">${n===steps.length?"All done for today":`${n} of ${steps.length} done · about ${left} min left`}</span>`;
+  if(n===steps.length) h += `<div class="finish"><b>Done. That was today's ten minutes.</b><span class="muted" style="font-size:14px">Anything more is optional: the extras below are there when you want them, and tomorrow's path picks up where this one stopped.</span></div>`;
+  if(up && up.focus) h += `<p class="muted" style="font-size:13.5px"><b>Claude's focus for today, ${esc(dn(up.focus.domain))}:</b> ${esc(up.focus.why)}</p>`;
+  h += `<div class="steps-core">${steps.map((s,i)=>{ const isOpen = open===s.k;
+    return `<article class="step ${done[s.k]?"done":""} ${isOpen?"cur":""}" id="core-${s.k}" style="--c:var(--${s.c})">
+      <button class="sh" type="button" data-act="coreOpen" data-k="${s.k}" aria-expanded="${isOpen}"><span class="n">${done[s.k]?"✓":i+1}</span><span class="t"><b ${s.rtl?'lang="ar" style="font-family:var(--f-arabic)"':""}>${esc(s.n)}</b><small>${esc(stepSub(s.k,m))}</small></span><span class="min">${s.min} min</span></button>
+      ${isOpen?`<div class="sb">${safe(()=>stepBody(s.k, m, done), `<div class="empty">This step could not be shown.</div>`)}</div>`:""}
+    </article>`; }).join("")}</div>`;
+  el.innerHTML = h;
+}
+function stepBody(k, m, done){
+  if(k==="breathe") return `<p style="max-width:60ch">One minute of ${esc(BREATHS[S.breathKey].n.toLowerCase())} to arrive. Phone face down, shoulders heavy.</p>
+    <div class="row"><button class="btn primary" type="button" data-act="breathe" data-v="core">Begin · 1 minute</button>${done.breathe?"":`<button class="btn small ghost" type="button" data-act="coreMark" data-k="breathe">I already did it</button>`}</div>`;
+  if(k==="spirit") return coreSpirit(m, done);
+  if(k==="lesson") return coreLessonBody(m, done);
+  if(k==="drill") return coreDrill(m, done);
+  if(k==="questions"){
+    const qs = coreQuestions(m);
+    if(!qs.length) return S.preparing ? `<p class="muted">Your questions come with today's lesson, which is still being prepared.</p>` : `<p class="muted">No questions today.</p>`;
+    return mcqBlock(qs, "Answer, then press Teach me if you want the reasoning");
+  }
+  if(k==="exam"){ const v = examView(); return v || `<p class="muted">No exam this week: answer a few days of questions first.</p>`; }
+  return "";
+}
+function coreSpirit(m, done){
+  const sp = m && m.spirit, A = sp && sp.ayah, counts = spiritCounts(), list = coreAdhkar();
+  let h = `<div dir="rtl" lang="ar" style="display:grid;gap:12px;text-align:right">`;
+  if(A && A.text){
+    h += `<p class="ayah" style="font-size:clamp(21px,2.6vw,26px)">${esc(A.text)} <span class="orn">﴿${esc(arDigits(A.ayahTo&&A.ayahTo!==A.ayahNo?A.ayahNo+"–"+A.ayahTo:A.ayahNo))}﴾</span></p>
+      <p class="ar muted" style="font-size:14px">سورة ${esc(String(A.surah||"").replace(/^\s*سورة\s+/,""))}${safeUrl(A.url)?` · <a href="${esc(safeUrl(A.url))}" target="_blank" rel="noopener">quran.com ↗</a>`:""}</p>
+      ${sp.tafsir&&sp.tafsir.text?`<p class="ar" style="font-size:16px"><span class="ar-label">التفسير:</span> ${esc(sp.tafsir.text)}</p>`:""}
+      ${sp.faida?`<p class="ar" style="font-size:16px"><span class="ar-label">فائدة:</span> ${esc(Array.isArray(sp.faida)?sp.faida.join(" "):sp.faida)}</p>`:""}`;
+  } else if(S.preparing) h += `<p class="ar muted">آية اليوم تُحضَّر الآن.</p>`;
+  if(list.length){
+    const doneN = list.filter(x=>(counts[x.id]||0)>=x.count).length;
+    h += `<div class="spread"><span class="ar-label">أذكارك اليومية</span><span class="mono faint" style="font-size:12px" dir="ltr">${doneN}/${list.length}</span></div>
+      <div class="adhkar">${list.map(x=>dhikrHTML(x, counts)).join("")}</div>`;
+  }
+  h += `<div class="row">${done.spirit?"":`<button class="btn small" type="button" data-act="coreMark" data-k="spirit">تم</button>`}<button class="btn small ghost" type="button" data-act="openSt" data-k="spirit">كل أذكار الصباح، أو غيّر أذكارك اليومية ↓</button></div></div>`;
+  return h;
+}
+function dhikrHTML(x, counts){
+  const n = counts[x.id]||0, done = n>=x.count;
+  return `<div class="dhikr ${done?"done":""}"><div style="display:grid;gap:4px;min-width:0"><p class="txt ${x.quran?"q":""}">${esc(x.text)}</p><p class="meta">${esc(x.virtue||"")}${x.virtue?" · ":""}${esc(x.source||"")}</p></div>
+    <button class="counter" data-act="tap" data-id="${esc(x.id)}" aria-label="عدّاد: ${n} من ${x.count}">${ring(n,x.count)}<span><b>${done?"✓":n}</b><small dir="ltr">× ${esc(x.count)}</small></span></button></div>`;
+}
+function coreLessonBody(m, done){
+  const L = coreLesson(m);
+  if(!L){
+    if(S.preparing) return `<p class="muted">Preparing today's lesson. It will be ready by the time you finish your adhkar.</p>`;
+    if(S.prepErr) return `<div class="empty"><span>${esc(S.prepErr)}</span><div class="row"><button class="btn small" type="button" data-act="retryPrep">Try again</button></div></div>`;
+    return `<p class="muted">No lesson today.</p>`;
+  }
+  const full = S.showAll.coreLesson;
+  const mark = done.lesson ? "" : `<button class="btn small primary" type="button" data-act="coreMark" data-k="lesson">Got it</button>`;
+  if(L.kind==="pharmacy"){
+    const C = L.C, paras = String(C.body||"").split(/\n{2,}/);
+    return `<span class="label">Pharmacy · chapter ${esc(String(C.chapterId||"").replace(/^ch0?/,""))} · ${esc(C.chapterTitle)} · section ${esc(C.section)}</span>
+      <h3 style="font:600 20px/1.3 var(--f-display)">${esc(C.sectionTitle)}</h3>
+      ${arr(C.pearls).length?`<div class="prose"><h4>Key points</h4><ul>${arr(C.pearls).map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`:""}
+      ${full?`<div class="prose">${prose(C.body)}</div>`:`<div class="prose">${prose(paras[0])}</div>${paras.length>1?`<button class="more" type="button" data-act="showAll" data-k="coreLesson">Read the full section (about ${esc(C.minutes||8)} min, optional)</button>`:""}`}
+      <div class="spread"><span class="row">${mark}</span>${likeBar("chapter", C.chapterId+"."+C.section, C.chapterTitle+" · "+C.sectionTitle)}</div>`;
+  }
+  const Q = L.Q, cs = quantConcepts(), c = cs.find(x=>x.id===Q.conceptId), paras = String(Q.body||"").split(/\n{2,}/), lab = Q.quantlab||{};
+  return `<span class="label">Quant · concept ${c?esc(c.n):""}${cs.length?` of ${cs.length}`:""}${c&&c.area?` · ${esc(c.area)}`:""}</span>
+    <h3 style="font:600 20px/1.3 var(--f-display)">${esc(Q.title)}</h3>
+    ${full?`<div class="prose">${prose(Q.body)}</div>`:`<div class="prose">${prose(paras[0])}</div>`}
+    ${arr(Q.rules).length?`<div class="prose"><h4>The rules</h4><ol class="steps">${arr(Q.rules).map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>`:""}
+    ${Q.math&&full?`<pre class="math">${esc(Q.math)}</pre>`:""}
+    ${lab.file?`<p class="muted" style="font-size:13.5px">In your quant-lab: <code class="path">${esc(lab.file)}</code></p>`:""}
+    ${full?"":`<button class="more" type="button" data-act="showAll" data-k="coreLesson">Read the full lesson, the math and the experiment (optional)</button>`}
+    <div class="spread"><span class="row">${mark}</span>${likeBar("quant", Q.conceptId||Q.title, Q.title)}</div>`;
+}
+function coreDrill(m, done){
+  const p = m && m.presence, dk = (m && m.core && m.core.drill) || "body";
+  const d = charismaToday(dk==="eye" ? "eyeContact" : "bodyLanguage");
+  let h = p && p.technique ? `<p class="specter" style="font-size:18px">“${esc(p.specter)}”</p><p class="muted" style="font-size:13.5px;max-width:65ch"><b>Today's move:</b> ${esc(p.technique)}</p>` : "";
+  if(!d) return h + `<p class="muted">Today's drill loads from your program.</p>`;
+  if(dk==="eye"){
+    const r = S.day && S.day.eye;
+    return h + `<span class="label">Eye contact · ${esc(d.reps||5)} holds of ${esc(respectOn()?Math.min(+d.holdSeconds||3,3):(d.holdSeconds||3))} s</span>
+      <h3 style="font:600 19px/1.3 var(--f-display)">${esc(d.title)}</h3>${d.goal?`<p style="max-width:65ch">${esc(d.goal)}</p>`:""}
+      <div class="spread"><span class="row"><button class="btn primary small" type="button" data-act="eyeStart">${r?"Train again":"Start the trainer"}</button>${r?`<span class="mono faint" style="font-size:12px">${esc(r.hits)}/${esc(r.reps)} holds</span>`:""}${done.drill||r?"":`<button class="btn small ghost" type="button" data-act="coreMark" data-k="drill">Done another way</button>`}</span>${likeBar("eye", d.id||d.title, d.title)}</div>`;
+  }
+  const b = S.day && S.day.body;
+  return h + `<span class="label">Body language · ${esc(d.minutes||5)} min</span>
+    <h3 style="font:600 19px/1.3 var(--f-display)">${esc(d.title)}</h3>${d.goal?`<p style="max-width:65ch"><b>Goal:</b> ${esc(d.goal)}</p>`:""}
+    <ol class="steps">${arr(d.steps).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <div class="spread"><button class="btn small ${b?"on":"primary"}" type="button" data-act="bodyDone" data-id="${esc(d.id||d.title)}">${b?"✓ Done":"I did it"}</button>${likeBar("body", d.id||d.title, d.title)}</div>`;
+}
+
+/* ---------- preparing today: the saved research backlog first, then Claude ---------- */
+const lessonKindFor = n => (n % 3 === 2) ? "quant" : "pharmacy";
+const ayahKey = a => a ? a.surahNo+":"+a.ayahNo : "";
+async function lessonFromBacklog(kind, P, pu){
+  const qk = kind==="quant" ? "quant" : "chapter", used = (P.used && P.used[qk]) || {};
+  for(const date of arr(P.queue && P.queue[qk])){
+    if(used[date] || (pu.used && pu.used[qk] && pu.used[qk][date])) continue;
+    pu.used = pu.used || {}; pu.used[qk] = Object.assign({}, pu.used[qk], {[date]:today()});
+    const snap = await S.db.doc("mornings/"+date).get(), src = snap.exists ? snap.data() : null;
+    const part = src && (kind==="quant" ? src.quant : src.career && src.career.chapter);
+    if(!part || !(kind==="quant" ? part.title : part.sectionTitle)) continue;
+    return {fields: kind==="quant" ? {quant:part} : {career:{chapter:part}}, from:{[qk]:date}, src};
+  }
+  return null;
+}
+async function lessonFromClaude(kind){
+  if(!S.sample) return null;
+  const about = (S.profile&&S.profile.about||"").slice(0,800);
+  const liked = likedSummary().slice(0,12).map(x=>(x.v>0?"+ ":"- ")+x.kind+": "+x.title).join("\n");
+  const MCQ = `{"id":"short-slug","q":"vignette stem","options":["A","B","C","D"],"answer":0-3,"explanation":"why the key is right and the tempting option wrong","topic":"topic tag"}`;
+  let prompt;
+  if(kind==="pharmacy"){
+    const ns = nextSection(); if(!ns) return null;
+    prompt = `You are teaching one short lesson to a hospital clinical pharmacist in Saudi Arabia (English). No web access is available: do NOT invent papers, URLs or statistics; teach established, guideline-consistent knowledge and say "check the current guideline" where recent changes may apply.
+About them: ${about}
+${liked?`What they marked more (+) or less (-) of:\n${liked}\n`:""}Write JSON only:
+{"chapterId":${JSON.stringify(ns.ch.id)},"chapterTitle":${JSON.stringify(ns.ch.title)},"section":${Number(ns.sec.n)||1},"sectionTitle":${JSON.stringify(ns.sec.title)},"minutes":6,
+"pearls":["4 key points, one line each, the most useful facts for the ward"],
+"body":"350-450 words of original teaching; the first paragraph alone must stand as a 60-second summary; paragraphs separated by blank lines; '## ' sub-headings and '- ' bullets allowed",
+"sources":[{"name":"the guideline and year to look up","url":""}],
+"mcqs":[3 application-level MCQs in this format: ${MCQ}]}`;
+  } else {
+    const qc = nextQuant() || {id:"x-ev", title:"Expected value per trade", summary:"", quantlab:{file:"src/quantlab/timing.py", hook:""}};
+    prompt = `You are teaching one short trading-strategy lesson to someone who built quant-lab (a research pipeline that estimates the probability that each US stock's next-day return beats its own recent volatility, with purged walk-forward validation, calibration and cost-aware backtests) and calls their technical experience limited. Explain plainly but rigorously with a small worked number example. No web access: do not invent papers, URLs or statistics.
+${liked?`What they marked more (+) or less (-) of:\n${liked}\n`:""}The concept: ${qc.title}. ${qc.summary||""} Link to their code: ${(qc.quantlab&&qc.quantlab.hook)||""}
+Write JSON only:
+{"conceptId":${JSON.stringify(qc.id)},"title":${JSON.stringify(qc.title)},"minutes":6,
+"body":"350-450 words; the first paragraph alone must stand as a 60-second summary; cover the idea, why it can work, when it fails, and the probability framing (base rate, hit rate, payoff, expected value); paragraphs separated by blank lines; '## ' sub-headings and '- ' bullets allowed",
+"rules":["the exact rules or steps"],"math":"the key formula in plain text",
+"quantlab":{"file":${JSON.stringify((qc.quantlab&&qc.quantlab.file)||"")},"how":"what in that file connects","experiment":"one honest test with costs and purged walk-forward against a simple baseline"},
+"pitfalls":["3 ways it breaks"],"sources":[{"name":"book or paper to look up","url":""}],
+"mcqs":[3 MCQs testing understanding, in this format: ${MCQ}]}`;
+  }
+  const res = await S.sample.json(prompt, {modelTier:"default", cache:false, onText:({text})=>status("Preparing today's lesson… "+text.length.toLocaleString()+" characters")});
+  if(!res || !Array.isArray(res.mcqs)) throw {code:"invalid_json"};
+  const seen = new Set();
+  res.mcqs = res.mcqs.map(normQ).filter(q=>validQ(q) && q.options.length===4);
+  res.mcqs.forEach((q,i)=>{ let id=String(q.id||""); if(!id||seen.has(skey(id))) id=(kind==="quant"?"qt":"c")+(i+1); seen.add(skey(id)); q.id=id; });
+  if(res.mcqs.length<2) throw {code:"invalid_json"};
+  if(kind==="pharmacy"){ if(!res.sectionTitle) throw {code:"invalid_json"}; return {fields:{career:{chapter:res}}}; }
+  if(!res.title) throw {code:"invalid_json"};
+  return {fields:{quant:res}};
+}
+/* Builds mornings/<today> once: lesson, spirit, presence and the day's drill, extras when the backlog has them. */
+async function prepareToday(){
+  if(S.preparing || S.demo || !S.db || !S.morningsLoaded || !S.progressLoaded || morningToday()) return;
+  const day = today(); if(S.prepTried === day) return;
+  S.prepTried = day; S.preparing = true; S.prepErr = null; render();
+  try{
+    if((await S.db.doc("mornings/"+day).get()).exists) return;
+    const P = S.progress || {}, pu = {}, m = {date:day, source:"page", createdAt:new Date().toISOString(), core:{}};
+    const kind = isFriday() ? null : lessonKindFor(+P.lessons||0);
+    let src = null;
+    if(kind){
+      const got = (await lessonFromBacklog(kind, P, pu)) || (await lessonFromClaude(kind));
+      if(!got) throw {code:"no_lesson"};
+      Object.assign(m, got.fields); m.core.lesson = kind; pu.lessons = (+P.lessons||0) + 1;
+      if(got.from){ m.core.from = got.from; m.source = "backlog"; src = got.src; }
+    }
+    /* Extras that travelled with a backlog morning (paper, ideas, case, puzzle, read, ayah): used once each. */
+    const usedX = (P.used && P.used.extras) || {}, sd = src && src.date;
+    if(src && sd && !usedX[sd]){
+      pu.used = pu.used || {}; pu.used.extras = {[sd]:day};
+      const c = src.career || {};
+      m.career = Object.assign({}, m.career||{}, c.paper?{paper:c.paper}:{}, arr(c.ideas).length?{ideas:c.ideas}:{});
+      if(src.mind) m.mind = {case:src.mind.case||null, puzzle:src.mind.puzzle||null, article:src.mind.article||null, exercise:src.mind.exercise||null};
+    }
+    /* Ayah: the backlog morning's verified ayah if not shown before, else the next unshown one from the verified bank. */
+    const shown = arr(P.ayat), bank = (S.ayatDoc && arr(S.ayatDoc.items)) || [];
+    let spirit = null;
+    if(src && src.spirit && src.spirit.ayah && !shown.includes(ayahKey(src.spirit.ayah))) spirit = src.spirit;
+    else { const a = bank.find(x=>x && x.text && !shown.includes(ayahKey(x))) || bank[shown.length % Math.max(1,bank.length)];
+      if(a) spirit = {ayah:{surah:a.surah, surahNo:a.surahNo, ayahNo:a.ayahNo, ayahTo:a.ayahTo, text:a.text, url:a.url}, tafsir:a.tafsir||null, verification:"bank"}; }
+    if(spirit){ m.spirit = spirit; pu.ayat = shown.concat([ayahKey(spirit.ayah)]).slice(-60); }
+    /* Presence: the next technique and drills you have not done yet. */
+    const techs = (S.presenceProg && arr(S.presenceProg.techniques)) || [];
+    if(techs.length) m.presence = Object.assign({}, techs[(+P.tech||0) % techs.length]);
+    const body = charismaList("bodyLanguage"), eye = charismaList("eyeContact");
+    m.presence = m.presence || {};
+    if(body.length) m.presence.bodyLanguage = body[(+P.body||0) % body.length];
+    if(eye.length) m.presence.eyeContact = eye[(+P.eye||0) % eye.length];
+    m.core.drill = P.nextDrill==="eye" ? "eye" : "body";
+    const due = dueCards().find(c=>c.type==="mcq" && validQ(c.mcq)); if(due) m.core.recall = due.id;
+    if((await S.db.doc("mornings/"+day).get()).exists) return;
+    await S.db.doc("mornings/"+day).set(m);
+    if(Object.keys(pu).length) await write("me/progress", pu, "update");
+    status("");
+  }catch(e){
+    const code = e && e.code;
+    S.prepErr = code==="not_granted" ? "Claude isn't allowed in this view, so a new lesson can't be written. Your adhkar and drill still work."
+      : code==="rate_limited" ? "You've reached a usage limit. Try again later; your adhkar and drill still work."
+      : code==="no_lesson" ? "No saved lessons are left and Claude isn't available to write one here."
+      : "Today's lesson couldn't be prepared ("+(code||"error")+").";
+    status("");
+  }finally{ S.preparing = false; render(); }
+}
+/* Extras: add the other kind of lesson to today on request. */
+async function addLesson(kind){
+  const m = morningToday(); if(!m || S.adding || S.demo) return;
+  S.adding = kind; render();
+  try{
+    const P = S.progress || {}, pu = {};
+    const got = (await lessonFromBacklog(kind, P, pu)) || (await lessonFromClaude(kind));
+    if(!got) throw {code:"no_lesson"};
+    await S.db.doc("mornings/"+m.date).update(got.fields);
+    if(Object.keys(pu).length) await write("me/progress", pu, "update");
+  }catch(e){ status("Couldn't add that lesson ("+(e&&e.code||"error")+")."); }
+  finally{ S.adding = null; render(); }
+}
+/* Records which drill and technique are done so tomorrow moves on; idempotent (index of what was done + 1). */
+async function advanceDrill(kind, id){
+  const m = morningToday(), list = charismaList(kind==="eye" ? "eyeContact" : "bodyLanguage");
+  const i = list.findIndex(x=>(x.id||x.title)===id); if(i<0) return;
+  const pu = {[kind]: i+1};
+  if(m && m.core && m.core.drill===kind){
+    pu.nextDrill = kind==="eye" ? "body" : "eye";
+    const techs = (S.presenceProg && arr(S.presenceProg.techniques)) || [], ti = m.presence ? techs.findIndex(t=>t.id===m.presence.id) : -1;
+    if(ti>=0) pu.tech = ti+1;
+  }
+  await write("me/progress", pu, "update");
 }
 
 /* ---------- terrain (unchanged design) ---------- */
@@ -760,13 +1106,12 @@ function moreBtn(k){ return S.showAll[k] ? "" : `<button class="more" data-act="
 /* ---------- header + hero ---------- */
 function renderHeader(){
   const d = new Date();
-  $("dateLine").textContent = d.toLocaleDateString("en-GB",{weekday:"long", day:"numeric", month:"long"}) + (dow(today())===5 ? " · exam day" : " · the direction of steepest improvement");
+  $("dateLine").textContent = d.toLocaleDateString("en-GB",{weekday:"long", day:"numeric", month:"long"}) + (dow(today())===5 ? " · exam day" : " · ten minutes, then whatever you like");
   $("sheetNo").textContent = d.getFullYear()+"-"+String(Math.floor((d - new Date(d.getFullYear(),0,1))/864e5)+1).padStart(3,"0");
   const days = (S.log&&S.log.days)||{};
   let h=""; for(let i=20;i>=0;i--){ const k=addDays(today(),-i); const n=days[k]?Object.keys(days[k]).length:0;
     h += `<i class="${n?"on":""} ${i===0?"today":""}" style="height:${4+Math.min(n,5)*3.6}px" title="${k}: ${n} kind(s) of practice"></i>`; }
   $("ticks").innerHTML = h; $("streak").textContent = streak();
-  $("energy").innerHTML = Object.entries(ENERGY).map(([k,e])=>`<button type="button" aria-pressed="${energy()===k}" data-act="energy" data-v="${k}">${e.n}<small>${e.min}</small></button>`).join("");
   const btn = $("recompute");
   btn.disabled = S.busy || !S.ready || (!S.sample && !S.demo);
   btn.setAttribute("aria-busy", S.busy?"true":"false");
@@ -774,38 +1119,16 @@ function renderHeader(){
   btn.title = S.sample ? "Claude rereads your progress, revises its model of you, sets today's focus and writes review questions for your weakest topic." : "Claude is not available in this view.";
   $("banner").innerHTML = S.demo ? `<div class="banner">Example data. This view can't reach your private store, so nothing here is yours and nothing you do is saved. Open the page on claude.ai while signed in to use it.</div>` : "";
 }
-function renderToday(){
-  const m = morningToday(), up = S.day && S.day.update, lev = leverage(), ex = openExam();
-  let h = "";
-  if(!S.ready){ $("today").innerHTML = `<div class="empty"><span class="label">Loading</span>Reading your survey…</div>`; return; }
-  const headline = (up && up.headline) || (m && m.headline) || (m ? "Your morning is ready. Start at the top, or with the station the arrow points to." : "This morning isn't prepared yet.");
-  h += `<span class="label">${esc(new Date().toLocaleDateString("en-GB",{weekday:"long"}))} · ${esc(ENERGY[energy()].n)} energy · ${esc(ENERGY[energy()].min)}</span>
-    <p class="headline">${esc(headline)}</p>`;
-  if(!m && S.morningsLoaded){
-    h += `<div class="empty"><span>The research agent prepares your morning at about 06:55 Riyadh time. If it hasn't run, Claude can prepare one now from its own knowledge (no new papers or Quran content; your adhkar are always here).</span>
-      <div class="row"><button class="btn primary" data-act="prepare" ${S.sample&&!S.preparing?"":"disabled"}>${S.preparing?"Preparing…":"Prepare this morning now"}</button></div></div>`;
-  }
-  if(!((S.day&&S.day.done)||{}).focus && !(S.day&&S.day.focus)){ const B=BREATHS[S.breathKey], secs=breathSecs();
-    h += `<button type="button" class="callout go" data-act="breathe"><span class="label" style="color:var(--glass)">Start here · ${Math.round(secs/60)} minutes</span><span><b>Breathe first.</b> ${esc(B.n)}, then الروح, then the rest.</span></button>`; }
-  if(ex.live) h += `<a class="callout" href="#examSlot" style="text-decoration:none;color:inherit"><span class="label" style="color:var(--ember)">${esc(ex.label)}</span><span>${ex.ex&&ex.ex.done?`Done: ${ex.ex.score}/${ex.ex.total}`:`${examPool(ex.fri).length} questions from this week are waiting.`}</span></a>`;
-  h += `<nav class="itinerary" aria-label="Stations">${STATIONS.map((s,i)=>{ const p=stationProgress(s.k);
-    return `<a href="#st-${s.k}" style="--c:var(--${s.d})"><span class="dot ${p>=1?"done":p>0?"part":""}"></span><span class="nm"><b ${s.rtl?'lang="ar" style="font-family:var(--f-arabic)"':""}>${esc(s.n)}</b>${s.k===stationFor(lev.domain)?`<small style="color:var(--ember)">∇ today's leverage</small>`:""}</span><span class="mono faint" style="font-size:12px">${p>=1?"done":p>0?Math.round(p*100)+"%":""}</span></a>`; }).join("")}</nav>`;
-  if(up && up.focus) h += `<p class="muted" style="font-size:13.5px"><b>Why ${esc(dn(up.focus.domain))}:</b> ${esc(up.focus.why)}</p>`;
-  $("today").innerHTML = h;
-}
-function stationFor(domain){ const s=STATIONS.find(s=>s.d===domain); return s?s.k:"career"; }
-
 /* ---------- stations ---------- */
 function stationShell(s, i, inner){
-  const p = stationProgress(s.k), done = ((S.day&&S.day.done)||{})[s.k];
-  return `<section class="station ${s.rtl?"rtl":""}" id="st-${s.k}" style="--c:var(--${s.d})" ${s.rtl?'dir="rtl" lang="ar"':""}>
+  const open = !!S.openSt[s.k];
+  return `<section class="station ${s.rtl?"rtl":""} ${open?"":"shut"}" id="st-${s.k}" style="--c:var(--${s.d})" ${s.rtl?'dir="rtl" lang="ar"':""}>
     <header>
-      <span class="num" dir="ltr" style="justify-self:start">${pad(i+1)} / ${pad(STATIONS.length)}</span>
-      <h2 ${s.rtl?'style="font:600 34px/1.2 var(--f-arabic);color:var(--c)"':""}>${esc(s.n)}</h2>
+      <h2 ${s.rtl?'style="font:600 32px/1.2 var(--f-arabic);color:var(--c)"':""}>${esc(s.n)}</h2>
       <p class="sub ${s.rtl?"ar":""}" ${s.rtl?'style="font-size:15px"':""}>${esc(s.sub)}</p>
-      <div class="row"><button class="btn small ${done?"on":""}" data-act="stationDone" data-k="${s.k}">${done?(s.rtl?"✓ تم":"✓ Done"):(s.rtl?"تم":"Mark done")}</button>${p>0&&p<1&&!done?`<span class="mono faint" style="font-size:12px">${Math.round(p*100)}%</span>`:""}</div>
+      <button class="btn small toggle ${open?"on":""}" type="button" data-act="toggleSt" data-k="${s.k}" aria-expanded="${open}">${open?(s.rtl?"إغلاق":"Close"):(s.rtl?"افتح":"Open")}</button>
     </header>
-    <div class="body">${inner}</div>
+    ${open?`<div class="body">${inner()}</div>`:""}
   </section>`;
 }
 function vCareer(m){
@@ -815,11 +1138,12 @@ function vCareer(m){
     const list = up.review.mcqs.filter(validQ).map(q=>({qid:qkey((S.day&&S.day.date)||today(),"review",q.id), m:q, src:"Review: "+(up.review.topic||"")}));
     h += `<div class="block"><span class="label">Review · your weakest topic: ${esc(up.review.topic||"")}</span>${mcqBlock(list,"Three questions")}</div>`;
   }
-  if(!m){ return h + `<div class="block"><div class="empty">Today's paper and chapter section arrive with the morning agent. Use "Prepare this morning now" above if you don't want to wait.</div></div>`; }
+  if(!m){ return h + `<div class="block"><div class="empty">Today's section and paper appear once today's morning is prepared (it starts on its own when you open the page).</div></div>`; }
+  if(!C || !C.sectionTitle) h += `<div class="block"><span class="label">Today is a quant day</span><p class="muted" style="max-width:65ch">Want a pharmacy section as well? It comes from your saved research first, then from Claude.</p><div class="row"><button class="btn small" type="button" data-act="addLesson" data-k="pharmacy" ${S.adding||S.demo?"disabled":""}>${S.adding==="pharmacy"?"Adding…":"Add today's pharmacy section"}</button></div></div>`;
   if(P){
     const list = arr(P.mcqs).map(q=>({qid:qkey(m.date,"paper",q.id), m:q, src:"Paper: "+P.title}));
     h += `<div class="block">
-      <div class="spread"><span class="label">Paper of the day · ${esc(P.kind||"")}</span><span class="row"><span class="tag ${esc(P.strength||"")}">${esc(P.strength||"")} evidence</span></span></div>
+      <div class="spread"><span class="label">${m.source==="backlog"?"From your saved research":"Paper of the day"} · ${esc(P.kind||"")}</span><span class="row"><span class="tag ${esc(P.strength||"")}">${esc(P.strength||"")} evidence</span></span></div>
       <h3>${esc(P.title)}</h3>
       <p class="muted mono" style="font-size:12.5px">${esc(P.journal)} · ${esc(P.published)}${safeUrl(P.url)?` · <a href="${esc(safeUrl(P.url))}" target="_blank" rel="noopener">open ↗</a>`:""}</p>
       <p class="lede"><b>Bottom line:</b> ${esc(P.bottom_line)}</p>
@@ -976,10 +1300,11 @@ function vSpirit(m){
   const doneN = list.filter(x=>(counts[x.id]||0)>=x.count).length;
   h += `<div class="block">
     <div class="spread"><span class="ar-label">أذكار الصباح</span><span class="mono faint" style="font-size:12px" dir="ltr">${doneN}/${list.length}</span></div>
-    <p class="ar muted" style="font-size:14px">اضغط على العدّاد مع كل مرة تقولها.</p>
-    ${list.length?`<div class="adhkar">${list.map(x=>{ const n=counts[x.id]||0, done=n>=x.count;
-      return `<div class="dhikr ${done?"done":""}"><div style="display:grid;gap:4px;min-width:0"><p class="txt ${x.quran?"q":""}">${esc(x.text)}</p><p class="meta">${esc(x.virtue||"")}${x.virtue?" · ":""}${esc(x.source||"")}</p></div>
-        <button class="counter" data-act="tap" data-id="${esc(x.id)}" aria-label="عدّاد: ${n} من ${x.count}">${ring(n,x.count)}<span><b id="cnt-${esc(x.id)}">${done?"✓":n}</b><small dir="ltr">× ${esc(x.count)}</small></span></button></div>`; }).join("")}</div>
+    <p class="ar muted" style="font-size:14px">اضغط على العدّاد مع كل مرة تقولها. النجمة ★ تضع الذكر في أذكارك اليومية ضمن الدقائق العشر.</p>
+    ${list.length?`<div class="adhkar">${list.map(x=>{ const n=counts[x.id]||0, done=n>=x.count, pinned=coreAdhkar().some(y=>y.id===x.id);
+      return `<div class="dhikr ${done?"done":""}"><div style="display:grid;gap:4px;min-width:0"><p class="txt ${x.quran?"q":""}">${esc(x.text)}</p><p class="meta">${esc(x.virtue||"")}${x.virtue?" · ":""}${esc(x.source||"")}</p>
+          <div class="row"><button class="btn small ghost ${pinned?"on":""}" type="button" data-act="pinDhikr" data-id="${esc(x.id)}" aria-pressed="${pinned}">${pinned?"★ ضمن أذكاري اليومية":"☆ أضف إلى أذكاري اليومية"}</button></div></div>
+        <button class="counter" data-act="tap" data-id="${esc(x.id)}" aria-label="عدّاد: ${n} من ${x.count}">${ring(n,x.count)}<span><b>${done?"✓":n}</b><small dir="ltr">× ${esc(x.count)}</small></span></button></div>`; }).join("")}</div>
       <div class="row"><button class="btn small ghost" data-act="resetAdhkar">إعادة العدّ</button></div>`
       :`<div class="empty ar">قائمة الأذكار تُحمَّل من المصدر الموثّق.</div>`}
   </div>`;
@@ -1012,8 +1337,8 @@ function vFocus(){
 function vQuant(m){
   const Q = m && m.quant, cs = quantConcepts();
   if(!Q || !Q.title){
-    const nq = nextQuant();
-    return `<div class="block"><div class="empty">Today's quant lesson arrives with your morning.${nq?` Next concept: <b>${esc(nq.title)}</b>. ${esc(nq.summary||"")}`:""}</div></div>`;
+    if(!m) return `<div class="block"><div class="empty">Appears once today's morning is prepared.</div></div>`;
+    return `<div class="block"><span class="label">Today is a pharmacy day</span><p class="muted" style="max-width:65ch">Want a quant concept as well? It comes from your saved research first, then from Claude.</p><div class="row"><button class="btn small" type="button" data-act="addLesson" data-k="quant" ${S.adding||S.demo?"disabled":""}>${S.adding==="quant"?"Adding…":"Add today's quant concept"}</button></div></div>`;
   }
   const c = cs.find(x=>x.id===Q.conceptId), full = shows("quant",2);
   const list = arr(Q.mcqs).map(q=>({qid:qkey(m.date,"quant",q.id), m:q, src:"Quant: "+Q.title}));
@@ -1037,7 +1362,7 @@ function vQuant(m){
 function renderStations(){
   const m = morningToday();
   const inner = {focus:()=>vFocus(), spirit:()=>vSpirit(m), career:()=>vCareer(m), presence:()=>vPresence(m), mind:()=>vMind(m), quant:()=>vQuant(m)};
-  $("stations").innerHTML = STATIONS.map((s,i)=>stationShell(s,i,safe(inner[s.k], `<div class="block"><div class="empty">This part of the morning could not be shown. The rest of the page is fine.</div></div>`))).join("");
+  $("stations").innerHTML = STATIONS.map((s,i)=>stationShell(s,i,()=>safe(inner[s.k], `<div class="block"><div class="empty">This part could not be shown. The rest of the page is fine.</div></div>`))).join("");
 }
 
 /* ---------- exam ---------- */
@@ -1046,10 +1371,10 @@ function examView(){
   if(!o.live) return "";
   const ex = o.ex;
   if(!ex){
-    const n = examPool(o.fri).length, early = o.fri===today() && !morningToday() && new Date().getHours()<10;
+    const n = examPool(o.fri).length, early = false;
     return `<div class="exam"><span class="label" style="color:var(--ember)">${esc(o.label)} · week ending ${esc(o.fri)}</span><h2>Weekly exam</h2>
       ${early?`<p class="muted">This week's last questions arrive with this morning's research (about 06:55). Start after that.</p>`:""}
-      <p style="max-width:70ch">${Math.min(n,25)} questions drawn from this week's papers, chapter sections, cases and quant lessons, plus questions you missed before. Missed ones go back into Recall.</p>
+      <p style="max-width:70ch">${Math.min(n,EXAM_N)} questions drawn from this week's papers, chapter sections, cases and quant lessons, plus questions you missed before. Missed ones go back into Recall.</p>
       <div class="row"><button class="btn primary" data-act="startExam" data-key="${esc(o.fri)}" ${n&&!early?"":"disabled"}>Start the exam</button></div></div>`;
   }
   return `<div class="exam">${examBody(ex)}</div>`;
@@ -1324,8 +1649,8 @@ function viewSpar(){
 function render(){
   const a = document.activeElement, id = a && a.id, sel = (a && typeof a.selectionStart==="number") ? [a.selectionStart,a.selectionEnd] : null;
   const akey = a && !id && a.dataset && a.dataset.act ? ["act","id","qid","i","k","v","tab","key","to","topic","date","kind","ref"].filter(k=>a.dataset[k]!=null).map(k=>`[data-${k}="${CSS.escape(a.dataset[k])}"]`).join("") : null;
-  safe(renderHeader); safe(renderToday);
-  safe(()=>{ $("examSlot").innerHTML = examView(); });
+  safe(renderHeader); safe(renderCore);
+  safe(()=>{ $("examSlot").innerHTML = isFriday() ? "" : examView(); });
   safe(renderStations); safe(renderTabs); safe(renderPanel);
   if(id){ const n=$(id); if(n && n!==a){ n.focus({preventScroll:true}); if(sel && n.setSelectionRange) try{ n.setSelectionRange(sel[0],sel[1]); }catch(e){} } }
   else if(akey && !a.isConnected){ const n=document.querySelector(akey);
@@ -1349,6 +1674,7 @@ function progressPack(){
     brain_games: brain,
     practice_days_last_7: (()=>{ const out={}; for(const [d,v] of Object.entries((S.log&&S.log.days)||{})) if(d>addDays(today(),-7)&&v) for(const k of ["focus","presence","body","eye","quiz","game","dhikr"]) if(v[k]) out[k]=(out[k]||0)+1; return out; })(),
     eye_contact_today: (S.day&&S.day.eye) || null,
+    core_days_completed_last_14: Object.entries((S.log&&S.log.days)||{}).filter(([d,v])=>d>addDays(today(),-14)&&v&&v.core).map(([d])=>d),
     adhkar_completion_today: Math.round(stationProgress("spirit")*100)+"%",
     likes: likedSummary().slice(0,40),
     mornings_last_7: S.mornings.slice(0,7).map(m=>({date:m.date, chapter:m.career&&m.career.chapter&&(m.career.chapter.chapterTitle+" §"+m.career.chapter.section), chapterQuizDone:chapterDone(m), presence:m.presence&&m.presence.technique, quant:m.quant&&m.quant.title})),
@@ -1356,7 +1682,7 @@ function progressPack(){
     forecasts: (()=>{ const B=brier(); return {brier:B.n?+B.b.toFixed(3):null, resolved:B.n}; })(),
   };
 }
-const UPDATE_PROMPT = `You are Gradient, a personal-development intelligence for one person: a hospital clinical pharmacist in Saudi Arabia who uses this page every morning with coffee. The page serves six stations in this order: Focus (guided breathing), Spirit (Quran, tafsir, adhkar; in Arabic), Pharmacy (paper + chapter + MCQs), Presence (Harvey Specter-style charisma: daily body language and eye-contact drills plus a technique), Mind (brain games, case, puzzle), Quant (one trading-strategy concept a day tied to their quant-lab project). The map's domains are career (pharmacy), finance (now meaning the quant-lab and trading work), health (mind and body), growth (presence and charisma) and spirit.
+const UPDATE_PROMPT = `You are Gradient, a personal-development intelligence for one person: a hospital clinical pharmacist in Saudi Arabia who uses this page every morning with coffee. The page is a ten-minute daily core (one minute of breathing; an ayah and their chosen morning adhkar in Arabic; one lesson, two pharmacy days for every quant day; one presence drill, body language or eye contact, in Harvey Specter's spirit; three questions including one missed question that is due; on Fridays the weekly exam instead of lesson, drill and questions) followed by optional extras (full section and paper, the other lesson, brain games, case, puzzle, full adhkar, longer breathing). They stopped using an earlier, longer version after about ten days, so short and consistent beats long and ambitious. The map's domains are career (pharmacy), finance (now meaning the quant-lab and trading work), health (mind and body), growth (presence and charisma) and spirit.
 
 You receive their progress: quiz accuracy by topic, weekly exam scores, brain-game trends, practice days, pulse ratings, the items they marked "More like this" (v 1) or "Less" (v -1), and your previous model of them (with their verdicts on your hypotheses).
 
@@ -1408,38 +1734,6 @@ function nextSection(){
   const si = (ch.sections||[]).findIndex(s=>String(s.n)===String(lc.section));
   if(si>=0 && si < ch.sections.length-1) return {ch, sec:ch.sections[si+1]};
   const nch = syl[(ci+1)%syl.length]; return {ch:nch, sec:nch.sections[0]};
-}
-async function prepareMorning(){
-  if(S.preparing || !S.sample) return;
-  const ns = nextSection(), techs = (S.presenceProg && S.presenceProg.techniques) || [];
-  const prevP = S.mornings.find(m=>m.date<today()&&m.presence&&m.presence.id), ti = prevP ? techs.findIndex(t=>t.id===prevP.presence.id) : -1;
-  const tech = techs.length ? techs[(ti+1)%techs.length] : null;
-  const qc = nextQuant() || {id:"q01", title:"RSI(2) mean reversion", summary:"Buy short-term oversold pullbacks in a long-term uptrend.", quantlab:{file:"src/quantlab/features/technical.py", hook:"where momentum and oscillator features are built"}};
-  const liked = likedSummary().slice(0,20).map(x=>(x.v>0?"+ ":"- ")+x.kind+": "+x.title).join("\n");
-  S.preparing = true; render(); status("Claude is preparing this morning from its own knowledge. Usually 1–2 minutes.");
-  const prompt = `You are preparing one morning of learning for a hospital clinical pharmacist in Saudi Arabia (English). No web access is available, so do NOT invent papers, URLs or statistics; teach established, guideline-consistent knowledge and say "check the current guideline" where recent changes may apply.
-About them: ${(S.profile&&S.profile.about||"").slice(0,1200)}
-${liked?`What they marked "more like this" (+) or "less" (-); lean toward the + kinds in examples and ideas:\n${liked}\n`:""}Write JSON only:
-{"headline":"one specific sentence for this morning",
-"career":{"paper":null,"chapter":{"chapterId":"${ns?ns.ch.id:"ch01"}","chapterTitle":${JSON.stringify(ns?ns.ch.title:"Type 2 diabetes pharmacotherapy")},"section":${ns?Number(ns.sec.n)||1:1},"sectionTitle":${JSON.stringify(ns?ns.sec.title:"Overview")},"minutes":12,"body":"450-600 words, original, paragraphs separated by blank lines, '## ' sub-headings and '- ' bullets allowed","pearls":["3-5 one-liners"],"sources":[{"name":"guideline name and year to look up","url":""}],"mcqs":[5 MCQs]},"ideas":[{"title":"...","body":"..."},{"title":"...","body":"..."},{"title":"...","body":"..."}]},
-"presence":${tech?JSON.stringify(tech):'{"context":"care-team","technique":"...","why":"...","evidence":"moderate","example":"...","specter":"...","drill":{"scenario":"...","task":"...","criteria":"..."}}'},
-"mind":{"article":null,"exercise":{"title":"...","minutes":7,"steps":["..."],"why":"..."},"puzzle":{"prompt":"...","answer":"...","explanation":"..."},"case":{"stem":"90-second inpatient vignette with one hidden drug problem","options":["4 options"],"answer":0,"explanation":"...","seconds":90}},
-"quant":{"conceptId":${JSON.stringify(qc.id)},"title":${JSON.stringify(qc.title)},"minutes":10,"body":"400-550 words teaching this trading-strategy concept plainly but rigorously: the idea, why it can work, when it fails, and the probability framing (base rate, hit rate, payoff, expected value). Paragraphs separated by blank lines; '## ' sub-headings and '- ' bullets allowed","rules":["the exact rules or steps"],"math":"the key formula in plain text","quantlab":{"file":${JSON.stringify((qc.quantlab&&qc.quantlab.file)||"")},"how":"how this concept connects to that file of their quant-lab project","experiment":"one honest experiment to run there, with costs and purged walk-forward validation"},"pitfalls":["3-4 ways it breaks"],"sources":[{"name":"book or paper to look up","url":""}],"mcqs":[2 MCQs testing understanding]}}
-The quant concept: ${qc.summary||""} Link to their code: ${(qc.quantlab&&qc.quantlab.hook)||""}. Their quant-lab estimates the probability that each US stock's next-day return beats its own recent volatility, with purged walk-forward validation, calibration and cost-aware backtests.
-MCQ format: {"id":"short-slug","q":"vignette stem","options":["A","B","C","D"],"answer":0-3,"explanation":"why","topic":"topic tag"}. Keep the presence object exactly as given if one is provided.`;
-  try{
-    const res = await S.sample.json(prompt, {modelTier:"default", cache:false, onText:({text})=>status("Preparing… "+text.length.toLocaleString()+" characters")});
-    if(!res || !res.career) throw {code:"invalid_json"};
-    const ch = res.career.chapter;
-    if(ch && Array.isArray(ch.mcqs)){ const seen = new Set(); ch.mcqs = ch.mcqs.map(normQ).filter(validQ); ch.mcqs.forEach((q,i)=>{ let id=String(q.id||""); if(!id||seen.has(skey(id))) id="c"+(i+1); seen.add(skey(id)); q.id=id; }); }
-    if(res.quant && Array.isArray(res.quant.mcqs)){ const seen = new Set(); res.quant.mcqs = res.quant.mcqs.map(normQ).filter(validQ); res.quant.mcqs.forEach((q,i)=>{ let id=String(q.id||""); if(!id||seen.has(skey(id))) id="qt"+(i+1); seen.add(skey(id)); q.id=id; }); }
-    delete res.finance; delete res.relationships; delete res.joy;
-    if(res.mind && res.mind.case) normQ(res.mind.case);
-    if((await S.db.doc("mornings/"+today()).get()).exists){ status("Your researched morning arrived while Claude was writing, so it was kept."); return; }
-    if(!await write("mornings/"+today(), Object.assign(res, {date:today(), source:"page", createdAt:new Date().toISOString()}))) return;
-    status("Your morning is ready. Today's ayah and new papers come with tomorrow's research agent run.");
-  }catch(e){ status(e&&e.code==="invalid_json" ? "The morning didn't come back in the right shape. Try again." : "Couldn't prepare the morning ("+(e&&e.code||"error")+")."); }
-  finally{ S.preparing=false; render(); }
 }
 async function streamInto(key, prompt){
   S.outputs[key] = "Thinking…"; render();
@@ -1527,8 +1821,8 @@ function mountBreath(el, key, secs){
     left.textContent = "Next: الروح, with the ayah and your morning adhkar.";
     ctl.innerHTML = `<button class="btn primary" type="button" id="br-next">Continue to الروح</button>`;
     const nx = ctl.querySelector("#br-next"); nx.focus();
-    nx.addEventListener("click", ()=>{ afterClose = ()=>{ const s=$("st-spirit"); if(s){ s.scrollIntoView({behavior:reduced.matches?"auto":"smooth"}); const c=s.querySelector(".counter"); if(c) c.focus({preventScroll:true}); } }; closeGame(); });
-    await saveDay({focus:{pattern:key, seconds:Math.round(Math.min(t,total)), at:new Date().toISOString()}, done:Object.assign({}, (S.day&&S.day.done)||{}, {focus:true})}, "focus");
+    nx.addEventListener("click", ()=>{ afterClose = ()=>{ S.coreOpen = null; render(); const s=$("core-spirit"); if(s){ s.scrollIntoView({behavior:reduced.matches?"auto":"smooth", block:"start"}); const c=s.querySelector(".counter")||s.querySelector("button"); if(c) c.focus({preventScroll:true}); } }; closeGame(); });
+    S.coreOpen = null; await saveDay({focus:{pattern:key, seconds:Math.round(Math.min(t,total)), at:new Date().toISOString()}, done:Object.assign({}, (S.day&&S.day.done)||{}, {focus:true})}, "focus");
   };
   el.querySelector("#br-go").addEventListener("click", async ()=>{
     ctl.innerHTML = `<button class="btn ghost small" type="button" id="br-stop">Finish early</button>`;
@@ -1539,8 +1833,8 @@ function mountBreath(el, key, secs){
   });
   return ()=>{ over = true; cancelAnimationFrame(raf); if(lock) try{ lock.release(); }catch(e){} };
 }
-function openBreath(from){ const k=S.breathKey, back = from && from.closest("#today") ? '#today [data-act="breathe"]' : '#st-focus [data-act="breathe"]';
-  openOverlay("Focus · "+BREATHS[k].n, back, el=>mountBreath(el, k, breathSecs())); }
+function openBreath(from){ const k=S.breathKey, core = !!(from && from.closest("#core")), back = core ? '#core [data-act="breathe"]' : '#st-focus [data-act="breathe"]';
+  openOverlay("Focus · "+BREATHS[k].n, back, el=>mountBreath(el, k, core ? 60 : breathSecs())); }
 
 const EYE_SVG = `<svg class="eyes" id="ey-svg" viewBox="0 0 320 130" aria-hidden="true">
   <rect class="ring" x="6" y="6" width="308" height="118" rx="59" fill="none" stroke="var(--growth)" stroke-width="2"/>
@@ -1614,7 +1908,9 @@ function mountEye(el, drill){
       ${drill.why?`<p class="faint" style="max-width:56ch;font-size:13px">${esc(drill.why)}</p>`:""}
       <button class="btn primary" type="button" id="ey-close">Close</button></div>`;
     el.querySelector("#ey-close").addEventListener("click", closeGame); el.querySelector("#ey-close").focus();
+    S.coreOpen = null;
     await saveDay({eye:{id:String(drill.id||drill.title||""), hits, reps, avg:+avg.toFixed(2), best:+best.toFixed(2), target, respect, at:new Date().toISOString()}}, "eye");
+    await advanceDrill("eye", String(drill.id||drill.title||"")); afterCoreChange();
   };
   const kd = e=>{ if(e.code!=="Space" || e.target.matches("input,textarea")) return; if(!el.querySelector("#ey-hold")) return; e.preventDefault(); if(!e.repeat) down(); };
   const ku = e=>{ if(e.code!=="Space") return; if(!el.querySelector("#ey-hold")) return; e.preventDefault(); up(); };
@@ -1643,7 +1939,22 @@ addEventListener("pagehide", flushSpirit);
 let caseTick = null;
 const actions = {
   tab:(el)=>{ S.tab=el.dataset.tab; try{localStorage.setItem("gradient.tab",S.tab);}catch(e){} render(); },
-  energy: async(el)=>{ S.day = Object.assign({}, S.day||{}, {energy:el.dataset.v}); S.showAll={}; render(); await write("days/"+today(), {date:today(), energy:el.dataset.v}, "update"); },
+  coreOpen:(el)=>{ const k=el.dataset.k, steps=coreSteps(), done=coreDone(morningToday()), cur=steps.find(s=>!done[s.k]);
+    const openNow = S.coreOpen==="__none" ? null : (S.coreOpen || (cur && cur.k));
+    S.coreOpen = openNow===k ? "__none" : k; render(); },
+  coreMark: async(el)=>{ const k=el.dataset.k; S.coreOpen = null;
+    await saveDay({core:Object.assign({}, (S.day&&S.day.core)||{}, {[k]:true})});
+    if(k==="drill"){ const m=morningToday(), dk=(m&&m.core&&m.core.drill)||"body", d=charismaToday(dk==="eye"?"eyeContact":"bodyLanguage"); if(d) await advanceDrill(dk, d.id||d.title); }
+    afterCoreChange();
+    const steps=coreSteps(), done=coreDone(morningToday()), next=steps.find(s=>!done[s.k]); const n=next&&$("core-"+next.k); if(n){ const b=n.querySelector(".sb button, .sb .opt")||n.querySelector("button"); if(b) b.focus({preventScroll:true}); } },
+  openSt:(el)=>{ const k=el.dataset.k; S.openSt[k]=true; try{ localStorage.setItem("gradient.open", JSON.stringify(S.openSt)); }catch(e){} render(); const n=$("st-"+k); if(n) n.scrollIntoView({behavior:reduced.matches?"auto":"smooth", block:"start"}); },
+  toggleSt:(el)=>{ const k=el.dataset.k; S.openSt[k]=!S.openSt[k]; try{ localStorage.setItem("gradient.open", JSON.stringify(S.openSt)); }catch(e){} render(); },
+  retryPrep:()=>{ S.prepTried = null; prepareToday(); },
+  addLesson:(el)=>addLesson(el.dataset.k),
+  pinDhikr: async(el)=>{ const id=el.dataset.id, cur=coreAdhkar().map(x=>x.id);
+    const next = cur.includes(id) ? cur.filter(x=>x!==id) : cur.concat([id]);
+    S.profile = Object.assign({}, S.profile||{}, {coreAdhkar:next}); render();
+    await write("me/profile", {coreAdhkar:next}, "update"); },
   showAll:(el)=>{ S.showAll[el.dataset.k]=true; render(); },
   stationDone: async(el)=>{ const k=el.dataset.k, cur=((S.day&&S.day.done)||{})[k]; S.day=Object.assign({},S.day||{},{done:Object.assign({},(S.day&&S.day.done)||{},{[k]:!cur})}); render(); await write("days/"+today(), {date:today(), done:{[k]:!cur}}, "update"); if(!cur) bump("station-"+k); },
   answer: async(el)=>{
@@ -1652,8 +1963,9 @@ const actions = {
     if(qid.endsWith("_case_case") && S.caseStart){ rec.ms = Math.round(performance.now()-S.caseStart); clearInterval(caseTick); }
     S.answers[qid] = rec; render();
     await write("answers/"+today(), {date:today(), items:{[qid]:rec}}, "update");
-    if(!correct) await addMissCard(x);
-    await bump("quiz");
+    if(x.cardId){ await gradeCard(x.cardId, correct ? 4 : 1); }
+    else if(!correct) await addMissCard(x);
+    await bump("quiz"); afterCoreChange();
   },
   catchup:(el)=>{ S.catchup = el.dataset.date || null; render(); },
   startCase:()=>{ const m=morningToday(); if(!m||!m.mind||!m.mind.case) return; S.caseStart = performance.now(); render(); const o=document.querySelector('[data-qid$="_case_case"]'); if(o) o.focus(); const secs=+m.mind.case.seconds||90;
@@ -1663,7 +1975,9 @@ const actions = {
   breathe:(el)=>openBreath(el),
   breathPattern:(el)=>{ if(!BREATHS[el.dataset.v]) return; S.breathKey=el.dataset.v; try{ localStorage.setItem("gradient.breath", S.breathKey); }catch(e){} render(); },
   breathLen:(el)=>{ S.breathLen=+el.dataset.v||null; render(); },
-  bodyDone:(el)=>{ const cur = S.day && S.day.body; saveDay({body: cur ? false : {id:el.dataset.id, at:new Date().toISOString()}}, cur ? null : "body"); },
+  bodyDone: async(el)=>{ const cur = S.day && S.day.body; if(!cur) S.coreOpen = null;
+    await saveDay({body: cur ? false : {id:el.dataset.id, at:new Date().toISOString()}}, cur ? null : "body");
+    if(!cur){ await advanceDrill("body", el.dataset.id); afterCoreChange(); } },
   eyeStart:()=>openEye(),
   like: async(el)=>{ const kind=el.dataset.kind, ref=el.dataset.ref, v=+el.dataset.v, key=likeKey(kind,ref);
     const nv = likeVal(kind,ref)===v ? 0 : v, rec = {kind, ref, title:el.dataset.title||ref, v:nv, at:new Date().toISOString()};
@@ -1691,10 +2005,10 @@ const actions = {
     const n = (counts[id]||0) + 1;
     if(item && (counts[id]||0) >= item.count) return;
     S.spiritLocal[id] = n;
-    const b = $("cnt-"+id);
-    el.setAttribute("aria-label", item ? "عدّاد: "+n+" من "+item.count : "المسبحة: "+n);
-    if(el.dataset.free){ if(b) b.textContent = n; const svg=el.querySelector("svg"); if(svg) svg.outerHTML = ring(n % S.freeTarget || S.freeTarget, S.freeTarget); if(n % S.freeTarget === 0) render(); }
-    else if(item){ if(n>=item.count) render(); else { if(b) b.textContent = n; const svg=el.querySelector("svg"); if(svg) svg.outerHTML = ring(n, item.count); } }
+    /* The same dhikr can show twice (today's core and the full list): update every copy in place. */
+    const copies = [...document.querySelectorAll('.counter[data-id="'+CSS.escape(id)+'"]')];
+    if(el.dataset.free){ for(const c of copies){ const b=c.querySelector("b"); if(b) b.textContent = n; const svg=c.querySelector("svg"); if(svg) svg.outerHTML = ring(n % S.freeTarget || S.freeTarget, S.freeTarget); c.setAttribute("aria-label", "المسبحة: "+n); } if(n % S.freeTarget === 0) render(); }
+    else if(item){ if(n>=item.count){ render(); afterCoreChange(); } else for(const c of copies){ const b=c.querySelector("b"); if(b) b.textContent = n; const svg=c.querySelector("svg"); if(svg) svg.outerHTML = ring(n, item.count); c.setAttribute("aria-label", "عدّاد: "+n+" من "+item.count); } }
     saveSpiritSoon();
   },
   resetAdhkar:()=>{ const reset={}; for(const x of adhkar()) reset[x.id]=0; for(const k of Object.keys(spiritCounts())) if(k.startsWith("free_")) reset[k]=spiritCounts()[k];
@@ -1711,7 +2025,7 @@ const actions = {
     if(S.exams.some(e=>e.key===key)) return;
     if(S.db && (await S.db.doc("exams/"+key).get()).exists){ status("This exam already exists. Reload if it doesn't appear."); return; }
     const all = examPool(key), wk = all.filter(x=>x.qid.includes("_weekly_"));
-    const pool = shuffle(wk.concat(shuffle(all.filter(x=>!x.qid.includes("_weekly_")), key)).slice(0,25), key);
+    const pool = shuffle(wk.concat(shuffle(all.filter(x=>!x.qid.includes("_weekly_")), key)).slice(0,EXAM_N), key);
     const ex = {key, kind:"weekly", createdAt:new Date().toISOString(), questions:pool, answers:{}, done:false};
     S.exams = S.exams.filter(e=>e.key!==key).concat([ex]); render(); await write("exams/"+key, ex); },
   practiceExam:()=>{ const key="practice-"+today(); const pool=shuffle(examPool(openExam().live?openExam().fri:nextFriday()), key+Math.random()).slice(0,15);
@@ -1730,12 +2044,8 @@ const actions = {
     if(!practice){ await write("exams/"+key, {done:true, score, total:qs.length, completedAt:ex.completedAt}, "update"); await bump("exam"); } },
   reveal:()=>{ S.revealed=true; render(); },
   recallPick:(el)=>{ S.recallPick=+el.dataset.k; render(); },
-  grade: async(el)=>{ const c=S.cards.find(x=>x.id===el.dataset.id); if(!c) return; const q=+el.dataset.q;
-    let {ease=2.5, interval=0, reps=0} = c;
-    if(q<3){ reps=0; interval=1; } else { reps++; interval = reps===1?1 : reps===2?3 : Math.round(interval*ease); }
-    ease = Math.max(1.3, ease + .1 - (5-q)*(.08+(5-q)*.02));
-    S.revealed=false; S.recallPick=null;
-    await write("cards/"+c.id,{ease:+ease.toFixed(3), interval, reps, due:addDays(today(),interval), lastReviewed:today()},"update"); await bump("recall"); },
+  grade: async(el)=>{ if(!S.cards.some(x=>x.id===el.dataset.id)) return; S.revealed=false; S.recallPick=null;
+    await gradeCard(el.dataset.id, +el.dataset.q); await bump("recall"); },
   addCard: async()=>{ const f=(S.drafts["c-f"]||"").trim(), b=(S.drafts["c-b"]||"").trim(); if(!f||!b){ status("Write both a question and an answer."); return; }
     const id=uid(); const ok=await write("cards/"+id,{id,front:f,back:b,domain:S.drafts["c-d"]||"career",ease:2.5,interval:0,reps:0,due:today(),createdAt:new Date().toISOString()});
     if(ok){ delete S.drafts["c-f"]; delete S.drafts["c-b"]; } },
@@ -1774,7 +2084,6 @@ const actions = {
     if(ok){ Object.keys(S.drafts).filter(k=>k.startsWith("pr-")).forEach(k=>delete S.drafts[k]); status("Saved. Tomorrow's morning will use it."); } },
   mode:(el)=>{ S.sparMode=el.dataset.v; S.chat=[]; render(); },
   clearChat:()=>{ S.chat=[]; render(); },
-  prepare:()=>prepareMorning(),
   send: async()=>{ const msg=(S.drafts["spar-in"]||"").trim(); if(!msg||S.chatBusy||!S.sample) return;
     S.chat.push({role:"user",content:msg}); S.drafts["spar-in"]=""; S.chatBusy=true; S.chat.push({role:"assistant",content:"Thinking…"}); render();
     const about = S.profile&&S.profile.about ? "\nWhat you know about them: "+S.profile.about.slice(0,1500) : "";
@@ -1786,6 +2095,13 @@ const actions = {
     }catch(e){ S.chat[S.chat.length-1].content = (e&&e.text) || "That didn't go through ("+(e&&e.code||"error")+"). Send again."; }
     finally{ S.chatBusy=false; render(); } },
 };
+async function gradeCard(id, q){
+  const c = S.cards.find(x=>x.id===id); if(!c) return;
+  let {ease=2.5, interval=0, reps=0} = c;
+  if(q<3){ reps=0; interval=1; } else { reps++; interval = reps===1?1 : reps===2?3 : Math.round(interval*ease); }
+  ease = Math.max(1.3, ease + .1 - (5-q)*(.08+(5-q)*.02));
+  await write("cards/"+c.id,{ease:+ease.toFixed(3), interval, reps, due:addDays(today(),interval), lastReviewed:today()},"update");
+}
 async function addMissCard(x){
   const id = x.qid.startsWith("card_") ? x.qid.slice(5) : skey("m_"+x.qid);
   if(S.cards.some(c=>c.id===id)) { await write("cards/"+id, {due:addDays(today(),1), reps:0, interval:1}, "update"); return; }
@@ -1818,7 +2134,8 @@ function loadDemo(){
     eyeContact:[{id:"e01",n:1,title:"Example: two-second holds",goal:"Hold your gaze through one short sentence.",steps:["Look at the eyes on screen.","Hold while you speak."],holdSeconds:2,reps:3,lines:["I recommend we stop the infusion now."],why:"Example.",evidence:"moderate",cultural:""}]};
   S.quantProg = {concepts:[{id:"q01",n:1,title:"Example: RSI(2) mean reversion",area:"Mean reversion",summary:"Example.",quantlab:{file:"src/quantlab/features/technical.py",hook:"Example."}},{id:"q02",n:2,title:"Example: expected value of a trade",area:"Probability",summary:"Example.",quantlab:{file:"src/quantlab/backtest/engine.py",hook:"Example."}}]};
   const ex = (id,q,o,a)=>({id,q,options:o,answer:a,explanation:"Example explanation.",topic:"Example"});
-  S.mornings = [{date:today(), source:"example", headline:"Example morning: this is what a prepared morning looks like.",
+  S.progressLoaded = true;
+  S.mornings = [{date:today(), source:"example", headline:"Example morning: this is what a prepared morning looks like.", core:{lesson:"pharmacy", drill:"body"},
     career:{paper:{title:"Example paper title",journal:"Example Journal",published:"2026",url:"",kind:"trial",population:"Example population",finding:"Example finding.",bottom_line:"Example bottom line.",ward_change:"Example ward change.",strength:"moderate",mcqs:[ex("p1","Example question about the paper?",["Option A","Option B","Option C","Option D"],1)]},
       chapter:{chapterId:"ch01",chapterTitle:"Example chapter",section:1,sectionTitle:"Example section",minutes:12,body:"Example lesson text.\n\n## A sub-heading\n- a bullet\n- another bullet",pearls:["Example pearl."],sources:[],mcqs:[ex("c1","Example chapter question?",["A","B","C","D"],0)]},
       ideas:[{title:"Example idea",body:"Ideas appear here."}]},
@@ -1835,21 +2152,24 @@ function subscribe(){
   const one = (path, key)=> db.doc(path).onSnapshot(s=>{ S[key] = s.exists ? s.data() : null; render(); }, onErr);
   one("me/profile","profile"); one("me/model","model"); one("me/log","log");
   one("curriculum/syllabus","syllabus"); one("curriculum/presence","presenceProg"); one("curriculum/adhkar","adhkarDoc");
-  one("curriculum/charisma","charismaProg"); one("curriculum/quant","quantProg");
+  one("curriculum/charisma","charismaProg"); one("curriculum/quant","quantProg"); one("curriculum/ayat","ayatDoc");
+  /* Today's morning is made on open, once the store has told us what exists and how far along you are. */
+  const maybePrepare = ()=> setTimeout(()=>{ if(S.morningsLoaded && S.progressLoaded && !morningToday()) prepareToday(); }, 0);
+  db.doc("me/progress").onSnapshot(s=>{ S.progress = s.exists ? s.data() : null; S.progressLoaded = true; render(); maybePrepare(); }, onErr);
   let dayUnsubs = [];
   const bindDay = ()=>{
     flushSpirit(); dayUnsubs.forEach(u=>u&&u());
     boundDay = today();
-    Object.assign(S, {day:null, spiritDoc:null, spiritLocal:{}, puzzleShown:false, caseStart:null, showAll:{}, catchup:null, practice:null, breathLen:null});
+    Object.assign(S, {day:null, spiritDoc:null, spiritLocal:{}, puzzleShown:false, caseStart:null, showAll:{}, catchup:null, practice:null, breathLen:null, coreOpen:null, prepErr:null});
     delete S.outputs.presence; delete S.drafts.presence; clearInterval(caseTick);
     dayUnsubs = [one("days/"+boundDay,"day"), one("spirit/"+boundDay,"spiritDoc")];
   };
   bindDay();
-  const rollover = ()=>{ if(today()!==boundDay){ bindDay(); render(); } };
+  const rollover = ()=>{ if(today()!==boundDay){ bindDay(); render(); maybePrepare(); } };
   setInterval(rollover, 30000);
   document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) rollover(); });
   const coll = (name, key, q, map)=> q(db.collection(name)).onSnapshot(s=>{ const docs = s.docs.map(d=>Object.assign({id:d.id}, d.data())); if(map) map(docs); else S[key]=docs; S.ready=true; render(); }, onErr);
-  coll("mornings",null, c=>c.orderBy("date","desc").limit(21), docs=>{ S.mornings=docs; S.morningsLoaded=true; });
+  coll("mornings",null, c=>c.orderBy("date","desc").limit(21), docs=>{ S.mornings=docs; S.morningsLoaded=true; maybePrepare(); });
   coll("answers",null, c=>c.orderBy("date","desc").limit(60), docs=>{ const a={}; for(const d of docs) for(const [k,v] of Object.entries(d.items||{})) a[v.qid||k]=v; S.answers=a; });
   coll("exams","exams", c=>c.orderBy("key","desc").limit(60));
   coll("brain","brain", c=>c.orderBy("date","desc").limit(60));

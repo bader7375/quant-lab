@@ -1,0 +1,431 @@
+{
+ "builtAt": "2026-10-11",
+ "sources": [
+  {
+   "name": "AHRQ CUSP module: Implement Teamwork and Communication (CUS, Two-Challenge Rule)",
+   "url": "https://www.ahrq.gov/hai/cusp/modules/implement/teamwork.html"
+  },
+  {
+   "name": "AHRQ PSNet: Pharmacist participation on physician rounds and adverse drug events in the ICU (Leape et al., JAMA 1999)",
+   "url": "https://psnet.ahrq.gov/issue/pharmacist-participation-physician-rounds-and-adverse-drug-events-intensive-care-unit"
+  },
+  {
+   "name": "Ranehill et al. (2015), Psychological Science: power posing replication",
+   "url": "https://www.zne.uzh.ch/dam/jcr:e5fc4c3c-d50e-4aa9-96ab-4389e426d20d/Psychological%20Science-2015-Ranehill-0956797614553946.pdf"
+  },
+  {
+   "name": "Galinsky & Mussweiler (2001): First offers as anchors (Kellogg faculty research page)",
+   "url": "https://www.kellogg.northwestern.edu/faculty/research/detail/2001/first-offers-as-anchors-the-role-of-perspective-taking"
+  },
+  {
+   "name": "APS: Asking Questions Increases Likability (Huang et al., 2017)",
+   "url": "https://psychologicalscience.org/news/minds-business/asking-questions-increases-likability.html"
+  },
+  {
+   "name": "Boothby et al. (2018): The Liking Gap in Conversations (PDF)",
+   "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2020/05/The-Liking-Gap-in-Conversations.pdf"
+  },
+  {
+   "name": "Fiske, Cuddy & Glick (2007): Universal dimensions of social cognition: warmth and competence",
+   "url": "https://collaborate.princeton.edu/en/publications/universal-dimensions-of-social-cognition-warmth-and-competence/"
+  },
+  {
+   "name": "Chen, Minson et al. (2013): Eye contact increases resistance to persuasion (Harvard Kennedy School)",
+   "url": "https://www.hks.harvard.edu/publications/eye-beholder-eye-contact-increases-resistance-persuasion"
+  }
+ ],
+ "techniques": [
+  {
+   "context": "care-team",
+   "drill": {
+    "criteria": "1) Under 30 seconds aloud; 2) the Assessment includes at least one patient-specific number (creatinine trend or level); 3) the Recommendation can be acted on as written (hold or adjust, new dose or interval, when the next level is drawn); 4) ends with a closed question or a named owner ('I will enter it').",
+    "scenario": "Rounds start in 10 minutes. Mrs. K, 67, is on vancomycin for MRSA pneumonia. Her creatinine is 168 umol/L today (88 two days ago), and her last level is above your unit's target. The consultant gives each patient about two minutes.",
+    "task": "Write the SBAR you will say: four sentences at most plus a closing question. Read it aloud and time it."
+   },
+   "evidence": "moderate",
+   "example": "'Dr. Ahmed, one recommendation for bed 12. Situation: Mr. S is on enoxaparin 1 mg/kg every 12 hours. Background: his creatinine clearance today is 24 mL/min, down from 55 on admission. Assessment: below 30 the treatment dose should be once daily, otherwise he accumulates drug and his bleeding risk rises. Recommendation: change to 1 mg/kg once daily from tonight and recheck creatinine tomorrow. Shall I enter it for your co-sign?'",
+   "id": "p01",
+   "specter": "Walk in with the answer, not the problem.",
+   "technique": "SBAR with a closing ask: give every recommendation as Situation, Background, Assessment, Recommendation, and finish with a specific question that gets a yes or no.",
+   "why": "SBAR is one of the structured-communication tools in AHRQ's TeamSTEPPS program. A predictable structure lets a busy physician take in your point in one pass, and an explicit closing request stops recommendations from drifting into 'noted'. SBAR is widely adopted, but the evidence that it improves patient outcomes on its own is less certain than its popularity suggests. Its clearest benefit is clarity."
+  },
+  {
+   "context": "presentation",
+   "drill": {
+    "criteria": "1) The first sentence states the takeaway, not the patient's demographics; 2) it names one specific action the audience can take (what to check and when); 3) the two sentences together are under 40 words; 4) no 'Today I'm going to talk about...' preamble.",
+    "scenario": "You are presenting a case at the department's Wednesday clinical meeting: a 58-year-old who developed hyperkalemia after trimethoprim-sulfamethoxazole was added to lisinopril. Your learning point is that this combination needs a potassium check within days.",
+    "task": "Write the first two sentences you will say: the bottom line, and the one reason it matters."
+   },
+   "evidence": "anecdotal",
+   "example": "In-service opener: 'Bottom line: any patient on IV pantoprazole for more than 72 hours without active bleeding should be switched to oral today. I'll give you three reasons and show you the order-set change that makes it one click.'",
+   "id": "p02",
+   "specter": "Say the verdict first. The argument is for people who still need convincing.",
+   "technique": "Bottom line up front: open every case presentation, in-service or meeting update with your conclusion in one sentence, then give the support.",
+   "why": "BLUF is a convention from military and business writing, not a tested intervention, so the evidence is anecdotal. The reasoning borrows from first-impression research: Ambady and Rosenthal found that judgments formed from seconds of behaviour predicted later evaluations. Busy clinicians also often stop listening before a conclusion that comes last. SBAR follows the same logic of putting the request where nobody can miss it."
+  },
+  {
+   "context": "negotiation",
+   "drill": {
+    "criteria": "1) The BATNA is a concrete action you could actually take, not 'I would be unhappy'; 2) the walk-away point is specific (for example, a minimum number of protected hours or an allowance); 3) one concrete step this week that improves your alternative; 4) a realistic estimate of who else the director could ask.",
+    "scenario": "Your director offers you the antimicrobial stewardship lead role on top of your ward duties, with no change in pay, and wants an answer by Sunday.",
+    "task": "Write your BATNA, your walk-away point, one step to strengthen your BATNA before Sunday, and your best guess at the director's BATNA."
+   },
+   "evidence": "moderate",
+   "example": "Before meeting HR about the critical care post, write: 'If they say no, I stay in my current role and sit BCCCP in March. Walk-away: I won't take on the ICU scope without the senior grade.' In the room, and only if it is true: 'I'd like to make this work here. I do have another option I'm seriously considering, so I want to be clear about what I need.'",
+   "id": "p03",
+   "specter": "You negotiate only as well as your walk-away lets you.",
+   "technique": "Know your BATNA before you sit down: before any salary, promotion or service negotiation, write down your best alternative if it fails and the worst deal you would accept.",
+   "why": "BATNA (best alternative to a negotiated agreement) comes from Fisher and Ury's Getting to Yes, developed at the Harvard Negotiation Project. It matches the 'disagreement point' in Nash's bargaining theory. Your alternative sets your walk-away point, which protects you from accepting a bad deal and from rejecting a good one, and it gives you calm, honest leverage. It is a framework from a practitioner book, not a single tested experiment."
+  },
+  {
+   "context": "social",
+   "drill": {
+    "criteria": "1) The opening line is under 10 words and invites them to speak; 2) names one physical cue you'll use (stop, turn, phone away); 3) the reflection restates their concern in their own words before your answer; 4) ends with a specific next step or time.",
+    "scenario": "Tomorrow you'll have at least five short corridor or phone conversations with nurses, residents or relatives.",
+    "task": "Pick two of them in advance. Write the opening line that signals full attention, and the one-sentence summary you'll reflect back before you answer."
+   },
+   "evidence": "weak",
+   "example": "A nurse stops you in the corridor with an IV compatibility question. You stop walking, face her and pocket the phone: 'Go ahead, I'm listening.' When she finishes: 'So the question is whether the meropenem and the potassium can share a line. I'll check the Y-site data now and call you back in five minutes.'",
+   "id": "p04",
+   "specter": "When you're with someone, nobody else in the building exists.",
+   "technique": "Full presence for 90 seconds: when someone talks to you, stop, turn your body toward them, put the phone away, and give them your whole attention until they finish.",
+   "why": "Olivia Fox Cabane's charisma model (presence, power, warmth) treats presence as the foundation, because people can tell when your attention is elsewhere. Her book is a popular synthesis rather than a research programme, so on its own the evidence is weak. It fits Huang et al. (2017), where perceived responsiveness (listening, understanding, care) explained why people who asked questions were liked more."
+  },
+  {
+   "context": "care-team",
+   "drill": {
+    "criteria": "1) Names the QT-prolonging drugs and the QTc value; 2) proposes a concrete change to at least one drug (for example, stopping azithromycin or changing it to doxycycline, and reducing haloperidol reliance with non-drug delirium measures); 3) includes electrolyte replacement with stated targets and a timed repeat ECG; 4) ends with a specific ask.",
+    "scenario": "Mr. R, 74, delirious, QTc 508 ms. Medications: haloperidol 2 mg IV PRN (given three times yesterday), azithromycin 500 mg daily for community-acquired pneumonia (day 3 of 5), citalopram 20 mg. K 3.4 mmol/L, Mg 0.65 mmol/L.",
+    "task": "Write the problem plus the fix in three sentences you could say on rounds."
+   },
+   "evidence": "moderate",
+   "example": "'Her potassium is 5.9 on spironolactone 50 mg and lisinopril 20 mg. I recommend holding both today, an ECG now, and a repeat potassium at 18:00. Once she's below 5.0 I'll review restarting lisinopril first. Are you happy for me to enter the holds?'",
+   "id": "p05",
+   "specter": "Never hand someone a problem without handing them the fix.",
+   "technique": "Never flag without a fix: bring the problem, the specific alternative (drug, dose, route, frequency) and the monitoring plan, so the physician only has to say yes.",
+   "why": "In Leape et al.'s 1999 JAMA ICU study, physicians accepted 362 of 366 recommendations (99%) from a senior pharmacist on rounds, and preventable ordering-related ADEs fell by about two-thirds. Acceptance elsewhere is much lower and varies with setting and severity: about 71% for telephone interventions in a Dutch hospital study and about one-third in a study from Iraqi hospitals. So 99% shows what's possible, not what's guaranteed. The reasonable inference is that specific, in-person recommendations that are ready to sign make yes the easy answer."
+  },
+  {
+   "context": "presentation",
+   "drill": {
+    "criteria": "1) Uses an excitement label, not 'calm down' or 'don't be nervous'; 2) the reason is concrete (experience or data you own); 3) the opening sentence is a bottom-line statement; 4) you say it aloud, not just read it silently.",
+    "scenario": "Tomorrow you give a 10-minute in-service to ICU nurses on safe IV push practice, and your pulse rises as you rehearse.",
+    "task": "Write a three-line pre-performance script: one excitement statement, one concrete reason you're the right person to give this talk, and your first sentence. Say it aloud once."
+   },
+   "evidence": "moderate",
+   "example": "Two minutes before your P&T committee slot, in the corridor, say out loud: 'I'm excited. I know this formulary data better than anyone in that room, and I get to show them.' Then walk in.",
+   "id": "p06",
+   "specter": "The nerves mean the stakes are real. So are you.",
+   "technique": "Say 'I am excited': before a presentation, relabel the pounding heart as excitement instead of trying to calm down.",
+   "why": "Alison Wood Brooks (Journal of Experimental Psychology: General, 2014) found across karaoke, public-speaking and maths tasks that people who said 'I am excited' felt more excited, took more of an opportunity mindset, and performed better than people who tried to calm down. Anxiety and excitement are both high-arousal states, so relabelling the feeling is easier than suppressing it. This is one paper with several experiments, so treat it as promising rather than settled."
+  },
+  {
+   "context": "negotiation",
+   "drill": {
+    "criteria": "1) States one precise figure, not a range and not 'whatever is fair'; 2) gives two objective justifications (credential, experience, market data, scope); 3) the anchor is ambitious but defensible from your research; 4) ends without softening ('...but I'm flexible').",
+    "scenario": "A private hospital offers you a clinical pharmacist position and asks, 'What salary are you expecting?' You've researched the range for your experience.",
+    "task": "Write your answer in two or three sentences: a precise anchor and the reasoning behind it."
+   },
+   "evidence": "strong",
+   "example": "'Based on the scale for my grade, my BCPS, and six years in critical care, I'm asking for a basic salary of SAR [your precise, researched figure, e.g. 17,850].' Then stop talking.",
+   "id": "p07",
+   "specter": "Name the number first and make them argue with it.",
+   "technique": "Make the first offer, precise and justified: when you know the market, open with a specific, well-reasoned number so the discussion moves around yours.",
+   "why": "Galinsky and Mussweiler (JPSP, 2001) found across three experiments that whoever made the first offer got the better outcome, and that first offers strongly predicted the final settlement. Anchoring is among the most robust findings in judgment research. The precision add-on is newer and has limits: Mason et al. (2013) found precise offers drew smaller counteroffers because they signal homework, but precise or aggressive anchors can seem inflexible or backfire with experts. When the other side knows far more about the market, gather information before you anchor."
+  },
+  {
+   "context": "social",
+   "drill": {
+    "criteria": "1) Refers to one specific thing they said; 2) offers something useful (a document, a contact, an idea), not just 'nice to meet you'; 3) includes a low-pressure, concrete next step; 4) no apologetic opener ('Sorry to bother you').",
+    "scenario": "At a regional pharmacy conference you had a short chat with a pharmacy director from another hospital about pharmacist-led anticoagulation clinics. It felt 'okay', and you're tempted not to follow up.",
+    "task": "Write the follow-up message you'd send today, under 60 words."
+   },
+   "evidence": "moderate",
+   "example": "The day after meeting the new infectious diseases consultant at the stewardship meeting: 'Dr. Lina, good to meet you yesterday. Here's the local E. coli susceptibility summary I mentioned. Happy to go through it whenever suits you.'",
+   "id": "p08",
+   "specter": "Assume they're glad you came. Usually they are.",
+   "technique": "Assume the liking gap: after a first conversation, act on the fact that people usually like you more than you think, and follow up first.",
+   "why": "Boothby, Cooney, Sandstrom and Clark (Psychological Science, 2018) found across five studies that after a conversation people consistently underestimated how much their partner liked them. Self-focus seems to make people miss the positive signals, and in first-year roommates the gap lasted most of the year. It's a well-designed set of studies from one research group, so the evidence is moderate."
+  },
+  {
+   "context": "care-team",
+   "drill": {
+    "criteria": "1) Uses the CUS steps in order with the specific risk (a rate far above the peripheral limit in your policy, commonly 10 mmol/h); 2) offers a safe alternative that still meets his goal (for example, slower IV plus oral replacement, or central access with monitoring per policy); 3) makes the second challenge before escalating; 4) names a specific escalation route (consultant, unit head or on-call medical director) and stays factual, not personal.",
+    "scenario": "A surgical resident orders potassium chloride 40 mmol in 100 mL over 30 minutes through a peripheral cannula on a general ward. When you call, he says: 'Just give it, the consultant wants her potassium up before theatre.'",
+    "task": "Write what you say on the first call and on the second challenge, and name exactly who you'll contact if he still refuses."
+   },
+   "evidence": "weak",
+   "example": "'Dr. Saad, I'm concerned: methotrexate is ordered 10 mg daily, and for her rheumatoid arthritis it's given weekly. I'm uncomfortable dispensing a daily dose. This is a safety issue, because daily methotrexate has caused fatal toxicity. I need us to change it to once weekly before tonight's dose.'",
+   "id": "p09",
+   "specter": "Polite twice, then up the chain. The patient doesn't get a third chance.",
+   "technique": "CUS and the two-challenge rule: for a real safety issue, escalate in fixed steps ('I'm concerned', 'I'm uncomfortable', 'This is a safety issue'), say it at least twice, then go up the chain.",
+   "why": "Both tools come from AHRQ's TeamSTEPPS curriculum. The two-challenge rule says to voice a concern at least twice and, if it's still disregarded, take stronger action or go up the chain of command. CUS gives the whole team shared code words that signal rising risk whatever the hierarchy. They rest on expert consensus and were adapted from aviation crew resource management. Evidence that the scripts alone change patient outcomes is limited, so the rating is weak."
+  },
+  {
+   "context": "presentation",
+   "drill": {
+    "criteria": "1) No hedges or fillers (just, maybe, sort of, kind of, I guess, um, does that make sense); 2) opens with 'I recommend' or another declarative statement; 3) includes one criterion for who still gets IV (for example, nil by mouth or unable to absorb); 4) any real uncertainty is stated as fact ('we don't have local cost data yet') rather than as softening.",
+    "scenario": "Your draft for tomorrow's meeting reads: 'So, um, I think maybe we should sort of look at restricting IV paracetamol? Like, it's kind of expensive, and I guess most patients could probably take it orally, does that make sense?'",
+    "task": "Rewrite it as a recommendation of three sentences or fewer."
+   },
+   "evidence": "moderate",
+   "example": "Instead of 'I just wanted to maybe suggest that we could possibly think about switching her to apixaban, if that's okay?', say: 'I recommend apixaban 5 mg twice daily. She meets none of the dose-reduction criteria, and her INR has been out of range on four of the last six checks.'",
+   "id": "p10",
+   "specter": "If you believe the sentence, drop the 'maybe'. If you don't, don't say it.",
+   "technique": "Cut the powerless markers: strip hedges, fillers, tag questions and rising intonation out of your recommendations, and state genuine uncertainty as data rather than as an apology.",
+   "why": "Erickson, Lind, Johnson and O'Barr (1978) found that courtroom witnesses using a 'powerless' style (hedges, hesitations, intensifiers, questioning intonation) were rated less credible and less attractive than witnesses giving the same testimony in a 'powerful' style. Later work qualified this: the effect depends on context, and a style that comes across as too assertive can backfire. The aim is clean, calibrated statements, not bravado."
+  },
+  {
+   "context": "negotiation",
+   "drill": {
+    "criteria": "1) The labels start with 'It sounds like', 'It seems like' or 'It looks like', not 'I understand' or 'I feel'; 2) they name the underlying concern (workload, being blamed, not being consulted) rather than repeating her words; 3) no defence or counterargument in the same breath; 4) the follow-up is an open 'how' or 'what' question.",
+    "scenario": "The nursing director pushes back on your proposal for pharmacist-led IV-to-oral switches on the medical wards: 'Every time pharmacy changes something, my nurses get more paperwork.'",
+    "task": "Write two labels you could say, and the question you'd ask after the better one."
+   },
+   "evidence": "weak",
+   "example": "When asking the head of internal medicine for a pharmacist on every ward round: 'It sounds like you're worried another person on rounds will slow your team down.' Pause. Then: 'What would rounds need to look like for this to save you time instead?'",
+   "id": "p11",
+   "specter": "Say out loud what they're feeling, and it stops running the meeting.",
+   "technique": "Label the emotion: name what the other side seems to feel ('It sounds like...', 'It seems like...'), then stop talking.",
+   "why": "Chris Voss, a former FBI hostage negotiator, teaches labelling as the core of 'tactical empathy' in Never Split the Difference. A label that lands draws out more information, and one that misses gets corrected, which is also information. The neuroscience often cited, Lieberman et al. (2007), showed that putting your own feelings into words reduced amygdala responses to emotional images. Applying that to labelling someone else's feelings in a negotiation is an extrapolation, so for this use the support is mainly practitioner experience."
+  },
+  {
+   "context": "social",
+   "drill": {
+    "criteria": "1) Each question builds on their words rather than starting a new topic; 2) uses open questions (what, how), not yes/no; 3) no question turns the conversation to you; 4) at least one asks for their opinion or feeling, not just facts.",
+    "scenario": "At lunch, a new nephrology fellow says: 'I'm still getting used to the dialysis unit here. Things run very differently.'",
+    "task": "Write three follow-up questions, each building on a likely answer to the one before."
+   },
+   "evidence": "moderate",
+   "example": "A visiting consultant mentions she trained in Toronto. Instead of 'Oh, I've been to Canada', ask: 'What was different about how pharmacists worked in the ICU there?' Then: 'What would you bring here if you could?'",
+   "id": "p12",
+   "specter": "The most interesting person in the room is the one asking the second question.",
+   "technique": "Ask the second question: in conversation, follow up on what the other person just said instead of moving on to your own story.",
+   "why": "Huang, Yeomans, Brooks, Minson and Gino (JPSP, 2017) found in live conversations and in speed dating that people who asked more questions, especially follow-up questions, were liked more. Perceived responsiveness (listening, understanding, care) explained the effect. People also failed to predict that asking questions would make them more liked, which is probably why most of us don't do it enough."
+  },
+  {
+   "context": "care-team",
+   "drill": {
+    "criteria": "1) The probe is a real open question, not an accusation phrased as a question; 2) the alert names the criteria (age 80 or over, weight 60 kg or under, creatinine 133 umol/L or over, with two of the three needed) and notes he meets none; 3) the recommendation is specific (5 mg twice daily); 4) leaves room for information you may lack, such as a bleeding history the team knows about.",
+    "scenario": "Mr. N, 70 years old, 82 kg, serum creatinine 88 umol/L, with new atrial fibrillation, was started on apixaban 2.5 mg twice daily by the night team.",
+    "task": "Write your probe question and, assuming no good reason comes back, your alert-level statement with a recommendation."
+   },
+   "evidence": "weak",
+   "example": "'Dr. Huda, what's the plan for the meropenem? I see yesterday's blood culture grew E. coli susceptible to ceftriaxone.' If there's no reason: 'Then I'd recommend de-escalating to ceftriaxone 2 g daily today, which keeps meropenem for when we really need it.'",
+   "id": "p13",
+   "specter": "Ask before you attack. Sometimes they know something you don't.",
+   "technique": "Probe before you challenge: open with a genuine question about the prescriber's reasoning, then alert, then challenge if you need to (PACE: Probe, Alert, Challenge, Emergency).",
+   "why": "PACE graded assertiveness was adapted from aviation for clinical teams. It is a ladder that matches how direct you are to how urgent the problem is, without defaulting to aggression. Starting with a probe lets the prescriber save face, and sometimes it turns up information you didn't have, such as an allergy history, an earlier culture or specialist advice. The evidence is expert consensus and training materials, not trials."
+  },
+  {
+   "context": "presentation",
+   "drill": {
+    "criteria": "1) No filled pauses (um, uh, so, like) in the recording; 2) at least two deliberate pauses around the key number or recommendation; 3) statements end on a falling pitch, not a rising one; 4) under 25 seconds in total without sounding rushed.",
+    "scenario": "You have a three-sentence opening for tomorrow's antimicrobial stewardship update to the medical department.",
+    "task": "Write the three sentences, mark planned pauses with '/', record yourself reading them on your phone, and listen back once."
+   },
+   "evidence": "weak",
+   "example": "'In last quarter's audit [pause], [your figure] of vancomycin levels [pause] were drawn at the wrong time.' Wait two seconds. 'That means those dosing decisions were made on bad data.'",
+   "id": "p14",
+   "specter": "Silence only works if you mean it. Mean it.",
+   "technique": "Pace, pause, land: speak at a steady conversational pace, pause one to two seconds around your key number, replace 'um' with silence, and let statements end on a falling pitch.",
+   "why": "The evidence is mixed. Speech-rate studies found moderate-to-fast speakers were judged more competent than slow ones. In one study, filled pauses ('um') lowered how certain a speaker seemed. Voting experiments by Klofstad, Anderson and colleagues found people preferred lower-pitched voices for leaders, but in real elections the effect depended on who the opponent was. None of this was tested in hospital presentations, and pushing your voice down artificially sounds odd. Use your natural, relaxed range and avoid a rising 'uptalk' at the end of statements."
+  },
+  {
+   "context": "negotiation",
+   "drill": {
+    "criteria": "1) All start with 'how' or 'what', none with 'why'; 2) at least one uncovers the decision criteria ('What would the business case need to show?'); 3) at least one invites a smaller next step (a pilot, a cost-neutral option); 4) the tone is curious, not sarcastic.",
+    "scenario": "The finance manager turns down your request to fund a pharmacist position for the emergency department: 'There's no budget this year.'",
+    "task": "Write three calibrated questions you could ask in sequence."
+   },
+   "evidence": "anecdotal",
+   "example": "Your manager asks you to cover the ICU and the oncology satellite alone on nights: 'How am I supposed to verify chemotherapy and cover two ICU codes at the same time, safely?' Then: 'What would need to be true for a second night pharmacist to be approved?'",
+   "id": "p15",
+   "specter": "Make them solve your problem.",
+   "technique": "Ask 'how' and 'what', not 'why': use open, calibrated questions that get the other side working on your problem ('How am I supposed to do that?', 'What would it take...?').",
+   "why": "Calibrated questions come from Chris Voss's hostage-negotiation practice. He advises avoiding 'why' because it sounds accusatory. They fit Fisher and Ury's advice to focus on interests rather than positions, because 'what' and 'how' questions bring out the constraint behind a 'no'. The support is practitioner experience, not controlled studies."
+  },
+  {
+   "context": "social",
+   "drill": {
+    "criteria": "1) Uses her name and yours; 2) a warmth signal comes before any claim of expertise; 3) includes one concrete, useful offer (when you're available, a service); 4) under 40 words.",
+    "scenario": "A new consultant cardiologist joins on Sunday and will round on your ward. You'll meet her for the first time at the nurses' station.",
+    "task": "Write your first two or three sentences and name the one nonverbal signal you'll use."
+   },
+   "evidence": "moderate",
+   "example": "'Dr. Reem, good morning. I'm [name], the clinical pharmacist covering 4B this month. Really glad to be on your team. If you want anything checked before rounds, I'm usually here by 7:30.'",
+   "id": "p16",
+   "specter": "Win the handshake before you win the argument.",
+   "technique": "Warmth before competence: in the first seconds of meeting someone, signal good intent (their name, a smile, one friendly line) before you show expertise.",
+   "why": "Fiske, Cuddy and Glick (Trends in Cognitive Sciences, 2007) describe warmth (intent) and competence (ability) as the two universal dimensions of social judgment, and intent is judged first. Willis and Todorov (2006) found that trait judgments such as trustworthiness and competence, made after seeing a face for 100 ms, correlated highly with unhurried ratings. That shows the judgments are consistent, not that they're accurate. The research is solid on how fast impressions form; doing warmth first is an application of it."
+  },
+  {
+   "context": "care-team",
+   "drill": {
+    "criteria": "1) Repeats the drug, new dose, route and interval; 2) says when the change starts and when the next level is drawn; 3) names who enters the order; 4) ends by asking for an explicit yes.",
+    "scenario": "In a busy ICU, after you recommended changing vancomycin from 1 g every 12 hours to 1.5 g every 12 hours with levels per the AUC protocol, the consultant says over his shoulder: 'Fine, do what you said with the vanc.'",
+    "task": "Write the check-back sentence you'll say before he walks away."
+   },
+   "evidence": "weak",
+   "example": "'Just to confirm: stop the IV heparin now, start enoxaparin 1 mg/kg, which is 80 mg, subcutaneously every 12 hours with the first dose at 14:00, and I'll enter it for your co-sign. Correct?'",
+   "id": "p17",
+   "specter": "It isn't done until you've both said the same dose out loud.",
+   "technique": "Close the loop with a check-back: when a recommendation is accepted verbally, repeat the exact order back and confirm who does what, and by when.",
+   "why": "Check-back (closed-loop communication) sits next to SBAR and call-out in AHRQ's TeamSTEPPS communication toolkit: the receiver repeats the message and the sender confirms it. It catches the 'yes, do that' that each person later remembers differently. The evidence is mainly expert consensus, not trials of the technique on its own."
+  },
+  {
+   "context": "presentation",
+   "drill": {
+    "criteria": "1) The story has a specific patient, moment and consequence, with no identifiers; 2) the number comes from your own data and is stated simply; 3) the ask is one concrete action; 4) under 70 words in total.",
+    "scenario": "You're asking the medical department to adopt pharmacist-led medication reconciliation at admission. You have one case of a transplant patient whose home tacrolimus was missed for 48 hours after admission, plus your own audit data on discrepancies.",
+    "task": "Write a four-sentence opening: the patient story in two sentences, the number in one, the ask in one."
+   },
+   "evidence": "weak",
+   "example": "'Mrs. A, 81, was given zolpidem on her second night with us, got up for the bathroom at 3 a.m., fell and broke her hip. In last quarter's falls review, [your figure] of inpatient falls involved a sedative given that night. So I'm proposing we remove PRN zolpidem from the admission order set.'",
+   "id": "p18",
+   "specter": "Give them a face to remember and a number to repeat.",
+   "technique": "One patient, one number: pair a short, specific patient story with the one statistic that shows it isn't a one-off.",
+   "why": "The evidence doesn't support 'stories beat statistics'. An older meta-analysis (Allen and Preiss) reportedly found statistical evidence more persuasive, and a meta-analysis of 25 health-communication studies found only a small average effect for narratives, larger for audio and video than for print. Narratives work through 'transportation', which depends on how absorbed the audience gets. Pairing the two gives clinicians the data they expect and a case they'll remember. That the pairing works better is an inference, not a tested result."
+  },
+  {
+   "context": "negotiation",
+   "drill": {
+    "criteria": "1) At least five distinct issues (for example title, schedule, training budget, staffing, start date, decision rights, review date); 2) the ranking reflects your real priorities; 3) the sentence acknowledges the fixed term before moving on; 4) presents them as a package, not one at a time.",
+    "scenario": "You're offered a promotion to pharmacy supervisor. HR says the allowance is fixed and not negotiable.",
+    "task": "List five issues other than pay that you could negotiate, rank them by value to you, and write the sentence that puts your top three on the table."
+   },
+   "evidence": "moderate",
+   "example": "'I understand the basic salary is fixed by the grade. Can we look at three other things: sponsorship for the BCCCP exam, two protected days a month for the stewardship project, and a review for the senior title at six months against written criteria?'",
+   "id": "p19",
+   "specter": "If they can't move on price, make them move on everything else.",
+   "technique": "Negotiate the package, not the number: when the main term is fixed, put several issues on the table and trade what is cheap for them but valuable to you.",
+   "why": "Fisher and Ury's principled negotiation says to focus on interests rather than positions and to 'invent options for mutual gain'. Trading across issues that the two sides value differently is how integrative deals are built. In Marks and Harold's survey of salary negotiators, collaborative and competing strategies that discussed the issues openly did best, though that study was correlational."
+  },
+  {
+   "context": "social",
+   "drill": {
+    "criteria": "1) The first mirror uses his own words (one to three), not a paraphrase or a defence; 2) each follow-up stays curious, with no justification of policy yet; 3) at least one follow-up is a label ('It sounds like...'); 4) ends with a question that moves toward a solution.",
+    "scenario": "A senior resident tells you in the corridor: 'Your team keeps rejecting my non-formulary requests. It's ridiculous.'",
+    "task": "Write your mirror, his two most likely answers, and your next mirror or label for each."
+   },
+   "evidence": "weak",
+   "example": "A consultant says: 'Honestly, I'm tired of the antibiotic restrictions.' You: 'The restrictions?' Then say nothing. He'll usually tell you which one and why, and that tells you what to fix.",
+   "id": "p20",
+   "specter": "Repeat their words, then let them talk their way to the real issue.",
+   "technique": "Mirror the last words: repeat the last one to three important words someone said, in a curious tone, and wait.",
+   "why": "Van Baaren and colleagues (2003) found in two small field experiments that a waitress who repeated customers' orders back word for word got larger tips. That sits within a wider literature linking mimicry to liking. Chris Voss uses mirroring as a low-effort prompt that gets people to say more. The tipping studies are small and the negotiation use is practitioner-based, so the rating is weak. Overdo it and you sound like a parrot."
+  },
+  {
+   "context": "care-team",
+   "drill": {
+    "criteria": "1) The first sentence names his goal in his terms (mobilisation, discharge by day 5); 2) names the drugs that raise delirium or fall risk, diphenhydramine at a minimum; 3) offers concrete alternatives (for example, a non-sedating antihistamine or topical option for itch, stopping the hypnotic, reviewing tramadol against regular paracetamol); 4) links the change to his goal in one clause.",
+    "scenario": "An orthopaedic surgeon wants his elderly hip-fracture patient mobilising and home by day 5. She's on tramadol, zopiclone at night and diphenhydramine for itch, and the nurses report night-time confusion.",
+    "task": "Write a three-sentence recommendation that opens with his goal."
+   },
+   "evidence": "weak",
+   "example": "'You want him home by Thursday. If we switch IV levofloxacin 750 mg to oral 750 mg daily today (the oral bioavailability is essentially the same), he comes off the line and discharge isn't waiting on IV antibiotics.'",
+   "id": "p21",
+   "specter": "Make your recommendation the shortest road to what they already want.",
+   "technique": "Sell it as their win: open your recommendation with the outcome the physician already wants (discharge, extubation, mobilisation), then show how your change gets them there.",
+   "why": "Fisher and Ury's 'interests, not positions' and Cialdini's principles of liking and unity point the same way: people agree more readily with proposals framed around goals and identities they share. No study has tested this framing on ward rounds, so the evidence is weak and practitioner-level, but it costs nothing."
+  },
+  {
+   "context": "presentation",
+   "drill": {
+    "criteria": "1) Lists specific movements (swaying, pen, touching your face, hands in pockets); 2) in the second take your feet are planted and your hands still between gestures; 3) gestures in the second take line up with key points; 4) the goal is fewer distractions, with no claim of a hormonal effect.",
+    "scenario": "Your next in-service is this week. Record a 30-second video of yourself standing and giving the opening.",
+    "task": "Watch it once with the sound off and write down every distracting movement, then re-record with a plan to remove them."
+   },
+   "evidence": "weak",
+   "example": "At the P&T meeting, stand, or sit forward with your forearms on the table. Keep your feet planted, don't click your pen, and gesture only when you give the key number: 'This switch saves [your figure] riyals a year with no loss of efficacy.'",
+   "id": "p22",
+   "specter": "Stillness reads as certainty. Fidgeting reads as doubt.",
+   "technique": "Stand still and take up normal space: plant both feet, keep your hands visible and still between gestures, and stop fidgeting. Do it for steadiness, not for hormones.",
+   "why": "The 'power pose' claim, that two minutes of expansive posture raises testosterone and lowers cortisol, failed replication. Ranehill et al. (2015, N=200) found no effect on hormones or behaviour, only a small rise in self-reported feelings of power, and one of the original authors (Carney) has said she no longer believes the effect. Use stillness to cut distracting movement and perhaps feel slightly more confident, but don't expect a physiological boost."
+  },
+  {
+   "context": "negotiation",
+   "drill": {
+    "criteria": "1) Opens with genuine enthusiasm, not an apology; 2) makes one specific ask (a figure, grade or allowance); 3) justifies it with an external standard, not personal need ('my rent'); 4) ends with a question that invites a reply, not an ultimatum.",
+    "scenario": "HR emails your offer for an oncology clinical pharmacist role at a new hospital. It's acceptable, but below what your experience suggests.",
+    "task": "Write a reply of under 100 words that shows enthusiasm, asks for one specific improvement, and cites at least one objective criterion."
+   },
+   "evidence": "weak",
+   "example": "'Thank you, I'm keen to accept. Before I do, I'd like to discuss the grade placement. With my BCPS and six years in critical care, the policy criteria for the next step seem to apply. Can we place me there?'",
+   "id": "p23",
+   "specter": "An offer is a first draft. Edit it.",
+   "technique": "Always counter the first offer, using objective criteria: treat an offer as a first draft and ask for more, justified by external standards (grade scales, market data, credentials).",
+   "why": "In Marks and Harold's (2011) survey of 149 professionals, those who negotiated their starting salary raised it by about USD 5,000 on average, a gap that compounds over a career. The study is correlational and self-reported, so people who negotiated may have had stronger positions to begin with. Fisher and Ury's 'insist on objective criteria' makes the ask about standards rather than personal demands, which helps protect the relationship."
+  },
+  {
+   "context": "social",
+   "drill": {
+    "criteria": "1) The question is about something truly difficult, not something you could look up in two minutes; 2) it's aimed at his specific expertise; 3) it asks for his judgment ('how would you...'), not a yes or no; 4) includes a follow-up that shows you used his advice.",
+    "scenario": "The head of the ICU barely knows you and is sceptical about pharmacists joining rounds.",
+    "task": "Write one advice question you could ask him this week about a genuinely hard case or decision, and how you'll follow up on his advice."
+   },
+   "evidence": "moderate",
+   "example": "'Dr. Majid, you've managed more HIT than anyone here. For this patient, with a creatinine clearance of 25, how would you choose between argatroban and fondaparinux?'",
+   "id": "p24",
+   "specter": "Asking the right person for advice isn't weakness. It's recruiting.",
+   "technique": "Ask the expert for advice: ask senior colleagues for their judgment on genuinely hard problems. It builds the relationship and makes you look more competent, not less.",
+   "why": "Brooks, Gino and Schweitzer (Management Science, 2015) found that people judged advice-seekers as more competent, but only when the task was difficult, when they themselves were the one asked, and when they were an expert. On easy tasks, asking neither helped nor hurt. It also plays to Cialdini's liking principle, since people warm to those who show they value them."
+  },
+  {
+   "context": "care-team",
+   "drill": {
+    "criteria": "1) Acknowledges his specific reason without arguing it; 2) the trigger is measurable (for example, afebrile for 24 hours, haemodynamically stable, tolerating oral intake); 3) names a time and an owner for the re-review; 4) asks for an explicit yes to the condition.",
+    "scenario": "You recommend switching IV ciprofloxacin to oral for a patient with pyelonephritis who is eating and drinking, but the physician says: 'She spiked to 38.1 last night, let's keep IV.'",
+    "task": "Write your response: acknowledge his point, propose a measurable trigger, and set a time."
+   },
+   "evidence": "weak",
+   "example": "'I understand keeping piperacillin-tazobactam at full dose while she's septic. That's reasonable in the first 48 hours. Can we agree that if her creatinine clearance is still under 20 on tomorrow's labs, we adjust then? I'll bring it up on 8 a.m. rounds.'",
+   "id": "p25",
+   "specter": "Don't fight to win this morning. Get the trigger that wins tomorrow.",
+   "technique": "Turn 'no' into 'if... then': when a physician declines, concede what's reasonable and get agreement on a measurable trigger and a time to review again.",
+   "why": "Cialdini's commitment-and-consistency principle holds that people who commit to a position out loud tend to follow through. A conditional agreement keeps the relationship intact, gives the physician a face-saving path, and puts the decision on data you'll both see tomorrow. Its use on rounds is practitioner-level, so the rating is weak. For a real safety issue, use CUS and the two-challenge rule instead."
+  },
+  {
+   "context": "presentation",
+   "drill": {
+    "criteria": "1) Acknowledges his experience without giving up the point; 2) redirects attention to shared evidence (a slide, the guideline, local data) rather than a personal standoff; 3) no sarcasm and no 'actually'; 4) ends with a question or invitation (for example, to review local nephrotoxicity data together).",
+    "scenario": "During your in-service on AUC-guided vancomycin dosing, a senior physician in the front row folds his arms and says: 'Troughs worked fine for twenty years.'",
+    "task": "Write your two- or three-sentence response, and describe where you'll direct your attention and his."
+   },
+   "evidence": "moderate",
+   "example": "The consultant on the P&T committee is visibly unconvinced about restricting IV albumin. 'Dr. Tariq, let's look at the indication audit together.' Turn to the screen and point at the chart: '[Your figure] of our albumin last quarter went to indications the guideline doesn't support.'",
+   "id": "p26",
+   "specter": "Don't win the staring contest. Win the argument on the screen.",
+   "technique": "Don't stare down the sceptic: with people who already disagree, point both of you at the evidence instead of increasing eye contact. Save warm eye contact for neutral and supportive listeners.",
+   "why": "Chen, Minson, Schone and Heinrichs (Psychological Science, 2013) found that more eye contact predicted less attitude change in listeners who disagreed, and that telling listeners to hold eye contact reduced persuasion. More gaze at the speaker's eyes went with more receptiveness only among listeners who already agreed. One plausible explanation is that direct gaze feels like a challenge to someone who disagrees. It's a single well-designed paper, so the evidence is moderate."
+  },
+  {
+   "context": "negotiation",
+   "drill": {
+    "criteria": "1) The proposal is specific: what, where, when and for how long; 2) includes one benefit framed in the director's terms; 3) identifies at least three self-undercutting phrases (for example, 'or even a smaller version', 'if that's too much', 'I know it's a busy time'); 4) ends on the proposal itself, with no softener.",
+    "scenario": "You're asking your director for a three-month pilot of pharmacist-led discharge counselling on one medical ward.",
+    "task": "Write your proposal in two sentences. Then write the three weakening phrases you're tempted to add afterwards, and cross them out."
+   },
+   "evidence": "anecdotal",
+   "example": "'My proposal is a clinical pharmacist on the stroke unit four days a week from January, funded from the reduction in non-formulary spending.' Then stop. Count to ten silently if you need to. Don't add 'but even two days would help'.",
+   "id": "p27",
+   "specter": "Say the number, then let the silence do the work.",
+   "technique": "State it, then stop: after you make your proposal or name your number, stay silent and let the other side respond. Don't negotiate against yourself.",
+   "why": "This is practitioner advice from negotiation training and from Voss's emphasis on deliberate pauses, not a tested intervention. The idea is that whoever fills an uncomfortable silence often throws in a concession nobody asked for. It supports anchoring, because an anchor you soften straight away loses much of its pull."
+  },
+  {
+   "context": "social",
+   "drill": {
+    "criteria": "1) The resource is specific and useful from day one (a dosing card, a high-alert drug list, a protocol link); 2) no request attached to the gift; 3) a clear way to contact you and the best times; 4) warm in tone and under 80 words.",
+    "scenario": "A new group of internal medicine residents starts next week, and you want them to call you early rather than after an error.",
+    "task": "Draft the welcome message, under 80 words, with one genuinely useful resource and one clear way to reach you."
+   },
+   "evidence": "moderate",
+   "example": "In the first week of a new residents' rotation: 'Welcome to 4B. Attached is a one-page renal dosing guide for the drugs we adjust most often on this ward. Call me on [extension] any time, ideally before rounds.'",
+   "id": "p28",
+   "specter": "Make deposits before you need withdrawals.",
+   "technique": "Give first: be the person who sends the useful thing before anyone asks, whether that's a dosing card, a summary or a heads-up.",
+   "why": "Reciprocity is one of Cialdini's core principles of influence: people feel a pull to repay what they've been given. Unsolicited, genuinely useful help also signals warmth and competence at the same time, the two dimensions Fiske, Cuddy and Glick describe. Reciprocity is well documented, but how much a small favour shifts a professional relationship varies, so the rating is moderate."
+  }
+ ]
+}

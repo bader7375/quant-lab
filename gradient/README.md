@@ -5,40 +5,52 @@ https://claude.ai/artifact/AJgU5GzxXpamNw99NsJMuh
 
 ## How it works
 
-Every morning at 06:54 Riyadh time a scheduled Claude Code routine ("Gradient morning brief")
-follows `daily-agent.md`: it reads your progress, researches the web, verifies what it writes,
-and saves one "morning" into the page's private store. With your coffee you open the page and
-work through six stations, in this order, scaled to the energy you pick (Low, Steady, Sharp):
+Open the page with your coffee. It shows a ten-minute path, one step open at a time:
 
-| Station | What you get |
-|---|---|
-| Focus | Guided breathing first (cyclic sighing, box, or six breaths a minute), 2 to 5 minutes by energy |
-| الروح | An ayah with tafsir and a فائدة, morning adhkar with tasbih counters, and a free مسبحة |
-| Pharmacy | A new paper with MCQs, one section of a 50-chapter disease-based curriculum with a 5-question exam, three career ideas |
-| Presence | A daily body-language exercise, a daily eye-contact trainer (hold your gaze while you say a line), and one of 28 charisma techniques with a drill and coaching from Claude |
-| Mind | Five measured brain games (including untimed pharmacy calculations with "Teach me how"), a 90-second clinical case, a puzzle, a brain-science article and a focus exercise |
-| Quant | One trading-strategy concept a day (RSI(2) mean reversion first, then probability, sizing and research hygiene), each tied to a file in quant-lab, with MCQs |
+| Step | Time | What you get |
+|---|---|---|
+| Breathe | 1 min | Guided breathing (cyclic sighing by default) |
+| الروح | 3 min | A verified ayah with tafsir, and your chosen morning adhkar with counters |
+| Lesson | 3 min | One pharmacy section (two days in three) or one quant concept: key points and a one-paragraph summary, the full text optional |
+| Presence drill | 2 min | One body-language exercise or the eye-contact trainer, plus the day's Harvey Specter-style move |
+| Three questions | 2 min | Two on the lesson and one question you missed before that is due again |
 
-The learning loop: every MCQ you miss becomes a Recall card (spaced repetition). Every Friday the
-page builds an exam from the week's questions, the agent's 10 integrative questions and your
-overdue misses. Every question has a "Teach me how to answer" button: before you answer it teaches
-the method without giving the answer away; after you answer it explains the reasoning in depth.
+On Fridays the last three steps become the weekly exam (10 questions). Everything else lives in
+**Extras**, closed until you open them: the full section and its exam, the paper, the other
+lesson, brain games and untimed pharmacy calculations, a clinical case, a puzzle, the full
+adhkar and tasbih (★ pins a dhikr into your daily set), and longer breathing.
 
-Likes: "♥ More like this" and "Less" sit on papers, chapter sections, techniques, drills, articles,
-puzzles, cases, quant lessons and breathing patterns. The morning agent reads them every day and
-leans toward what you like; Update reads them too. The Model of you tab shows the summary.
+Each question has "Teach me how to answer". Missed questions become Recall cards and come back
+on a spaced schedule. "♥ More like this" and "Less" record what you enjoy; Update reads them.
 
-Update asks Claude to reread your progress, revise its model of you and write review questions on
-your weakest topic.
+## Where each morning comes from
+
+The page prepares the morning when you open it; nothing runs on a schedule.
+
+1. **Your saved research first.** Between 11 October and 17 November a daily research run wrote
+   web-verified mornings you never opened: 32 chapter sections in syllabus order and 28 quant
+   lessons, with papers, cases and puzzles. `me/progress.queue` lists them; the page takes the next
+   one each day and records it in `me/progress.used`. This lasts about seven weeks for pharmacy
+   and twelve for quant, with no Claude calls.
+2. **Then Claude.** When a queue runs out, the page asks Claude (on your own account) for the next
+   syllabus section or quant concept. These have no web research, so they teach established,
+   guideline-consistent knowledge.
+
+The drills and presence techniques advance only when you finish one, so a skipped day never skips
+content.
+
+The old scheduled routine ("Gradient morning brief", `daily-agent.md`) is switched off: it stopped
+on 18 November when a run needed usage credits. Its instructions are kept for reference.
 
 ## Files
 
 - `gradient.html`: the page. It uses the artifact `db` capability (private store, owner-only
   rules) and `sample` (calls Claude on your own account).
 - `games.js`: the five brain games, loaded by the page.
-- `data/`: verified copies of the Arabic content and the quant and charisma curricula seeded into the store.
-- `daily-agent.md`: the routine's instructions. The routine stores its own copy of the prompt,
-  so after editing this file, ask Claude Code to update the routine too.
+- `data/`: copies of the curricula and verified Arabic content kept in the store.
+- `test/`: `build.py` builds a test copy with an in-memory store; `core.js` and `regress.js` are
+  Playwright suites (`python3 test/build.py && NODE_PATH=$(npm root -g) node test/core.js`).
+- `daily-agent.md`: instructions for the retired research routine.
 
 To change anything, ask Claude Code to edit the file and republish to the same URL. Your data
 lives in the store, not in the files, so republishing never erases it.
