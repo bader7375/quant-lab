@@ -1,0 +1,43 @@
+[     8s] check: plan_c(A) vs round 88 plan_g(A) taken rows differ in 0 of 528 | shadow rows 528 | all-signal rows 915
+[     8s] A at each size (drawdown, growth): {'2013-19': [(3.03, 2.03), (4.54, 2.65), (6.04, 3.26), (7.54, 3.87), (9.03, 4.46), (11.99, 5.64), (14.93, 6.79), (17.85, 7.92)], '2020-26': [(1.82, 3.71), (2.77, 4.12), (3.7, 4.54), (4.64, 4.95), (5.57, 5.36), (7.41, 6.18), (9.25, 6.99), (11.06, 7.81)]}
+[     8s] full rule (snapshot), 2.5% positions; scaled = the comparator (A with the same daily cap) at the same worst drawdown:
+[     8s]    A            2013-19 +3.26%/6.0% (scaled +3.26%) n58 w74% avg+12.0% stocks 3.5% | 2020-26 +4.54%/3.7% (scaled +4.54%) n60 w70% avg+7.7% stocks 3.7%
+[     8s]    A 1 a day    2013-19 +2.85%/5.2% (scaled +2.85%) n47 w74% avg+12.2% stocks 2.9% | 2020-26 +4.27%/2.6% (scaled +4.27%) n44 w73% avg+8.7% stocks 2.7%
+[     8s]    A 3 a day    2013-19 +3.46%/5.9% (scaled +3.46%) n63 w73% avg+11.8% stocks 3.8% | 2020-26 +4.66%/4.2% (scaled +4.66%) n69 w68% avg+7.2% stocks 4.3%
+[     8s]    C1           2013-19 +3.20%/6.0% (scaled +3.26%) n58 w74% avg+11.6% stocks 3.5% | 2020-26 +4.59%/3.7% (scaled +4.54%) n60 w72% avg+7.9% stocks 3.7%
+[     8s]    C1 1 a day   2013-19 +3.02%/5.3% (scaled +2.90%) n47 w74% avg+13.1% stocks 2.9% | 2020-26 +4.29%/2.7% (scaled +4.30%) n44 w73% avg+8.9% stocks 2.7%
+[     8s]    C1 3 a day   2013-19 +3.37%/5.9% (scaled +3.46%) n63 w73% avg+11.5% stocks 3.8% | 2020-26 +4.74%/4.2% (scaled +4.66%) n69 w70% avg+7.6% stocks 4.3%
+[     8s]    C2           2013-19 +3.33%/6.0% (scaled +3.26%) n60 w73% avg+11.9% stocks 3.7% | 2020-26 +4.60%/4.1% (scaled +4.71%) n67 w69% avg+7.2% stocks 4.1%
+[     8s]    C2 first 3   2013-19 +3.41%/6.0% (scaled +3.26%) n60 w73% avg+12.3% stocks 3.7% | 2020-26 +4.44%/4.0% (scaled +4.65%) n64 w67% avg+6.9% stocks 3.9%
+[     8s]    C2 first 5   2013-19 +3.07%/6.0% (scaled +3.26%) n60 w72% avg+10.7% stocks 3.6% | 2020-26 +4.59%/4.3% (scaled +4.79%) n67 w69% avg+7.2% stocks 4.1%
+[     8s]    C3           2013-19 +3.20%/6.1% (scaled +3.30%) n66 w70% avg+10.3% stocks 4.0% | 2020-26 +4.45%/5.4% (scaled +5.26%) n75 w59% avg+6.0% stocks 4.6%
+[     8s]    C3 carry 3   2013-19 +3.20%/6.1% (scaled +3.30%) n66 w70% avg+10.3% stocks 4.0% | 2020-26 +4.47%/4.8% (scaled +5.02%) n75 w61% avg+6.1% stocks 4.6%
+[     8s]    C3 carry 10  2013-19 +3.20%/6.1% (scaled +3.30%) n66 w70% avg+10.3% stocks 4.0% | 2020-26 +4.45%/5.4% (scaled +5.26%) n75 w59% avg+6.0% stocks 4.6%
+[     8s]    C4           2013-19 +3.50%/5.9% (scaled +3.20%) n62 w74% avg+12.3% stocks 3.8% | 2020-26 +4.52%/3.8% (scaled +4.58%) n60 w68% avg+7.6% stocks 3.7%
+[     8s]    C4 1 a day   2013-19 +3.42%/5.7% (scaled +3.05%) n53 w79% avg+13.8% stocks 3.3% | 2020-26 +4.30%/3.7% (scaled +4.84%) n45 w73% avg+8.7% stocks 2.8%
+[     8s]    C4 3 a day   2013-19 +3.54%/5.8% (scaled +3.45%) n67 w73% avg+11.5% stocks 4.1% | 2020-26 +4.74%/4.2% (scaled +4.66%) n69 w67% avg+7.6% stocks 4.3%
+[     8s] why per candidate row (taken / carried / cap / noslot / held / end): {'A': {'cap': 247, 'noslot': 163, 'taken': 118}, 'A 1 a day': {'cap': 394, 'taken': 91, 'noslot': 43}, 'A 3 a day': {'noslot': 231, 'cap': 165, 'taken': 132}, 'C1': {'cap': 247, 'noslot': 163, 'taken': 118}, 'C1 1 a day': {'cap': 394, 'taken': 91, 'noslot': 43}, 'C1 3 a day': {'noslot': 231, 'cap': 165, 'taken': 132}, 'C2': {'noslot': 224, 'cap': 177, 'taken': 127}, 'C2 first 3': {'cap': 236, 'noslot': 168, 'taken': 124}, 'C2 first 5': {'noslot': 232, 'cap': 169, 'taken': 127}, 'C3': {'noslot': 215, 'cap': 172, 'taken': 86, 'carried': 55}, 'C3 carry 3': {'noslot': 213, 'cap': 174, 'taken': 88, 'carried': 53}, 'C3 carry 10': {'noslot': 215, 'cap': 172, 'taken': 86, 'carried': 55}, 'C4': {'noslot': 354, 'cap': 310, 'taken': 122, 'held': 67}, 'C4 1 a day': {'cap': 545, 'noslot': 156, 'taken': 98, 'held': 54}, 'C4 3 a day': {'noslot': 455, 'cap': 198, 'taken': 136, 'held': 64}}
+[     9s] era 1, library 2004-12, simplified rule, 2.5% positions:
+[     9s]    A            2004-12 +4.55%/14.3% (scaled +4.55%) n107 w55% avg+12.8% stocks 4.7%
+[     9s]    A 1 a day    2004-12 +3.16%/15.0% (scaled +3.16%) n91 w55% avg+7.9% stocks 3.9%
+[     9s]    A 3 a day    2004-12 +4.34%/14.3% (scaled +4.34%) n108 w55% avg+11.6% stocks 4.7%
+[     9s]    C1           2004-12 +4.57%/14.3% (scaled +4.55%) n107 w55% avg+12.8% stocks 4.7%
+[     9s]    C1 1 a day   2004-12 +3.45%/15.0% (scaled +3.16%) n91 w55% avg+9.2% stocks 3.9%
+[     9s]    C1 3 a day   2004-12 +4.39%/14.3% (scaled +4.34%) n108 w55% avg+11.8% stocks 4.7%
+[     9s]    C2           2004-12 +4.73%/14.3% (scaled +4.55%) n109 w55% avg+13.2% stocks 4.8%
+[     9s]    C2 first 3   2004-12 +4.67%/14.3% (scaled +4.55%) n108 w55% avg+13.1% stocks 4.7%
+[     9s]    C2 first 5   2004-12 +4.91%/14.3% (scaled +4.55%) n110 w54% avg+13.6% stocks 4.8%
+[     9s]    C3           2004-12 +3.95%/18.3% (scaled +5.24%) n114 w53% avg+10.1% stocks 4.9%
+[     9s]    C3 carry 3   2004-12 +4.04%/17.3% (scaled +5.08%) n113 w52% avg+10.4% stocks 4.9%
+[     9s]    C3 carry 10  2004-12 +3.95%/18.3% (scaled +5.24%) n114 w53% avg+10.1% stocks 4.9%
+[     9s]    C4           2004-12 +4.30%/16.0% (scaled +4.85%) n110 w57% avg+11.7% stocks 4.8%
+[     9s]    C4 1 a day   2004-12 +2.55%/15.7% (scaled +3.23%) n99 w53% avg+5.0% stocks 4.2%
+[     9s]    C4 3 a day   2004-12 +4.14%/16.4% (scaled +4.67%) n112 w54% avg+10.8% stocks 4.8%
+[     9s]    crisis-year drawdown A: modern {'2015': 0.024586463340665388, '2020': 0.03065365432846001, '2022': 0.03703662481685244} | era 1 {'2006': 0.12485661508670509, '2008': 0.1426370321475935, '2015': 0.05503819096728502, '2020': -0.0}
+[     9s]    crisis-year drawdown C1: modern {'2015': 0.024586463340665388, '2020': 0.030473101240860445, '2022': 0.037036624816852215} | era 1 {'2006': 0.12485661508670509, '2008': 0.1426370321475935, '2015': 0.05438548786401598, '2020': -0.0}
+[     9s]    crisis-year drawdown C2: modern {'2015': 0.02368688423467802, '2020': 0.03388882587786046, '2022': 0.04097196116233914} | era 1 {'2006': 0.1298363710030196, '2008': 0.14263703214759427, '2015': 0.06506270341941289, '2020': -0.0}
+[     9s]    crisis-year drawdown C3: modern {'2015': 0.02513911518678147, '2020': 0.030148995418576963, '2022': 0.05353488302706644} | era 1 {'2006': 0.12981341523117873, '2008': 0.17309535313315527, '2015': 0.062036747102996004, '2020': -0.0}
+[     9s]    crisis-year drawdown C4: modern {'2015': 0.02639124038395002, '2020': 0.03261409252549807, '2022': 0.03804682656858349} | era 1 {'2006': 0.12960555520265227, '2008': 0.16009197093444394, '2015': 0.06748791918912189, '2020': -0.0}
+[    14s] noise: share of 100 paired replays where the candidate beats that replay's scaled A: {'C1': {'2013-19': 0.03, '2020-26': 1.0}, 'C2': {'2013-19': 0.58, '2020-26': 0.0}, 'C3': {'2013-19': 0.17, '2020-26': 0.0}, 'C4': {'2013-19': 1.0, '2020-26': 0.51}}
+[    14s] decision: {'C1': {'beats_A_and_scaled': {'2013-19': False, '2020-26': True}, 'neighbours': {'C1 1 a day': {'2013-19': True, '2020-26': False}, 'C1 3 a day': {'2013-19': False, '2020-26': True}}, 'noise': {'2013-19': False, '2020-26': True}, 'era1': True, 'passes': False}, 'C2': {'beats_A_and_scaled': {'2013-19': True, '2020-26': False}, 'neighbours': {'C2 first 3': {'2013-19': True, '2020-26': False}, 'C2 first 5': {'2013-19': False, '2020-26': False}}, 'noise': {'2013-19': False, '2020-26': False}, 'era1': True, 'passes': False}, 'C3': {'beats_A_and_scaled': {'2013-19': False, '2020-26': False}, 'neighbours': {'C3 carry 3': {'2013-19': False, '2020-26': False}, 'C3 carry 10': {'2013-19': False, '2020-26': False}}, 'noise': {'2013-19': False, '2020-26': False}, 'era1': False, 'passes': False}, 'C4': {'beats_A_and_scaled': {'2013-19': True, '2020-26': False}, 'neighbours': {'C4 1 a day': {'2013-19': True, '2020-26': False}, 'C4 3 a day': {'2013-19': True, '2020-26': True}}, 'noise': {'2013-19': True, '2020-26': False}, 'era1': False, 'passes': False}}
+[    14s] done 6 s
