@@ -1,0 +1,1 @@
+../chess-coach/chess.js

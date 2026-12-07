@@ -1,0 +1,145 @@
+<title>العب مع المحرك</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@700;800&display=swap">
+<style>
+/* VOICE everyday game, calm and focused
+   IDEA a club board on green felt at night, with a second (Stockfish) whispering your best reply
+   PICTURE the board itself, large, with the suggestion drawn on it as a bright arrow
+   COLOUR felt green ground, maple and walnut squares, mint for the suggestion, amber for the opponent's move
+   TYPE Noto Kufi Arabic for titles, IBM Plex Sans Arabic for text, IBM Plex Mono for moves
+   LAYOUT laptop: board on the right, the suggestion and moves beside it; phone: board, suggestion, controls, moves */
+:root{color-scheme:dark;--bg:#0e3a2d;--bg2:#0a2c22;--card:#0c3226;--edge:#1f5a46;--ink:#f2efe6;--muted:#b7c9bf;--mint:#6ff0a6;--amber:#f5b942;--red:#ff7b6b;--orange:#ffab5e;--yellow:#e8d36a;--sqL:#ecd3a6;--sqD:#a8754a;--frame:#4a2f1c;--sel:#f7e27a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;min-height:100svh;background:radial-gradient(120% 900px at 70% 0%,#145140 0%,var(--bg) 60%,var(--bg2) 100%) var(--bg2)}
+main{max-width:1240px;margin:0 auto;padding-block:20px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800}
+h2{font-size:17px;font-weight:700}
+p{margin:0}
+button,select,input{font:inherit;color:inherit}
+.mv{font-family:"IBM Plex Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sub{color:var(--muted);margin-top:4px}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--edge);color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--mint);border-color:color-mix(in srgb,var(--mint) 45%,transparent)}
+.chip.bad{color:var(--red)}
+.layout{display:grid;gap:20px}
+@media(min-width:900px){.layout{grid-template-columns:minmax(0,min(600px,calc(100svh - 190px))) minmax(0,1fr);align-items:start}}
+.play{display:grid;gap:8px}
+.who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;color:var(--muted)}
+.who b{color:var(--ink);font-weight:600}
+.status{font-weight:600;color:var(--ink)}
+.status.mine{color:var(--mint)}
+.boardbox{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;direction:ltr;position:relative}
+.evalbar{position:relative;border-radius:4px;overflow:hidden;background:#20262a;border:1px solid var(--edge)}
+.evalbar i{position:absolute;left:0;right:0;bottom:0;background:#f4f1ea;transition:height .4s}
+.evalbar.flip i{bottom:auto;top:0}
+.boardwrap{position:relative;border:8px solid var(--frame);border-radius:8px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.board{position:relative;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;user-select:none;touch-action:manipulation}
+.sq{position:relative;border:0;padding:0;margin:0;cursor:pointer;aspect-ratio:1;display:block}
+.sq.l{background:var(--sqL)}.sq.d{background:var(--sqD)}
+.sq.last{box-shadow:inset 0 0 0 100px color-mix(in srgb,var(--amber) 42%,transparent)}
+.sq.sel{box-shadow:inset 0 0 0 100px color-mix(in srgb,var(--sel) 62%,transparent)}
+.sq.chk{box-shadow:inset 0 0 0 100px color-mix(in srgb,var(--red) 55%,transparent)}
+.sq img{position:absolute;inset:4%;width:92%;height:92%;pointer-events:none}
+.sq.dot::after{content:"";position:absolute;inset:38%;border-radius:50%;background:rgba(20,30,25,.35)}
+.sq.dot.cap::after{inset:5%;background:transparent;border:4px solid rgba(20,30,25,.35)}
+.co{position:absolute;font:600 10px/1 "IBM Plex Mono",monospace;pointer-events:none;opacity:.8}
+.co.f{bottom:2px;right:3px}.co.r{top:2px;left:3px}
+.sq.l .co{color:var(--sqD)}.sq.d .co{color:var(--sqL)}
+.board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.promo{position:absolute;inset:36% 8%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;background:var(--card);border:1px solid var(--edge);border-radius:10px;z-index:3}
+.promo button{background:var(--sqL);border:0;border-radius:6px;cursor:pointer;padding:4px}
+.promo img{width:100%;display:block}
+.over{position:absolute;inset:8px 8px 8px 30px;display:grid;place-items:center;background:rgba(6,24,18,.78);border-radius:6px;z-index:4;text-align:center;padding:16px}
+.over h2{font-size:clamp(28px,5vw,44px);font-weight:800}
+.over .tally{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:10px 0 14px;color:var(--muted);font-size:14px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--edge);background:var(--card);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--mint)}
+.btn:focus-visible,.sq:focus-visible{outline:3px solid var(--mint);outline-offset:-3px}
+.btn.go{background:var(--mint);color:#062a1c;border-color:var(--mint)}
+.btn.warn{border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.45;cursor:default}
+.side{display:grid;gap:14px}
+.card{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--edge);border-radius:14px;padding:16px}
+.sugg .lbl{color:var(--muted);font-size:14px}
+.sugg .best{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 8px}
+.sugg .best .mv{font-size:clamp(34px,5vw,48px);font-weight:600;color:var(--mint);line-height:1}
+.ev{font:600 15px "IBM Plex Mono",monospace;direction:ltr;padding:2px 8px;border-radius:6px;background:var(--bg2);white-space:nowrap}
+.line{color:var(--muted);font-size:14px}
+.alts{display:grid;gap:4px;margin-top:10px}
+.alt{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 10px;border-radius:8px;background:var(--bg2);border:1px solid transparent;cursor:pointer;text-align:start;width:100%}
+.alt:hover,.alt.on{border-color:var(--amber)}
+.think{display:flex;align-items:center;gap:10px;color:var(--muted);min-height:60px}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--edge);border-top-color:var(--mint);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.evalbar i{transition:none}}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;color:#08221a;white-space:nowrap}
+.c-best,.c-great{background:var(--mint)}.c-good{background:#a7e8c3}.c-inacc{background:var(--yellow)}.c-mistake{background:var(--orange)}.c-blunder{background:var(--red)}
+.moves{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:2px 10px;max-height:260px;overflow:auto;direction:ltr;font-family:"IBM Plex Mono",monospace;font-size:15px;margin-top:8px}
+.moves .n{color:var(--muted)}
+.moves span{display:flex;align-items:center;gap:6px}
+.dotc{width:9px;height:9px;border-radius:50%;flex:none}
+.empty{color:var(--muted);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:9px 14px;cursor:pointer;min-height:44px;line-height:26px}
+.seg input:checked+span{background:var(--mint);color:#062a1c;font-weight:600}
+.seg input:focus-visible+span{outline:3px solid var(--mint);outline-offset:-3px}
+select{min-height:44px;border-radius:10px;border:1px solid var(--edge);background:var(--bg2);padding:6px 10px;font-size:16px}
+.tog{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}
+.tog input{width:20px;height:20px;accent-color:var(--mint)}
+form.card{display:grid;gap:12px}
+.note{color:var(--muted);font-size:13px}
+@media(max-width:600px){.moves{max-height:200px}.card{padding:14px}}
+</style>
+<main dir="rtl" lang="ar">
+  <header class="top">
+    <div><h1>العب مع المحرك</h1><p class="sub">بعد كل نقلة للخصم، Stockfish 17.1 يريك أفضل نقلة لك بسهم أخضر.</p></div>
+    <span class="chip" id="eng">Stockfish: يجهّز...</span>
+  </header>
+  <div class="layout">
+    <section class="play" aria-label="الرقعة">
+      <div class="who"><span id="opp"></span><span class="status" id="status"></span></div>
+      <div class="boardbox">
+        <div class="evalbar" id="evalbar" title="تقييم Stockfish"><i id="evalfill" style="height:50%"></i></div>
+        <div class="boardwrap"><div class="board" id="board"></div></div>
+        <div class="over" id="over" hidden></div>
+      </div>
+      <div class="who"><span id="me"></span><span id="mat" class="mv"></span></div>
+      <div class="ctrls">
+        <button class="btn" id="undo" type="button">تراجع عن نقلتي</button>
+        <button class="btn" id="flip" type="button">اقلب الرقعة</button>
+        <button class="btn" id="resign" type="button">استسلم</button>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="card sugg" id="sugg" aria-live="polite"></div>
+      <div class="card" id="grade" aria-live="polite"></div>
+      <div class="card"><h2>النقلات</h2><div class="moves" id="moves"></div></div>
+      <form class="card" id="newg">
+        <h2>مباراة جديدة</h2>
+        <div class="row"><span>تلعب بـ</span>
+          <div class="seg" role="radiogroup" aria-label="اللون">
+            <label><input type="radio" name="col" id="col-w" value="w" checked><span>الأبيض</span></label>
+            <label><input type="radio" name="col" id="col-b" value="b"><span>الأسود</span></label>
+            <label><input type="radio" name="col" id="col-r" value="r"><span>عشوائي</span></label>
+          </div>
+        </div>
+        <div class="row"><label for="lvl">الخصم</label><select id="lvl"></select></div>
+        <label class="tog"><input type="checkbox" id="sug" checked> اقترح لي أفضل نقلة بعد كل نقلة للخصم</label>
+        <div class="row"><button class="btn go" id="start" type="submit">ابدأ</button><span class="note" id="startnote"></span></div>
+        <p class="note">«بشري» يلعب مثل لاعبين حقيقيين بهذا التقييم (شبكات Maia). Stockfish يحلل في متصفحك، بلا إنترنت بعد التحميل.</p>
+      </form>
+    </aside>
+  </div>
+</main>
+<script src="chess.js"></script>
+<script src="pieces.js"></script>
+<script src="app.js"></script>
