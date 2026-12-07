@@ -1,0 +1,105 @@
+<title>اللعبة بلا إنترنت</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@700;800&display=swap">
+<style>
+/* VOICE everyday, plain and reassuring
+   IDEA the same felt-green club table as the game; this page hands you the game to take home
+   PICTURE the board with its green suggestion arrow, unplugged (no signal mark), drawn beside the save button
+   COLOUR felt green ground, maple and walnut squares, mint for the action
+   TYPE Noto Kufi Arabic for the title, IBM Plex Sans Arabic for text
+   LAYOUT laptop: picture and save card side by side, device steps below in three columns; phone: stacked */
+:root{color-scheme:dark;--bg:#0e3a2d;--bg2:#0a2c22;--card:#0c3226;--edge:#1f5a46;--ink:#f2efe6;--muted:#b7c9bf;--mint:#6ff0a6;--amber:#f5b942;--red:#ff7b6b;--sqL:#ecd3a6;--sqD:#a8754a;--frame:#4a2f1c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg2)}
+body{margin:0;color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;min-height:100svh;background:radial-gradient(120% 900px at 70% 0%,#145140 0%,var(--bg) 60%,var(--bg2) 100%) var(--bg2)}
+main{max-width:1100px;margin:0 auto;padding-block:24px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,4.5vw,44px);font-weight:800}
+h2{font-size:18px;font-weight:700}
+p{margin:0}
+a{color:var(--mint)}
+.lead{color:var(--muted);margin-top:8px;max-width:60ch}
+.hero{display:grid;gap:20px;margin-top:22px;align-items:center}
+@media(min-width:820px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.pic{width:100%;max-width:420px;justify-self:center}
+.card{background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--edge);border-radius:14px;padding:18px}
+.save{display:grid;gap:12px}
+.btn{min-height:52px;padding:10px 22px;border-radius:12px;border:1px solid var(--mint);background:var(--mint);color:#062a1c;font:inherit;font-weight:700;font-size:17px;cursor:pointer;justify-self:start}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.msg{min-height:1.6em;color:var(--muted)}
+.msg.ok{color:var(--mint)}.msg.bad{color:var(--red)}
+.facts{margin:0;padding-inline-start:20px;display:grid;gap:4px;color:var(--muted)}
+.facts b{color:var(--ink)}
+.steps{display:grid;gap:14px;margin-top:22px}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps ol{margin:10px 0 0;padding-inline-start:20px;display:grid;gap:6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.yes{background:var(--mint);color:#062a1c}.tag.no{background:var(--amber);color:#2b1c00}
+code{font-family:ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;font-size:14px;color:var(--ink)}
+.orig{margin-top:22px}
+</style>
+<main dir="rtl" lang="ar">
+  <h1>اللعبة بلا إنترنت</h1>
+  <p class="lead">احفظ «العب مع المحرك» ملفًّا واحدًا على جهازك، وافتحه متى شئت بلا اتصال: Stockfish 17.1 كاملًا داخل الملف، يقترح أفضل نقلة لك بعد نقلة الخصم ويقيّم نقلاتك. النسخة الأصلية على الرابط باقية كما هي.</p>
+  <div class="hero">
+    <svg class="pic" viewBox="0 0 420 300" role="img" aria-label="رقعة شطرنج مع سهم أخضر وعلامة بلا إنترنت">
+      <rect x="40" y="20" width="260" height="260" rx="10" fill="var(--frame)"/>
+      <g id="sqs"></g>
+      <line x1="138" y1="232" x2="138" y2="128" stroke="var(--mint)" stroke-width="14" stroke-linecap="round"/>
+      <polygon points="138,96 116,132 160,132" fill="var(--mint)"/>
+      <g transform="translate(330 70)">
+        <circle r="54" fill="var(--card)" stroke="var(--edge)" stroke-width="2"/>
+        <path d="M-30 -6 a42 42 0 0 1 60 0 M-19 6 a26 26 0 0 1 38 0 M-8 18 a10 10 0 0 1 16 0" fill="none" stroke="var(--muted)" stroke-width="6" stroke-linecap="round"/>
+        <circle cy="30" r="5" fill="var(--muted)"/>
+        <line x1="-32" y1="-32" x2="32" y2="32" stroke="var(--amber)" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="card save">
+      <h2>احفظ الملف على جهازك</h2>
+      <p>ملف واحد، <b>chess-offline.html</b>، حجمه نحو 9.4 MB. يكفي تحميله مرة واحدة.</p>
+      <button class="btn" id="save" type="button">احفظ اللعبة على جهازي</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+      <ul class="facts">
+        <li><b>يعمل بلا إنترنت:</b> الاقتراح، التقييم، الخط المتوقع، البدائل، التراجع، وحفظ المباراة في المتصفح.</li>
+        <li><b>أنت تحرّك الطرفين</b> كما في النسخة الأصلية، وStockfish يحلل في جهازك.</li>
+        <li><b>بلا اتصال تظهر خطوط النظام</b> بدل خطوط الصفحة؛ كل شيء آخر كما هو.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="steps">
+    <section class="card"><h2>كمبيوتر<span class="tag yes">يعمل</span></h2>
+      <ol><li>احفظ الملف.</li><li>افتحه بنقرة مزدوجة: يفتح في متصفحك (Chrome أو Edge أو Safari أو Firefox).</li><li>ضعه على سطح المكتب أو في المفضلة ليكون قريبًا.</li></ol></section>
+    <section class="card"><h2>Android<span class="tag yes">يعمل غالبًا</span></h2>
+      <ol><li>احفظ الملف (يذهب إلى «التنزيلات»).</li><li>من تطبيق الملفات اضغطه واختر الفتح بـ Chrome أو Firefox.</li><li>إن فُتح نصًّا: اكتب في شريط عنوان Chrome <code>file:///sdcard/Download/chess-offline.html</code></li></ol></section>
+    <section class="card"><h2>iPhone وiPad<span class="tag no">غالبًا لا</span></h2>
+      <ol><li>تطبيق «الملفات» يعرض صفحة HTML دون تشغيل برامجها، فلن يعمل المحرك هناك.</li><li>على iPhone استعمل الرابط الأصلي عند توفر الإنترنت، أو الملف على كمبيوتر.</li></ol></section>
+  </div>
+  <p class="orig">النسخة الأصلية على الإنترنت: <a href="https://claude.ai/artifact/WNBRA9DtRUd3qJ9NDp2M3J">العب مع المحرك</a></p>
+</main>
+<script>
+{
+  const sqs = document.getElementById("sqs"); let h = "";
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) h += `<rect x="${50 + c * 30}" y="${30 + r * 30}" width="30" height="30" fill="${(r + c) % 2 ? "var(--sqD)" : "var(--sqL)"}"/>`;
+  sqs.innerHTML = h;
+  const btn = document.getElementById("save"), msg = document.getElementById("msg");
+  const say = (t, cls = "") => { msg.textContent = t; msg.className = "msg " + cls; };
+  let dl = null;
+  (async () => { try { dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch { dl = null; } if (!dl) { btn.disabled = true; say("الحفظ غير متاح في هذا العرض. افتح هذه الصفحة في claude.ai من متصفح على الكمبيوتر أو الهاتف.", "bad"); } })();
+  btn.onclick = async () => {
+    if (!dl) return; btn.disabled = true; say("أجهّز الملف...");
+    try {
+      const r = await fetch("chess-offline.html"); if (!r.ok) throw { code: "fetch" };
+      const blob = await r.blob(); say("وافق على الحفظ في النافذة التي تظهر.");
+      await dl.save({ filename: "chess-offline.html", data: blob });
+      say("حُفظ الملف. افتحه من مكان التنزيلات في جهازك.", "ok");
+    } catch (e) {
+      const c = e && e.code;
+      say(c === "declined" ? "لم يُحفظ الملف. اضغط الزر مرة أخرى متى شئت." : c === "rate_limited" ? "نافذة حفظ مفتوحة بالفعل. انتظر قليلًا ثم حاول." : c === "host_unavailable" ? "هذا التطبيق لا يستطيع حفظ الملفات. افتح الصفحة في متصفح أو على كمبيوتر." : c === "fetch" ? "تعذّر تجهيز الملف. تحقق من الاتصال وحاول مرة أخرى." : "تعذّر الحفظ هنا. جرّب من متصفح على كمبيوتر.", "bad");
+    }
+    btn.disabled = false;
+  };
+}
+</script>

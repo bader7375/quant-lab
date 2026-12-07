@@ -18,3 +18,10 @@ A plain chess board, separate from the coach (`../chess-coach`), published as it
   - Fool's mate entered by hand: Qh4# suggested, result card, undo from mate.
   - Black promotion to a knight via the chooser offers black pieces.
   - 390 px and 720 px with no sideways scroll; no page errors.
+
+## Offline copy
+
+- `node chess-play/build_offline.mjs` writes `chess-play/offline/chess-offline.html` (about 9.4 MB, not committed). It is one file with everything inside: the page, chess.js, the pieces, app.js, and Stockfish 17.1 WASM as base64. Google Fonts are left out, so it uses system fonts.
+- **The engine.** The worker is built from a Blob: a prelude decodes the base64 wasm into `self.SF_WASM_BIN`, then Stockfish's loader runs with `wasmBinary` set (one hook patched at build time). Nothing is fetched, so it works from a local file. The first attempt, passing a Blob URL to the loader via `#hash`, failed under `file://` because the loader's fetch was refused.
+- **Download page.** `chess-play/download/index.html` is a separate artifact. It has a button that saves the file with the `downloads` capability, steps for computer, Android and iPhone, and a link back to the original online page, which stays unchanged.
+- **Tested headless.** Opened from `file://` with the network switched off: the engine was ready in 0.8 s, the suggestion reached depth 20, your move was graded, the game survived a reload, nothing fit off-screen at 390 px, there were no network requests and no errors.

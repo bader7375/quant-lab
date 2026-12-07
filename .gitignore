@@ -6,3 +6,4 @@ __pycache__/
 data/cache/
 artifacts/
 .DS_Store
+chess-play/offline/
