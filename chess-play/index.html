@@ -69,6 +69,7 @@ button,select,input{font:inherit;color:inherit}
 .sugg .lbl{color:var(--muted);font-size:14px}
 .sugg .best{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 8px}
 .sugg .best .mv{font-size:clamp(34px,5vw,48px);font-weight:600;color:var(--mint);line-height:1}
+.sugg .best.opp .mv{color:var(--amber)}
 .ev{font:600 15px "IBM Plex Mono",monospace;direction:ltr;padding:2px 8px;border-radius:6px;background:var(--bg2);white-space:nowrap}
 .line{color:var(--muted);font-size:14px}
 .alts{display:grid;gap:4px;margin-top:10px}
@@ -101,7 +102,7 @@ form.card{display:grid;gap:12px}
 </style>
 <main dir="rtl" lang="ar">
   <header class="top">
-    <div><h1>العب مع المحرك</h1><p class="sub">بعد كل نقلة للخصم، Stockfish 17.1 يريك أفضل نقلة لك بسهم أخضر.</p></div>
+    <div><h1>العب مع المحرك</h1><p class="sub">أنت تحرّك القطع للطرفين: نقلتك ونقلة خصمك. بعد نقلة الخصم يريك Stockfish 17.1 أفضل نقلة لك بسهم أخضر.</p></div>
     <span class="chip" id="eng">Stockfish: يجهّز...</span>
   </header>
   <div class="layout">
@@ -114,9 +115,8 @@ form.card{display:grid;gap:12px}
       </div>
       <div class="who"><span id="me"></span><span id="mat" class="mv"></span></div>
       <div class="ctrls">
-        <button class="btn" id="undo" type="button">تراجع عن نقلتي</button>
+        <button class="btn" id="undo" type="button">تراجع نقلة</button>
         <button class="btn" id="flip" type="button">اقلب الرقعة</button>
-        <button class="btn" id="resign" type="button">استسلم</button>
       </div>
     </section>
     <aside class="side">
@@ -124,18 +124,17 @@ form.card{display:grid;gap:12px}
       <div class="card" id="grade" aria-live="polite"></div>
       <div class="card"><h2>النقلات</h2><div class="moves" id="moves"></div></div>
       <form class="card" id="newg">
-        <h2>مباراة جديدة</h2>
-        <div class="row"><span>تلعب بـ</span>
-          <div class="seg" role="radiogroup" aria-label="اللون">
+        <h2>الإعدادات</h2>
+        <div class="row"><span>أنا ألعب بـ</span>
+          <div class="seg" role="radiogroup" aria-label="لوني">
             <label><input type="radio" name="col" id="col-w" value="w" checked><span>الأبيض</span></label>
             <label><input type="radio" name="col" id="col-b" value="b"><span>الأسود</span></label>
-            <label><input type="radio" name="col" id="col-r" value="r"><span>عشوائي</span></label>
           </div>
         </div>
-        <div class="row"><label for="lvl">الخصم</label><select id="lvl"></select></div>
-        <label class="tog"><input type="checkbox" id="sug" checked> اقترح لي أفضل نقلة بعد كل نقلة للخصم</label>
-        <div class="row"><button class="btn go" id="start" type="submit">ابدأ</button><span class="note" id="startnote"></span></div>
-        <p class="note">«بشري» يلعب مثل لاعبين حقيقيين بهذا التقييم (شبكات Maia). Stockfish يحلل في متصفحك، بلا إنترنت بعد التحميل.</p>
+        <label class="tog"><input type="checkbox" id="sug" checked> اقترح لي أفضل نقلة بعد نقلة الخصم</label>
+        <label class="tog"><input type="checkbox" id="both"> اقترح أيضًا أفضل نقلة للخصم (سهم برتقالي)</label>
+        <div class="row"><button class="btn go" id="start" type="submit">رقعة جديدة</button><span class="note" id="startnote"></span></div>
+        <p class="note">لا أحد يلعب ضدك: حرّك نقلة خصمك بنفسك كما لعبها (مثلًا من مباراة تلعبها على رقعة أخرى). Stockfish يحلل في متصفحك، بلا إنترنت بعد التحميل.</p>
       </form>
     </aside>
   </div>
