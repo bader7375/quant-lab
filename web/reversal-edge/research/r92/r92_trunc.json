@@ -1,0 +1,299 @@
+{
+ "cuts": [
+  {
+   "cut": "2005-06-30",
+   "sessions": 1052,
+   "same_dates": true,
+   "rules": {
+    "Bader shape": {
+     "book_full": 5,
+     "book_cut": 5,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    },
+    "Strategy A shape": {
+     "book_full": 5,
+     "book_cut": 5,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    },
+    "Fable swing": {
+     "book_full": 2,
+     "book_cut": 2,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    }
+   }
+  },
+  {
+   "cut": "2006-03-29",
+   "sessions": 1272,
+   "same_dates": true,
+   "rules": {
+    "Bader shape": {
+     "book_full": 10,
+     "book_cut": 10,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    },
+    "Strategy A shape": {
+     "book_full": 15,
+     "book_cut": 15,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    },
+    "Fable swing": {
+     "book_full": 12,
+     "book_cut": 12,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    }
+   }
+  },
+  {
+   "cut": "2008-06-25",
+   "sessions": 1843,
+   "same_dates": true,
+   "rules": {
+    "Bader shape": {
+     "book_full": 26,
+     "book_cut": 26,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    },
+    "Strategy A shape": {
+     "book_full": 47,
+     "book_cut": 47,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    },
+    "Fable swing": {
+     "book_full": 39,
+     "book_cut": 39,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    }
+   }
+  },
+  {
+   "cut": "2008-11-26",
+   "sessions": 1947,
+   "same_dates": true,
+   "rules": {
+    "Bader shape": {
+     "book_full": 36,
+     "book_cut": 36,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    },
+    "Strategy A shape": {
+     "book_full": 67,
+     "book_cut": 67,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    },
+    "Fable swing": {
+     "book_full": 63,
+     "book_cut": 63,
+     "buy_orders": 1,
+     "sale_orders": 1,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    }
+   }
+  },
+  {
+   "cut": "2011-08-24",
+   "sessions": 2634,
+   "same_dates": true,
+   "rules": {
+    "Bader shape": {
+     "book_full": 52,
+     "book_cut": 52,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    },
+    "Strategy A shape": {
+     "book_full": 95,
+     "book_cut": 95,
+     "buy_orders": 1,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    },
+    "Fable swing": {
+     "book_full": 89,
+     "book_cut": 89,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    }
+   }
+  },
+  {
+   "cut": "2012-06-27",
+   "sessions": 2843,
+   "same_dates": true,
+   "rules": {
+    "Bader shape": {
+     "book_full": 58,
+     "book_cut": 58,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    },
+    "Strategy A shape": {
+     "book_full": 106,
+     "book_cut": 106,
+     "buy_orders": 1,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    },
+    "Fable swing": {
+     "book_full": 98,
+     "book_cut": 98,
+     "buy_orders": 0,
+     "sale_orders": 0,
+     "same_book": true,
+     "same_buy_orders": true,
+     "same_sale_orders": true,
+     "only_full": [],
+     "only_cut": [],
+     "curve_gap": 0.0,
+     "signals_same": true,
+     "ok": true
+    }
+   }
+  }
+ ],
+ "all_pass": true
+}

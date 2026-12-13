@@ -1,0 +1,20 @@
+cut 2005-06-30 | Bader shape      | buys so far 5 (cut run 5), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2005-06-30 | Strategy A shape | buys so far 5 (cut run 5), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2005-06-30 | Fable swing      | buys so far 2 (cut run 2), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2006-03-29 | Bader shape      | buys so far 10 (cut run 10), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2006-03-29 | Strategy A shape | buys so far 15 (cut run 15), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2006-03-29 | Fable swing      | buys so far 12 (cut run 12), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2008-06-25 | Bader shape      | buys so far 26 (cut run 26), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2008-06-25 | Strategy A shape | buys so far 47 (cut run 47), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2008-06-25 | Fable swing      | buys so far 39 (cut run 39), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2008-11-26 | Bader shape      | buys so far 36 (cut run 36), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2008-11-26 | Strategy A shape | buys so far 67 (cut run 67), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2008-11-26 | Fable swing      | buys so far 63 (cut run 63), same True | orders for the next open: 1 buys, 1 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2011-08-24 | Bader shape      | buys so far 52 (cut run 52), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2011-08-24 | Strategy A shape | buys so far 95 (cut run 95), same True | orders for the next open: 1 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2011-08-24 | Fable swing      | buys so far 89 (cut run 89), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2012-06-27 | Bader shape      | buys so far 58 (cut run 58), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2012-06-27 | Strategy A shape | buys so far 106 (cut run 106), same True | orders for the next open: 1 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+cut 2012-06-27 | Fable swing      | buys so far 98 (cut run 98), same True | orders for the next open: 0 buys, 0 sales, same True | account curve gap 0.0e+00 | signals same True -> PASS
+truncation test: PASS at every cut
+EXIT 0

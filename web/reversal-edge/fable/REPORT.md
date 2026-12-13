@@ -170,6 +170,18 @@ in 2020-26, not reliable in 2001-19, not better than momentum alone). Details: `
 
 In the terminal: a Saudi | US 200 switch on the Scanner and the Chart, a US 200 card on Today, Research -> US 200. On paper only.
 
+## Round 92: the old years, 2004-2012 (2026-12-13)
+The user uploaded the 2001-2020 Tadawul file; it is now in the repo (research/tadawul/library), cleaned without inventing a price.
+The price parts of the live plan and the swing on 2004-2012 (growth a year / worst drawdown, idle money earning nothing):
+| | 2004-12 | 2013-26, same rules |
+|---|---|---|
+| Bader strategy's shape | +3.2% / 19.4% | +0.6% / 12.8% |
+| Strategy A's shape | +2.1% / 14.4% | +0.8% / 6.4% |
+| Fable swing | +2.6% / 21.2% | +2.4% / 7.5% |
+All three HOLD WITH A WEAKNESS: they work in years they were not built on, but the falls were 2-3 times deeper (2008), the profit
+leaned on a few big rebounds in 2006-07, and only the swing's picks beat random picks. The live plan's gates (ML rank, market
+model, profit check) cannot be tested before 2013; in 2013-26 they do most of the work. Details: research/r92/RESULTS.md.
+
 ## Honesty checks on the swing
 | check | result |
 |---|---|

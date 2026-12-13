@@ -1,0 +1,46 @@
+
+== Bader shape: 58 trades; best and worst five
+4170    bought 2007-01-23 at 24.00, sold 2007-03-20 at 76.75: +219.4% (account +10.97%) | 41 sessions in the file, biggest one-day move 11.0%, closes min 24.50 max 81.00
+4130    bought 2007-01-27 at 37.90, sold 2007-03-24 at 106.25: +179.9% (account +9.00%) | 41 sessions in the file, biggest one-day move 11.3%, closes min 40.83 max 116.67
+4070    bought 2006-05-08 at 59.00, sold 2006-06-26 at 144.50: +144.5% (account +7.23%) | 41 sessions in the file, biggest one-day move 10.9%, closes min 51.00 max 144.00
+6090    bought 2006-05-08 at 28.00, sold 2006-06-26 at 65.00: +131.7% (account +6.59%) | 41 sessions in the file, biggest one-day move 11.0%, closes min 24.50 max 69.00
+2120    bought 2005-02-06 at 8.40, sold 2005-03-24 at 13.80: +63.9% (account +3.19%) | 41 sessions in the file, biggest one-day move 10.3%, closes min 9.94 max 13.82
+6090    bought 2006-03-15 at 57.75, sold 2006-05-06 at 31.50: -45.9% (account -2.29%) | 41 sessions in the file, biggest one-day move 11.1%, closes min 29.00 max 61.00
+2220    bought 2006-03-15 at 53.00, sold 2006-05-06 at 32.00: -40.0% (account -2.00%) | 41 sessions in the file, biggest one-day move 11.4%, closes min 22.35 max 57.25
+2020    bought 2008-10-20 at 87.50, sold 2008-12-22 at 53.50: -39.3% (account -1.96%) | 41 sessions in the file, biggest one-day move 11.0%, closes min 38.56 max 80.20
+2140    bought 2008-08-11 at 15.55, sold 2008-10-14 at 10.25: -34.5% (account -1.72%) | 41 sessions in the file, biggest one-day move 11.2%, closes min 8.75 max 17.05
+2170    bought 2008-08-11 at 32.75, sold 2008-10-14 at 21.60: -34.4% (account -1.72%) | 41 sessions in the file, biggest one-day move 11.0%, closes min 18.90 max 37.75
+
+== Strategy A shape: 107 trades; best and worst five
+4170    bought 2007-01-22 at 26.50, sold 2007-03-19 at 76.00: +186.4% (account +4.66%) | 41 sessions in the file, biggest one-day move 11.0%, closes min 24.50 max 81.00
+4130    bought 2007-01-23 at 41.30, sold 2007-03-20 at 110.00: +165.9% (account +4.15%) | 41 sessions in the file, biggest one-day move 11.2%, closes min 37.08 max 116.67
+4160    bought 2007-01-23 at 28.25, sold 2007-03-20 at 70.00: +147.4% (account +3.68%) | 41 sessions in the file, biggest one-day move 10.5%, closes min 27.00 max 72.75
+6050    bought 2008-11-23 at 41.83, sold 2009-01-25 at 97.90: +133.6% (account +3.34%) | 41 sessions in the file, biggest one-day move 10.6%, closes min 39.70 max 101.11
+6010    bought 2006-05-13 at 25.30, sold 2006-07-02 at 54.25: +114.0% (account +2.85%) | 41 sessions in the file, biggest one-day move 11.5%, closes min 25.29 max 54.75
+4130    bought 2006-03-20 at 98.25, sold 2006-05-10 at 35.40: -64.4% (account -1.61%) | 41 sessions in the file, biggest one-day move 11.5%, closes min 34.17 max 100.42
+4130    bought 2006-11-20 at 119.50, sold 2007-01-22 at 45.40: -62.4% (account -1.56%) | 41 sessions in the file, biggest one-day move 11.3%, closes min 40.42 max 120.00
+4150    bought 2006-03-22 at 36.30, sold 2006-05-13 at 16.61: -54.6% (account -1.37%) | 41 sessions in the file, biggest one-day move 11.7%, closes min 14.48 max 36.29
+8010    bought 2008-09-28 at 24.30, sold 2008-11-30 at 11.95: -51.2% (account -1.28%) | 41 sessions in the file, biggest one-day move 11.4%, closes min 10.52 max 25.60
+4260    bought 2008-08-11 at 17.50, sold 2008-10-14 at 9.40: -46.7% (account -1.17%) | 41 sessions in the file, biggest one-day move 11.3%, closes min 8.10 max 21.00
+
+== Fable swing: 102 trades; best and worst five
+6050    bought 2006-12-13 at 101.86, sold 2006-12-27 at 240.31: +135.5% (account +5.65%) | 11 sessions in the file, biggest one-day move 11.0%, closes min 110.11 max 235.58
+6060    bought 2006-03-26 at 63.50, sold 2006-04-09 at 116.00: +82.3% (account +3.43%) | 11 sessions in the file, biggest one-day move 10.0%, closes min 60.50 max 116.00
+4061    bought 2006-04-19 at 1045.75, sold 2006-06-03 at 1888.89: +80.2% (account +3.34%) | 38 sessions in the file, biggest one-day move 10.6%, closes min 888.89 max 1908.50
+4130    bought 2007-01-24 at 41.30, sold 2007-02-14 at 66.75: +61.2% (account +2.55%) | 16 sessions in the file, biggest one-day move 10.3%, closes min 37.08 max 67.92
+4170    bought 2007-01-23 at 24.00, sold 2007-02-13 at 37.50: +55.9% (account +2.33%) | 16 sessions in the file, biggest one-day move 9.5%, closes min 24.50 max 37.75
+8140    bought 2008-09-24 at 41.62, sold 2008-11-26 at 18.47: -56.0% (account -2.33%) | 41 sessions in the file, biggest one-day move 11.1%, closes min 17.77 max 39.15
+8150    bought 2008-09-16 at 21.20, sold 2008-11-19 at 10.60: -50.4% (account -2.10%) | 41 sessions in the file, biggest one-day move 11.3%, closes min 10.45 max 23.85
+6070    bought 2006-03-16 at 41.80, sold 2006-05-07 at 21.65: -48.6% (account -1.01%) | 41 sessions in the file, biggest one-day move 11.5%, closes min 18.35 max 44.20
+4130    bought 2006-03-25 at 85.00, sold 2006-05-15 at 44.20: -48.4% (account -2.02%) | 41 sessions in the file, biggest one-day move 11.5%, closes min 34.17 max 100.42
+2330    bought 2008-10-19 at 17.51, sold 2008-12-21 at 9.37: -46.9% (account -1.95%) | 41 sessions in the file, biggest one-day move 11.2%, closes min 8.53 max 19.17
+
+== 2004-12 growth a year with the five best (or five worst) trades taken out, everything else unchanged
+Bader shape        all trades +3.2% / 19.4% | without the 5 best -0.4% / 19.4% | without the 5 worst +4.4% / 13.9% | without the 10 best -1.6% / 23.6%
+Strategy A shape   all trades +2.1% / 14.4% | without the 5 best +0.2% / 17.0% | without the 5 worst +2.9% / 11.8% | without the 10 best -0.8% / 21.8%
+Fable swing        all trades +2.6% / 21.2% | without the 5 best +0.8% / 21.9% | without the 5 worst +3.7% / 15.3% | without the 10 best -0.1% / 26.3%
+
+== 2013-26 (Yahoo, price-only) growth a year with the five best (or five worst) trades taken out
+Bader shape        all trades +0.6% / 12.8% | without the 5 best +0.0% / 12.8% | without the 5 worst +1.0% / 11.0% | without the 10 best -0.4% / 12.8%
+Strategy A shape   all trades +0.8% / 6.4% | without the 5 best +0.4% / 7.1% | without the 5 worst +1.1% / 6.4% | without the 10 best +0.1% / 7.7%
+Fable swing        all trades +2.4% / 7.5% | without the 5 best +1.9% / 6.7% | without the 5 worst +2.6% / 7.5% | without the 10 best +1.7% / 6.7%

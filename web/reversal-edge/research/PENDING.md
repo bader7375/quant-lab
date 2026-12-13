@@ -2,6 +2,13 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+18. DONE 2026-12-13 at the user's request (the 2001-2020 Tadawul file the user uploaded; "yes. yes"): the cleaned file is in the repo
+   (tadawul/library, CLEANING.md; the same data the old rounds used: market momentum 2003-2012 identical on all 2,661 days), and
+   round 92 (r92/RESULTS.md) tested the price parts of the live plan (Bader strategy's shape, Strategy A's shape) and the Fable swing
+   on 2004-2012. All three HOLD WITH A WEAKNESS: they made money (+3.2%, +2.1%, +2.6% a year, idle money earning nothing) and passed
+   the stress tests, but fell 19%, 14% and 21% in 2008, leaned on a few big 2006-07 rebounds (near break-even without their 5 best
+   trades), and only the swing's stock choice beat random picks. Truncation test passed. Description; nothing live changes.
+   Numbered 92 because the live research session used 85-91 on its branch.
 17. BUILT 2026-11-24 at the user's request ("let us add 200 USA stocks. that high in options trade like nvda and aapl and tsla"): round 84
    (r84/RESULTS.md). The list: Yahoo's option screeners, top 200 US-listed stocks by open interest and contract volume. Description only:
    the swing on them (no history cut, the honest version) -0.7% / +1.4% / +5.8% a year in 2001-09 / 2010-19 / 2020-26, worst trade -72%;

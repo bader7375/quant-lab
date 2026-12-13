@@ -67,9 +67,11 @@ def panel(start="2001-01-01", end="2012-12-31", minval=3e6, min_bars=120, split=
     VAL = (V * C).where(~bad)
     jump = np.log(C).diff().abs() > np.log(1.25)                                                   # round 27 rule: blank a day after a 25%+ move
     for X in (O, H, L, C): X[jump] = np.nan
+    no_open = O.isna() & C.notna()                                                                 # traded, but the file has no open: the close stands in
     O = O.fillna(C)
     elig = C.notna() & (C.notna().cumsum() >= min_bars) & (VAL.rolling(60, min_periods=20).median() >= minval)
-    return dict(C=C, O=O, H=H, L=L, V=V.where(~bad), VAL=VAL, elig=elig, dropped_rows=int((~keep).sum()), blanked_jumps=int(jump.sum().sum()))
+    return dict(C=C, O=O, H=H, L=L, V=V.where(~bad), VAL=VAL, elig=elig, no_open=no_open, traded=C.notna(), dropped_rows=int((~keep).sum()),
+                blanked_jumps=int(jump.sum().sum()))
 
 
 def write_eng_tad(folder, split=False):
