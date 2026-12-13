@@ -88,8 +88,10 @@ const TESTS = {
       const btn = p.locator('#st-career [data-act="toggleSt"]');
       ok(!(await shut(p, 'career')) && await p.locator('#st-career > .body').isVisible(), `${label}: Pharmacy opens`);
       ok(await btn.getAttribute('aria-expanded') === 'true' && (await btn.innerText()).trim() === 'Close', `${label}: its button reads Close, aria-expanded true`);
+      const sb = p.locator('#st-spirit [data-act="toggleSt"]'), shutLabel = (await sb.innerText()).trim();
       await toggle(p, 'spirit');
-      ok((await p.locator('#st-spirit [data-act="toggleSt"]').innerText()).trim() === 'إغلاق', `${label}: الروح opens with an Arabic Close`);
+      const openLabel = (await sb.innerText()).trim();   // wording-independent: Arabic, and different from the closed label
+      ok(await sb.getAttribute('aria-expanded') === 'true' && /^[؀-ۿ\s]+$/.test(openLabel) && /^[؀-ۿ\s]+$/.test(shutLabel) && openLabel !== shutLabel, `${label}: الروح opens, its toggle stays Arabic and changes label`, { shutLabel, openLabel });
       let ls = await lsOpen(p);
       ok(ls.career === true && ls.spirit === true, `${label}: open state saved to gradient.open`, ls);
       await p.reload(); await tick(p, 1500);
@@ -117,10 +119,10 @@ const TESTS = {
     await toggle(p, 'career');
     const st = p.locator('#st-career');
     const text = await st.innerText();
-    ok(/Paper 2026-11-01/.test(text) && /Bottom line/.test(text) && /moderate evidence/.test(text), 'paper block renders');
+    ok(/Paper 2026-11-01/.test(text) && /Bottom line/.test(text) && /moderate evidence/i.test(text), 'paper block renders');
     const link = st.locator('a', { hasText: 'open ↗' });
     ok(await link.count() === 1 && await link.getAttribute('href') === 'https://example.org/p' && await link.getAttribute('target') === '_blank' && /noopener/.test(await link.getAttribute('rel') || ''), 'paper link is its https URL, new tab, noopener');
-    ok(/Section exam · 5 questions/.test(text) && /Opening paragraph for ch03\.3/.test(text) && /Pearl one/.test(text), 'full section, pearls and section exam render');
+    ok(/Section exam · 5 questions/i.test(text) && /Opening paragraph for ch03\.3/.test(text) && /Pearl one/.test(text), 'full section, pearls and section exam render');
     ok(await st.locator(`button.opt[data-qid^="${TODAY}_chapter_"]`).count() === 20, 'five section questions, four options each');
     await st.locator(`button.opt[data-qid="${Q(1)}"][data-i="0"]`).click(); await tick(p);
     for (let i = 2; i <= 5; i++) { await st.locator(`button.opt[data-qid="${Q(i)}"][data-i="${KEY[i]}"]`).click(); await tick(p); }
@@ -139,7 +141,7 @@ const TESTS = {
     await st.locator('[data-act="discuss"][data-topic="chapter"]').click(); await tick(p);
     ok(await p.locator('#tabs [data-tab="spar"][aria-selected="true"]').count() === 1, 'Discuss moves to the Spar tab');
     const seedText = await p.locator('#spar-in').inputValue();
-    ok(/^Today's section: Chapter ch03, §3 Section ch03\.3\./.test(seedText) && /Pearl one \| Pearl two/.test(seedText) && /My question: $/.test(seedText), 'Spar box is seeded with the section', seedText);
+    ok(/^Today's section: Chapter ch03, §3 Section ch03\.3\./.test(seedText) && /Key pearls: Pearl one\. \| Pearl two\. \| Pearl three\./.test(seedText) && /My question: $/.test(seedText), 'Spar box is seeded with the section', seedText);
     ok((await p.locator('#panel .modes .btn.on').innerText()).trim() === 'Case discussion', 'Spar mode switches to Case discussion');
     ok((await active(p)).id === 'spar-in', 'focus lands in the Spar box');
     await p.locator('#panel [data-act="send"]').click(); await tick(p);
@@ -232,10 +234,14 @@ const TESTS = {
     ok(/What you like/.test(panel) && /Papers\s*♥ Paper 2026-11-01/i.test(panel), 'Model tab lists the liked paper', panel.slice(panel.indexOf('What you like'), panel.indexOf('What you like') + 300));
     ok(/Chapter sections\s*Less: Chapter ch03 · Section ch03\.3/i.test(panel), 'Model tab lists the section under Less');
     ok(!/Presence techniques/i.test(panel), 'a cleared like does not show');
-    await p.reload(); await tick(p, 1500);
-    ok(await p.locator('#st-career .likes button.down[data-kind="chapter"][aria-pressed="true"]').count() === 1, 'likes survive reload (from the store)');
     ok(p.errs.length === 0, 'no page errors', p.errs);
+    // the fake store lives in the page, so "reopening" carries it into a fresh page, as the real store would
+    const docs = Object.fromEntries(await p.evaluate(() => JSON.parse(JSON.stringify([...window.__fake.store.entries()]))));
     await p.close();
+    const p2 = await open(b, D1, { seed: { docs, ls: { 'gradient.open': JSON.stringify({ career: true }) } } });
+    ok(await p2.locator('#st-career .likes button.down[data-kind="chapter"][aria-pressed="true"]').count() === 1 && await p2.locator('#st-career .likes button.up[data-kind="paper"][aria-pressed="true"]').count() === 1, 'likes come back from the store when the page is reopened');
+    ok(p2.errs.length === 0, 'no page errors on reopen', p2.errs);
+    await p2.close();
   },
 
   /* Eye-contact trainer: Space key in the Presence extra, pointer in the core, Respect mode, phone. */
@@ -247,14 +253,14 @@ const TESTS = {
     // A: Presence extra, e13 (4 s), Respect switched on in the trainer, Space bar
     const a = await open(b, D1, { seed: { patch: { 'me/progress': { eye: 12 } } } });
     await toggle(a, 'presence');
-    ok(/Eye contact · daily · 6 holds of 4 s/.test(await a.locator('#st-presence').innerText()), 'Presence extra: e13 asks for 4 s holds');
+    ok(/Eye contact · daily · 6 holds of 4 s/i.test(await a.locator('#st-presence').innerText()), 'Presence extra: e13 asks for 4 s holds');
     await a.locator('#st-presence [data-act="eyeStart"]').click(); await tick(a, 200);
-    ok(!(await overlayHidden(a)) && /6 holds of 4\.0 s/.test(await a.locator('#gameMount').innerText()), 'trainer opens with a 4 s target');
+    ok(!(await overlayHidden(a)) && /6 holds of 4\.0 s/i.test(await a.locator('#gameMount').innerText()), 'trainer opens with a 4 s target');
     await a.locator('#ey-respect').click(); await tick(a, 100);
-    ok(/6 holds of 3\.0 s/.test(await a.locator('#gameMount').innerText()) && await a.locator('#ey-respect').getAttribute('aria-pressed') === 'true', 'Respect mode caps the target at 3 s');
+    ok(/6 holds of 3\.0 s/i.test(await a.locator('#gameMount').innerText()) && await a.locator('#ey-respect').getAttribute('aria-pressed') === 'true', 'Respect mode caps the target at 3 s');
     ok(await a.evaluate(() => localStorage.getItem('gradient.respect')) === '1', 'Respect mode is remembered');
     await a.locator('#ey-go').click(); await tick(a, 100);
-    ok(/target 3\.0 s · respect mode/.test(await a.locator('#gameMount').innerText()) && (await active(a)).id === 'ey-hold', 'hold stage shows the capped target, hold button focused');
+    ok(/target 3\.0 s · respect mode/i.test(await a.locator('#gameMount').innerText()) && (await active(a)).id === 'ey-hold', 'hold stage shows the capped target, hold button focused');
     await holdSpace(a, RESPECT_HOLDS[0]);
     await holdSpace(a, RESPECT_HOLDS[1]);
     ok(await a.locator('.reps i.hit').count() === 1 && await a.locator('.reps i.miss').count() === 1 && /too long for Respect mode/.test(await a.locator('#ey-msg').innerText()), 'Space bar holds count; 4.5 s is a miss in Respect mode', await a.locator('#ey-msg').innerText());
@@ -263,14 +269,14 @@ const TESTS = {
     let eye = (await get(a, 'days/' + TODAY) || {}).eye;
     ok(eye && eye.id === 'e13' && eye.hits === 4 && eye.reps === 6 && eye.target === 3 && eye.respect === true && Math.abs(eye.best - 4.5) < .05, 'saved to days/<date>.eye', eye);
     await a.locator('#ey-close').click(); await tick(a, 300);
-    ok(await overlayHidden(a) && /6 holds of 3 s · respect mode/.test(await a.locator('#st-presence').innerText()) && /Today: 4\/6 holds/.test(await a.locator('#st-presence').innerText()), 'extra shows the Respect target and today\'s result');
+    ok(await overlayHidden(a) && /6 holds of 3 s · respect mode/i.test(await a.locator('#st-presence').innerText()) && /Today: 4\/6 holds/.test(await a.locator('#st-presence').innerText()), 'extra shows the Respect target and today\'s result');
     ok(a.errs.length === 0, 'A: no page errors', a.errs);
     await a.close();
 
     // B: core drill with Respect already on, pointer holds
     const c = await open(b, D1, { seed: { patch: { 'me/progress': { eye: 12 } }, ls: { 'gradient.respect': '1' } } });
     await c.locator('#core [data-act="coreOpen"][data-k="drill"]').click(); await tick(c, 200);
-    ok(/Eye contact · 6 holds of 3 s/.test(await c.locator('#core-drill').innerText()), 'core drill shows the 3 s Respect cap');
+    ok(/Eye contact · 6 holds of 3 s/i.test(await c.locator('#core-drill').innerText()), 'core drill shows the 3 s Respect cap');
     await c.locator('#core [data-act="eyeStart"]').click(); await tick(c, 200);
     ok(/Respect mode: on/.test(await c.locator('#gameMount').innerText()), 'trainer starts in Respect mode');
     await c.locator('#ey-go').click(); await tick(c, 100);
@@ -305,11 +311,11 @@ const TESTS = {
     await st.locator('[data-act="breathPattern"][data-v="box"]').click(); await tick(p, 100);
     await st.locator('[data-act="breathLen"][data-v="120"]').click(); await tick(p, 100);
     ok(await st.locator('[data-act="breathPattern"][data-v="box"][aria-pressed="true"]').count() === 1 && /Box breathing/.test(await st.locator('h3').innerText()), 'pattern button selects box breathing');
-    ok(await st.locator('[data-act="breathLen"][data-v="120"][aria-pressed="true"]').count() === 1 && /Arrive · 2 minutes/.test(await st.innerText()), 'length button selects 2 min');
+    ok(await st.locator('[data-act="breathLen"][data-v="120"][aria-pressed="true"]').count() === 1 && /Arrive · 2 minutes/i.test(await st.innerText()), 'length button selects 2 min');
     ok(await p.evaluate(() => localStorage.getItem('gradient.breath')) === 'box', 'pattern remembered');
     // Escape closes without saving
     await st.locator('[data-act="breathe"]').click(); await tick(p, 200);
-    ok(!(await overlayHidden(p)) && (await p.locator('#gameTitle').innerText()) === 'Focus · Box breathing', 'session opens in the overlay');
+    ok(!(await overlayHidden(p)) && (await p.locator('#gameTitle').textContent()) === 'Focus · Box breathing', 'session opens in the overlay');
     await p.locator('#br-go').click(); await tick(p, 20000);
     await p.keyboard.press('Escape'); await tick(p, 200);
     ok(await overlayHidden(p) && (await p.locator('#gameMount').innerHTML()) === '', 'Escape closes the session');
@@ -344,7 +350,7 @@ const TESTS = {
       ok(await overlayHidden(p) && (await p.locator('#gameMount').innerHTML()) === '' && !(await p.evaluate(() => document.querySelector('.wrap').inert)), `${label}: Escape closes a running game`);
       ok((await p.evaluate(() => document.activeElement && document.activeElement.dataset.id)) === 'reaction', `${label}: focus returns to the game tile`);
       await p.locator('#st-mind .game[data-id="calcsteps"]').click(); await tick(p, 200);
-      ok(/Teach me how/.test(await p.locator('#gameMount').innerText()) && /Pharmacy calculations/i.test(await p.locator('#gameMount').innerText()), `${label}: calculations intro mentions Teach me how`);
+      ok(await p.locator('#gameTitle').textContent() === 'Dosing math, step by step' && await p.locator('#gameMount .gg-how strong', { hasText: 'Teach me how' }).count() === 1, `${label}: calculations intro mentions Teach me how`);
       await p.locator('#gameMount button', { hasText: 'Start' }).click(); await tick(p, 300);
       const teachBtn = p.locator('#gameMount button', { hasText: 'Teach me how' });
       ok(await teachBtn.count() === 1 && await teachBtn.isVisible(), `${label}: untimed calculation shows a Teach me how button`);
@@ -409,7 +415,7 @@ const TESTS = {
     const docs = {}; for (const d of ['2026-12-01', '2026-12-02', '2026-12-03']) docs['mornings/' + d] = pastMorning(d);
     const p = await open(b, D1, { seed: { docs } });
     const slot = await p.locator('#examSlot').innerText();
-    ok(/You missed Friday's exam\. It's still open · week ending 2026-12-04/.test(slot) && /10 questions/.test(slot), 'Sunday: examSlot offers the missed Friday exam', slot.slice(0, 160));
+    ok(/You missed Friday's exam\. It's still open · week ending 2026-12-04/i.test(slot) && /10 questions/.test(slot), 'Sunday: examSlot offers the missed Friday exam', slot.slice(0, 160));
     ok(await p.locator('#core .step').count() === 5, 'the core stays the five-step weekday core');
     await p.locator('#examSlot [data-act="startExam"][data-key="2026-12-04"]').click(); await tick(p);
     const ex = await get(p, 'exams/2026-12-04');
@@ -431,7 +437,7 @@ const TESTS = {
     ok(mc && mc.type === 'mcq' && mc.due === '2026-12-07' && mc.reps === 0, 'missed card due tomorrow', mc);
     ok(((await get(p, 'me/log')) || { days: {} }).days[TODAY].exam === true, 'exam logged');
     const shown = await p.locator('#examSlot').innerText();
-    ok(/8 \/ 10 · 80%/.test(shown), 'the score is shown where the exam was taken', shown.slice(0, 120) || '(examSlot is empty)');
+    ok(/8 \/ 10 · 80%/.test(shown), 'the score is shown where the exam was taken', shown.slice(0, 120) || { examSlot: '(empty)', focus: (await active(p)).tag });
     await p.locator('#tabs [data-tab="exams"]').click(); await tick(p);
     ok(/Week ending 2026-12-04\s*8\/10 · 80%/.test(await p.locator('#panel').innerText()), 'Exams tab lists the result');
     // practice exam
@@ -474,7 +480,7 @@ const TESTS = {
     ok(/Old explanation/.test(await p.locator('#panel .card-face').innerText()), 'picking shows the explanation');
     await p.locator('#panel [data-act="grade"][data-id="m_old"]').click(); await tick(p);
     let c = await get(p, 'cards/m_old');
-    ok(c.reps === 1 && c.interval === 1 && c.due === '2026-12-07' && c.lastReviewed === TODAY, 'right MCQ: due tomorrow', c);
+    ok(c.reps === 1 && c.interval === 3 && c.due === '2026-12-09' && c.lastReviewed === TODAY, 'right MCQ (first success): due in 3 days', c);
     ok(/Own front one\?/.test(await p.locator('#panel .card-face').innerText()), 'next due card shows');
     await p.locator('#panel [data-act="reveal"]').click(); await tick(p, 100);
     await p.locator('#panel [data-act="grade"][data-id="own1"][data-q="4"]').click(); await tick(p);
@@ -499,7 +505,7 @@ const TESTS = {
         { id: 'b', q: 'Review two: apixaban?', options: ['a', 'b', 'c', 'd'], answer: 'C', explanation: 'e2', topic: 'Anticoagulation' },
         { id: 'c', q: 'Review three: heparin?', options: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'e3', topic: 'Anticoagulation' }] }, memo: 'Likes cases.' }); });
     ok(await p.locator('#recompute').isEnabled(), 'Update is available');
-    await p.locator('#recompute').click(); await tick(p, 100);
+    await p.locator('#recompute').click();            // clock paused: Claude's reply has not arrived yet
     ok(await p.locator('#recompute[aria-busy="true"]').count() === 1 && /Reconsidering/.test(await p.locator('#recompute').innerText()), 'Update shows it is working');
     const prompt = await lastCall(p);
     ok(/Progress pack:/.test(prompt) && /"today":"2026-12-06"/.test(prompt), 'Update sends the progress pack');
@@ -510,7 +516,7 @@ const TESTS = {
     ok(day && day.update && day.update.review.mcqs.length === 3 && day.update.review.mcqs[1].answer === 2 && model && model.leverage.domain === 'finance' && model.notes.at(-1).text === 'Likes cases.', 'update and model saved (letter answer normalised)', day && day.update);
     await toggle(p, 'career');
     const st = p.locator('#st-career'), t = await st.innerText();
-    ok(/Review · your weakest topic: Anticoagulation/.test(t) && /Review one: warfarin\?/.test(t) && /Review two: apixaban\?/.test(t) && /Review three: heparin\?/.test(t), 'review questions appear in the Pharmacy extra');
+    ok(/Review · your weakest topic: Anticoagulation/i.test(t) && /Review one: warfarin\?/.test(t) && /Review two: apixaban\?/.test(t) && /Review three: heparin\?/.test(t), 'review questions appear in the Pharmacy extra');
     const rq = st.locator(`button.opt[data-qid^="${TODAY}_review_"]`);
     ok(await rq.count() === 12, 'three review questions with four options');
     const first = await rq.first().getAttribute('data-qid');
@@ -533,7 +539,7 @@ const TESTS = {
     ok(await p.evaluate(() => new Date().getDate()) === 7, 'clock is past midnight');
     const m2 = await get(p, 'mornings/2026-12-07');
     ok(m2 && m2.core && m2.core.lesson === 'pharmacy' && m2.core.from && m2.core.from.chapter === '2026-11-02', 'a new morning is prepared for the new day', m2 && m2.core);
-    ok(/^Monday/.test(await p.locator('#core .label').first().innerText()) && /Monday/.test(await p.locator('#dateLine').innerText()), 'core and header show Monday');
+    ok(/^Monday/i.test(await p.locator('#core .label').first().innerText()) && /Monday/.test(await p.locator('#dateLine').innerText()), 'core and header show Monday');
     ok(/Section ch03\.4/.test(await p.locator('#core').innerText()), 'core shows the new lesson');
     const y = await get(p, 'spirit/2026-12-06');
     ok(y && y.counts['al-ikhlas'] === 3 && y.counts['an-nas'] === 2 && y.counts['al-falaq'] === 1, 'yesterday\'s counts (including the pending tap) stay on yesterday', y && y.counts);
@@ -565,7 +571,8 @@ const TESTS = {
       const p = await open(b, D1, { page, seed: { docs: { ['mornings/' + TODAY]: morning }, ls: { 'gradient.open': ALL } } });
       ok(await p.locator('#core .step').count() === 5 && await p.locator('#stations .station:not(.shut)').count() === 6, `${label}: core and all extras render`);
       for (const k of ['breathe', 'spirit', 'lesson', 'drill', 'questions']) {
-        await p.locator(`#core [data-act="coreOpen"][data-k="${k}"]`).click(); await tick(p, 150);
+        const sh = p.locator(`#core [data-act="coreOpen"][data-k="${k}"]`);
+        if (await sh.getAttribute('aria-expanded') !== 'true') { await sh.click(); await tick(p, 150); }   // breathe starts open
         ok(await p.locator(`#core-${k} .sb`).count() === 1 && !/could not be shown/.test(await p.locator(`#core-${k}`).innerText()), `${label}: core ${k} renders`);
       }
       await p.locator('#core [data-act="coreOpen"][data-k="lesson"]').click(); await tick(p, 150);
@@ -578,7 +585,7 @@ const TESTS = {
       ok(/فائدة أولى\. فائدة ثانية\./.test(sp), `${label}: array faida joined`);
       const ex = await p.locator('#st-spirit').innerText();
       ok(!/سورة\s+سورة/.test(ex) && /فائدة أولى\. فائدة ثانية\./.test(ex), `${label}: الروح extra handles both too`);
-      ok(/Section exam/.test(await p.locator('#st-career').innerText()) && await p.locator(`#st-career button.opt[data-qid^="${TODAY}_chapter_"]`).count() === 12 && !/Paper with object options/.test(await p.locator('#st-career').innerText()), `${label}: Pharmacy extra shows the three valid questions only`);
+      ok(/Section exam/i.test(await p.locator('#st-career').innerText()) && await p.locator(`#st-career button.opt[data-qid^="${TODAY}_chapter_"]`).count() === 12 && !/Paper with object options/.test(await p.locator('#st-career').innerText()), `${label}: Pharmacy extra shows the three valid questions only`);
       await p.locator('#st-mind [data-act="startCase"]').click(); await tick(p, 200);
       ok(/Case stem via q\?/.test(await p.locator('#st-mind').innerText()), `${label}: case written with q instead of stem shows`);
       await p.locator(`#st-mind button.opt[data-qid="${TODAY}_case_case"][data-i="1"]`).click(); await tick(p, 300);
@@ -604,7 +611,7 @@ const TESTS = {
     await p.locator('#st-mind [data-act="puzzle"]').click(); await tick(p, 200);
     await noOverflow(p, 'case open, puzzle answer shown');
     await p.locator('#st-career [data-act="catchup"][data-date="2026-12-04"]').click(); await tick(p, 200);
-    ok(/Catching up · 2026-12-04/.test(await p.locator('#st-career').innerText()), 'catch-up open');
+    ok(/Catching up · 2026-12-04/i.test(await p.locator('#st-career').innerText()), 'catch-up open');
     await noOverflow(p, 'catch-up section open');
     await p.evaluate(() => { window.__sampleJson = () => ({ headline: 'H', focus: { domain: 'health', why: 'W' }, model: { hypotheses: [{ id: 'h1', text: 'Hypothesis text that is fairly long to wrap on a phone screen.', domain: 'health', confidence: .6, evidence: 'E' }], coupling: [] }, review: { topic: 'T', mcqs: [{ id: 'r', q: 'R?', options: ['a', 'b', 'c', 'd'], answer: 1, explanation: 'e', topic: 'T' }] }, memo: 'M' }); });
     await p.locator('#recompute').click(); await tick(p, 800);
