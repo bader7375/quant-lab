@@ -636,6 +636,7 @@ function openExam(){
   if(dow(today())===5) return {fri, ex, label:"This week's exam", live:true};
   if(ex && !ex.done) return {fri, ex, label:"Friday's exam is still open", live:true};
   if(!ex && examPool(fri).length && today()<=addDays(fri,2)) return {fri, ex:null, label:"You missed Friday's exam. It's still open", live:true};
+  if(ex && ex.done && ex.completedAt && dstr(new Date(ex.completedAt))===today()) return {fri, ex, label:"Friday's exam", live:true};
   return {fri:nextFriday(), ex:null, label:"Next exam", live:false};
 }
 
@@ -1686,7 +1687,7 @@ function render(){
   safe(renderHeader); safe(renderCore);
   safe(()=>{ $("examSlot").innerHTML = isFriday() ? "" : examView(); });
   safe(renderStations); safe(renderTabs); safe(renderPanel);
-  if(id){ const n=$(id); if(n && n!==a){ n.focus({preventScroll:true}); if(sel && n.setSelectionRange) try{ n.setSelectionRange(sel[0],sel[1]); }catch(e){} } }
+  if(id){ const n=(regionId && $(regionId) && $(regionId).querySelector("#"+CSS.escape(id))) || $(id); if(n && n!==a){ n.focus({preventScroll:true}); if(sel && n.setSelectionRange) try{ n.setSelectionRange(sel[0],sel[1]); }catch(e){} } }
   else if(akey && !a.isConnected){ const n=(regionId && $(regionId) && $(regionId).querySelector(akey)) || document.querySelector(akey);
     if(n && !n.disabled) n.focus({preventScroll:true});
     else if(n){ const next=[...document.querySelectorAll("button:not([disabled]),textarea,input")].find(b=>n.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); if(next) next.focus({preventScroll:true}); } }
@@ -1825,7 +1826,7 @@ const ease = f => f<.5 ? 2*f*f : 1-Math.pow(-2*f+2,2)/2;
 
 function mountBreath(el, key, secs, auto){
   const P = BREATHS[key] || BREATHS.sigh, cyc = P.phases.reduce((a,p)=>a+p[1],0);
-  const total = Math.max(cyc, Math.round(secs/cyc)*cyc), still = reduced.matches;
+  const total = Math.max(cyc, secs), still = reduced.matches;
   el.innerHTML = `<div class="breath">
     <span class="label">${esc(P.n)} · about ${Math.round(total/60)} min</span>
     <div class="orb" aria-hidden="true"><i id="br-i"></i><b id="br-n">${Math.round(total/60)}′</b></div>
@@ -2035,9 +2036,11 @@ const actions = {
       ? `You are ${who}. A learner is about to answer this multiple-choice question and pressed "Teach me how to answer". Teach the METHOD without giving away the answer: do not say which option is correct, do not eliminate options down to one, and do not hint at a letter.\n\n${q}\n\nIn plain text, under 170 words, no markdown headers: 1) what this question is really testing, 2) the key fact or rule to recall, 3) a step-by-step way to reason from the stem to the answer (what to notice first, how to test each option), 4) one memory hook.`
       : `You are ${who}. The learner chose ${L[chosen]} on this question; the keyed answer is ${L[m.answer]}${chosen===m.answer?" (they were right)":" (they were wrong)"}.\n\n${q}\nKeyed explanation: ${m.explanation||""}\n\nTeach them how to answer this kind of question in future. Plain text, under 230 words, no markdown headers: 1) the concept being tested, 2) the reasoning path from the stem to the key, step by step, 3) one line on why each other option is wrong, 4) the general rule to carry forward and a memory hook. If anything in the question looks outdated or ambiguous, say so plainly.`;
     const key = (chosen==null ? "teach-" : "teachA-")+qid;
-    S.teaching = qid; S.outputs[key] = "Thinking…"; render(); { const n=document.getElementById(key); if(n) n.focus({preventScroll:true}); }
+    const region = el.closest("#core,#stations,#panel,#examSlot"), rid = region && region.id;
+    const node = ()=> (rid && $(rid) && $(rid).querySelector("#"+CSS.escape(key))) || document.getElementById(key);
+    S.teaching = qid; S.outputs[key] = "Thinking…"; render(); { const n=node(); if(n) n.focus({preventScroll:true}); }
     try{
-      const r = await S.sample(prompt, {cache:false, onText:({text})=>{ S.outputs[key]=text; const n=document.getElementById(key); if(n) n.textContent=text; }});
+      const r = await S.sample(prompt, {cache:false, onText:({text})=>{ S.outputs[key]=text; for(const n of document.querySelectorAll("#"+CSS.escape(key))) n.textContent=text; }});
       S.outputs[key] = r.text;
     }catch(e){ S.outputs[key] = (e&&e.code==="not_granted") ? "Claude isn't allowed in this view." : "That didn't work ("+(e&&e.code||"error")+"). Press the button again."; setTimeout(()=>{ if(/^That didn't work|^Claude isn't/.test(S.outputs[key]||"")){ delete S.outputs[key]; render(); } }, 6000); }
     finally{ S.teaching = null; render(); } },
