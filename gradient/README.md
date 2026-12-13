@@ -5,14 +5,14 @@ https://claude.ai/artifact/AJgU5GzxXpamNw99NsJMuh
 
 ## How it works
 
-Open the page with your coffee. It shows a ten-minute path, one step open at a time:
+Open the page with your coffee. It shows a short path, about 12 minutes (four of them your adhkar), one step open at a time; after each step it moves you to the next:
 
 | Step | Time | What you get |
 |---|---|---|
 | Breathe | 1 min | Guided breathing (cyclic sighing by default) |
-| الروح | 3 min | A verified ayah with tafsir, and your chosen morning adhkar with counters |
+| الروح | 4 min | A verified ayah with tafsir (التفسير الميسر, marked بتصرف when paraphrased), and your chosen morning adhkar with counters |
 | Lesson | 3 min | One pharmacy section (two days in three) or one quant concept: key points and a one-paragraph summary, the full text optional |
-| Presence drill | 2 min | One body-language exercise or the eye-contact trainer, plus the day's Harvey Specter-style move |
+| Presence drill | 2 min | Eye-contact trainer or a two-minute version of the body-language drill, alternating; the full drill and the day's technique are in Extras |
 | Three questions | 2 min | Two on the lesson and one question you missed before that is due again |
 
 On Fridays the last three steps become the weekly exam (10 questions). Everything else lives in
@@ -21,7 +21,7 @@ lesson, brain games and untimed pharmacy calculations, a clinical case, a puzzle
 adhkar and tasbih (★ pins a dhikr into your daily set), and longer breathing.
 
 Each question has "Teach me how to answer". Missed questions become Recall cards and come back
-on a spaced schedule. "♥ More like this" and "Less" record what you enjoy; Update reads them.
+on a spaced schedule (tomorrow, then 3 days, then a week, then longer). "♥ More like this" and "Less" record what you enjoy; Update reads them.
 
 ## Where each morning comes from
 

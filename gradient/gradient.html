@@ -197,6 +197,7 @@ textarea{min-height:96px;resize:vertical}
 .dhikr .txt{font:400 19px/1.95 var(--f-arabic);white-space:pre-line}
 .dhikr .txt.q{font-family:var(--f-quran);font-size:20px}
 .dhikr .meta{font:13px/1.6 var(--f-arabic);color:var(--muted)}
+.dhikr details.meta summary{cursor:pointer;color:var(--faint);width:max-content}
 .counter{width:76px;height:76px;border-radius:50%;border:0;background:none;cursor:pointer;position:relative;display:grid;place-items:center;touch-action:manipulation}
 .counter svg{position:absolute;inset:0;width:100%;height:100%}
 .counter b{font:600 17px/1 var(--f-mono);position:relative}
@@ -316,7 +317,7 @@ footer{font:11.5px/1.5 var(--f-mono);color:var(--faint);border-top:1px solid var
     </div>
     <div class="topright">
       <div class="alt" title="Altitude: days you showed up, last 21 days">
-        <span class="label">Altitude · <span id="streak">0</span>d streak</span>
+        <span class="label">Altitude<span id="streakWrap"> · <span id="streak">0</span>d streak</span></span>
         <div class="ticks" id="ticks"></div>
       </div>
       <button class="recompute" id="recompute" type="button"><span class="glyph">∇</span><span id="recomputeLabel">Update</span></button>
@@ -326,7 +327,7 @@ footer{font:11.5px/1.5 var(--f-mono);color:var(--faint);border-top:1px solid var
   <div id="banner"></div>
 
   <section class="hero">
-    <div class="core" id="core" aria-label="Today, about ten minutes"></div>
+    <div class="core" id="core" aria-label="Today's path"></div>
     <div class="map" id="map">
       <canvas id="terrain" aria-label="Contour map of your five life domains. Peak height is your latest pulse; the dashed line points to today's highest-leverage domain."></canvas>
       <div class="sheet">Sheet <span id="sheetNo">—</span> · survey of one life</div>
@@ -335,7 +336,7 @@ footer{font:11.5px/1.5 var(--f-mono);color:var(--faint);border-top:1px solid var
   </section>
 
   <section id="examSlot"></section>
-  <div class="extras-head"><span class="label">Optional</span><h2>Extras</h2><p class="muted" style="max-width:70ch">Everything beyond the ten minutes: the full adhkar, the paper, the other lesson, brain games, cases and drills. Open what you feel like; skip the rest without guilt.</p></div>
+  <div class="extras-head"><span class="label">Optional</span><h2>Extras</h2><p class="muted" style="max-width:70ch">Everything beyond today's path: the full adhkar, the paper, the other lesson, brain games, cases and drills. Open what you feel like; skip the rest without guilt.</p></div>
   <section class="stations" id="stations" aria-label="Extras"></section>
 
   <section id="lab" style="display:grid;gap:14px">
@@ -378,13 +379,13 @@ const STATIONS = [
   {k:"quant", d:"finance", n:"Quant", sub:"The full strategy lesson tied to your quant-lab, or add one on a pharmacy day."},
   {k:"presence", d:"growth", n:"Presence", sub:"Today's technique with a drill and coaching, and the other daily drill."},
   {k:"mind", d:"health", n:"Mind", sub:"Brain games, untimed pharmacy calculations, a clinical case and a puzzle."},
-  {k:"spirit", d:"spirit", n:"الروح", sub:"أذكار الصباح كاملة والمسبحة، واختيار أذكارك اليومية", rtl:true},
+  {k:"spirit", d:"spirit", n:"الروح", sub:"أذكار الصباح كاملة والمسبحة، واختيار أذكارك المختارة", rtl:true},
   {k:"focus", d:"glass", n:"Focus", sub:"Longer breathing: two to five minutes, three patterns."},
 ];
-/* The ten-minute core. Friday swaps lesson, drill and questions for the weekly exam. */
+/* The core path (about twelve minutes, four of them adhkar). Friday swaps lesson, drill and questions for the weekly exam. */
 const CORE_STEPS = [
   {k:"breathe", n:"Breathe", min:1, c:"glass"},
-  {k:"spirit", n:"الروح", min:3, c:"spirit", rtl:true},
+  {k:"spirit", n:"الروح", min:4, c:"spirit", rtl:true},
   {k:"lesson", n:"Today's lesson", min:3, c:"career"},
   {k:"drill", n:"Presence drill", min:2, c:"growth"},
   {k:"questions", n:"Three questions", min:2, c:"ember"},
@@ -417,7 +418,7 @@ const TABS = [
 ];
 const HEDGES = ["just","maybe","i think","i feel like","sorry","kind of","sort of","perhaps","possibly","i guess","actually","a bit","a little","hopefully","i was wondering","if that's ok","does that make sense"];
 /* Morning adhkar (Hisn al-Muslim). Replaced by the verified list in curriculum/adhkar when present. */
-const ADHKAR_DEFAULT = [{"id": "ayat-al-kursi", "text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\nاللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴿٢٥٥﴾", "count": 1, "source": "البقرة 255؛ وفضلها صباحًا من حديث أُبيّ بن كعب: رواه النسائي في السنن الكبرى وابن حبان والحاكم، وصححه الألباني في صحيح الترغيب (662)", "virtue": "من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح.", "quran": true}, {"id": "al-ikhlas", "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾", "count": 3, "source": "رواه أبو داود (5082) والترمذي (3575) من حديث عبد الله بن خُبيب، وقال الترمذي: حسن صحيح غريب، وحسّنه الألباني", "virtue": "قراءة الإخلاص والمعوذتين ثلاثًا حين تصبح وحين تمسي تكفيك من كل شيء.", "quran": true}, {"id": "al-falaq", "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾", "count": 3, "source": "رواه أبو داود (5082) والترمذي (3575) من حديث عبد الله بن خُبيب، وقال الترمذي: حسن صحيح غريب، وحسّنه الألباني", "virtue": "مع الإخلاص والناس ثلاثًا صباحًا ومساءً تكفيك من كل شيء.", "quran": true}, {"id": "an-nas", "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾", "count": 3, "source": "رواه أبو داود (5082) والترمذي (3575) من حديث عبد الله بن خُبيب، وقال الترمذي: حسن صحيح غريب، وحسّنه الألباني", "virtue": "مع الإخلاص والفلق ثلاثًا صباحًا ومساءً تكفيك من كل شيء.", "quran": true}, {"id": "asbahna-wa-asbaha-al-mulk", "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", "count": 1, "source": "رواه مسلم (2723) من حديث ابن مسعود", "virtue": "كان النبي ﷺ يقوله إذا أمسى، وإذا أصبح قال: «أصبحنا وأصبح الملك لله».", "quran": false}, {"id": "allahumma-bika-asbahna", "text": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ", "count": 1, "source": "رواه أبو داود (5068) بهذا اللفظ من حديث أبي هريرة، والترمذي (3391) وعنده «وإليك المصير»، وصححه الألباني", "virtue": "من هدي النبي ﷺ إذا أصبح: إقرارٌ بأن حياتك وموتك وبعثك كلها بالله وإليه.", "quran": false}, {"id": "sayyid-al-istighfar", "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", "count": 1, "source": "رواه البخاري (6306) من حديث شداد بن أوس", "virtue": "من قالها من النهار موقنًا بها فمات من يومه قبل أن يمسي فهو من أهل الجنة.", "quran": false}, {"id": "asbahtu-ushhiduk", "text": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ", "count": 4, "source": "رواه أبو داود (5069) من حديث أنس؛ مختلف فيه: حسّنه ابن حجر في نتائج الأفكار وحسّنه ابن باز، وضعّف غيرُهما إسناده (فيه عبد الرحمن بن عبد المجيد السهمي وهو مجهول، واختُلف في سماع مكحول من أنس)", "virtue": "ورد فيه: من قالها أربعًا حين يصبح أو يمسي أعتقه الله من النار (والحديث مختلف في ثبوته).", "quran": false}, {"id": "ma-asbaha-bi-min-nima", "text": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ", "count": 1, "source": "رواه أبو داود (5073) والنسائي في السنن الكبرى من حديث عبد الله بن غنّام، وزيادة «أو بأحد من خلقك» عند النسائي لا عند أبي داود؛ مختلف فيه: جوّد النووي إسناده وحسّنه ابن حجر، وضعّفه الألباني", "virtue": "ورد فيه: من قالها حين يصبح فقد أدّى شكر يومه (وفي ثبوته كلام).", "quran": false}, {"id": "afini-fi-badani", "text": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ", "count": 3, "source": "رواه أبو داود (5090) وأحمد من حديث أبي بكرة، وحسّن إسنادَه ابنُ باز والألباني (صحيح أبي داود)، وفيه جعفر بن ميمون وقد أشار الألباني في موضع آخر إلى لينه", "virtue": "كان أبو بكرة يعيدها ثلاثًا حين يصبح وثلاثًا حين يمسي، وقال: سمعت رسول الله ﷺ يدعو بهن، فأنا أحب أن أستنّ بسنته.", "quran": false}, {"id": "audhu-min-al-kufr-wal-faqr", "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ", "count": 3, "source": "تتمة حديث أبي بكرة: رواه أبو داود (5090) وأحمد، وحسّن إسنادَه ابنُ باز والألباني (صحيح أبي داود)، وفيه جعفر بن ميمون وقد أشار الألباني في موضع آخر إلى لينه", "virtue": "استعاذة جامعة من فساد الدين وضيق الدنيا وعذاب القبر، كان أبو بكرة يعيدها ثلاثًا صباحًا وثلاثًا مساءً اقتداءً بالنبي ﷺ.", "quran": false}, {"id": "hasbiyallah", "text": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", "count": 7, "source": "رواه أبو داود (5081) موقوفًا على أبي الدرداء؛ مختلف فيه: جوّد ابن باز إسناده وقال: له حكم الرفع، وحكم عليه الألباني بالوضع (ضعيف أبي داود)", "virtue": "ورد فيه موقوفًا على أبي الدرداء: من قالها إذا أصبح وإذا أمسى سبع مرات كفاه الله ما أهمّه (والحديث مختلف في ثبوته).", "quran": false}, {"id": "al-afw-wal-afiya", "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي", "count": 1, "source": "رواه أبو داود (5074) وابن ماجه (3871) وأحمد من حديث ابن عمر، وصححه الألباني", "virtue": "لم يكن النبي ﷺ يدع هؤلاء الدعوات حين يمسي وحين يصبح.", "quran": false}, {"id": "alim-al-ghayb", "text": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ", "count": 1, "source": "رواه أبو داود (5067) والترمذي (3392) من حديث أبي هريرة، وزيادة «وأن أقترف...» عند الترمذي (3529) من حديث عبد الله بن عمرو؛ وصححه الألباني", "virtue": "علّمه النبي ﷺ أبا بكر الصديق ليقوله إذا أصبح وإذا أمسى وإذا أخذ مضجعه.", "quran": false}, {"id": "bismillah-alladhi-la-yadurr", "text": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ", "count": 3, "source": "رواه أبو داود (5088) والترمذي (3388) وابن ماجه (3869) من حديث عثمان بن عفان، وقال الترمذي: حسن صحيح غريب، وصححه الألباني", "virtue": "من قالها ثلاثًا حين يصبح لم يضرّه شيء، ولم تُصبه فجأةُ بلاءٍ حتى يمسي.", "quran": false}, {"id": "raditu-billahi-rabba", "text": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا", "count": 3, "source": "رواه أحمد من حديث خادم النبي ﷺ بذكر «ثلاث مرات» (وقال الأرناؤوط: صحيح لغيره)، وأبو داود (5072) وابن ماجه (3870) بدونها، والترمذي (3389) من حديث ثوبان؛ مختلف فيه: حسّن ابن حجر حديث ثوبان، وضعّفه الألباني", "virtue": "ورد فيه: كان حقًّا على الله أن يُرضيه يوم القيامة.", "quran": false}, {"id": "ya-hayyu-ya-qayyum", "text": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ", "count": 1, "source": "رواه النسائي في السنن الكبرى (10405) والحاكم من حديث أنس، وحسّنه الألباني (صحيح الجامع 5820)، وفي بعض طرقه ضعف", "virtue": "وصية النبي ﷺ لفاطمة رضي الله عنها أن تقوله إذا أصبحت وإذا أمست.", "quran": false}, {"id": "fitrat-al-islam", "text": "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِينَ", "count": 1, "source": "رواه أحمد والنسائي في عمل اليوم والليلة من حديث عبد الرحمن بن أبزى، وصححه الألباني في الصباح وعدّ زيادة «وإذا أمسى» شاذة (السلسلة الصحيحة)، وله شاهد من حديث أُبيّ بن كعب صححه الأرناؤوط في تخريج المسند", "virtue": "كان النبي ﷺ يقوله إذا أصبح: تجديدٌ للعهد على التوحيد مع أول النهار.", "quran": false}, {"id": "subhanallah-wa-bihamdihi-100", "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "count": 100, "source": "رواه مسلم (2692) من حديث أبي هريرة: «من قال حين يصبح وحين يمسي... مائة مرة»؛ وفي البخاري (6405) ومسلم (2691): «في يوم مائة مرة»", "virtue": "من قالها حين يصبح وحين يمسي مائة مرة لم يأتِ أحدٌ يوم القيامة بأفضل مما جاء به إلا أحدٌ قال مثل ما قال أو زاد عليه (مسلم)، ومن قالها في يومٍ مائة مرة حُطَّت خطاياه وإن كانت مثل زبد البحر (متفق عليه).", "quran": false}, {"id": "tahlil-10", "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", "count": 10, "source": "فضل العشر: رواه البخاري (6404) ومسلم (2693) من حديث أبي أيوب، ولفظ «أربعة أنفس» لمسلم؛ وتقييدها بالصباح من حديث أبي أيوب عند أحمد (23518) والنسائي في عمل اليوم والليلة، وصححه الأرناؤوط، وصحح الألباني إسناده (السلسلة الصحيحة 114)", "virtue": "من قالها عشر مرات كان كمن أعتق أربعة أنفس من ولد إسماعيل.", "quran": false}, {"id": "tahlil-100", "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", "count": 100, "source": "رواه البخاري (6403) ومسلم (2691) من حديث أبي هريرة (مائة مرة في اليوم)", "virtue": "كانت له عدل عشر رقاب، وكُتبت له مائة حسنة، ومُحيت عنه مائة سيئة، وكانت له حرزًا من الشيطان يومه ذلك حتى يمسي.", "quran": false}, {"id": "subhanallah-adada-khalqihi", "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ", "count": 3, "source": "رواه مسلم (2726) من حديث جويرية بنت الحارث", "virtue": "أربع كلمات ثلاث مرات، لو وُزنت بما قالته جويرية من الصبح إلى الضحى لوزنتهن.", "quran": false}, {"id": "ilman-nafian", "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا", "count": 1, "source": "رواه ابن ماجه (925) من حديث أم سلمة، وصححه الألباني (صحيح ابن ماجه 762)", "virtue": "كان النبي ﷺ يقوله إذا صلى الصبح حين يسلّم.", "quran": false}, {"id": "astaghfirullah-100", "text": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", "count": 100, "source": "رواه مسلم (2702): «فإني أتوب في اليوم إليه مائة مرة»؛ وفي البخاري (6307): «أكثر من سبعين مرة»", "virtue": "اقتداءً بالنبي ﷺ الذي كان يتوب إلى الله في اليوم مائة مرة.", "quran": false}];
+const ADHKAR_DEFAULT = [{"id": "ayat-al-kursi", "text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\nاللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴿٢٥٥﴾", "count": 1, "source": "البقرة 255؛ وفضلها صباحًا من حديث أُبيّ بن كعب: رواه النسائي في السنن الكبرى وابن حبان والحاكم، وصححه الألباني في صحيح الترغيب (662)", "virtue": "من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح.", "quran": true}, {"id": "al-ikhlas", "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾", "count": 3, "source": "رواه أبو داود (5082) والترمذي (3575) من حديث عبد الله بن خُبيب، وقال الترمذي: حسن صحيح غريب، وحسّنه الألباني", "virtue": "قراءة الإخلاص والمعوذتين ثلاثًا حين تصبح وحين تمسي تكفيك من كل شيء.", "quran": true}, {"id": "al-falaq", "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾", "count": 3, "source": "رواه أبو داود (5082) والترمذي (3575) من حديث عبد الله بن خُبيب، وقال الترمذي: حسن صحيح غريب، وحسّنه الألباني", "virtue": "مع الإخلاص والناس ثلاثًا صباحًا ومساءً تكفيك من كل شيء.", "quran": true}, {"id": "an-nas", "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾", "count": 3, "source": "رواه أبو داود (5082) والترمذي (3575) من حديث عبد الله بن خُبيب، وقال الترمذي: حسن صحيح غريب، وحسّنه الألباني", "virtue": "مع الإخلاص والفلق ثلاثًا صباحًا ومساءً تكفيك من كل شيء.", "quran": true}, {"id": "asbahna-wa-asbaha-al-mulk", "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", "count": 1, "source": "رواه مسلم (2723) من حديث ابن مسعود", "virtue": "كان النبي ﷺ يقوله إذا أمسى، وإذا أصبح قال: «أصبحنا وأصبح الملك لله».", "quran": false}, {"id": "allahumma-bika-asbahna", "text": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ", "count": 1, "source": "رواه أبو داود (5068) بهذا اللفظ من حديث أبي هريرة، والترمذي (3391) وعنده «وإليك المصير»، وصححه الألباني", "virtue": "من هدي النبي ﷺ إذا أصبح: إقرارٌ بأن حياتك وموتك وبعثك كلها بالله وإليه.", "quran": false}, {"id": "sayyid-al-istighfar", "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", "count": 1, "source": "رواه البخاري (6306) من حديث شداد بن أوس", "virtue": "من قالها من النهار موقنًا بها فمات من يومه قبل أن يمسي فهو من أهل الجنة.", "quran": false}, {"id": "asbahtu-ushhiduk", "text": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ", "count": 4, "source": "رواه أبو داود (5069) من حديث أنس؛ مختلف فيه: حسّنه ابن حجر في نتائج الأفكار وحسّنه ابن باز، وضعّف غيرُهما إسناده (فيه عبد الرحمن بن عبد المجيد السهمي وهو مجهول، واختُلف في سماع مكحول من أنس)", "virtue": "ورد فيه: من قالها أربعًا حين يصبح أو يمسي أعتقه الله من النار (والحديث مختلف في ثبوته).", "quran": false}, {"id": "ma-asbaha-bi-min-nima", "text": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ", "count": 1, "source": "رواه أبو داود (5073) والنسائي في السنن الكبرى من حديث عبد الله بن غنّام، وزيادة «أو بأحد من خلقك» عند النسائي لا عند أبي داود؛ مختلف فيه: جوّد النووي إسناده وحسّنه ابن حجر، وضعّفه الألباني", "virtue": "ورد فيه: من قالها حين يصبح فقد أدّى شكر يومه (وفي ثبوته كلام).", "quran": false}, {"id": "afini-fi-badani", "text": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ", "count": 3, "source": "رواه أبو داود (5090) وأحمد من حديث أبي بكرة، وحسّن إسنادَه ابنُ باز والألباني (صحيح أبي داود)، وفيه جعفر بن ميمون وقد أشار الألباني في موضع آخر إلى لينه", "virtue": "كان أبو بكرة يعيدها ثلاثًا حين يصبح وثلاثًا حين يمسي، وقال: سمعت رسول الله ﷺ يدعو بهن، فأنا أحب أن أستنّ بسنته.", "quran": false}, {"id": "audhu-min-al-kufr-wal-faqr", "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ", "count": 3, "source": "تتمة حديث أبي بكرة: رواه أبو داود (5090) وأحمد، وحسّن إسنادَه ابنُ باز والألباني (صحيح أبي داود)، وفيه جعفر بن ميمون وقد أشار الألباني في موضع آخر إلى لينه", "virtue": "استعاذة جامعة من فساد الدين وضيق الدنيا وعذاب القبر، كان أبو بكرة يعيدها ثلاثًا صباحًا وثلاثًا مساءً اقتداءً بالنبي ﷺ.", "quran": false}, {"id": "hasbiyallah", "text": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", "count": 7, "source": "رواه أبو داود (5081) موقوفًا على أبي الدرداء؛ مختلف فيه: جوّد ابن باز إسناده وقال: له حكم الرفع، وحكم عليه الألباني بالوضع (ضعيف أبي داود)", "virtue": "ورد فيه موقوفًا على أبي الدرداء: من قالها إذا أصبح وإذا أمسى سبع مرات كفاه الله ما أهمّه (والحديث مختلف في ثبوته).", "quran": false}, {"id": "al-afw-wal-afiya", "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي", "count": 1, "source": "رواه أبو داود (5074) وابن ماجه (3871) وأحمد من حديث ابن عمر، وصححه الألباني", "virtue": "لم يكن النبي ﷺ يدع هؤلاء الدعوات حين يمسي وحين يصبح.", "quran": false}, {"id": "alim-al-ghayb", "text": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ", "count": 1, "source": "رواه أبو داود (5067) والترمذي (3392) من حديث أبي هريرة، وزيادة «وأن أقترف...» عند الترمذي (3529) من حديث عبد الله بن عمرو؛ وصححه الألباني", "virtue": "علّمه النبي ﷺ أبا بكر الصديق ليقوله إذا أصبح وإذا أمسى وإذا أخذ مضجعه.", "quran": false}, {"id": "bismillah-alladhi-la-yadurr", "text": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ", "count": 3, "source": "رواه أبو داود (5088) والترمذي (3388) وابن ماجه (3869) من حديث عثمان بن عفان، وقال الترمذي: حسن صحيح غريب، وصححه الألباني", "virtue": "من قالها ثلاثًا حين يصبح لم يضرّه شيء (الترمذي)، وعند أبي داود: لم تُصبه فجأةُ بلاءٍ حتى يمسي.", "quran": false}, {"id": "raditu-billahi-rabba", "text": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا", "count": 3, "source": "رواه أحمد من حديث خادم النبي ﷺ بذكر «ثلاث مرات» (وقال الأرناؤوط: صحيح لغيره)، وأبو داود (5072) وابن ماجه (3870) بدونها، والترمذي (3389) من حديث ثوبان؛ مختلف فيه: حسّن ابن حجر حديث ثوبان، وضعّفه الألباني", "virtue": "ورد فيه: كان حقًّا على الله أن يُرضيه يوم القيامة.", "quran": false}, {"id": "ya-hayyu-ya-qayyum", "text": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ", "count": 1, "source": "رواه النسائي في السنن الكبرى (10405) والحاكم من حديث أنس، وحسّنه الألباني (صحيح الجامع 5820)، وفي بعض طرقه ضعف", "virtue": "وصية النبي ﷺ لفاطمة رضي الله عنها أن تقوله إذا أصبحت وإذا أمست.", "quran": false}, {"id": "fitrat-al-islam", "text": "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِينَ", "count": 1, "source": "رواه أحمد والنسائي في عمل اليوم والليلة من حديث عبد الرحمن بن أبزى، وصححه الألباني في الصباح وعدّ زيادة «وإذا أمسى» شاذة (السلسلة الصحيحة)، وله شاهد من حديث أُبيّ بن كعب صححه الأرناؤوط في تخريج المسند", "virtue": "كان النبي ﷺ يقوله إذا أصبح: تجديدٌ للعهد على التوحيد مع أول النهار.", "quran": false}, {"id": "subhanallah-wa-bihamdihi-100", "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "count": 100, "source": "رواه مسلم (2692) من حديث أبي هريرة: «من قال حين يصبح وحين يمسي... مائة مرة»؛ وفي البخاري (6405) ومسلم (2691): «في يوم مائة مرة»", "virtue": "من قالها حين يصبح وحين يمسي مائة مرة لم يأتِ أحدٌ يوم القيامة بأفضل مما جاء به إلا أحدٌ قال مثل ما قال أو زاد عليه (مسلم)، ومن قالها في يومٍ مائة مرة حُطَّت خطاياه وإن كانت مثل زبد البحر (متفق عليه).", "quran": false}, {"id": "tahlil-10", "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", "count": 10, "source": "فضل العشر: رواه البخاري (6404) ومسلم (2693) من حديث أبي أيوب، ولفظ «أربعة أنفس» لمسلم؛ وتقييدها بالصباح من حديث أبي أيوب عند أحمد (23518) والنسائي في عمل اليوم والليلة، وصححه الأرناؤوط، وصحح الألباني إسناده (السلسلة الصحيحة 114)", "virtue": "من قالها عشر مرات كان كمن أعتق أربعة أنفس من ولد إسماعيل.", "quran": false}, {"id": "tahlil-100", "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", "count": 100, "source": "رواه البخاري (6403) ومسلم (2691) من حديث أبي هريرة (مائة مرة في اليوم)", "virtue": "كانت له عدل عشر رقاب، وكُتبت له مائة حسنة، ومُحيت عنه مائة سيئة، وكانت له حرزًا من الشيطان يومه ذلك حتى يمسي.", "quran": false}, {"id": "subhanallah-adada-khalqihi", "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ", "count": 3, "source": "رواه مسلم (2726) من حديث جويرية بنت الحارث", "virtue": "أربع كلمات ثلاث مرات، لو وُزنت بما قالته جويرية من الصبح إلى الضحى لوزنتهن.", "quran": false}, {"id": "ilman-nafian", "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا", "count": 1, "source": "رواه ابن ماجه (925) من حديث أم سلمة، وصححه الألباني (صحيح ابن ماجه 762)", "virtue": "كان النبي ﷺ يقوله إذا صلى الصبح حين يسلّم.", "quran": false}, {"id": "astaghfirullah-100", "text": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", "count": 100, "source": "رواه مسلم (2702): «فإني أتوب في اليوم إليه مائة مرة»؛ وفي البخاري (6307): «أكثر من سبعين مرة»", "virtue": "اقتداءً بالنبي ﷺ الذي كان يتوب إلى الله في اليوم مائة مرة.", "quran": false}];
 
 /* ---------- state ---------- */
 const S = {
@@ -427,7 +428,7 @@ const S = {
   mornings:[], answers:{}, exams:[], brain:[], day:null, spiritDoc:null, spiritLocal:{},
   tab:"exams", drafts:{}, revealed:false, recallPick:null, chat:[], sparMode:"open", chatBusy:false,
   outputs:{}, showAll:{}, examIdx:{}, caseStart:null, puzzleShown:false, freePhrase:0, freeTarget:33,
-  breathKey:"sigh", breathLen:null, progress:null, coreOpen:null, openSt:{}, prepErr:null, adding:null,
+  breathKey:"sigh", breathLen:null, progress:null, coreOpen:null, openSt:{}, prepErr:null, adding:null, loaded:{},
 };
 try{ S.tab = localStorage.getItem("gradient.tab") || "exams"; const b=localStorage.getItem("gradient.breath"); if(BREATHS[b]) S.breathKey=b; S.openSt = JSON.parse(localStorage.getItem("gradient.open")||"{}")||{}; }catch(e){}
 const MCQS = {};
@@ -640,6 +641,9 @@ function openExam(){
 
 /* ---------- the ten-minute core ---------- */
 const isFriday = () => dow(today())===5;
+/* Today's morning is built from these; wait for each one's first snapshot (or the boot fallback). */
+const PREP_NEEDS = ["mornings","progress","cards","ayatDoc","presenceProg","charismaProg"];
+const storeReady = () => PREP_NEEDS.every(k=>S.loaded[k]);
 const EXAM_N = 10;
 const coreSteps = () => isFriday() ? CORE_FRIDAY : CORE_STEPS;
 function coreAdhkar(){
@@ -673,17 +677,18 @@ function coreDone(m){
   out.breathe = !!(c.breathe || d.focus);
   out.spirit = !!(c.spirit || (ca.length && ca.every(x=>(counts[x.id]||0)>=x.count)));
   const qs = coreQuestions(m);
-  out.questions = qs.length>0 && qs.every(x=>S.answers[x.qid]);
+  out.questions = !!(c.questions || (qs.length>0 && qs.every(x=>S.answers[x.qid])));
   out.lesson = !!(c.lesson || out.questions);
   const dk = (m && m.core && m.core.drill) || "body";
   out.drill = !!(c.drill || (dk==="eye" ? d.eye : d.body));
-  if(isFriday()){ const o = openExam(); out.exam = !!(c.exam || (o.ex && o.ex.done)); }
+  if(isFriday()){ const o = openExam(); out.exam = !!(c.exam || (o.ex && o.ex.done) || (!o.ex && !examPool(o.fri).length)); }
   return out;
 }
 function coreComplete(){ const m = morningToday(), done = coreDone(m); return !!m && coreSteps().every(s=>done[s.k]); }
 /* Called after anything that can finish a step: logs the day once when every step is done. */
 async function afterCoreChange(){
-  if(S.demo || S.coreLogging) return;
+  if(S.demo) return;
+  if(S.coreLogging){ S.corePending = true; return; }
   /* Steps finished by counting or answering are saved as done, so a later change (a newly pinned dhikr) can't undo them. */
   const m = morningToday(); if(!m) return;
   const done = coreDone(m), saved = (S.day && S.day.core) || {}, add = {};
@@ -693,19 +698,15 @@ async function afterCoreChange(){
   if(!Object.keys(add).length) return;
   S.coreLogging = true;
   try{ await saveDay({core:Object.assign({}, saved, add)}, add.doneAt ? "core" : null); }
-  finally{ S.coreLogging = false; }
+  finally{ S.coreLogging = false; if(S.corePending){ S.corePending = false; afterCoreChange(); } }
 }
-function defaultHeadline(m){
-  const L = coreLesson(m);
-  if(isFriday()) return "Friday: breathe, your adhkar, then this week's exam.";
-  if(L && L.kind==="pharmacy") return "Ten minutes: breathe, your adhkar, "+L.C.sectionTitle.replace(/[.:]\s*$/,"")+", one drill, three questions.";
-  if(L) return "Ten minutes: breathe, your adhkar, "+L.Q.title.replace(/[.:]\s*$/,"")+", one drill, three questions.";
-  return "Ten minutes: breathe, your adhkar, one lesson, one drill, three questions.";
+function defaultHeadline(){
+  return isFriday() ? "Friday: breathe, your adhkar, then this week's exam." : "Breathe, your adhkar, one lesson, one drill, three questions.";
 }
 function stepSub(k, m){
   const L = coreLesson(m), dk = (m && m.core && m.core.drill) || "body";
   if(k==="breathe") return BREATHS[S.breathKey].n;
-  if(k==="spirit") return "آية وأذكارك";
+  if(k==="spirit") return "آية اليوم وأذكارك";
   if(k==="lesson") return L ? (L.kind==="quant" ? "Quant · "+L.Q.title : "Pharmacy · "+L.C.sectionTitle) : (S.preparing ? "preparing…" : "");
   if(k==="drill"){ const d = charismaToday(dk==="eye"?"eyeContact":"bodyLanguage"); return d ? (dk==="eye"?"Eye contact · ":"Body language · ")+d.title : ""; }
   if(k==="questions"){ const qs = coreQuestions(m); return qs.length ? qs.filter(x=>S.answers[x.qid]).length+" of "+qs.length+" answered" : ""; }
@@ -717,21 +718,32 @@ function renderCore(){
   if(!S.ready){ el.innerHTML = `<div class="empty"><span class="label">Loading</span>Reading your survey…</div>`; return; }
   const m = morningToday(), steps = coreSteps(), done = coreDone(m);
   const n = steps.filter(s=>done[s.k]).length, left = steps.filter(s=>!done[s.k]).reduce((a,s)=>a+s.min,0), cur = steps.find(s=>!done[s.k]);
+  /* When the last step is finished, keep it open so its feedback stays in view. */
+  if(!cur && S.coreOpen==null && S.prevCur && steps.some(s=>s.k===S.prevCur)) S.coreOpen = S.prevCur;
   const open = S.coreOpen==="__none" ? null : (S.coreOpen && steps.some(s=>s.k===S.coreOpen)) ? S.coreOpen : (cur ? cur.k : null);
-  const up = S.day && S.day.update;
+  const up = S.day && S.day.update, total = steps.reduce((a,s)=>a+s.min,0);
   const headline = (up && up.headline) || defaultHeadline(m);
-  let h = `<span class="label">${esc(new Date().toLocaleDateString("en-GB",{weekday:"long"}))} · today · about ten minutes</span>
+  let h = `<span class="label">${esc(new Date().toLocaleDateString("en-GB",{weekday:"long"}))} · today · about ${total} minutes</span>
     <p class="headline">${esc(headline)}</p>
     <div class="meter" style="grid-template-columns:repeat(${steps.length},1fr)" role="img" aria-label="${n} of ${steps.length} steps done">${steps.map(s=>`<i class="${done[s.k]?"on":""}"></i>`).join("")}</div>
     <span class="mono faint" style="font-size:12px">${n===steps.length?"All done for today":`${n} of ${steps.length} done · about ${left} min left`}</span>`;
-  if(n===steps.length) h += `<div class="finish"><b>Done. That was today's ten minutes.</b><span class="muted" style="font-size:14px">Anything more is optional: the extras below are there when you want them, and tomorrow's path picks up where this one stopped.</span></div>`;
   if(up && up.focus) h += `<p class="muted" style="font-size:13.5px"><b>Claude's focus for today, ${esc(dn(up.focus.domain))}:</b> ${esc(up.focus.why)}</p>`;
   h += `<div class="steps-core">${steps.map((s,i)=>{ const isOpen = open===s.k;
     return `<article class="step ${done[s.k]?"done":""} ${isOpen?"cur":""}" id="core-${s.k}" style="--c:var(--${s.c})">
       <button class="sh" type="button" data-act="coreOpen" data-k="${s.k}" aria-expanded="${isOpen}"><span class="n">${done[s.k]?"✓":i+1}</span><span class="t"><b ${s.rtl?'lang="ar" style="font-family:var(--f-arabic)"':""}>${esc(s.n)}</b><small>${esc(stepSub(s.k,m))}</small></span><span class="min">${s.min} min</span></button>
       ${isOpen?`<div class="sb">${safe(()=>stepBody(s.k, m, done), `<div class="empty">This step could not be shown.</div>`)}</div>`:""}
     </article>`; }).join("")}</div>`;
+  if(n===steps.length) h += `<div class="finish" id="core-finish"><b>Done for today.</b><span class="muted" style="font-size:14px">Anything more is optional: the extras below are there when you want them, and tomorrow's path picks up where this one stopped.</span></div>`;
   el.innerHTML = h;
+  /* After finishing a step from inside the path, bring the next one (or the finish) into view. */
+  const curK = cur ? cur.k : "__done";
+  if(S.lastCoreAct && S.prevCur && S.prevCur!==curK && done[S.prevCur]){
+    S.lastCoreAct = false;
+    /* Look the element up when scrolling: a store snapshot may have re-rendered the path in between. */
+    const id = cur ? "core-"+cur.k : "core-finish";
+    requestAnimationFrame(()=>{ const t = $(id); if(t) t.scrollIntoView({behavior:reduced.matches?"auto":"smooth", block:cur?"start":"nearest"}); });
+  }
+  S.prevCur = curK;
 }
 function stepBody(k, m, done){
   if(k==="breathe") return `<p style="max-width:60ch">One minute of ${esc(BREATHS[S.breathKey].n.toLowerCase())} to arrive. Phone face down, shoulders heavy.</p>
@@ -741,39 +753,42 @@ function stepBody(k, m, done){
   if(k==="drill") return coreDrill(m, done);
   if(k==="questions"){
     const qs = coreQuestions(m);
-    if(!qs.length) return S.preparing ? `<p class="muted">Your questions come with today's lesson, which is still being prepared.</p>` : `<p class="muted">No questions today.</p>`;
+    if(!qs.length) return S.preparing||S.adding ? `<p class="muted">Your questions come with today's lesson, which is still being prepared.</p>` : `<p class="muted">No questions today.</p>${m&&!done.questions?`<div class="row"><button class="btn small ghost" type="button" data-act="skipLesson">Skip for today</button></div>`:""}`;
     return mcqBlock(qs, "Answer, then press Teach me if you want the reasoning");
   }
-  if(k==="exam"){ const v = examView(); return v || `<p class="muted">No exam this week: answer a few days of questions first.</p>`; }
+  if(k==="exam"){ const o = openExam(); if(!o.ex && !examPool(o.fri).length) return `<p class="muted">Nothing to review this week, so there is no exam today. Enjoy your Friday.</p>`;
+    return examView() || `<p class="muted">No exam this week.</p>`; }
   return "";
 }
+/* "التفسير الميسر (بتصرف)" for a paraphrase; the marker is added once even if the source already carries it. */
+function tafsirLabel(t){ const src = String((t && t.source) || "التفسير").trim(); return t && t.quoted===false && !/بتصرف/.test(src) ? src+" (بتصرف)" : src; }
 function coreSpirit(m, done){
   const sp = m && m.spirit, A = sp && sp.ayah, counts = spiritCounts(), list = coreAdhkar();
   let h = `<div dir="rtl" lang="ar" style="display:grid;gap:12px;text-align:right">`;
   if(A && A.text){
     h += `<p class="ayah" style="font-size:clamp(21px,2.6vw,26px)">${esc(A.text)} <span class="orn">﴿${esc(arDigits(A.ayahTo&&A.ayahTo!==A.ayahNo?A.ayahNo+"–"+A.ayahTo:A.ayahNo))}﴾</span></p>
       <p class="ar muted" style="font-size:14px">سورة ${esc(String(A.surah||"").replace(/^\s*سورة\s+/,""))}${safeUrl(A.url)?` · <a href="${esc(safeUrl(A.url))}" target="_blank" rel="noopener">quran.com ↗</a>`:""}</p>
-      ${sp.tafsir&&sp.tafsir.text?`<p class="ar" style="font-size:16px"><span class="ar-label">التفسير:</span> ${esc(sp.tafsir.text)}</p>`:""}
+      ${sp.tafsir&&sp.tafsir.text?`<p class="ar" style="font-size:16px"><span class="ar-label">${esc(tafsirLabel(sp.tafsir))}:</span> ${esc(sp.tafsir.text)}</p>`:""}
       ${sp.faida?`<p class="ar" style="font-size:16px"><span class="ar-label">فائدة:</span> ${esc(Array.isArray(sp.faida)?sp.faida.join(" "):sp.faida)}</p>`:""}`;
-  } else if(S.preparing) h += `<p class="ar muted">آية اليوم تُحضَّر الآن.</p>`;
+  } else if(S.preparing) h += `<p class="ar muted">جارٍ اختيار آية اليوم…</p>`;
   if(list.length){
     const doneN = list.filter(x=>(counts[x.id]||0)>=x.count).length;
-    h += `<div class="spread"><span class="ar-label">أذكارك اليومية</span><span class="mono faint" style="font-size:12px" dir="ltr">${doneN}/${list.length}</span></div>
-      <div class="adhkar">${list.map(x=>dhikrHTML(x, counts)).join("")}</div>`;
+    h += `<div class="spread"><span class="ar-label">أذكارك المختارة</span><span class="row"><span class="mono faint" style="font-size:12px" dir="ltr">${doneN}/${list.length}</span>${done.spirit?"":`<button class="btn small" type="button" data-act="coreMark" data-k="spirit">تم</button>`}</span></div>
+      <div class="adhkar">${list.map(x=>dhikrHTML(x, counts, true)).join("")}</div>`;
   }
-  h += `<div class="row">${done.spirit?"":`<button class="btn small" type="button" data-act="coreMark" data-k="spirit">تم</button>`}<button class="btn small ghost" type="button" data-act="openSt" data-k="spirit">كل أذكار الصباح، أو غيّر أذكارك اليومية ↓</button></div></div>`;
+  h += `<div class="row">${done.spirit?"":`<button class="btn small" type="button" data-act="coreMark" data-k="spirit">تم</button>`}<button class="btn small ghost" type="button" data-act="openSt" data-k="spirit">أذكار الصباح كاملة وتعديل أذكارك ↓</button></div></div>`;
   return h;
 }
-function dhikrHTML(x, counts){
-  const n = counts[x.id]||0, done = n>=x.count;
-  return `<div class="dhikr ${done?"done":""}"><div style="display:grid;gap:4px;min-width:0"><p class="txt ${x.quran?"q":""}">${esc(x.text)}</p><p class="meta">${esc(x.virtue||"")}${x.virtue?" · ":""}${esc(x.source||"")}</p></div>
-    <button class="counter" data-act="tap" data-id="${esc(x.id)}" aria-label="عدّاد: ${n} من ${x.count}">${ring(n,x.count)}<span><b>${done?"✓":n}</b><small dir="ltr">× ${esc(x.count)}</small></span></button></div>`;
+function dhikrHTML(x, counts, fold){
+  const n = counts[x.id]||0, done = n>=x.count, meta = `${esc(x.virtue||"")}${x.virtue?" · ":""}${esc(x.source||"")}`;
+  return `<div class="dhikr ${done?"done":""}"><div style="display:grid;gap:4px;min-width:0"><p class="txt ${x.quran?"q":""}">${esc(x.text)}</p>${fold?`<details class="meta"><summary>الفضل والمصدر</summary>${meta}</details>`:`<p class="meta">${meta}</p>`}</div>
+    <button class="counter" data-act="tap" data-id="${esc(x.id)}" aria-label="عدّاد: ${esc(n)} من ${esc(x.count)}">${ring(n,x.count)}<span><b>${done?"✓":esc(n)}</b><small dir="ltr">× ${esc(x.count)}</small></span></button></div>`;
 }
 function coreLessonBody(m, done){
   const L = coreLesson(m);
   if(!L){
-    if(S.preparing) return `<p class="muted">Preparing today's lesson. It will be ready by the time you finish your adhkar.</p>`;
-    if(S.prepErr) return `<div class="empty"><span>${esc(S.prepErr)}</span><div class="row"><button class="btn small" type="button" data-act="retryPrep">Try again</button></div></div>`;
+    if(S.preparing || S.adding) return `<p class="muted">Preparing today's lesson. It will be ready by the time you finish your adhkar.</p>`;
+    if(S.prepErr || (m && m.core && m.core.lesson)) return `<div class="empty"><span>${esc(S.prepErr || "Today's lesson couldn't be prepared.")}</span><div class="row"><button class="btn small" type="button" data-act="retryPrep">Try again</button>${m?`<button class="btn small ghost" type="button" data-act="skipLesson">Skip the lesson today</button>`:""}</div></div>`;
     return `<p class="muted">No lesson today.</p>`;
   }
   const full = S.showAll.coreLesson;
@@ -790,7 +805,7 @@ function coreLessonBody(m, done){
   return `<span class="label">Quant · concept ${c?esc(c.n):""}${cs.length?` of ${cs.length}`:""}${c&&c.area?` · ${esc(c.area)}`:""}</span>
     <h3 style="font:600 20px/1.3 var(--f-display)">${esc(Q.title)}</h3>
     ${full?`<div class="prose">${prose(Q.body)}</div>`:`<div class="prose">${prose(paras[0])}</div>`}
-    ${arr(Q.rules).length?`<div class="prose"><h4>The rules</h4><ol class="steps">${arr(Q.rules).map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>`:""}
+    ${arr(Q.rules).length?`<div class="prose"><h4>The rules</h4><ol class="steps">${(full?arr(Q.rules):arr(Q.rules).slice(0,3)).map(r=>`<li>${esc(r)}</li>`).join("")}</ol>${!full&&arr(Q.rules).length>3?`<p class="faint" style="font-size:13px">${arr(Q.rules).length-3} more rules in the full lesson.</p>`:""}</div>`:""}
     ${Q.math&&full?`<pre class="math">${esc(Q.math)}</pre>`:""}
     ${lab.file?`<p class="muted" style="font-size:13.5px">In your quant-lab: <code class="path">${esc(lab.file)}</code></p>`:""}
     ${full?"":`<button class="more" type="button" data-act="showAll" data-k="coreLesson">Read the full lesson, the math and the experiment (optional)</button>`}
@@ -799,7 +814,7 @@ function coreLessonBody(m, done){
 function coreDrill(m, done){
   const p = m && m.presence, dk = (m && m.core && m.core.drill) || "body";
   const d = charismaToday(dk==="eye" ? "eyeContact" : "bodyLanguage");
-  let h = p && p.technique ? `<p class="specter" style="font-size:18px">“${esc(p.specter)}”</p><p class="muted" style="font-size:13.5px;max-width:65ch"><b>Today's move:</b> ${esc(p.technique)}</p>` : "";
+  let h = "";
   if(!d) return h + `<p class="muted">Today's drill loads from your program.</p>`;
   if(dk==="eye"){
     const r = S.day && S.day.eye;
@@ -808,19 +823,21 @@ function coreDrill(m, done){
       <div class="spread"><span class="row"><button class="btn primary small" type="button" data-act="eyeStart">${r?"Train again":"Start the trainer"}</button>${r?`<span class="mono faint" style="font-size:12px">${esc(r.hits)}/${esc(r.reps)} holds</span>`:""}${done.drill||r?"":`<button class="btn small ghost" type="button" data-act="coreMark" data-k="drill">Done another way</button>`}</span>${likeBar("eye", d.id||d.title, d.title)}</div>`;
   }
   const b = S.day && S.day.body;
-  return h + `<span class="label">Body language · ${esc(d.minutes||5)} min</span>
+  const steps = arr(d.steps);
+  return h + `<span class="label">Body language · two-minute version</span>
     <h3 style="font:600 19px/1.3 var(--f-display)">${esc(d.title)}</h3>${d.goal?`<p style="max-width:65ch"><b>Goal:</b> ${esc(d.goal)}</p>`:""}
-    <ol class="steps">${arr(d.steps).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <ol class="steps">${steps.slice(0,2).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    ${steps.length>2?`<p class="faint" style="font-size:13px">The full ${esc(d.minutes||5)}-minute drill is in Extras, under Presence.</p>`:""}
     <div class="spread"><button class="btn small ${b?"on":"primary"}" type="button" data-act="bodyDone" data-id="${esc(d.id||d.title)}">${b?"✓ Done":"I did it"}</button>${likeBar("body", d.id||d.title, d.title)}</div>`;
 }
 
 /* ---------- preparing today: the saved research backlog first, then Claude ---------- */
 const lessonKindFor = n => (n % 3 === 2) ? "quant" : "pharmacy";
-const ayahKey = a => a ? a.surahNo+":"+a.ayahNo : "";
+const ayahKey = a => a ? a.surahNo+":"+a.ayahNo+(a.ayahTo && a.ayahTo!==a.ayahNo ? "-"+a.ayahTo : "") : "";
 async function lessonFromBacklog(kind, P, pu){
-  const qk = kind==="quant" ? "quant" : "chapter", used = (P.used && P.used[qk]) || {};
+  const qk = kind==="quant" ? "quant" : "chapter", used = (P.used && P.used[qk]) || {}, recent = usedRecently(qk);
   for(const date of arr(P.queue && P.queue[qk])){
-    if(used[date] || (pu.used && pu.used[qk] && pu.used[qk][date])) continue;
+    if(used[date] || recent.has(date) || (pu.used && pu.used[qk] && pu.used[qk][date])) continue;
     pu.used = pu.used || {}; pu.used[qk] = Object.assign({}, pu.used[qk], {[date]:today()});
     const snap = await S.db.doc("mornings/"+date).get(), src = snap.exists ? snap.data() : null;
     const part = src && (kind==="quant" ? src.quant : src.career && src.career.chapter);
@@ -867,21 +884,37 @@ Write JSON only:
   if(!res.title) throw {code:"invalid_json"};
   return {fields:{quant:res}};
 }
-/* Builds mornings/<today> once: lesson, spirit, presence and the day's drill, extras when the backlog has them. */
+const lessonErr = code => code==="not_granted" ? "Claude isn't allowed in this view, so a new lesson can't be written. Your adhkar and drill still work."
+  : code==="rate_limited" ? "You've reached a usage limit. Try again later, or skip the lesson today; your adhkar and drill still work."
+  : code==="no_lesson" ? "No saved lessons are left and Claude isn't available to write one here."
+  : "Today's lesson couldn't be prepared ("+(code||"error")+").";
+/* Dates already turned into a morning (or added as an extra lesson) by this page, so a lost progress write can't repeat them. */
+function usedRecently(qk){ const out = new Set(); for(const x of S.mornings){ const c = x.core || {}; for(const o of [c.from, c.added]) if(o && o[qk]) out.add(o[qk]); } return out; }
+/* Ayah keys this page has already shown, oldest first: progress first, then mornings made by the page itself. */
+function shownAyat(day){
+  const own = S.mornings.filter(x=>x.date<day && (x.source==="backlog"||x.source==="page") && x.spirit && x.spirit.ayah).sort((a,b)=>a.date.localeCompare(b.date)).map(x=>ayahKey(x.spirit.ayah));
+  return arr((S.progress||{}).ayat).concat(own);
+}
+/* Builds mornings/<today> once: lesson, spirit, presence and the day's drill, extras when the backlog has them.
+   A lesson that can't be prepared doesn't block the rest: the morning is written without it and the lesson can be retried or skipped. */
 async function prepareToday(){
-  if(S.preparing || S.demo || !S.db || !S.morningsLoaded || !S.progressLoaded || morningToday()) return;
+  if(S.preparing || S.demo || !S.db || !storeReady() || morningToday()) return;
   const day = today(); if(S.prepTried === day) return;
   S.prepTried = day; S.preparing = true; S.prepErr = null; render();
   try{
     if((await S.db.doc("mornings/"+day).get()).exists) return;
     const P = S.progress || {}, pu = {}, m = {date:day, source:"page", createdAt:new Date().toISOString(), core:{}};
-    const kind = isFriday() ? null : lessonKindFor(+P.lessons||0);
-    let src = null;
+    const fri = isFriday(), kind = fri ? null : lessonKindFor(+P.lessons||0);
+    let src = null, failed = null;
     if(kind){
-      const got = (await lessonFromBacklog(kind, P, pu)) || (await lessonFromClaude(kind));
-      if(!got) throw {code:"no_lesson"};
-      Object.assign(m, got.fields); m.core.lesson = kind; pu.lessons = (+P.lessons||0) + 1;
-      if(got.from){ m.core.from = got.from; m.source = "backlog"; src = got.src; }
+      m.core.lesson = kind;
+      try{
+        const got = (await lessonFromBacklog(kind, P, pu)) || (await lessonFromClaude(kind));
+        if(!got) throw {code:"no_lesson"};
+        Object.assign(m, got.fields); pu.lessons = (+P.lessons||0) + 1;
+        if(got.from){ m.core.from = got.from; m.source = "backlog"; src = got.src; }
+      }catch(e){ failed = (e && e.code) || "error"; }
+      status("");
     }
     /* Extras that travelled with a backlog morning (paper, ideas, case, puzzle, read, ayah): used once each. */
     const usedX = (P.used && P.used.extras) || {}, sd = src && src.date;
@@ -891,46 +924,46 @@ async function prepareToday(){
       m.career = Object.assign({}, m.career||{}, c.paper?{paper:c.paper}:{}, arr(c.ideas).length?{ideas:c.ideas}:{});
       if(src.mind) m.mind = {case:src.mind.case||null, puzzle:src.mind.puzzle||null, article:src.mind.article||null, exercise:src.mind.exercise||null};
     }
-    /* Ayah: the backlog morning's verified ayah if not shown before, else the next unshown one from the verified bank. */
-    const shown = arr(P.ayat), bank = (S.ayatDoc && arr(S.ayatDoc.items)) || [];
+    /* Ayah: the backlog morning's verified ayah if not shown before, else the least recently shown one from the verified bank. */
+    const shown = shownAyat(day), bank = ((S.ayatDoc && arr(S.ayatDoc.items)) || []).filter(x=>x && x.text);
     let spirit = null;
-    if(src && src.spirit && src.spirit.ayah && !shown.includes(ayahKey(src.spirit.ayah))) spirit = src.spirit;
-    else { const a = bank.find(x=>x && x.text && !shown.includes(ayahKey(x))) || bank[shown.length % Math.max(1,bank.length)];
-      if(a) spirit = {ayah:{surah:a.surah, surahNo:a.surahNo, ayahNo:a.ayahNo, ayahTo:a.ayahTo, text:a.text, url:a.url}, tafsir:a.tafsir||null, verification:"bank"}; }
-    if(spirit){ m.spirit = spirit; pu.ayat = shown.concat([ayahKey(spirit.ayah)]).slice(-60); }
-    /* Presence: the next technique and drills you have not done yet. */
+    if(src && src.spirit && src.spirit.ayah && src.spirit.ayah.text && !shown.includes(ayahKey(src.spirit.ayah))) spirit = src.spirit;
+    else if(bank.length){ const a = bank.map(x=>({x, i:shown.lastIndexOf(ayahKey(x))})).sort((p,q)=>p.i-q.i)[0].x;
+      spirit = {ayah:{surah:a.surah, surahNo:a.surahNo, ayahNo:a.ayahNo, ayahTo:a.ayahTo, text:a.text, url:a.url}, tafsir:a.tafsir||null, verification:"bank"}; }
+    if(spirit){ m.spirit = spirit; pu.ayat = arr(P.ayat).concat([ayahKey(spirit.ayah)]).slice(-60); }
+    /* Presence: the next technique and drills you have not done yet. Fridays have no drill step, so none is fixed. */
     const techs = (S.presenceProg && arr(S.presenceProg.techniques)) || [];
-    if(techs.length) m.presence = Object.assign({}, techs[(+P.tech||0) % techs.length]);
+    m.presence = techs.length ? Object.assign({}, techs[(+P.tech||0) % techs.length]) : {};
     const body = charismaList("bodyLanguage"), eye = charismaList("eyeContact");
-    m.presence = m.presence || {};
     if(body.length) m.presence.bodyLanguage = body[(+P.body||0) % body.length];
     if(eye.length) m.presence.eyeContact = eye[(+P.eye||0) % eye.length];
-    m.core.drill = P.nextDrill==="eye" ? "eye" : "body";
-    const due = dueCards().find(c=>c.type==="mcq" && validQ(c.mcq)); if(due) m.core.recall = due.id;
+    if(!fri){
+      m.core.drill = P.nextDrill==="eye" ? "eye" : "body";
+      const due = dueCards().find(c=>c.type==="mcq" && validQ(c.mcq)); if(due) m.core.recall = due.id;
+    }
     if((await S.db.doc("mornings/"+day).get()).exists) return;
     await S.db.doc("mornings/"+day).set(m);
-    if(Object.keys(pu).length) await write("me/progress", pu, "update");
-    status("");
-  }catch(e){
-    const code = e && e.code;
-    S.prepErr = code==="not_granted" ? "Claude isn't allowed in this view, so a new lesson can't be written. Your adhkar and drill still work."
-      : code==="rate_limited" ? "You've reached a usage limit. Try again later; your adhkar and drill still work."
-      : code==="no_lesson" ? "No saved lessons are left and Claude isn't available to write one here."
-      : "Today's lesson couldn't be prepared ("+(code||"error")+").";
-    status("");
-  }finally{ S.preparing = false; render(); }
+    if(Object.keys(pu).length && !(await write("me/progress", pu, "update")))
+      S.prepErr = "Today is ready, but your progress couldn't be saved. If tomorrow repeats today's lesson, reload once.";
+    if(failed) S.prepErr = lessonErr(failed);
+  }catch(e){ S.prepErr = lessonErr(e && e.code); status(""); }
+  finally{ S.preparing = false; render(); }
 }
-/* Extras: add the other kind of lesson to today on request. */
-async function addLesson(kind){
+/* Adds a lesson to today: the other kind on request from the extras, or the core lesson again after a failure. */
+async function addLesson(kind, forCore){
   const m = morningToday(); if(!m || S.adding || S.demo) return;
-  S.adding = kind; render();
+  S.adding = kind; S.prepErr = null; render();
   try{
     const P = S.progress || {}, pu = {};
     const got = (await lessonFromBacklog(kind, P, pu)) || (await lessonFromClaude(kind));
     if(!got) throw {code:"no_lesson"};
-    await S.db.doc("mornings/"+m.date).update(got.fields);
-    if(Object.keys(pu).length) await write("me/progress", pu, "update");
-  }catch(e){ status("Couldn't add that lesson ("+(e&&e.code||"error")+")."); }
+    status("");
+    const qk = kind==="quant" ? "quant" : "chapter";
+    await S.db.doc("mornings/"+m.date).update(Object.assign({}, got.fields, got.from ? {core:{[forCore?"from":"added"]:{[qk]:got.from[qk]}}} : {}));
+    if(forCore) pu.lessons = (+P.lessons||0) + 1;
+    if(Object.keys(pu).length && !(await write("me/progress", pu, "update")))
+      S.prepErr = "The lesson was added, but your progress couldn't be saved. If tomorrow repeats it, reload once.";
+  }catch(e){ if(forCore) S.prepErr = lessonErr(e && e.code); else status("Couldn't add that lesson ("+(e&&e.code||"error")+")."); }
   finally{ S.adding = null; render(); }
 }
 /* Records which drill and technique are done so tomorrow moves on; idempotent (index of what was done + 1). */
@@ -1106,12 +1139,12 @@ function moreBtn(k){ return S.showAll[k] ? "" : `<button class="more" data-act="
 /* ---------- header + hero ---------- */
 function renderHeader(){
   const d = new Date();
-  $("dateLine").textContent = d.toLocaleDateString("en-GB",{weekday:"long", day:"numeric", month:"long"}) + (dow(today())===5 ? " · exam day" : " · ten minutes, then whatever you like");
+  $("dateLine").textContent = d.toLocaleDateString("en-GB",{weekday:"long", day:"numeric", month:"long"}) + (dow(today())===5 ? " · exam day" : " · a short path, then whatever you like");
   $("sheetNo").textContent = d.getFullYear()+"-"+String(Math.floor((d - new Date(d.getFullYear(),0,1))/864e5)+1).padStart(3,"0");
   const days = (S.log&&S.log.days)||{};
   let h=""; for(let i=20;i>=0;i--){ const k=addDays(today(),-i); const n=days[k]?Object.keys(days[k]).length:0;
     h += `<i class="${n?"on":""} ${i===0?"today":""}" style="height:${4+Math.min(n,5)*3.6}px" title="${k}: ${n} kind(s) of practice"></i>`; }
-  $("ticks").innerHTML = h; $("streak").textContent = streak();
+  const sk = streak(); $("ticks").innerHTML = h; $("streak").textContent = sk; $("streakWrap").hidden = !sk;
   const btn = $("recompute");
   btn.disabled = S.busy || !S.ready || (!S.sample && !S.demo);
   btn.setAttribute("aria-busy", S.busy?"true":"false");
@@ -1126,7 +1159,7 @@ function stationShell(s, i, inner){
     <header>
       <h2 ${s.rtl?'style="font:600 32px/1.2 var(--f-arabic);color:var(--c)"':""}>${esc(s.n)}</h2>
       <p class="sub ${s.rtl?"ar":""}" ${s.rtl?'style="font-size:15px"':""}>${esc(s.sub)}</p>
-      <button class="btn small toggle ${open?"on":""}" type="button" data-act="toggleSt" data-k="${s.k}" aria-expanded="${open}">${open?(s.rtl?"إغلاق":"Close"):(s.rtl?"افتح":"Open")}</button>
+      <button class="btn small toggle ${open?"on":""}" type="button" data-act="toggleSt" data-k="${s.k}" aria-expanded="${open}">${open?(s.rtl?"إخفاء":"Close"):(s.rtl?"عرض":"Open")}</button>
     </header>
     ${open?`<div class="body">${inner()}</div>`:""}
   </section>`;
@@ -1139,7 +1172,7 @@ function vCareer(m){
     h += `<div class="block"><span class="label">Review · your weakest topic: ${esc(up.review.topic||"")}</span>${mcqBlock(list,"Three questions")}</div>`;
   }
   if(!m){ return h + `<div class="block"><div class="empty">Today's section and paper appear once today's morning is prepared (it starts on its own when you open the page).</div></div>`; }
-  if(!C || !C.sectionTitle) h += `<div class="block"><span class="label">Today is a quant day</span><p class="muted" style="max-width:65ch">Want a pharmacy section as well? It comes from your saved research first, then from Claude.</p><div class="row"><button class="btn small" type="button" data-act="addLesson" data-k="pharmacy" ${S.adding||S.demo?"disabled":""}>${S.adding==="pharmacy"?"Adding…":"Add today's pharmacy section"}</button></div></div>`;
+  if(!C || !C.sectionTitle) h += `<div class="block"><span class="label">${isFriday()?"Friday: the exam replaces the lesson":(m.core&&m.core.lesson==="quant")?"Today is a quant day":"No section in today's path"}</span><p class="muted" style="max-width:65ch">Want a pharmacy section as well? It comes from your saved research first, then from Claude.</p><div class="row"><button class="btn small" type="button" data-act="addLesson" data-k="pharmacy" ${S.adding||S.demo?"disabled":""}>${S.adding==="pharmacy"?"Adding…":"Add today's pharmacy section"}</button></div></div>`;
   if(P){
     const list = arr(P.mcqs).map(q=>({qid:qkey(m.date,"paper",q.id), m:q, src:"Paper: "+P.title}));
     h += `<div class="block">
@@ -1290,7 +1323,7 @@ function vSpirit(m){
       <p class="ar muted" style="font-size:14.5px">سورة ${esc(String(A.surah||"").replace(/^\s*سورة\s+/,""))} · ${safeUrl(A.url)?`<a href="${esc(safeUrl(A.url))}" target="_blank" rel="noopener">quran.com ↗</a>`:""}</p>
     </div>
     <div class="block">
-      <span class="ar-label">التفسير · ${esc(sp.tafsir&&sp.tafsir.source)}${sp.tafsir&&sp.tafsir.quoted===false?" (بتصرف)":""}</span>
+      <span class="ar-label">التفسير · ${esc(tafsirLabel(sp.tafsir))}</span>
       <p class="ar">${esc(sp.tafsir&&sp.tafsir.text)}</p>
     </div>
     ${sp.faida?`<div class="block"><span class="ar-label">فائدة</span><p class="ar">${esc(Array.isArray(sp.faida)?sp.faida.join(" "):sp.faida)}</p></div>`:""}`;
@@ -1300,11 +1333,11 @@ function vSpirit(m){
   const doneN = list.filter(x=>(counts[x.id]||0)>=x.count).length;
   h += `<div class="block">
     <div class="spread"><span class="ar-label">أذكار الصباح</span><span class="mono faint" style="font-size:12px" dir="ltr">${doneN}/${list.length}</span></div>
-    <p class="ar muted" style="font-size:14px">اضغط على العدّاد مع كل مرة تقولها. النجمة ★ تضع الذكر في أذكارك اليومية ضمن الدقائق العشر.</p>
+    <p class="ar muted" style="font-size:14px">اضغط على العدّاد كلما قلتَه. واضغط النجمة ★ لإضافة الذكر إلى أذكارك المختارة في الدقائق العشر.</p>
     ${list.length?`<div class="adhkar">${list.map(x=>{ const n=counts[x.id]||0, done=n>=x.count, pinned=coreAdhkar().some(y=>y.id===x.id);
       return `<div class="dhikr ${done?"done":""}"><div style="display:grid;gap:4px;min-width:0"><p class="txt ${x.quran?"q":""}">${esc(x.text)}</p><p class="meta">${esc(x.virtue||"")}${x.virtue?" · ":""}${esc(x.source||"")}</p>
-          <div class="row"><button class="btn small ghost ${pinned?"on":""}" type="button" data-act="pinDhikr" data-id="${esc(x.id)}" aria-pressed="${pinned}">${pinned?"★ ضمن أذكاري اليومية":"☆ أضف إلى أذكاري اليومية"}</button></div></div>
-        <button class="counter" data-act="tap" data-id="${esc(x.id)}" aria-label="عدّاد: ${n} من ${x.count}">${ring(n,x.count)}<span><b>${done?"✓":n}</b><small dir="ltr">× ${esc(x.count)}</small></span></button></div>`; }).join("")}</div>
+          <div class="row"><button class="btn small ghost ${pinned?"on":""}" type="button" data-act="pinDhikr" data-id="${esc(x.id)}" aria-pressed="${pinned}">${pinned?"★ ضمن أذكارك المختارة":"☆ أضف إلى أذكارك المختارة"}</button></div></div>
+        <button class="counter" data-act="tap" data-id="${esc(x.id)}" aria-label="عدّاد: ${esc(n)} من ${esc(x.count)}">${ring(n,x.count)}<span><b>${done?"✓":esc(n)}</b><small dir="ltr">× ${esc(x.count)}</small></span></button></div>`; }).join("")}</div>
       <div class="row"><button class="btn small ghost" data-act="resetAdhkar">إعادة العدّ</button></div>`
       :`<div class="empty ar">قائمة الأذكار تُحمَّل من المصدر الموثّق.</div>`}
   </div>`;
@@ -1338,7 +1371,7 @@ function vQuant(m){
   const Q = m && m.quant, cs = quantConcepts();
   if(!Q || !Q.title){
     if(!m) return `<div class="block"><div class="empty">Appears once today's morning is prepared.</div></div>`;
-    return `<div class="block"><span class="label">Today is a pharmacy day</span><p class="muted" style="max-width:65ch">Want a quant concept as well? It comes from your saved research first, then from Claude.</p><div class="row"><button class="btn small" type="button" data-act="addLesson" data-k="quant" ${S.adding||S.demo?"disabled":""}>${S.adding==="quant"?"Adding…":"Add today's quant concept"}</button></div></div>`;
+    return `<div class="block"><span class="label">${isFriday()?"Friday: the exam replaces the lesson":(m.core&&m.core.lesson==="pharmacy")?"Today is a pharmacy day":"No quant concept in today's path"}</span><p class="muted" style="max-width:65ch">Want a quant concept as well? It comes from your saved research first, then from Claude.</p><div class="row"><button class="btn small" type="button" data-act="addLesson" data-k="quant" ${S.adding||S.demo?"disabled":""}>${S.adding==="quant"?"Adding…":"Add today's quant concept"}</button></div></div>`;
   }
   const c = cs.find(x=>x.id===Q.conceptId), full = shows("quant",2);
   const list = arr(Q.mcqs).map(q=>({qid:qkey(m.date,"quant",q.id), m:q, src:"Quant: "+Q.title}));
@@ -1648,12 +1681,13 @@ function viewSpar(){
 /* ---------- render all (keeps focus) ---------- */
 function render(){
   const a = document.activeElement, id = a && a.id, sel = (a && typeof a.selectionStart==="number") ? [a.selectionStart,a.selectionEnd] : null;
+  const region = a && a.closest ? a.closest("#core,#stations,#panel,#examSlot") : null, regionId = region && region.id;
   const akey = a && !id && a.dataset && a.dataset.act ? ["act","id","qid","i","k","v","tab","key","to","topic","date","kind","ref"].filter(k=>a.dataset[k]!=null).map(k=>`[data-${k}="${CSS.escape(a.dataset[k])}"]`).join("") : null;
   safe(renderHeader); safe(renderCore);
   safe(()=>{ $("examSlot").innerHTML = isFriday() ? "" : examView(); });
   safe(renderStations); safe(renderTabs); safe(renderPanel);
   if(id){ const n=$(id); if(n && n!==a){ n.focus({preventScroll:true}); if(sel && n.setSelectionRange) try{ n.setSelectionRange(sel[0],sel[1]); }catch(e){} } }
-  else if(akey && !a.isConnected){ const n=document.querySelector(akey);
+  else if(akey && !a.isConnected){ const n=(regionId && $(regionId) && $(regionId).querySelector(akey)) || document.querySelector(akey);
     if(n && !n.disabled) n.focus({preventScroll:true});
     else if(n){ const next=[...document.querySelectorAll("button:not([disabled]),textarea,input")].find(b=>n.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); if(next) next.focus({preventScroll:true}); } }
   if(T.ctx) drawTerrain();
@@ -1789,7 +1823,7 @@ async function wakeLock(){ try{ return navigator.wakeLock ? await navigator.wake
 const mmss = s => Math.floor(s/60)+":"+pad(Math.floor(s%60));
 const ease = f => f<.5 ? 2*f*f : 1-Math.pow(-2*f+2,2)/2;
 
-function mountBreath(el, key, secs){
+function mountBreath(el, key, secs, auto){
   const P = BREATHS[key] || BREATHS.sigh, cyc = P.phases.reduce((a,p)=>a+p[1],0);
   const total = Math.max(cyc, Math.round(secs/cyc)*cyc), still = reduced.matches;
   el.innerHTML = `<div class="breath">
@@ -1823,8 +1857,11 @@ function mountBreath(el, key, secs){
     const nx = ctl.querySelector("#br-next"); nx.focus();
     nx.addEventListener("click", ()=>{ afterClose = ()=>{ S.coreOpen = null; render(); const s=$("core-spirit"); if(s){ s.scrollIntoView({behavior:reduced.matches?"auto":"smooth", block:"start"}); const c=s.querySelector(".counter")||s.querySelector("button"); if(c) c.focus({preventScroll:true}); } }; closeGame(); });
     S.coreOpen = null; await saveDay({focus:{pattern:key, seconds:Math.round(Math.min(t,total)), at:new Date().toISOString()}, done:Object.assign({}, (S.day&&S.day.done)||{}, {focus:true})}, "focus");
+    afterCoreChange();
   };
-  el.querySelector("#br-go").addEventListener("click", async ()=>{
+  const go = el.querySelector("#br-go");
+  if(auto) setTimeout(()=>{ if(go.isConnected) go.click(); }, 0);
+  go.addEventListener("click", async ()=>{
     ctl.innerHTML = `<button class="btn ghost small" type="button" id="br-stop">Finish early</button>`;
     const stop = ctl.querySelector("#br-stop"); stop.focus();
     stop.addEventListener("click", ()=>{ const t=(performance.now()-t0)/1000; if(t>=45) finish(t); else closeGame(); });
@@ -1834,7 +1871,7 @@ function mountBreath(el, key, secs){
   return ()=>{ over = true; cancelAnimationFrame(raf); if(lock) try{ lock.release(); }catch(e){} };
 }
 function openBreath(from){ const k=S.breathKey, core = !!(from && from.closest("#core")), back = core ? '#core [data-act="breathe"]' : '#st-focus [data-act="breathe"]';
-  openOverlay("Focus · "+BREATHS[k].n, back, el=>mountBreath(el, k, core ? 60 : breathSecs())); }
+  openOverlay("Focus · "+BREATHS[k].n, back, el=>mountBreath(el, k, core ? 60 : breathSecs(), core)); }
 
 const EYE_SVG = `<svg class="eyes" id="ey-svg" viewBox="0 0 320 130" aria-hidden="true">
   <rect class="ring" x="6" y="6" width="308" height="118" rx="59" fill="none" stroke="var(--growth)" stroke-width="2"/>
@@ -1853,15 +1890,17 @@ function mountEye(el, drill){
   let rep = 0, holds = [], start = 0, raf = 0, holding = false, over = false;
   /* How far past the target still counts: generous normally, tight in Respect mode. */
   const slack = ()=> respect ? 1 : 4, isHit = t => t>=target && t<=target+slack();
+  /* Begin sits under the eyes; the drill's steps fold away once you've used the trainer. */
+  let seen = false; try{ seen = localStorage.getItem("gradient.eyeSeen")==="1"; localStorage.setItem("gradient.eyeSeen","1"); }catch(e){}
   const intro = ()=>{ el.innerHTML = `<div class="eyetrain">
       <span class="label">${esc(drill.title)} · ${reps} holds of ${fmt(target,1)} s</span>
       ${EYE_SVG}
+      <button class="btn primary" type="button" id="ey-go">Begin</button>
       <p style="max-width:56ch">${esc(drill.goal||"")}</p>
-      <ol class="steps" style="text-align:left">${arr(drill.steps).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+      ${arr(drill.steps).length?(seen?`<details style="max-width:56ch;text-align:left"><summary class="more">How this drill works</summary><ol class="steps">${arr(drill.steps).map(s=>`<li>${esc(s)}</li>`).join("")}</ol></details>`:`<ol class="steps" style="text-align:left">${arr(drill.steps).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`):""}
       <p class="hint muted" style="max-width:56ch;font-size:14px" id="ey-how">${respect?`Respect mode: rest your gaze on the face region (the bridge of the nose), press and hold as you start speaking, and lower your gaze slowly on the last word. Holding ${fmt(target,1)} s counts.`:`Look at the eyes, press and hold the button (or the Space bar) as you start speaking, and let go on the last word. Holding ${fmt(target,1)} s or more counts.`}</p>
       ${drill.cultural?`<p class="faint" style="max-width:56ch;font-size:13px">${esc(drill.cultural)}</p>`:""}
-      <div class="row" style="justify-content:center"><button class="btn small ${respect?"on":""}" type="button" id="ey-respect" aria-pressed="${respect}">Respect mode${respect?": on":""}</button><span class="faint" style="font-size:12.5px">For a senior figure or the opposite gender</span></div>
-      <button class="btn primary" type="button" id="ey-go">Begin</button></div>`;
+      <div class="row" style="justify-content:center"><button class="btn small ${respect?"on":""}" type="button" id="ey-respect" aria-pressed="${respect}">Respect mode${respect?": on":""}</button><span class="faint" style="font-size:12.5px">For a senior figure or the opposite gender</span></div></div>`;
     el.querySelector("#ey-respect").addEventListener("click", ()=>{ respect=!respect; target = respect ? Math.min(base,3) : base; try{ localStorage.setItem("gradient.respect", respect?"1":"0"); }catch(e){} intro(); el.querySelector("#ey-respect").focus(); });
     el.querySelector("#ey-go").addEventListener("click", stage); el.querySelector("#ey-go").focus(); };
   const dots = ()=>`<div class="reps" aria-hidden="true">${Array.from({length:reps},(_,i)=>`<i class="${i<holds.length?(isHit(holds[i])?"hit":"miss"):""}"></i>`).join("")}</div>`;
@@ -1905,7 +1944,7 @@ function mountEye(el, drill){
       <p class="say">${hits} of ${reps} holds ${respect?`between ${fmt(target,1)} and ${fmt(target+slack(),1)} s`:`at ${fmt(target,1)} s or longer`}</p>
       <p class="mono muted">average ${fmt(avg,1)} s · longest ${fmt(best,1)} s</p>
       <p style="max-width:56ch">${hits===reps?"Clean. Use it today: hold the gaze through the last word of your next recommendation.":hits>=reps/2?"Good. The early breaks usually come mid-sentence, when you start thinking about the next word. Slow down instead of looking away.":"Normal for a first try. Shorter sentences, slower pace, and let the gaze rest on the bridge of the nose if direct eye contact feels too much."}</p>
-      ${drill.why?`<p class="faint" style="max-width:56ch;font-size:13px">${esc(drill.why)}</p>`:""}
+      ${drill.why?`<details style="max-width:56ch"><summary class="more">Why this works</summary><p class="faint" style="font-size:13px">${esc(drill.why)}</p></details>`:""}
       <button class="btn primary" type="button" id="ey-close">Close</button></div>`;
     el.querySelector("#ey-close").addEventListener("click", closeGame); el.querySelector("#ey-close").focus();
     S.coreOpen = null;
@@ -1918,7 +1957,8 @@ function mountEye(el, drill){
   intro();
   return ()=>{ over = true; cancelAnimationFrame(raf); document.removeEventListener("keydown", kd); document.removeEventListener("keyup", ku); };
 }
-function openEye(){ const d = charismaToday("eyeContact"); if(!d) return; openOverlay("Eye contact · "+d.title, '[data-act="eyeStart"]', el=>mountEye(el, d)); }
+function openEye(from){ const d = charismaToday("eyeContact"); if(!d) return; const back = from && from.closest("#core") ? '#core [data-act="eyeStart"]' : '#stations [data-act="eyeStart"]';
+  openOverlay("Eye contact · "+d.title, back, el=>mountEye(el, d)); }
 
 /* ---------- spirit counters (debounced saves) ---------- */
 let spiritTimer = null, spiritSince = 0, boundDay = null;
@@ -1949,7 +1989,8 @@ const actions = {
     const steps=coreSteps(), done=coreDone(morningToday()), next=steps.find(s=>!done[s.k]); const n=next&&$("core-"+next.k); if(n){ const b=n.querySelector(".sb button, .sb .opt")||n.querySelector("button"); if(b) b.focus({preventScroll:true}); } },
   openSt:(el)=>{ const k=el.dataset.k; S.openSt[k]=true; try{ localStorage.setItem("gradient.open", JSON.stringify(S.openSt)); }catch(e){} render(); const n=$("st-"+k); if(n) n.scrollIntoView({behavior:reduced.matches?"auto":"smooth", block:"start"}); },
   toggleSt:(el)=>{ const k=el.dataset.k; S.openSt[k]=!S.openSt[k]; try{ localStorage.setItem("gradient.open", JSON.stringify(S.openSt)); }catch(e){} render(); },
-  retryPrep:()=>{ S.prepTried = null; prepareToday(); },
+  retryPrep:()=>{ const m=morningToday(); if(m && m.core && m.core.lesson && !coreLesson(m)) addLesson(m.core.lesson, true); else { S.prepTried = null; prepareToday(); } },
+  skipLesson: async()=>{ S.coreOpen = null; await saveDay({core:Object.assign({}, (S.day&&S.day.core)||{}, {lesson:true, questions:true, skipped:true})}); afterCoreChange(); },
   addLesson:(el)=>addLesson(el.dataset.k),
   pinDhikr: async(el)=>{ const id=el.dataset.id, cur=coreAdhkar().map(x=>x.id);
     const next = cur.includes(id) ? cur.filter(x=>x!==id) : cur.concat([id]);
@@ -1963,7 +2004,7 @@ const actions = {
     if(qid.endsWith("_case_case") && S.caseStart){ rec.ms = Math.round(performance.now()-S.caseStart); clearInterval(caseTick); }
     S.answers[qid] = rec; render();
     await write("answers/"+today(), {date:today(), items:{[qid]:rec}}, "update");
-    if(x.cardId){ await gradeCard(x.cardId, correct ? 4 : 1); }
+    if(x.cardId){ const c = S.cards.find(y=>y.id===x.cardId); if(c && c.lastReviewed!==today()) await gradeCard(x.cardId, correct ? 4 : 1); }
     else if(!correct) await addMissCard(x);
     await bump("quiz"); afterCoreChange();
   },
@@ -1978,7 +2019,7 @@ const actions = {
   bodyDone: async(el)=>{ const cur = S.day && S.day.body; if(!cur) S.coreOpen = null;
     await saveDay({body: cur ? false : {id:el.dataset.id, at:new Date().toISOString()}}, cur ? null : "body");
     if(!cur){ await advanceDrill("body", el.dataset.id); afterCoreChange(); } },
-  eyeStart:()=>openEye(),
+  eyeStart:(el)=>openEye(el),
   like: async(el)=>{ const kind=el.dataset.kind, ref=el.dataset.ref, v=+el.dataset.v, key=likeKey(kind,ref);
     const nv = likeVal(kind,ref)===v ? 0 : v, rec = {kind, ref, title:el.dataset.title||ref, v:nv, at:new Date().toISOString()};
     S.likes = Object.assign({}, S.likes, {[key]:rec}); render();
@@ -2041,7 +2082,7 @@ const actions = {
     qs.forEach((x,i)=>{ if(ans["a"+i]===x.m.answer) score++; else missed.push(x); });
     Object.assign(ex, {done:true, score, total:qs.length, completedAt:new Date().toISOString()}); render();
     for(const x of missed) await addMissCard(x);
-    if(!practice){ await write("exams/"+key, {done:true, score, total:qs.length, completedAt:ex.completedAt}, "update"); await bump("exam"); } },
+    if(!practice){ await write("exams/"+key, {done:true, score, total:qs.length, completedAt:ex.completedAt}, "update"); await bump("exam"); afterCoreChange(); } },
   reveal:()=>{ S.revealed=true; render(); },
   recallPick:(el)=>{ S.recallPick=+el.dataset.k; render(); },
   grade: async(el)=>{ if(!S.cards.some(x=>x.id===el.dataset.id)) return; S.revealed=false; S.recallPick=null;
@@ -2098,7 +2139,7 @@ const actions = {
 async function gradeCard(id, q){
   const c = S.cards.find(x=>x.id===id); if(!c) return;
   let {ease=2.5, interval=0, reps=0} = c;
-  if(q<3){ reps=0; interval=1; } else { reps++; interval = reps===1?1 : reps===2?3 : Math.round(interval*ease); }
+  if(q<3){ reps=0; interval=1; } else { reps++; interval = reps===1?3 : reps===2?7 : Math.round(interval*ease); }
   ease = Math.max(1.3, ease + .1 - (5-q)*(.08+(5-q)*.02));
   await write("cards/"+c.id,{ease:+ease.toFixed(3), interval, reps, due:addDays(today(),interval), lastReviewed:today()},"update");
 }
@@ -2111,6 +2152,7 @@ async function addMissCard(x){
 document.addEventListener("click", e=>{
   const el = e.target.closest("[data-act]"); if(!el) return;
   if(el.tagName==="A") e.preventDefault();
+  S.lastCoreAct = !!el.closest("#core");
   const fn = actions[el.dataset.act]; if(fn) fn(el);
 });
 document.addEventListener("input", e=>{
@@ -2147,15 +2189,15 @@ function loadDemo(){
 }
 
 /* ---------- boot ---------- */
+const maybePrepare = ()=> setTimeout(()=>{ if(storeReady() && !morningToday()) prepareToday(); }, 0);
 function subscribe(){
   const db = S.db; const onErr = e=>{ if(e&&e.code==="revoked") status("Access to your store changed. Reload the page."); };
-  const one = (path, key)=> db.doc(path).onSnapshot(s=>{ S[key] = s.exists ? s.data() : null; render(); }, onErr);
+  const one = (path, key)=> db.doc(path).onSnapshot(s=>{ S[key] = s.exists ? s.data() : null; S.loaded[key] = true; render(); if(PREP_NEEDS.includes(key)) maybePrepare(); }, onErr);
   one("me/profile","profile"); one("me/model","model"); one("me/log","log");
   one("curriculum/syllabus","syllabus"); one("curriculum/presence","presenceProg"); one("curriculum/adhkar","adhkarDoc");
   one("curriculum/charisma","charismaProg"); one("curriculum/quant","quantProg"); one("curriculum/ayat","ayatDoc");
   /* Today's morning is made on open, once the store has told us what exists and how far along you are. */
-  const maybePrepare = ()=> setTimeout(()=>{ if(S.morningsLoaded && S.progressLoaded && !morningToday()) prepareToday(); }, 0);
-  db.doc("me/progress").onSnapshot(s=>{ S.progress = s.exists ? s.data() : null; S.progressLoaded = true; render(); maybePrepare(); }, onErr);
+  db.doc("me/progress").onSnapshot(s=>{ S.progress = s.exists ? s.data() : null; S.progressLoaded = S.loaded.progress = true; render(); maybePrepare(); }, onErr);
   let dayUnsubs = [];
   const bindDay = ()=>{
     flushSpirit(); dayUnsubs.forEach(u=>u&&u());
@@ -2168,7 +2210,7 @@ function subscribe(){
   const rollover = ()=>{ if(today()!==boundDay){ bindDay(); render(); maybePrepare(); } };
   setInterval(rollover, 30000);
   document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) rollover(); });
-  const coll = (name, key, q, map)=> q(db.collection(name)).onSnapshot(s=>{ const docs = s.docs.map(d=>Object.assign({id:d.id}, d.data())); if(map) map(docs); else S[key]=docs; S.ready=true; render(); }, onErr);
+  const coll = (name, key, q, map)=> q(db.collection(name)).onSnapshot(s=>{ const docs = s.docs.map(d=>Object.assign({id:d.id}, d.data())); if(map) map(docs); else S[key]=docs; S.loaded[name] = true; S.ready=true; render(); if(PREP_NEEDS.includes(name)) maybePrepare(); }, onErr);
   coll("mornings",null, c=>c.orderBy("date","desc").limit(21), docs=>{ S.mornings=docs; S.morningsLoaded=true; maybePrepare(); });
   coll("answers",null, c=>c.orderBy("date","desc").limit(60), docs=>{ const a={}; for(const d of docs) for(const [k,v] of Object.entries(d.items||{})) a[v.qid||k]=v; S.answers=a; });
   coll("exams","exams", c=>c.orderBy("key","desc").limit(60));
@@ -2191,6 +2233,8 @@ async function boot(){
   if(!db){ loadDemo(); S.ready=true; render(); return; }
   S.db = db; subscribe();
   setTimeout(()=>{ if(!S.ready){ S.ready=true; S.morningsLoaded=true; render(); } }, 4000);
+  /* If a snapshot never arrives, still prepare the morning with what is there. */
+  setTimeout(()=>{ if(S.loaded.mornings && S.loaded.progress && !storeReady()){ for(const k of PREP_NEEDS) S.loaded[k] = true; maybePrepare(); } }, 8000);
 }
 boot();
 </script>

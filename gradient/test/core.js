@@ -37,7 +37,7 @@ const ADHKAR = { 'ayat-al-kursi': 1, 'al-ikhlas': 3, 'al-falaq': 3, 'an-nas': 3,
 
   // breathe
   await p.locator('#core [data-act="breathe"]').click(); await p.clock.runFor(200);
-  await p.locator('#br-go').click(); await p.clock.runFor(61000);
+  ok(await p.locator('#br-go').count() === 0 && await p.locator('#br-stop').count() === 1, 'core breathing starts on the first tap'); await p.clock.runFor(61000);
   ok(await p.locator('#br-next').count() === 1, 'one-minute breathing finishes');
   await p.locator('#br-next').click(); await p.clock.runFor(400);
   ok(await p.locator('#core-breathe.done').count() === 1 && await p.locator('#core-spirit.cur').count() === 1, 'breathing done, الروح opens next');
@@ -134,7 +134,7 @@ const ADHKAR = { 'ayat-al-kursi': 1, 'al-ikhlas': 3, 'al-falaq': 3, 'an-nas': 3,
   await rc.locator('#core [data-act="coreOpen"][data-k="questions"]').click(); await rc.clock.runFor(200);
   ok(/Old missed question/.test(await rc.locator('#core-questions').innerText()) && await rc.locator('#core-questions .mcq').count() === 3, 'two lesson questions plus the missed one');
   await rc.locator('#core-questions .mcq').nth(2).locator('button.opt[data-i="3"]').click(); await rc.clock.runFor(400);
-  const card = await get(rc, 'cards/m_old'); ok(card.reps === 1 && card.due === '2026-12-07', 'answering it right reschedules the card', card);
+  const card = await get(rc, 'cards/m_old'); ok(card.reps === 1 && card.due === '2026-12-09', 'answering it right reschedules the card three days out', card);
   ok(rc.errs.length === 0, 'no errors with recall', rc.errs);
   await rc.close();
 
@@ -160,6 +160,31 @@ const ADHKAR = { 'ayat-al-kursi': 1, 'al-ikhlas': 3, 'al-falaq': 3, 'an-nas': 3,
   await ph.screenshot({ path: path.join(__dirname, 'out', 'phone.png'), fullPage: false });
   ok(ph.errs.length === 0, 'no errors on phone', ph.errs);
   await ph.close();
+
+  // ---- Phone: the path keeps your place ----
+  const inView = (p, sel) => p.evaluate(s => { const r = document.querySelector(s); if (!r) return false; const b = r.getBoundingClientRect(); return b.top >= -2 && b.top < innerHeight - 40; }, sel);
+  const pp = await open(b, '2026-12-06T04:30:00Z', { page: { viewport: { width: 390, height: 844 } } });
+  await pp.locator('#core [data-act="coreMark"][data-k="breathe"]').click(); await pp.clock.runFor(400);
+  for (const [id, n] of Object.entries(ADHKAR)) for (let i = 0; i < n; i++) { await pp.locator(`#core-spirit .counter[data-id="${id}"]`).click(); await pp.clock.runFor(40); }
+  await pp.clock.runFor(1800);
+  ok(await inView(pp, '#core-lesson'), 'after the last dhikr the lesson is in view');
+  await pp.locator('#core-lesson [data-act="coreMark"]').click(); await pp.clock.runFor(600);
+  ok(await inView(pp, '#core-drill'), 'after Got it the drill is in view');
+  ok(!/Today's move/.test(await pp.locator('#core-drill').innerText()), 'drill step holds only the drill');
+  await pp.locator('#core-drill [data-act="coreMark"]').click(); await pp.clock.runFor(600);
+  for (let i = 0; i < 3; i++) { await pp.locator('#core-questions .mcq').nth(i).locator('button.opt').first().click(); await pp.clock.runFor(400); }
+  await pp.clock.runFor(600);
+  ok(await pp.locator('#core-questions.cur').count() === 1 && await pp.locator('#core-questions .mcq').nth(2).locator('.expl').count() === 1, 'the last answer and its explanation stay on screen');
+  ok(await inView(pp, '#core-finish'), 'the finish card is in view');
+  ok(pp.errs.length === 0, 'no errors keeping place', pp.errs);
+  await pp.close();
+
+  // ---- The body drill fits two minutes in the path ----
+  const bd = await open(b, '2026-12-06T04:30:00Z', { init: () => { window.__extraSeed = () => { const p = JSON.parse(JSON.stringify(window.__fake.store.get('me/progress'))); p.nextDrill = 'body'; window.__fake.seed('me/progress', p); }; } });
+  await bd.locator('#core [data-act="coreOpen"][data-k="drill"]').click(); await bd.clock.runFor(200);
+  const drillText = await bd.locator('#core-drill').innerText();
+  ok(await bd.locator('#core-drill ol.steps li').count() <= 2 && /two-minute version/i.test(drillText) && /full .*-minute drill is in Extras/.test(drillText), 'body drill shows a two-minute version', drillText.slice(0, 120));
+  await bd.close();
 
   // ---- Example mode (no store) ----
   const dm = await open(b, '2026-12-06T04:30:00Z', { init: () => { window.__noClaude = true; } });
