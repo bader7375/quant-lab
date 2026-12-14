@@ -1,0 +1,53 @@
+{
+ "cuts": [
+  {
+   "cut": "2014-12-25",
+   "buys_so_far": 23,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "cut": "2016-06-30",
+   "buys_so_far": 77,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "cut": "2020-03-26",
+   "buys_so_far": 134,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "cut": "2026-06-25",
+   "buys_so_far": 193,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  }
+ ],
+ "all_pass": true
+}
