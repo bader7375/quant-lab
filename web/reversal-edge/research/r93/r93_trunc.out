@@ -1,0 +1,12 @@
+library  cut 2005-06-30 | buys so far 2 (cut run 2) same True | next-morning orders 0 buys, 0 sales, same True | curve gap 0.0e+00 | candidates same True -> PASS
+library  cut 2006-03-29 | buys so far 12 (cut run 12) same True | next-morning orders 0 buys, 0 sales, same True | curve gap 0.0e+00 | candidates same True -> PASS
+library  cut 2008-06-25 | buys so far 39 (cut run 39) same True | next-morning orders 0 buys, 0 sales, same True | curve gap 0.0e+00 | candidates same True -> PASS
+library  cut 2008-11-26 | buys so far 63 (cut run 63) same True | next-morning orders 1 buys, 1 sales, same True | curve gap 0.0e+00 | candidates same True -> PASS
+library  cut 2011-08-24 | buys so far 89 (cut run 89) same True | next-morning orders 0 buys, 0 sales, same True | curve gap 0.0e+00 | candidates same True -> PASS
+library  cut 2012-06-27 | buys so far 98 (cut run 98) same True | next-morning orders 0 buys, 0 sales, same True | curve gap 0.0e+00 | candidates same True -> PASS
+saudi    cut 2014-12-25 | buys so far 12 (cut run 12) same True | next-morning orders 0 buys, 0 sales, same True | curve gap 0.0e+00 | candidates same True -> PASS
+saudi    cut 2016-06-30 | buys so far 58 (cut run 58) same True | next-morning orders 0 buys, 0 sales, same True | curve gap 0.0e+00 | candidates same True -> PASS
+saudi    cut 2020-03-26 | buys so far 116 (cut run 116) same True | next-morning orders 0 buys, 0 sales, same True | curve gap 0.0e+00 | candidates same True -> PASS
+saudi    cut 2026-06-25 | buys so far 195 (cut run 195) same True | next-morning orders 0 buys, 0 sales, same True | curve gap 0.0e+00 | candidates same True -> PASS
+truncation test: PASS at every cut
+EXIT 0

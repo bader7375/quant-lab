@@ -1,0 +1,39 @@
+books ready (8s): library 153 stocks to 2012-12-31, Saudi live panel 273 stocks to 2026-12-13 (read to 2019-12-31 here)
+
+A, the price-only swing: D1 2004-12  +2.6% / 21.2% ( 0.12) 11.3/yr, 61% win, +6.2%, worst -56.0%, most in 50% | D2 2013-19  +3.1% /  7.5% ( 0.41) 14.9/yr, 72% win, +6.2%, worst -26.8%, most in 50%
+B, the paper swing (live gates): D2 2013-19  +3.0% /  5.3% ( 0.56)  7.4/yr, 85% win, +11.5%, worst -19.7%, most in 44%   (growth a year / worst drawdown (return per drawdown); idle money earning nothing)
+
+== step 1: single changes (rel = return per drawdown against A; trades against A)
+1a weekly crosses too (-2.08)                        D1  +2.4% / 22.2% ( 0.11)  12.0/yr | D2  +2.6% /  8.6% ( 0.30)  15.2/yr | rel 0.89 0.75 | trades x1.06 x1.02 | dropped
+1b liquidity bar SAR 1m                              D1  +2.6% / 21.2% ( 0.12)  11.6/yr | D2  +2.6% /  7.5% ( 0.34)  16.7/yr | rel 1.00 0.84 | trades x1.02 x1.12 | dropped
+1c storm line -2.25                                  D1  +2.1% / 20.9% ( 0.10)  11.9/yr | D2  +2.3% /  8.5% ( 0.27)  15.0/yr | rel 0.82 0.66 | trades x1.05 x1.01 | dropped
+1d calm-weather dips in an uptrend                   D1  +2.7% / 21.2% ( 0.13)  14.1/yr | D2  +3.0% /  7.7% ( 0.39)  18.3/yr | rel 1.06 0.97 | trades x1.25 x1.23 | KEPT (signals)
+2a 2 buys a day, 24 positions of half size           D1  +2.1% / 20.3% ( 0.10)  19.1/yr | D2  +2.6% /  6.5% ( 0.40)  23.6/yr | rel 0.85 0.99 | trades x1.69 x1.59 | dropped
+2b 3 buys a day, 36 positions of a third             D1  +1.4% / 19.2% ( 0.07)  24.8/yr | D2  +2.4% /  5.8% ( 0.41)  30.0/yr | rel 0.60 1.00 | trades x2.19 x2.02 | dropped
+3a deep-weather buys only after the market turned    D1  +2.3% / 21.2% ( 0.11)  10.7/yr | D2  +3.0% /  7.5% ( 0.39)  14.6/yr | rel 0.90 0.97 | trades x0.94 x0.98 | dropped
+3b every buy only after the market turned            D1  +2.2% / 21.2% ( 0.10)  10.2/yr | D2  +2.7% /  7.5% ( 0.36)   9.3/yr | rel 0.84 0.88 | trades x0.90 x0.62 | dropped
+3c no buy after a 10-session market fall of 10%      D1  +1.8% /  8.8% ( 0.21)   5.7/yr | D2  +2.1% /  7.5% ( 0.28)  11.4/yr | rel 1.70 0.69 | trades x0.50 x0.77 | dropped
+3d no double size in deep weather                    D1  +1.4% / 11.9% ( 0.11)  11.3/yr | D2  +1.9% /  4.8% ( 0.40)  14.9/yr | rel 0.94 0.98 | trades x1.00 x1.00 | dropped
+4a sell after a close 25% below the buy              D1  +2.6% / 22.0% ( 0.12)  13.8/yr | D2  +2.9% /  7.1% ( 0.40)  15.7/yr | rel 0.97 0.99 | trades x1.22 x1.06 | dropped
+4b equal risk (less in volatile stocks)              D1  +2.0% / 18.4% ( 0.11)  11.3/yr | D2  +2.7% /  6.0% ( 0.45)  14.9/yr | rel 0.88 1.11 | trades x1.00 x1.00 | dropped
+5a stock-specific fall 1.5 units or more             D1  +1.5% / 19.2% ( 0.08)   9.1/yr | D2  +2.7% /  8.1% ( 0.33)  12.4/yr | rel 0.65 0.82 | trades x0.80 x0.84 | dropped
+6a sell at stretch Z -0.5                            D1  +3.2% / 17.3% ( 0.19)  12.1/yr | D2  +2.1% /  7.5% ( 0.28)  15.2/yr | rel 1.54 0.70 | trades x1.07 x1.02 | dropped
+6b sell at stretch Z +0.5                            D1  +3.1% / 20.7% ( 0.15)  11.3/yr | D2  +3.0% /  7.5% ( 0.40)  13.7/yr | rel 1.22 0.99 | trades x1.00 x0.92 | dropped
+kept: ['1d calm-weather dips in an uptrend']  [10s]
+
+== step 2: combinations of 1-3 kept changes (one a group) and A itself; eligible: trades at least A's in D1 and 1.5 x B's in D2
+A (no change)                                                                              D1  +2.6% / 21.2% ( 0.12)  11.3/yr | D2  +3.1% /  7.5% ( 0.41)  14.9/yr | smaller rel 1.00 | eligible
+1d calm-weather dips in an uptrend                                                         D1  +2.7% / 21.2% ( 0.13)  14.1/yr | D2  +3.0% /  7.7% ( 0.39)  18.3/yr | smaller rel 0.97 | eligible
+chosen: A (no change) (smaller rel 1.00)  [10s]
+
+== step 3: size (largest k with drawdown at most A's in D1 and B's in D2, at most 100% invested)
+k 0.50: D1  +1.4% / 11.0% ( 0.12) most in 25% | D2  +1.5% /  3.8% ( 0.41) most in 25% | meets the risk bar
+k 0.75: D1  +2.0% / 16.2% ( 0.12) most in 38% | D2  +2.3% /  5.7% ( 0.41) most in 38% | does not
+k 1.00: D1  +2.6% / 21.2% ( 0.12) most in 50% | D2  +3.1% /  7.5% ( 0.41) most in 50% | does not
+k 1.25: D1  +3.1% / 26.1% ( 0.12) most in 62% | D2  +3.8% /  9.4% ( 0.41) most in 62% | does not
+k 1.50: D1  +3.6% / 30.8% ( 0.12) most in 75% | D2  +4.5% / 11.2% ( 0.40) most in 75% | does not
+k 1.75: D1  +4.1% / 35.3% ( 0.12) most in 87% | D2  +5.3% / 13.1% ( 0.40) most in 87% | does not
+k 2.00: D1  +4.5% / 39.6% ( 0.11) most in 100% | D2  +6.0% / 14.9% ( 0.40) most in 100% | does not
+size: k = 0.5
+saved r93_design.json (11s)
+EXIT 0

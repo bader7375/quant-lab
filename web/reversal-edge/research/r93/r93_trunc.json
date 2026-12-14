@@ -1,0 +1,135 @@
+{
+ "cuts": [
+  {
+   "where": "library",
+   "cut": "2005-06-30",
+   "buys_so_far": 2,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "where": "library",
+   "cut": "2006-03-29",
+   "buys_so_far": 12,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "where": "library",
+   "cut": "2008-06-25",
+   "buys_so_far": 39,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "where": "library",
+   "cut": "2008-11-26",
+   "buys_so_far": 63,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "where": "library",
+   "cut": "2011-08-24",
+   "buys_so_far": 89,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "where": "library",
+   "cut": "2012-06-27",
+   "buys_so_far": 98,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "where": "saudi",
+   "cut": "2014-12-25",
+   "buys_so_far": 12,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "where": "saudi",
+   "cut": "2016-06-30",
+   "buys_so_far": 58,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "where": "saudi",
+   "cut": "2020-03-26",
+   "buys_so_far": 116,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "where": "saudi",
+   "cut": "2026-06-25",
+   "buys_so_far": 195,
+   "same": [
+    true,
+    true,
+    true
+   ],
+   "curve_gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  }
+ ],
+ "all_pass": true
+}
