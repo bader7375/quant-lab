@@ -27,3 +27,11 @@ The exact stored task text is in `schedule_prompt.txt`.
 
 Once the branch is merged, replace `claude/bold-hamilton-txnvqu` in the task with the branch that holds `web/reversal-edge/fable`
 (a change to the task: ask the user first).
+
+## The strategy book in the daily refresh (2026-12-14)
+`run.sh` now also runs `strategies.py` (about 5 seconds), and `upload_plan.py` uploads its documents with the Saudi part: the
+charts first, then `fable/s_<strategy>` and `fable/s_index`, then the day record and `fable/latest`. They live in the `fable`
+collection, which the task already lists, so the stored task text is unchanged. They share one version, which `upload_plan.py`
+needs as `fable/s_*=<version>`; when it is missing the planner stops before writing anything and says so, and the task's "If it
+prints STOP, do what it says" covers that. If the strategy book could not be built, the rest uploads as before and the book in
+the terminal stays as it was.

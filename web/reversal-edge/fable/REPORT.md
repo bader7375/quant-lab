@@ -182,6 +182,25 @@ All three HOLD WITH A WEAKNESS: they work in years they were not built on, but t
 leaned on a few big rebounds in 2006-07, and only the swing's picks beat random picks. The live plan's gates (ML rank, market
 model, profit check) cannot be tested before 2013; in 2013-26 they do most of the work. Details: research/r92/RESULTS.md.
 
+## Rounds 93-94: more signals, less risk, high reward? (2026-12-14)
+Your request: "more signals + less risk high reward swing trades". Two pre-registered rounds; both FAIL by their plans.
+| 2020-26, idle money earning nothing | trades a year | worst drawdown | growth a year |
+|---|---|---|---|
+| Fable swing (paper, with the live gates) | 7.1 | 3.3% | +1.6% |
+| Round 93's choice: the swing price-only, half size | 15.4 | 2.4% | +0.8% |
+| Round 94's choice: the swing with up to 3 buys a day, 36 positions of 1.4% | 14.2 | 3.1% | +1.4% |
+Round 93 (designed on 2004-2019): without the live gates the extra signals are weaker trades. Round 94 (designed on 2013-19): with
+the gates kept, the candidates the swing passes over are as good as the ones it buys (86% winners), so taking up to 3 a day gives
+twice the signals with a smaller drawdown, but 0.1-0.2 points a year less growth (2023-26: +0.9% against +1.0%). Two of three at
+best. Details: research/r93/RESULTS.md, research/r94/RESULTS.md.
+
+## The strategy book (2026-12-14)
+Your request: "put all signals buy in the book ... every strategy put it in the book and i choose which one". The terminal's new
+Strategies view holds 11 strategies (your live Strategy A, the Bader strategy, Market returned, the ladder, the swing, and the
+research rules of rounds 92-94), every buy signal each one gave since 2013 (since 2004 for the price-only ones), bought or skipped
+and why, and what each signal did afterwards under the strategy's own sale rule. "Work with this one" records your choice; it
+changes nothing in your live list. Built by `strategies.py`, refreshed with the daily upload.
+
 ## Honesty checks on the swing
 | check | result |
 |---|---|

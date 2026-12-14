@@ -41,7 +41,7 @@ h1,h2,h3{margin:0;color:var(--ink);text-wrap:balance}
 
 /* bottom bar */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.tabs .wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
 .tabs button{padding:9px 2px 8px;display:grid;justify-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em;border-top:2px solid transparent;margin-top:-1px}
 .tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current="page"]{color:var(--ink);border-top-color:var(--lamp)}
@@ -160,7 +160,7 @@ svg.ch{width:100%;height:auto;display:block}
 ul.plain{margin:0;padding-left:18px;display:grid;gap:6px;max-width:68ch}
 @media (min-width:820px){
   .tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 53px);bottom:auto;border-top:0;border-bottom:1px solid var(--line);background:var(--bg);padding-bottom:0}
-  .tabs .wrap{grid-template-columns:repeat(5,auto);justify-content:start;gap:8px}
+  .tabs .wrap{grid-template-columns:repeat(6,auto);justify-content:start;gap:8px}
   .tabs button{grid-auto-flow:column;align-items:center;gap:8px;padding:10px 12px;font-size:13px;border-top:0;border-bottom:2px solid transparent;margin:0 0 -1px}
   .tabs button[aria-current="page"]{border-bottom-color:var(--lamp)}
   main{padding-block:22px 48px}
@@ -209,6 +209,15 @@ button.srow:hover .t{text-decoration:underline;text-underline-offset:3px}
 table.heat td{text-align:center}table.heat td:first-child{text-align:left;font-family:var(--mono)}
 .verdict .big2{font:400 20px/1.2 var(--display);color:var(--bg)}
 #chartside{display:grid;gap:22px}
+/* strategies (the strategy book) */
+.spick{display:grid;gap:4px}.spick b{color:var(--ink);font-size:15px}
+table.stab tr[data-skey]{cursor:pointer}table.stab tr.sel td{background:var(--sea-soft)}table.stab td:first-child{min-width:150px}
+.sbtn{display:inline-block;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;background:var(--ink);color:var(--bg)}
+.sbtn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.sbtn[disabled]{opacity:.6;cursor:default}
+.scurve{display:block;max-width:100%;height:auto}table.stab td.up,table.sper td.up,table.ssig td.up{color:var(--good)}table.stab td.dn,table.sper td.dn,table.ssig td.dn{color:var(--bad)}table.ssig tr.k td{color:var(--ink2)}table.ssig td:nth-child(2){white-space:nowrap}
+table.stab th,table.sper th,table.ssig th{white-space:normal;letter-spacing:.04em;vertical-align:bottom;line-height:1.25}table.sper td:first-child,table.ssig td:first-child{white-space:nowrap}
+table.ssig td:nth-child(2),table.ssig td:nth-child(4){text-align:left;font-family:var(--sans);white-space:normal}table.ssig td:nth-child(2){min-width:130px}table.ssig td:nth-child(4){min-width:120px}
+#s-year,#s-q{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--panel);color:var(--ink)}#s-q{width:9em}
 .verdict .paper .rows{margin-top:4px}
 </style>
 
@@ -221,6 +230,7 @@ table.heat td{text-align:center}table.heat td:first-child{text-align:left;font-f
   <button data-v="scanner"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M8.5 11h5"/></svg>Scanner</button>
   <button data-v="chart"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 8h0M17 3v18"/><rect x="5" y="8" width="4" height="7"/><rect x="15" y="6" width="4" height="9"/></svg>Chart</button>
   <button data-v="books"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"/></svg>Books</button>
+  <button data-v="strategies"><svg viewBox="0 0 24 24"><path d="M4 7h9M4 12h9M4 17h9"/><path d="M16 6l2 2 3-4"/><path d="M16 16l2 2 3-4"/></svg>Strategies</button>
   <button data-v="research"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Research</button>
 </div></nav>
 <main class="wrap" id="main">
@@ -756,8 +766,92 @@ function vResearch(){
   var h='<section class="view"><div class="block"><div class="eyebrow">Research</div><div class="fchips" role="group" aria-label="Research section">'+tabs.map(function(t){return '<button data-res="'+t[0]+'" aria-pressed="'+(resTab==t[0])+'">'+t[1]+'</button>'}).join("")+'</div></div>';
   return h+({evidence:vEvidence,ideas:vIdeas,selloffs:vSelloffs,sizing:vSizing,edge:vEdge,hold:vHold,us:vUS}[resTab]||vEvidence)()+'</section>';
 }
+/* ---------- strategies: the strategy book (every strategy, every buy signal, bought or skipped, and what it did; 2026-12-14) ---------- */
+var SI=null, SIERR=null, SDOC={}, SOLD={}, SROWS={}, SKEY=null, SPER="2013-26", SFILT="all", SYEAR="all", SQ="", SN=100, SSHOWOLD=false, CHOICE=null, CHOICEERR=null, SSAVING=false, SLOADING={};
+try{ SKEY=localStorage.getItem("fable.skey")||null; }catch(x){}
+function sByKey(k){ return SI&&(SI.strategies||[]).filter(function(x){return x.key==k})[0]; }
+function sRedraw(){ if(view=="strategies") render(); }
+function sLoad(){ if(!DB||SI||SLOADING.idx) return; SLOADING.idx=true;
+  DB.doc("fable/s_index").get().then(function(s){ SLOADING.idx=false;
+    if(!s.exists){ SIERR="The strategy book has not been written yet. It arrives with the daily refresh."; }
+    else { SI=s.data(); SIERR=null; if(!SKEY||!sByKey(SKEY)) SKEY=(CHOICE&&sByKey(CHOICE.key))?CHOICE.key:"swing"; sDoc(SKEY); }
+    sRedraw(); }).catch(function(e){ SLOADING.idx=false; SIERR="The strategy book could not be loaded ("+why(e)+")."; sRedraw(); }); }
+function sDoc(k){ if(!DB||SDOC[k]||SLOADING[k]) return; SLOADING[k]=true;
+  DB.doc("fable/s_"+k).get().then(function(s){ SLOADING[k]=false; SDOC[k]=s.exists?s.data():{missing:true}; sRedraw(); }).catch(function(e){ SLOADING[k]=false; SDOC[k]={err:why(e)}; sRedraw(); }); }
+function sOld(k){ if(!DB||SOLD[k]||SLOADING["o"+k]) return; SLOADING["o"+k]=true;
+  DB.doc("fable/s_"+k+"_old").get().then(function(s){ SLOADING["o"+k]=false; SOLD[k]=s.exists?s.data():{missing:true}; sRedraw(); }).catch(function(e){ SLOADING["o"+k]=false; SOLD[k]={err:why(e)}; sRedraw(); }); }
+function sRows(k,old){ var c=(old?"o":"n")+k, doc=old?SOLD[k]:SDOC[k]; if(SROWS[c]) return SROWS[c]; if(!doc||!doc.sig) return null;
+  var f=doc.sig, n=(doc.fields||[]).length||14, o=[]; for(var i=0;i+n<=f.length;i+=n) o.push(f.slice(i,i+n)); SROWS[c]=o; return o; }
+function ymd(n){ if(!n) return null; n=String(n); return n.slice(0,4)+"-"+n.slice(4,6)+"-"+n.slice(6,8); }
+function n1(x){ return x==null||!isFinite(x)?"n/a":Number(x).toFixed(1); }
+function sAct(a){ var t=(SI&&SI.actions||{})[String(a)]||"not bought"; return a==1?"bought":"skipped: "+t; }
+function sExit(w){ return (SI&&SI.exits||{})[String(w)]||""; }
+function sWx(w){ return w>=0?((SI&&SI.weather||[])[w]||""):""; }
+var SKIND=["daily cross","weekly cross","calm-weather dip"];
+function sCurve(s,ref){
+  var c=s.curve; if(!c||!c.v||c.v.length<2) return "";
+  var W=cw(), H=200, L=44, Rr=10, Tp=12, Bt=24, n=c.v.length, all=c.v.concat(ref&&ref.curve?ref.curve.v:[]).filter(function(v){return v!=null});
+  var lo=Math.min.apply(null,all), hi=Math.max.apply(null,all); if(hi-lo<1e-6){ hi+=.01; lo-=.01; }
+  var X=function(i){return L+(W-L-Rr)*i/(n-1)}, Y=function(v){return Tp+(H-Tp-Bt)*(hi-v)/(hi-lo)};
+  var line=function(v,col,wid){ var p=[]; for(var i=0;i<v.length&&i<n;i++) if(v[i]!=null) p.push(X(i).toFixed(1)+","+Y(v[i]).toFixed(1)); return '<polyline fill="none" stroke="'+col+'" stroke-width="'+wid+'" points="'+p.join(" ")+'"/>'; };
+  var g="", yr=null, ticks=[lo,1,hi].filter(function(v,i,a){return a.indexOf(v)==i&&v>=lo&&v<=hi});
+  ticks.forEach(function(v){ g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--muted)" font-family="var(--mono)">'+pct(v-1,0)+'</text>'; });
+  for(var i=0;i<n;i++){ var y=String(c.d[i]).slice(0,4); if(y!=yr&&(+y)%2==0){ yr=y; g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="var(--mono)">'+y+'</text>'; } else if(y!=yr) yr=y; }
+  return '<svg class="scurve" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Account value of '+esc(s.name)+(ref?' and '+esc(ref.name):'')+', weekly">'+g+(ref&&ref.curve?line(ref.curve.v,"var(--sea)",1.5):'')+line(c.v,"var(--lamp)",2.2)+'</svg>';
+}
+function vStrategies(){
+  sLoad();
+  var h='<section class="view"><div class="block"><div class="eyebrow">Strategies</div><h1 class="h2">The strategy book</h1><p class="lead">Every strategy you can follow, with every buy signal it gave: bought or skipped, and what each one did afterwards under its own sale rule. Pick the one you want to work with.</p></div>';
+  if(!SI) return h+'<div class="block"><p class="note">'+esc(SIERR||"Loading the strategy book…")+'</p></div></section>';
+  var mine=CHOICE&&sByKey(CHOICE.key);
+  h+='<div class="panel spick">'+(mine?'<b>You work with: '+esc(mine.name)+'</b><span class="note">Chosen '+esc(dshort(CHOICE.at))+'. Open another strategy below to change it.</span>':'<b>No strategy chosen yet.</b><span class="note">Open a strategy below and press “Work with this one”. Your choice is saved in this terminal; it changes nothing in your live list.</span>')+'</div>';
+  var PERS=["2013-26","2020-26","2023-26","2013-19","2004-12"], P=SPER;
+  h+='<div class="block"><div class="eyebrow">All strategies, side by side</div><div class="fchips" role="group" aria-label="Years">'+PERS.map(function(p){return '<button data-sper="'+p+'" aria-pressed="'+(P==p)+'">'+p+'</button>'}).join("")+'</div>'
+   +'<div class="scroll"><table class="tb stab"><thead><tr><th>Strategy</th><th>Signals a year</th><th>Bought a year</th><th>Winners</th><th>Average trade</th><th>Worst trade</th><th>Growth a year</th><th>Worst fall</th><th>Growth per fall</th><th>With interest</th></tr></thead><tbody>'
+   +SI.strategies.map(function(s){ var p=(s.periods||{})[P], sel=s.key==SKEY, my=CHOICE&&CHOICE.key==s.key;
+     return '<tr data-skey="'+esc(s.key)+'"'+(sel?' class="sel" aria-current="true"':'')+'><td><button class="lnk" data-skey="'+esc(s.key)+'">'+esc(s.name)+'</button>'+(my?' <span class="chip ok"><i></i>yours</span>':'')+'<br><small>'+esc(s.status)+'</small></td>'
+      +(p?('<td>'+n1(p.signals_py)+'</td><td>'+n1(p.py)+'</td><td>'+pct(p.win,0,false)+'</td><td class="'+cls(p.avg)+'">'+pct(p.avg)+'</td><td class="'+cls(p.worst)+'">'+pct(p.worst)+'</td><td class="'+cls(p.g)+'">'+pct(p.g)+'</td><td>'+pct(p.dd,1,false)+'</td><td>'+(p.ratio==null?'n/a':Number(p.ratio).toFixed(2))+'</td><td>'+(p.gi==null?'—':pct(p.gi))+'</td>')
+         :'<td colspan="9"><small>No record for these years: it uses the live gates, which start in 2013.</small></td>')+'</tr>'; }).join("")
+   +'</tbody></table></div><p class="note">Growth a year and worst fall are for the whole account with idle money earning nothing ("with interest": idle money at the T-bill rate). Growth per fall = growth a year divided by the worst fall: higher is better. Each strategy is replayed from 2013 on the same prices as your live list; the price-only ones also from 2004.</p></div>';
+  var s=sByKey(SKEY); if(!s) return h+'</section>'; sDoc(s.key); var doc=SDOC[s.key], my2=CHOICE&&CHOICE.key==s.key;
+  h+='<div class="block" id="s-detail"><div class="eyebrow">'+esc(s.status)+' · since '+esc(dshort(s.since))+'</div><h2 class="h2">'+esc(s.name)+'</h2><p class="lead">'+esc(s.text)+'</p><p class="note">'+esc(s.note)+'</p>'
+   +(my2?'<p><span class="chip ok"><i></i>This is the one you work with</span></p>':'<p><button class="sbtn" id="s-choose"'+(SSAVING?' disabled':'')+'>'+(SSAVING?'Saving…':'Work with this one')+'</button></p>')+(CHOICEERR?'<p class="note">'+esc(CHOICEERR)+'</p>':'')+'</div>';
+  var rows=["2004-12","2004-06","2007-09","2010-12","2013-19","2020-26","2023-26","2013-26"].filter(function(p){return s.periods&&s.periods[p]});
+  h+='<div class="block"><div class="eyebrow">Its numbers by period</div><div class="scroll"><table class="tb sper"><thead><tr><th>Years</th><th>Signals a year</th><th>Bought a year</th><th>Winners</th><th>Average trade</th><th>Worst trade</th><th>Held (sessions)</th><th>Growth a year</th><th>Worst fall</th><th>Growth per fall</th><th>Skipped signals: average</th></tr></thead><tbody>'
+   +rows.map(function(p){ var x=s.periods[p]; return '<tr><td>'+p+(p<"2013"?' <small>library</small>':'')+'</td><td>'+n1(x.signals_py)+'</td><td>'+n1(x.py)+'</td><td>'+pct(x.win,0,false)+'</td><td class="'+cls(x.avg)+'">'+pct(x.avg)+'</td><td class="'+cls(x.worst)+'">'+pct(x.worst)+'</td><td>'+(x.held==null?'n/a':x.held)+'</td><td class="'+cls(x.g)+'">'+pct(x.g)+'</td><td>'+pct(x.dd,1,false)+'</td><td>'+(x.ratio==null?'n/a':Number(x.ratio).toFixed(2))+'</td><td class="'+cls(x.skip_avg)+'">'+(x.skip_avg==null?'—':pct(x.skip_avg)+' <small>'+pct(x.skip_win,0,false)+' won</small>')+'</td></tr>'; }).join("")
+   +'</tbody></table></div><p class="note">"Skipped signals: average" is what the signals it did not buy (slots full, day limit, already held, …) would have made under the same sale rule.</p></div>';
+  var ref=sByKey(s.key=="swing"?"A":"swing");
+  h+='<div class="block"><div class="eyebrow">Account value since 2013, weekly · <span style="color:var(--lamp)">'+esc(s.name)+'</span> against <span style="color:var(--sea)">'+esc(ref?ref.name:"")+'</span></div>'+sCurve(s,ref)+'</div>';
+  var yrs=Object.keys(s.years||{}).sort();
+  if(yrs.length) h+='<div class="block"><div class="eyebrow">Year by year since 2013</div><div class="scroll"><table class="tb"><thead><tr><th>Year</th>'+yrs.map(function(y){return '<th>'+esc(y)+'</th>'}).join("")+'</tr></thead><tbody><tr><td>Trades bought</td>'+yrs.map(function(y){return '<td>'+s.years[y][0]+'</td>'}).join("")+'</tr><tr><td>Account</td>'+yrs.map(function(y){var v=s.years[y][1];return '<td class="'+cls(v)+'">'+pct(v)+'</td>'}).join("")+'</tr></tbody></table></div></div>';
+  if(!doc||SLOADING[s.key]) return h+'<div class="block"><p class="note">Loading its signals…</p></div></section>';
+  if(doc.err||doc.missing) return h+'<div class="block"><p class="note">Its signals could not be loaded'+(doc.err?' ('+esc(doc.err)+')':'')+'.</p></div></section>';
+  var nw=doc.now||{}, hp=function(p,due){ return '<tr><td><button class="lnk" data-chart="'+esc(p.sym)+'">'+esc(p.sym)+'</button> <small>'+esc(p.name||"")+'</small></td><td>'+pct(p.w,1,false)+'</td><td>'+esc(dshort(p.bought))+'</td><td>'+px(p.entry)+'</td><td>'+px(p.last)+'</td><td class="'+cls(p.ret)+'">'+pct(p.ret)+'</td><td>'+(p.held==null?'':p.held)+'</td><td>'+(due?'<b>sell at the next open</b>':(p.sell?esc(dshort(p.sell)):'when the stretch is gone'))+'</td></tr>'; };
+  h+='<div class="block"><div class="eyebrow">Its book at the '+esc(dshort(doc.asof))+' close · a replay since 2013, not your account</div>'
+   +((nw.held||[]).length+(nw.due||[]).length?'<div class="scroll"><table class="tb"><thead><tr><th>Held</th><th>Size</th><th>Bought</th><th>Price</th><th>Last</th><th>So far</th><th>Sessions</th><th>Sale</th></tr></thead><tbody>'+(nw.due||[]).map(function(p){return hp(p,true)}).join("")+(nw.held||[]).map(function(p){return hp(p,false)}).join("")+'</tbody></table></div>':'<p class="note">Nothing held.</p>')
+   +((nw.buys||[]).length?'<p><b>Buys at the next open:</b> '+nw.buys.map(function(b){return esc(b.sym)+' <small>'+esc(b.name||"")+' · '+pct(b.w,1,false)+'</small>'}).join(", ")+'</p>':'<p class="note">No buy for the next open.</p>')
+   +'<p class="note">Invested: '+pct(nw.invested,1,false)+' of the account. Your live list is the record of what you hold.</p></div>';
+  var R_=sRows(s.key,false)||[], Ro=[]; if(SSHOWOLD&&s.old){ sOld(s.key); Ro=sRows(s.key,true)||[]; }
+  var all=Ro.concat(R_), years={}; all.forEach(function(r){ years[String(r[0]).slice(0,4)]=1; });
+  var q=SQ.trim().toUpperCase(), F=all.filter(function(r){ return (SFILT=="all"||(SFILT=="bought"?r[5]==1:r[5]!=1))&&(SYEAR=="all"||String(r[0]).slice(0,4)==SYEAR)&&(!q||String(r[1]).toUpperCase().indexOf(q)>=0||(NMQ(r[1]).toUpperCase().indexOf(q)>=0)); }).reverse();
+  var nb=F.filter(function(r){return r[5]==1}), done=F.filter(function(r){return r[10]!=null&&r[8]}), wins=done.filter(function(r){return r[10]>0}).length, avg=done.length?done.reduce(function(a,r){return a+r[10]},0)/done.length:null;
+  h+='<div class="block"><div class="eyebrow">Every signal'+(SSHOWOLD&&s.old?' since 2004':' since 2013')+'</div>'
+   +'<div class="cbar"><div class="fchips" role="group" aria-label="Show">'+[["all","All"],["bought","Bought"],["skipped","Skipped"]].map(function(f){return '<button data-sfilt="'+f[0]+'" aria-pressed="'+(SFILT==f[0])+'">'+f[1]+'</button>'}).join("")
+   +(s.old?'<button data-sold="1" aria-pressed="'+SSHOWOLD+'">Include 2004-12</button>':'')+'</div>'
+   +'<div class="fchips"><select id="s-year" aria-label="Year"><option value="all">Every year</option>'+Object.keys(years).sort().reverse().map(function(y){return '<option value="'+esc(y)+'"'+(SYEAR==y?' selected':'')+'>'+esc(y)+'</option>'}).join("")+'</select>'
+   +'<input id="s-q" type="search" placeholder="Stock" value="'+esc(SQ)+'" aria-label="Find a stock" autocomplete="off"></div></div>'
+   +'<p class="note">'+F.length+' signals shown, '+nb.length+' bought. Finished ones: '+done.length+', '+(done.length?Math.round(100*wins/done.length)+'% ended up, average '+pct(avg):'n/a')+' (bought and skipped together, under the strategy\'s own sale rule, after 0.4% costs).</p>'
+   +(SSHOWOLD&&s.old&&!SOLD[s.key]?'<p class="note">Loading 2004-12…</p>':'')
+   +'<div class="scroll"><table class="tb ssig"><thead><tr><th>Signal</th><th>Stock</th><th>Result</th><th>What happened</th><th>Sessions</th><th>Sale</th><th>Stretch Z</th><th>Weather</th></tr></thead><tbody>'
+   +F.slice(0,SN).map(function(r){ var held=!r[8]&&r[6]; return '<tr class="'+(r[5]==1?'b':'k')+'"><td>'+esc(dshort(ymd(r[0])))+'</td><td><b>'+esc(r[1])+'</b> <small>'+esc(NMQ(r[1]).slice(0,18))+'</small></td><td class="'+cls(r[10])+'">'+(r[10]==null?'—':pct(r[10]))+(held?' <small>open</small>':'')+'</td><td>'+(r[5]==1?'<b>bought</b>'+(r[13]?' <small>'+pct(r[13],1,false)+'</small>':''):'<small>skipped: '+esc(sAct(r[5]).replace("skipped: ",""))+'</small>')+'</td><td>'+(r[6]?r[11]:'')+'</td><td><small>'+esc(r[6]?sExit(r[12]):'buy at the next open')+'</small></td><td>'+(r[2]==null?'':Number(r[2]).toFixed(2))+'</td><td><small>'+esc(sWx(r[3]))+(r[4]?' · '+esc(SKIND[r[4]]||''):'')+'</small></td></tr>'; }).join("")
+   +'</tbody></table></div>'+(F.length>SN?'<p><button class="sbtn ghost" data-smore="1">Show '+Math.min(100,F.length-SN)+' more</button></p>':'')
+   +'<p class="note">Result: from the buy at the next open to the sale, after 0.4% costs; "open" = not sold yet, valued at the last close. A skipped signal shows what it would have made.</p></div>';
+  return h+'</section>';
+}
+function NMQ(sym){ var s=String(sym).split("~")[0]; return (SI&&SI.names&&SI.names[s])||""; }
+
 /* ---------- shell ---------- */
-var VIEWS={today:vToday,scanner:vScanner,chart:vChart,books:vBooks,research:vResearch};
+var VIEWS={today:vToday,scanner:vScanner,chart:vChart,books:vBooks,strategies:vStrategies,research:vResearch};
 function render(){
   document.querySelectorAll("#tabs button").forEach(function(b){ if(b.dataset.v==view) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   if(!D) return;
@@ -772,7 +866,14 @@ function stepSym(dir){ var X_=XD(); if(!X_) return; var list=(X_.scan||[]).map(f
 window.addEventListener("hashchange",route);
 $("#tabs").addEventListener("click",function(e){ var b=e.target.closest("button[data-v]"); if(b) go(b.dataset.v); });
 main.addEventListener("click",function(e){
-  var t=e.target.closest("[data-chart],[data-go],[data-book],[data-size],[data-scanf],[data-range],[data-tog],[data-res],[data-cbk],[data-mset],#sz-minus,#sz-plus,#sym-prev,#sym-next,#sym-fav"); if(!t||!D) return;
+  var t=e.target.closest("[data-chart],[data-go],[data-book],[data-size],[data-scanf],[data-range],[data-tog],[data-res],[data-cbk],[data-mset],[data-skey],[data-sper],[data-sfilt],[data-smore],[data-sold],#s-choose,#sz-minus,#sz-plus,#sym-prev,#sym-next,#sym-fav"); if(!t||!D) return;
+  if(t.dataset.skey){ if(SKEY!=t.dataset.skey){ SKEY=t.dataset.skey; SN=100; SYEAR="all"; CHOICEERR=null; try{localStorage.setItem("fable.skey",SKEY)}catch(x){} } render(); var dd=$("#s-detail"); if(dd&&t.tagName=="BUTTON") dd.scrollIntoView({block:"start"}); return; }
+  if(t.dataset.sper){ SPER=t.dataset.sper; render(); return; }
+  if(t.dataset.sfilt){ SFILT=t.dataset.sfilt; SN=100; render(); return; }
+  if(t.dataset.smore){ SN+=100; render(); return; }
+  if(t.dataset.sold){ SSHOWOLD=!SSHOWOLD; SN=100; SYEAR="all"; render(); return; }
+  if(t.id=="s-choose"){ var s_=sByKey(SKEY); if(!s_||!DB||SSAVING) return; SSAVING=true; CHOICEERR=null; render();
+    DB.doc("prefs/choice").set({key:s_.key,name:s_.name,at:new Date().toISOString().slice(0,10)}).then(function(){ SSAVING=false; render(); }).catch(function(er){ SSAVING=false; CHOICEERR="Your choice could not be saved ("+why(er)+")."; render(); }); return; }
   if(t.dataset.mset){ setMkt(t.dataset.mset); scanF="all"; scanQ=""; render(); return; }
   if(t.dataset.cbk){ CH.bk=t.dataset.cbk=="live"?"live":"swing"; try{localStorage.setItem("fable.cbk",CH.bk)}catch(x){} render(); return; }
   if(t.dataset.chart){ setMkt(t.dataset.mkt||"sa"); pickSym(t.dataset.chart); go("chart"); return; }
@@ -792,7 +893,9 @@ main.addEventListener("change",function(e){
   if(e.target.id=="acct"){ acct=Math.max(0,+String(e.target.value).replace(/[^0-9.]/g,"")||0); try{localStorage.setItem("fable.acct",acct)}catch(x){} render(); }
   if(e.target.id=="scan-sort"){ scanSort=e.target.value; render(); }
   if(e.target.id=="sym"){ pickSym(e.target.value); render(); }
+  if(e.target.id=="s-year"){ SYEAR=e.target.value; SN=100; render(); }
 });
+var sqz=null; main.addEventListener("input",function(e){ if(e.target.id!="s-q") return; SQ=e.target.value; SN=100; clearTimeout(sqz); sqz=setTimeout(function(){ render(); var q=$("#s-q"); if(q){ q.focus(); try{q.setSelectionRange(SQ.length,SQ.length)}catch(x){} } },250); });
 var qz=null; main.addEventListener("input",function(e){ if(e.target.id!="scan-q") return; scanQ=e.target.value; clearTimeout(qz); qz=setTimeout(function(){ render(); var q=$("#scan-q"); if(q){ q.focus(); try{q.setSelectionRange(scanQ.length,scanQ.length)}catch(x){} } },220); });
 route();
 var rz=null, lastW=window.innerWidth; window.addEventListener("resize",function(){ if(window.innerWidth==lastW) return; lastW=window.innerWidth; clearTimeout(rz); rz=setTimeout(render,180); });
@@ -812,7 +915,8 @@ function loadChunk(n,mk){ mk=mk||MKT; var us=mk=="us", C_=us?UCHUNK:CHUNK, key=(
   if(!db){ gone("This view cannot reach the terminal's data. Open the page inside Claude, signed in."); return; }
   DB=db; DBOK=true; var seen=null;
   db.doc("fable/latest").onSnapshot(function(s){ if(!s.exists){ gone("No export has been written yet. It arrives after the daily run."); return; }
-    D=s.data(); if(D.swing&&D.swing.rule){ LINE=D.swing.rule.line; TARGET=D.swing.rule.target; } if(D.asof!=seen){ seen=D.asof; CHUNK={}; CH.data=null; M=null; LOADERR={}; loadMarket(); } render(); }, function(){ gone("The data connection stopped. Reload the page."); });
+    D=s.data(); if(D.swing&&D.swing.rule){ LINE=D.swing.rule.line; TARGET=D.swing.rule.target; } if(D.asof!=seen){ seen=D.asof; CHUNK={}; CH.data=null; M=null; LOADERR={}; loadMarket(); SI=null; SIERR=null; SDOC={}; SOLD={}; SROWS={}; SLOADING={}; } render(); }, function(){ gone("The data connection stopped. Reload the page."); });
+  db.doc("prefs/choice").onSnapshot(function(s){ CHOICE=s.exists?s.data():null; if(D&&view=="strategies") render(); }, function(){});
   db.collection("days").orderBy("asof","desc").limit(30).onSnapshot(function(q){ LOG=q.docs.map(function(x){return x.data()}); if(D&&view=="books") render(); }, function(){});
   var useen=null; db.doc("us/latest").onSnapshot(function(s){ if(!s.exists){ UERR="not written yet"; if(D&&MKT=="us") render(); return; }
     U=s.data(); UERR=null; if(U.asof!=useen){ useen=U.asof; UCHUNK={}; UM=null; Object.keys(LOADERR).forEach(function(k){ if(k.charAt(0)=="u") delete LOADERR[k]; }); if(MKT=="us"){ CH.data=null; } }

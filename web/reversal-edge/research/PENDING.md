@@ -2,6 +2,14 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+19. DONE 2026-12-14 at the user's request ("let us keep swing paper. and put all signals buy in the book ... every strategy put it in the
+   book and i choose which one ... do a round to improve or find something. I want more signals + less risk high reward swing trades"):
+   the swing stays on paper. Round 93 (r93/RESULTS.md, price-only, designed on 2004-2019) and round 94 (r94/RESULTS.md, inside the live
+   gates) both FAIL: nothing gave more signals, less risk and more growth than the paper swing together. Closest: round 94's swing
+   with up to 3 buys a day (2020-26: 14.2 trades a year against 7.1, drawdown 3.1% against 3.3%, growth +1.4% against +1.6%).
+   The terminal's new Strategies view (fable/strategies.py) shows 11 strategies with every signal and its outcome; the user's pick
+   is saved as prefs/choice in the terminal's database. Nothing live changes. Still open from 2026-12-13: the record note for late
+   signals (6004), the Fable view's copy of the live plan, the scheduled task's folder text.
 18. DONE 2026-12-13 at the user's request (the 2001-2020 Tadawul file the user uploaded; "yes. yes"): the cleaned file is in the repo
    (tadawul/library, CLEANING.md; the same data the old rounds used: market momentum 2003-2012 identical on all 2,661 days), and
    round 92 (r92/RESULTS.md) tested the price parts of the live plan (Bader strategy's shape, Strategy A's shape) and the Fable swing

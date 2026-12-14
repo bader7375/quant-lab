@@ -4,6 +4,8 @@ It never writes anything itself; it prints the batches for the ArtifactData tool
 Usage: python3 upload_plan.py <work folder> <store folder> [collection=version ...] [collection/doc=version ...] [--force-saudi] [--force-us]
   <store folder>: where the current documents were saved with ArtifactData list/query out_dir (fable/, chart/, us/, uschart/, days/).
   Versions come from those list results: "chart=5" is the version of every chart document, "chart/market=4" overrides one.
+  "fable=<v>" is the version of fable/latest. The strategy book (fable/s_index, fable/s_<key>, fable/s_<key>_old; strategies.py) is
+  written as one set, so its documents share a version: pass "fable/s_*=<v>" (or fable/s_<name>=<v> for one that differs).
 A market is uploaded only when its new close is later than the stored one (or with --force-<market>). Chart documents go first and
 the "latest" documents last, so the terminal never points at chart data that is not there yet. A day's record (days/<close>) is
 written once and never rewritten. Each batch stays under the 1 MiB request limit and 50 writes."""
@@ -20,6 +22,10 @@ for a in args[2:]:
 def stored(coll):
     return {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(D, coll, "*.json"))}
 def version(coll, doc):
+    if coll == "fable" and doc.startswith("s_"):                                # the strategy book: its own version, never fable/latest's
+        v = VER.get(f"{coll}/{doc}", VER.get("fable/s_*"))
+        if v is None: raise SystemExit(f"STOP: the strategy book documents (fable/s_...) need their version: pass fable/s_*=<version> (they share one; see the fable listing), and fable/{doc}=<version> for any that differs. Nothing was written.")
+        return v
     v = VER.get(f"{coll}/{doc}", VER.get(coll))
     if v is None: raise SystemExit(f"STOP: {coll}/{doc} exists in the store but no version was given (pass {coll}={'{version}'} or {coll}/{doc}={'{version}'})")
     return v
@@ -53,6 +59,24 @@ else:
         doc = "c" + re.findall(r"\d+", os.path.basename(f))[0]; have.add(doc); charts.append(write("chart", doc, f))
     charts.append(write("chart", "market", os.path.join(FD, "market.json"))); have.add("market")
     for doc in sorted(stored("chart") - have): charts.append((dict(op="delete", collection="chart", doc_id=doc, if_version=version("chart", doc)), 0))
+    sb = sorted(glob.glob(os.path.join(FD, "strat_*.json"))); sb_asof = read_asof(os.path.join(FD, "strat_index.json"))     # the strategy book (strategies.py)
+    if not sb: notes.append("Saudi: no strategy book files (strategies.py did not run): the book in the terminal stays as it was")
+    elif sb_asof != new_sa: notes.append(f"Saudi: the strategy book is for {sb_asof}, not {new_sa}: not uploaded, the book in the terminal stays as it was")
+    else:
+        idx = json.load(open(os.path.join(FD, "strat_index.json"))); keys = [x["key"] for x in idx["strategies"]]
+        old_idx = os.path.join(D, "fable", "s_index.json")
+        if os.path.exists(old_idx):                                         # a listing that stopped at a page break would make stored documents look new
+            miss = {f"s_{x['key']}" for x in json.load(open(old_idx)).get("strategies", [])} - stored("fable")
+            if miss: raise SystemExit(f"STOP: the saved listing of fable misses {', '.join(sorted(miss))}: list fable again and follow next_cursor until it ends. Nothing was written.")
+        have = set()
+        for f in sb:
+            doc = "s_" + os.path.basename(f)[6:-5]
+            if doc == "s_index": continue
+            have.add(doc); charts.append(write("fable", doc, f))
+        for doc in sorted(d_ for d_ in stored("fable") if d_.startswith("s_") and d_ != "s_index" and d_ not in have):
+            charts.append((dict(op="delete", collection="fable", doc_id=doc, if_version=version("fable", doc)), 0))
+        charts.append(write("fable", "s_index", os.path.join(FD, "strat_index.json"))); have.add("s_index")
+        notes.append(f"Saudi: the strategy book ({len(keys)} strategies, {len(have)} documents) goes with it")
     day = os.path.join(FD, f"day_{new_sa}.json")
     if new_sa in stored("days"): notes.append(f"Saudi: days/{new_sa} already exists: kept as it is")
     elif os.path.exists(day): last.append(write("days", new_sa, day))

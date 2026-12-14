@@ -19,7 +19,8 @@ scheduled tasks are untouched.
 | `book.py` | the ladder rule (and the live rule) replayed to any close |
 | `export.py` | the daily export: weather, orders, the three books, the scanner, chart documents, the edge map, ranges, the scorecard |
 | `brief.py` | the daily brief in plain sentences, written from that export |
-| `run.sh` | export + brief, after the live pipeline has refreshed the data |
+| `strategies.py` | **the strategy book** (2026-12-14): every strategy you can follow (Strategy A, Bader strategy, Market returned, the ladder, the swing, the round 92-94 research rules), every buy signal it gave since 2013 (2004 for price-only ones), bought or skipped and why, what each signal did under the strategy's own sale rule, its account and its book at the last close |
+| `run.sh` | export + brief + strategy book, after the live pipeline has refreshed the data |
 | `upload_plan.py`, `check_live.py`, `daily_note.py` | the daily refresh: which documents to write (and which to skip), the check against your live list, the reply's table |
 | `terminal/reversal-edge-fable.html` | the phone terminal (a Claude artifact): https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 |
 | `../pine/fable_swing.pine`, `../pine/fable_ladder.pine` | TradingView: market weather behind the price, the buys and sales of each rule, the buy-line and sell-level prices |
@@ -65,11 +66,16 @@ the Saudi design gate), `r78` (the Fable swing: confirmed against the live rule)
 | what it settles | the stop question: trades that were down 10% or more after 5 or 10 sessions went on to make +6% to +16% from there, in both periods |
 
 ## The terminal
-Five views, one page, built for the phone:
+Six views, one page, built for the phone:
 - **Today**: the market weather, the swing's orders for the 10:00 open, your live plan, the stocks nearest the buy zone.
 - **Scanner**: every liquid stock with its stretch Z, the close that puts it on the buy line tomorrow, the gates, its state (buy, sell, held, in the zone, near). Search, filters, sorting, your own starred list.
 - **Chart**: candlesticks for any stock you choose, with the buy line and the sell level as prices, the weather behind, the tested swing's buys and sales with their results, crosses that were not bought and why, the stretch Z below, an Edge pane under it (bars: Rebound Edge on every stretched session; line: Hold Edge on every session a trade was held), and a cone of where similar past cases stood 1 to 40 sessions on. A Swing / Live switch shows your live rule's trades instead (tested book, 40-session hold) with the 40-session versions of both indicators, the ones in your daily list.
 - **Books**: the swing, the live rule and the ladder: orders, positions, the record by year.
+- **Strategies** (the strategy book, 2026-12-14, your request "every strategy put it in the book and i choose which one"): every
+  strategy side by side by period; for the one you open: its rule in words, its numbers by period (with what its skipped signals
+  would have made), its account curve against the Fable swing, year by year, its book today (a replay since 2013, not your
+  account), and every signal with filters (bought / skipped, year, stock). "Work with this one" saves your choice in the
+  terminal's database (`prefs/choice`); it changes nothing in your live list.
 - **Research**: the evidence tables, every change that was tested and rejected (Ideas), the US 200 results (round 84), every sell-off since 2013, a position-size calculator, and the edge map (average next 5 sessions by stretch and weather).
 
 **US 200** (round 84, on paper, for watching): a Saudi | US 200 switch on the Scanner and the Chart shows the 200 US-listed stocks with
@@ -80,7 +86,8 @@ Nothing in the US view is traded. Rebound Edge and Hold Edge there use formulas 
 
 ## How the terminal gets its data
 The terminal reads from its own database: `fable/latest` (the export), `chart/market` and `chart/c0` ... `chart/c13` (380 sessions
-of candles, lines and trades for 12 stocks each), and `days/<close date>` (a small record of what the list said that day, never rewritten).
+of candles, lines and trades for 12 stocks each), and `days/<close date>` (a small record of what the list said that day, never rewritten). The strategy book is `fable/s_index`
+and `fable/s_<strategy>` (`fable/s_<strategy>_old` for 2004-2012), written as one set with the Saudi upload; your choice is `prefs/choice`.
 The US view reads `us/latest`, `uschart/market` and `uschart/c0` ... `uschart/c19` (10 stocks each).
 - **Daily refresh** (since 2026-12-04, your yes: "Yes refresh by themselves each day"): one scheduled task, every day at 16:55
   Riyadh, in the Fable research session with its own work folder (not the live session). It takes this folder from the branch,
@@ -94,7 +101,7 @@ The US view reads `us/latest`, `uschart/market` and `uschart/c0` ... `uschart/c1
 ```
 sh web/reversal-edge/research/daily/bootstrap.sh <work folder>     # once, about 35 minutes
 sh <work folder>/daily/run.sh                                        # the live pipeline's refresh (about 6-10 minutes)
-sh web/reversal-edge/fable/run.sh <work folder>                      # export + brief
+sh web/reversal-edge/fable/run.sh <work folder>                      # export + brief + strategy book
 sh web/reversal-edge/fable/run_us.sh <work folder>                   # the US 200: Yahoo prices + the US documents (about 2 minutes)
 ```
 Research scripts take the work folder from `RE_WORK`, e.g. `RE_WORK=<work folder> python3 research/r73/r73.py`.
