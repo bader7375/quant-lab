@@ -1,0 +1,8 @@
+sa 2006-12: 2323 events, 60% back to normal within 40 | AUC 0.473 against the volatility-only forecast 0.462 | calibration error 29.5 points | 10 / 20 sessions AUC 0.544 / 0.442 | dip forecast: off by 15.3 points, 66% fell below it -> fails the gate
+    forecast odds -> what happened: 39%->72%, 58%->61%, 70%->71%, 81%->57%, 89%->52%, 93%->47%, 96%->49%, 98%->68%, 99%->61%, 100%->63%
+sa 2013-19: 1952 events, 73% back to normal within 40 | AUC 0.473 against the volatility-only forecast 0.574 | calibration error 19.0 points | 10 / 20 sessions AUC 0.491 / 0.501 | dip forecast: off by 10.2 points, 38% fell below it -> fails the gate
+    forecast odds -> what happened: 30%->77%, 41%->78%, 48%->68%, 54%->71%, 59%->76%, 65%->77%, 70%->73%, 76%->71%, 82%->76%, 90%->64%
+us 2006-19: 2725 events, 71% back to normal within 40 | AUC 0.540 against the volatility-only forecast 0.563 | calibration error 11.7 points | 10 / 20 sessions AUC 0.578 / 0.542 | dip forecast: off by 10.4 points, 52% fell below it -> fails the gate
+    forecast odds -> what happened: 42%->60%, 58%->64%, 66%->73%, 73%->68%, 78%->75%, 82%->83%, 86%->76%, 90%->76%, 94%->70%, 98%->67%
+
+gate: NOT met: no indicator; the confirm years stay closed

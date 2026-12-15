@@ -142,3 +142,57 @@ def score(booster, q, X):
     for row in C:
         o = np.argsort(-np.abs(row))[:3]; why.append([(FEATURES[k], float(row[k])) for k in o])
     return p, s, why
+
+
+# ---------------------------------------------------------------- Reversal Odds (round 97): volatility and Bollinger readings, reversal outcomes
+FEATURES_R = FEATURES + ["bbp", "bbw", "volx", "downup", "atr", "room"]
+WORDS.update({"bbp": "Bollinger %B (below 0 = under the lower band)", "bbw": "Bollinger width", "volx": "volatility now against its year",
+              "downup": "downside against upside volatility", "atr": "the day's range", "room": "room to normal"})
+HORIZONS = (10, 20, 40)
+
+
+def band_next(C, level, clip=.25):
+    """the close at the next bar that gives stretch Z = level (the same formula as research/r27/zbands.py; NaN beyond the clip)."""
+    r = np.log(C.where(C > 0)).diff().clip(-clip, clip); sd = r.rolling(60, min_periods=40).std(); A = 0.0; Bc = 0.0
+    for k in (10, 20, 60):
+        s = sd.shift(k - 1) * np.sqrt(k); A = A + r.rolling(k - 1, min_periods=int(.8 * k) - 1).sum() / s / 3 if k > 1 else A; Bc = Bc + 1 / s / 3
+    x = (level - A) / Bc; return (C * np.exp(x)).where(x.abs() <= clip)
+
+
+def vol_tables(B, H, L):
+    """dates x stocks volatility and Bollinger readings, from data up to each close."""
+    idx_, cols = B.dates, B.cols; C = B.C; r = B.r; H = H.reindex(index=idx_, columns=cols); L = L.reindex(index=idx_, columns=cols)
+    ma = C.rolling(20, min_periods=20).mean(); sd = C.rolling(20, min_periods=20).std(ddof=0)
+    F = {"bbp": ((C - (ma - 2 * sd)) / (4 * sd).where(sd > 0)).values, "bbw": (4 * sd / ma).values}
+    F["volx"] = (r.rolling(20, min_periods=15).std() / r.rolling(250, min_periods=120).std()).values
+    dn = r.where(r < 0, 0.0).pow(2).rolling(60, min_periods=40).mean(); up = r.where(r > 0, 0.0).pow(2).rolling(60, min_periods=40).mean(); F["downup"] = np.sqrt(dn / up.where(up > 0)).values
+    F["atr"] = ((H - L) / C).rolling(14, min_periods=10).mean().values
+    F["room"] = (band_next(C, SALE) / C - 1).values
+    return F
+
+
+def reversal_outcomes(B, ev):
+    """for each event, after a buy at the next open: the session (1-40) of the first close with stretch Z at 0 or above (NaN if none
+    within 40), whether it came within 10 / 20 / 40 sessions, the worst close below the buy price until then (0 or less), and the date
+    the outcome was known (the reversal close, or the 40th session). Not known (NaN) when the data ends first."""
+    Z = B.ZC.values; Of, Cf, T, d = B.Of, B.Cf, B.T, B.dates; out = []
+    for t, j in zip(ev.t.values, ev.j.values):
+        d1 = t + 1; rev = None; known = None
+        if d1 < T and np.isfinite(Of[d1, j]) and Of[d1, j] > 0:
+            for t2 in range(d1, min(d1 + 40, T)):
+                if np.isfinite(Z[t2, j]) and Z[t2, j] >= SALE: rev = t2 - d1 + 1; known = t2; break
+            if rev is None and d1 + 39 <= T - 1: known = d1 + 39
+        if known is None: out.append((np.nan, np.nan, np.nan, np.nan, np.nan, pd.NaT)); continue
+        e = Of[d1, j]; dip = min(0.0, float(np.nanmin(Cf[d1:known + 1, j])) / e - 1)
+        out.append((np.nan if rev is None else float(rev),) + tuple(float(rev is not None and rev <= h) for h in HORIZONS) + (dip, d[known]))
+    return pd.DataFrame(out, columns=["rev_day", "R10", "R20", "R40", "dip40", "known_date"], index=ev.index)
+
+
+def fit_odds(X, y):
+    import lightgbm as lgb
+    p = dict(PARAMS); p.pop("alpha"); p["objective"] = "binary"; m = lgb.LGBMClassifier(**p); m.fit(X.values, y.values.astype(int)); return m.booster_
+
+
+def fit_dip(X, y):
+    import lightgbm as lgb
+    p = dict(PARAMS); p["objective"] = "quantile"; p["alpha"] = 0.5; m = lgb.LGBMRegressor(**p); m.fit(X.values, y.values); return m.booster_
