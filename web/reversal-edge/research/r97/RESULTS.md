@@ -4,8 +4,10 @@ Scripts and outputs: `r97.py build` (events, 38 features, reversal outcomes, yea
 
 ## Verdict: no indicator; the confirm years were not opened
 The plan let the forecast reach 2020-26 only if, in every design era of both markets, it sorted reversals better than a
-volatility-only forecast (stretch Z and volatility alone) and its odds were within 5 points of what happened. It failed both, in
-every era.
+volatility-only forecast (stretch Z and volatility alone) and its odds were within 5 points of what happened. Its odds failed in
+every era (12 to 30 points off). Its sorting failed in two of the three: in Saudi 2006-12 it edged the volatility-only forecast
+(0.473 against 0.462), but both sorted worse than a coin there. (Corrected 2026-12-15: this paragraph first said it failed both
+tests in every era.)
 
 | design era | events | back to normal within 40 sessions | AUC, the model | AUC, volatility only | calibration error |
 |---|---|---|---|---|---|
@@ -19,8 +21,8 @@ time. The 10 and 20-session odds were no better (AUC 0.44 to 0.58). The likely-d
 ## What it shows
 - With these inputs, whether and when a stretched stock gets back to normal was not predictable beyond its base rate: about 7 in
   10 did within 40 sessions in both markets (60% in Saudi 2006-12).
-- The learned model did worse than the two-input volatility forecast, which itself barely sorted (0.56-0.57, and 0.46 in
-  2006-12). More inputs made it worse, the same lesson as rounds 95-96.
+- The learned model did worse than the two-input volatility forecast in Saudi 2013-19 and the US (0.473 against 0.574, 0.540
+  against 0.563); in Saudi 2006-12 both were below a coin (0.473 and 0.462). More inputs did not help, the same lesson as rounds 95-96.
 - What volatility does decide is how far normal is: the room to normal (the price where the stretch is gone) is a measurement,
   not a forecast, and it is larger for volatile stocks. That is the likely reason "most volatile first" earns more (rounds 95-96).
 

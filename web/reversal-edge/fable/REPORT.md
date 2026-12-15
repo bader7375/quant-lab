@@ -212,8 +212,9 @@ research/r95/RESULTS.md, research/r96/RESULTS.md.
 Your request: "build indicator that predicts reversals based on volatility. Smart one. Also add bollinger band. Create strategy
 for us market."
 - **Reversal Odds (round 97): no indicator.** A learned forecast of whether a stretched stock gets back to normal (stretch Z 0)
-  within 10, 20 or 40 sessions, from volatility, Bollinger and range measures, Saudi and US. It sorted reversals worse than
-  volatility alone and its odds were 12 to 30 points off, so the confirm years stayed closed. What is true: about 7 in 10 stretched
+  within 10, 20 or 40 sessions, from volatility, Bollinger and range measures, Saudi and US. Its odds were 12 to 30 points off
+  in every test, and it sorted reversals worse than volatility alone in two of three (in the third, Saudi 2006-12, both sorted worse
+  than a coin), so the confirm years stayed closed. What is true: about 7 in 10 stretched
   stocks got back to normal within 40 sessions (Saudi 60% in 2006-12, 73% in 2013-19; US 71% in 2006-19), and no input told in
   advance which ones would. The terminal shows that base rate as history, not odds.
 - **Bollinger Bands: on every chart**, Saudi and US, with %B (where the close sits between the bands: 0 lower, 1 upper) and the

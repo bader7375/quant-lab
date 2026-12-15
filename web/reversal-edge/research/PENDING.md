@@ -4,7 +4,8 @@ market model positive, market momentum -1.18 or lower, profitable), 5 positions 
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
 21. DONE 2026-12-15 at the user's request ("So let's build indicator that predicts reversals based on volatility. Smart one. Also add
    bollinger band. Create strategy for us market."): round 97 (r97/RESULTS.md), Reversal Odds from volatility, Bollinger and range
-   measures, Saudi and US: NO INDICATOR (worse than volatility alone, odds 12-30 points off; confirm years not opened). Round 98
+   measures, Saudi and US: NO INDICATOR (odds 12-30 points off everywhere; sorted worse than volatility alone in 2 of 3 eras, below a coin in the third;
+   confirm years not opened). Round 98
    (r98/RESULTS.md), four US rules: design 2001-19 chose Bollinger reversion in an uptrend; confirm 2020-26 FAIL (-1.7% a year,
    worst fall 50%, beat 30% of random picks); the US swing stays. Truncation test passed. The terminal draws Bollinger Bands (20, 2)
    with %B on every chart, and the strategy book has a Saudi | US 200 switch with the four US rules (fable/strategies_us.py, refreshed
