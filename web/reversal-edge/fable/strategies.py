@@ -17,7 +17,7 @@ R = lambda x, n=4: None if x is None or not np.isfinite(x) else round(float(x), 
 BD = pd.offsets.CustomBusinessDay(weekmask="Sun Mon Tue Wed Thu"); last = BY.dates[-1]
 now = pd.Timestamp.now(tz="Asia/Riyadh").tz_localize(None); today = now.normalize(); day = BD.rollforward(today) if today > last else last + BD
 WK_OK = bool(day.to_period("W-THU") != last.to_period("W-THU"))              # the last close ends its week (the same test as export.py)
-FIELDS = ["date", "sym", "z", "weather", "kind", "action", "bought", "entry", "sold", "exit", "result", "held", "why", "size"]
+FIELDS = ["date", "sym", "z", "weather", "kind", "action", "bought", "entry", "sold", "exit", "result", "held", "why", "size", "vrank"]   # vrank: place in the day's volatility order (1 = most volatile)
 ACTIONS = {1: "bought", 0: "no free slot", -1: "day limit: more volatile signals were taken", -2: "already held", -3: "its 40-session paper trade was still open",
            -4: "not enough room left", -5: "waiting for the market to turn", -9: "not bought"}
 EXITS = {0: "the stretch was gone", 1: "time limit", -1: "still open"}
@@ -191,9 +191,29 @@ def run_swing(B, s, start):
 def pack(B, rows, kind):
     """rows -> the flat signal list (FIELDS), oldest first."""
     d = B.dates; wx = SBk.prep(B)["wx"]; Z = SBk.prep(B)["Z"]; T = B.T; out = []; ymd = lambda k: int(d[k].strftime("%Y%m%d")) if k is not None and k < T else 0
+    prev_i, k = None, 0
     for i, j, act, d1, e, xo, xp, net, why, w in sorted(rows, key=lambda r: (r[0], -np.nan_to_num(B.VOL[r[0], r[1]], nan=-9))):
+        k = k + 1 if i == prev_i else 1; prev_i = i
         out += [ymd(i), str(B.cols[j]), R(Z[i, j], 2), int(wx[i]), int(kind(i, j)), int(act), ymd(d1), R(e, 3), ymd(xo), R(xp, 3), R(net, 4),
-                int(min(xo if xo is not None else T, T) - d1) if d1 < T else 0, int(why), R(w, 4)]
+                int(min(xo if xo is not None else T, T) - d1) if d1 < T else 0, int(why), R(w, 4), int(k)]
+    return out
+
+
+def pick_evidence(B, rows, pers):
+    """on days with two or more signals: what the most volatile signal and the second did under the strategy's own sale (bought or
+    not), against a random signal of the same day (the day's average) - the evidence behind "most volatile first"."""
+    d = B.dates; by = {}
+    for r in rows: by.setdefault(r[0], []).append(r)
+    out = {}
+    for p, (a, b) in pers.items():
+        ia, ib = np.datetime64(a), np.datetime64(b); g1, g2, av, aw = [], [], [], []
+        for i, rs in by.items():
+            if len(rs) < 2 or not (ia <= d[i].to_datetime64() <= ib) or any(r[5] is None or r[7] is None for r in rs): continue
+            rs = sorted(rs, key=lambda r: -np.nan_to_num(B.VOL[r[0], r[1]], nan=-9)); g1.append(rs[0][7]); g2.append(rs[1][7])
+            av.append(float(np.mean([r[7] for r in rs]))); aw.append(float(np.mean([r[7] > 0 for r in rs])))
+        f = lambda v: dict(avg=R(np.mean(v), 4), win=R(np.mean([x > 0 for x in v]), 3)) if v else None
+        out[p] = dict(days=len(g1), first=f(g1), second=f(g2), random=dict(avg=R(np.mean(av), 4), win=R(np.mean(aw), 3)) if av else None,
+                      gain=R(np.mean(g1) - np.mean(av), 4) if av else None, better=R(np.mean([x > y for x, y in zip(g1, av)]), 3) if av else None)
     return out
 
 
@@ -263,6 +283,7 @@ def main():
         pers = {k: v for k, v in PER.items() if k != "2004-12"}; st = stats(BY, rows, eq0, eqi, pers)
         doc = dict(key=s["key"], asof=str(last.date()), day=str(day.date()), fields=FIELDS, sig=pack(BY, rows, kind), now=now_of(BY, s, rows, extra))
         ent = dict(key=s["key"], name=s["name"], status=s["status"], since=s["since"], text=s["text"], note=s["note"], fam=s["fam"], gated=s["gated"], periods=st,
+                   pick=pick_evidence(BY, rows, {"2013-26": PER["2013-26"], "2020-26": PER["2020-26"]}),
                    years=years(BY, rows, eq0, "2013-01-01"), curve=curve(eq0, "2013-01-01"), now=dict(held=len(doc["now"]["held"]), due=len(doc["now"]["due"]), buys=len(doc["now"]["buys"]), invested=doc["now"]["invested"]))
         if not s["gated"] and BL is not None:
             if s["fam"] == "plan": e0, _, rows2, kind2, _ = run_plan(BL, s, "2004-01-01")
@@ -271,6 +292,7 @@ def main():
             for p in ("2004-06", "2007-09", "2010-12"):
                 a, b = {"2004-06": ("2004-01-01", "2006-12-31"), "2007-09": ("2007-01-01", "2009-12-31"), "2010-12": ("2010-01-01", "2012-12-31")}[p]; ent["periods"][p] = stats(BL, rows2, e0, None, {p: (a, b)})[p]
             ent["years_old"] = years(BL, rows2, e0, "2004-01-01"); ent["curve_old"] = curve(e0, "2004-01-01"); ent["old"] = True
+            ent["pick"]["2004-12"] = pick_evidence(BL, rows2, {"2004-12": PER["2004-12"]})["2004-12"]
             json.dump(old, open(os.path.join(out_dir, f"strat_{s['key']}_old.json"), "w"), separators=(",", ":"), allow_nan=False)
         json.dump(doc, open(os.path.join(out_dir, f"strat_{s['key']}.json"), "w"), separators=(",", ":"), allow_nan=False); index.append(ent)
         n_sig = len(doc["sig"]) // len(FIELDS); print(f"{s['name']:32s} signals since 2013 {n_sig:5d} | bought {st['2013-26']['trades']:4d} | 2013-26 {100 * (st['2013-26'].get('g') or 0):+.1f}% / "

@@ -194,6 +194,20 @@ the gates kept, the candidates the swing passes over are as good as the ones it 
 twice the signals with a smaller drawdown, but 0.1-0.2 points a year less growth (2023-26: +0.9% against +1.0%). Two of three at
 best. Details: research/r93/RESULTS.md, research/r94/RESULTS.md.
 
+## Rounds 95-96: a smarter way to pick among the day's signals? (2026-12-15)
+Your request: "there is better way to select best trade. i can't just buy the one who crossed. create indicator". Two
+pre-registered rounds trained a pick score on every stretched-stock signal since 2002 (6,698 events, 32 numbers known at the close,
+yearly walk-forward models; fable/pick.py): three targets in round 95, two within-day methods in round 96. None beat the swing's
+own rule, "most volatile first", on the design years, so the confirm years were never opened and nothing changed.
+What the strategy book now shows instead, on days with two or more signals (the swing, 2020-26: 24 days):
+| | average result | won |
+|---|---|---|
+| the most volatile signal | +12.2% | 92% |
+| the second | +8.3% | 75% |
+| a random signal of the same day | +7.9% | 85% |
+The most volatile one beat a random pick in every strategy and period checked (+0.3 to +5.2 points a trade). Details:
+research/r95/RESULTS.md, research/r96/RESULTS.md.
+
 ## The strategy book (2026-12-14)
 Your request: "put all signals buy in the book ... every strategy put it in the book and i choose which one". The terminal's new
 Strategies view holds 11 strategies (your live Strategy A, the Bader strategy, Market returned, the ladder, the swing, and the

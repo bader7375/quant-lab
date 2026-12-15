@@ -2,6 +2,12 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+20. DONE 2026-12-15 at the user's request ("there is better way to select best trade. i can't just buy the one who crossed. create
+   indicator by your intelligent help this strategy"): rounds 95 and 96 (r95/RESULTS.md, r96/RESULTS.md) trained five learned pick
+   scores on 6,698 stretched-stock signals since 2002 (fable/pick.py, walk-forward); none beat "most volatile first" on the design
+   years, so the confirm years stayed closed and the swing keeps its order. The strategy book now shows, for every strategy, what the
+   most volatile, the second and a random signal of the same day did (the most volatile one beat a random pick everywhere, +0.3 to
+   +5.2 points a trade), and each signal's place in its day's order. Nothing live changes.
 19. DONE 2026-12-14 at the user's request ("let us keep swing paper. and put all signals buy in the book ... every strategy put it in the
    book and i choose which one ... do a round to improve or find something. I want more signals + less risk high reward swing trades"):
    the swing stays on paper. Round 93 (r93/RESULTS.md, price-only, designed on 2004-2019) and round 94 (r94/RESULTS.md, inside the live

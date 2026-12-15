@@ -21,6 +21,7 @@ scheduled tasks are untouched.
 | `brief.py` | the daily brief in plain sentences, written from that export |
 | `strategies.py` | **the strategy book** (2026-12-14): every strategy you can follow (Strategy A, Bader strategy, Market returned, the ladder, the swing, the round 92-94 research rules), every buy signal it gave since 2013 (2004 for price-only ones), bought or skipped and why, what each signal did under the strategy's own sale rule, its account and its book at the last close |
 | `run.sh` | export + brief + strategy book, after the live pipeline has refreshed the data |
+| `pick.py` | research only (rounds 95-96): the learned pick score's events, 32 features known at the close, swing-trade outcomes and yearly walk-forward models. It did not beat "most volatile first", so nothing daily uses it |
 | `upload_plan.py`, `check_live.py`, `daily_note.py` | the daily refresh: which documents to write (and which to skip), the check against your live list, the reply's table |
 | `terminal/reversal-edge-fable.html` | the phone terminal (a Claude artifact): https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 |
 | `../pine/fable_swing.pine`, `../pine/fable_ladder.pine` | TradingView: market weather behind the price, the buys and sales of each rule, the buy-line and sell-level prices |
@@ -73,7 +74,8 @@ Six views, one page, built for the phone:
 - **Books**: the swing, the live rule and the ladder: orders, positions, the record by year.
 - **Strategies** (the strategy book, 2026-12-14, your request "every strategy put it in the book and i choose which one"): every
   strategy side by side by period; for the one you open: its rule in words, its numbers by period (with what its skipped signals
-  would have made), its account curve against the Fable swing, year by year, its book today (a replay since 2013, not your
+  would have made), which signal to buy on a busy day (the most volatile, the second and a random signal of the same day, with
+  each signal's place in its day's order), its account curve against the Fable swing, year by year, its book today (a replay since 2013, not your
   account), and every signal with filters (bought / skipped, year, stock). "Work with this one" saves your choice in the
   terminal's database (`prefs/choice`); it changes nothing in your live list.
 - **Research**: the evidence tables, every change that was tested and rejected (Ideas), the US 200 results (round 84), every sell-off since 2013, a position-size calculator, and the edge map (average next 5 sessions by stretch and weather).
