@@ -1,0 +1,9 @@
+US 200: 182 stocks, 1970-01-02 to 2026-12-14 (design reads to 2019-12-31 only)
+equal-weight basket of the 200 (owning them)   2001-09 +16.7% / 56.6% ( 0.30) | 2010-19 +15.6% / 23.7% ( 0.66) | 2001-19 +16.2% / 56.6% ( 0.29)
+U1 the swing (as in the US view)               2001-09  -0.7% / 21.9% (-0.03) | 2010-19  +1.4% /  5.5% ( 0.26) | 2001-19  +0.4% / 21.9% ( 0.02) | 8.5 trades a year, 65% won, +2.4% a trade, worst -72.1%, held 27 -> not eligible
+U2 Bollinger reversion in an uptrend           2001-09  +5.4% / 26.8% ( 0.20) | 2010-19  +4.9% / 23.8% ( 0.21) | 2001-19  +5.2% / 27.5% ( 0.19) | 132.8 trades a year, 57% won, +0.4% a trade, worst -53.7%, held 8 -> eligible
+U3 2-day RSI dip in an uptrend                 2001-09  +7.0% / 33.6% ( 0.21) | 2010-19  +4.2% / 26.5% ( 0.16) | 2001-19  +5.6% / 33.6% ( 0.17) | 188.3 trades a year, 62% won, +0.3% a trade, worst -79.9%, held 5 -> eligible
+U4 the swing plus calm dips in an uptrend      2001-09  -0.6% / 21.9% (-0.03) | 2010-19  +1.5% /  5.5% ( 0.26) | 2001-19  +0.5% / 21.9% ( 0.02) | 13.6 trades a year, 64% won, +1.9% a trade, worst -72.1%, held 21 -> not eligible
+
+chosen: U2 Bollinger reversion in an uptrend
+saved r98_design.json [6s]
