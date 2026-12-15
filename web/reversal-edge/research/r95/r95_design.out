@@ -1,0 +1,21 @@
+design years only: 2006-12 (library walk-forward) and 2013-19
+baseline deepest stretch first    2006-12: 90 days, gain -0.99% against most volatile | 2013-19: 72 days, gain -3.65% against most volatile
+baseline random                   2006-12: 90 days, gain -1.77% against most volatile | 2013-19: 72 days, gain -2.90% against most volatile
+
+T1: daily pick against most volatile: 2006-12: 90 days, gain +0.40% (better on 26% of days, worse 23%, same stock 51%, t 0.2) | 2013-19: 72 days, gain -1.88% (better on 29% of days, worse 46%, same stock 25%, t -1.2) | pooled -0.62%
+    rank correlation by year: 2006 +0.10 2007 +0.79 2008 +0.05 2010 -0.11 2011 +0.07 2012 +0.12 2013 -0.06 2014 +0.05 2015 -0.29 2016 -0.18 2017 +0.20 2018 +0.10 2019 +0.28
+    2006-12 swing candidates by score: top third +5.43% (58% won, dip -21.76%) | middle -7.94% | bottom +6.19% (67% won, dip -9.34%)
+    2013-19 swing candidates by score: top third +6.50% (68% won, dip -8.79%) | middle +8.60% | bottom +9.95% (86% won, dip -7.26%)
+
+T2: daily pick against most volatile: 2006-12: 90 days, gain +0.08% (better on 27% of days, worse 26%, same stock 48%, t 0.0) | 2013-19: 72 days, gain -2.20% (better on 29% of days, worse 53%, same stock 18%, t -1.4) | pooled -0.93%
+    rank correlation by year: 2006 +0.04 2007 +0.71 2008 -0.02 2010 +0.13 2011 +0.49 2012 +0.04 2013 -0.13 2014 +0.40 2015 +0.02 2016 +0.27 2017 +0.18 2018 +0.35 2019 +0.31
+    2006-12 swing candidates by score: top third -4.02% (45% won, dip -23.97%) | middle +3.07% | bottom +4.67% (65% won, dip -11.81%)
+    2013-19 swing candidates by score: top third +9.90% (76% won, dip -8.40%) | middle +8.91% | bottom +6.23% (76% won, dip -8.40%)
+
+T3: daily pick against most volatile: 2006-12: 90 days, gain -1.47% (better on 27% of days, worse 27%, same stock 47%, t -0.8) | 2013-19: 72 days, gain -2.11% (better on 31% of days, worse 47%, same stock 22%, t -1.6) | pooled -1.75%
+    rank correlation by year: 2006 +0.11 2007 +0.76 2008 +0.02 2010 -0.22 2011 +0.11 2012 +0.10 2013 +0.22 2014 -0.05 2015 -0.32 2016 -0.05 2017 +0.07 2018 +0.04 2019 +0.28
+    2006-12 swing candidates by score: top third +3.29% (55% won, dip -21.86%) | middle -5.83% | bottom +6.23% (68% won, dip -9.58%)
+    2013-19 swing candidates by score: top third +5.84% (68% won, dip -10.15%) | middle +8.71% | bottom +10.50% (85% won, dip -6.61%)
+
+no target beat the most volatile pick in both design eras: no indicator; the confirm years stay closed
+saved r95_design.json [0s]
