@@ -2,6 +2,14 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+21. DONE 2026-12-15 at the user's request ("So let's build indicator that predicts reversals based on volatility. Smart one. Also add
+   bollinger band. Create strategy for us market."): round 97 (r97/RESULTS.md), Reversal Odds from volatility, Bollinger and range
+   measures, Saudi and US: NO INDICATOR (worse than volatility alone, odds 12-30 points off; confirm years not opened). Round 98
+   (r98/RESULTS.md), four US rules: design 2001-19 chose Bollinger reversion in an uptrend; confirm 2020-26 FAIL (-1.7% a year,
+   worst fall 50%, beat 30% of random picks); the US swing stays. Truncation test passed. The terminal draws Bollinger Bands (20, 2)
+   with %B on every chart, and the strategy book has a Saudi | US 200 switch with the four US rules (fable/strategies_us.py, refreshed
+   with the US prices). Not adopted, for the record: the 2-day RSI rule (+11.1% a year in 2020-26 with a 38% fall, loses at 0.8%
+   costs; it was not chosen from 2001-19). Nothing live changes.
 20. DONE 2026-12-15 at the user's request ("there is better way to select best trade. i can't just buy the one who crossed. create
    indicator by your intelligent help this strategy"): rounds 95 and 96 (r95/RESULTS.md, r96/RESULTS.md) trained five learned pick
    scores on 6,698 stretched-stock signals since 2002 (fable/pick.py, walk-forward); none beat "most volatile first" on the design

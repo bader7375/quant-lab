@@ -208,6 +208,29 @@ What the strategy book now shows instead, on days with two or more signals (the 
 The most volatile one beat a random pick in every strategy and period checked (+0.3 to +5.2 points a trade). Details:
 research/r95/RESULTS.md, research/r96/RESULTS.md.
 
+## Rounds 97-98: a volatility reversal indicator, Bollinger Bands, a US strategy (2026-12-15)
+Your request: "build indicator that predicts reversals based on volatility. Smart one. Also add bollinger band. Create strategy
+for us market."
+- **Reversal Odds (round 97): no indicator.** A learned forecast of whether a stretched stock gets back to normal (stretch Z 0)
+  within 10, 20 or 40 sessions, from volatility, Bollinger and range measures, Saudi and US. It sorted reversals worse than
+  volatility alone and its odds were 12 to 30 points off, so the confirm years stayed closed. What is true: about 7 in 10 stretched
+  stocks got back to normal within 40 sessions (Saudi 60% in 2006-12, 73% in 2013-19; US 71% in 2006-19), and no input told in
+  advance which ones would. The terminal shows that base rate as history, not odds.
+- **Bollinger Bands: on every chart**, Saudi and US, with %B (where the close sits between the bands: 0 lower, 1 upper) and the
+  band width. For reading only.
+- **A US strategy (round 98): FAIL.** Four rules on the US 200, the same account engine as the swing:
+
+| Rule | 2001-19 | 2020-26 | 2023-26 | Trades a year (2020-26) |
+|---|---|---|---|---|
+| US swing (the US view's paper rule) | +0.4% / 21.9% | +5.8% / 7.8% | +1.2% / 1.9% | 11 |
+| Bollinger reversion in an uptrend (chosen from 2001-19) | +5.2% / 27.5% | **-1.7% / 50.4%** | +11.4% / 23.6% | 170 |
+| 2-day RSI dip in an uptrend | +5.6% / 33.6% | +11.1% / 37.8% | +26.2% / 24.4% | 251 |
+| US swing + calm dips | +0.5% / 21.9% | +5.9% / 7.6% | +1.5% / 1.9% | 20 |
+
+  Growth a year / worst fall, idle money earning nothing. The chosen rule lost money in 2020-26 and beat only 30% of random picks:
+  the US swing stays. The RSI rule was not chosen, falls 38%, and loses money at 0.8% costs; watch it on paper only. All four are in
+  the strategy book (US 200 switch) with every signal. Details: research/r97/RESULTS.md, research/r98/RESULTS.md.
+
 ## The strategy book (2026-12-14)
 Your request: "put all signals buy in the book ... every strategy put it in the book and i choose which one". The terminal's new
 Strategies view holds 11 strategies (your live Strategy A, the Bader strategy, Market returned, the ladder, the swing, and the

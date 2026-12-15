@@ -247,7 +247,7 @@ table.ssig td:nth-child(2),table.ssig td:nth-child(4){text-align:left;font-famil
 "use strict";
 var D=null, LOG=[], view="today", bookRule="swing", sizeRule="swing", sizeIdx={live:2,fable:2,swing:2}, acct=0;
 var MKT="sa", U=null, UM=null, UCHUNK={}, UERR=null;
-var M=null, CHUNK={}, DB=null, DBOK=false, CH={sym:null,data:null,view:null,hover:null,range:126,cone:null,bk:"swing",o:{bl:true,sl:true,tr:true,wx:true,cone:true},by:{sa:null,us:null}}, FAV=[], scanF="all", scanSort="need", scanQ="", resTab="evidence", LINE=-2.5, TARGET=0;
+var M=null, CHUNK={}, DB=null, DBOK=false, CH={sym:null,data:null,view:null,hover:null,range:126,cone:null,bk:"swing",o:{bl:true,sl:true,tr:true,wx:true,cone:true,bb:true},by:{sa:null,us:null}}, FAV=[], scanF="all", scanSort="need", scanQ="", resTab="evidence", LINE=-2.5, TARGET=0;
 try{ acct=+localStorage.getItem("fable.acct")||0; bookRule=localStorage.getItem("fable.book")||"swing"; FAV=JSON.parse(localStorage.getItem("fable.fav")||"[]")||[]; CH.by.sa=localStorage.getItem("fable.sym")||null; CH.by.us=localStorage.getItem("fable.usym")||null; MKT=localStorage.getItem("fable.mkt")=="us"?"us":"sa"; CH.sym=CH.by[MKT]; CH.bk=localStorage.getItem("fable.cbk")=="live"?"live":"swing"; }catch(e){}
 var $=function(s){return document.querySelector(s)}, main=$("#main");
 /* the market the scanner and the chart show: Saudi (MKT "sa", data D / M / CHUNK) or the US 200 (MKT "us", data U / UM / UCHUNK; round 84, on paper) */
@@ -343,6 +343,13 @@ function rbCol(w){ return w=="strong"?"var(--good)":(w=="weak"?"var(--bad)":"var
 /* sessions drawn to the right of the last candle for the cone (0 when the cone is off or the view does not end at the last bar) */
 function futSlots(){ return (CH.o.cone&&CH.cone&&CH.view&&CH.data&&CH.view[1]==CH.data.c.length-1)?CH.cone.h[CH.cone.h.length-1]+1:0; }
 function indexAt(cv,x){ var q=chartGeom(cv), a=CH.view[0], b=CH.view[1], bw=q.PW/(b-a+1+futSlots()); return Math.max(a,Math.min(b,a+Math.floor((x-2)/bw))); }
+/* Bollinger Bands (20, 2) from the chart's own closes: the 20-session average, 2 standard deviations above and below it (all 20 closes
+   needed, as in round 98), %B = where the close sits between the bands (0 lower, 1 upper), width = band width over the average. */
+function bbands(S){ if(S._bb) return S._bb; var c=S.c, n=c.length, m=[], u=[], l=[], pb=[], w=[], i, j;
+  for(i=0;i<n;i++){ m.push(null); u.push(null); l.push(null); pb.push(null); w.push(null); if(i<19) continue; var s=0, s2=0, ok=true;
+    for(j=i-19;j<=i;j++){ var v=c[j]; if(v==null){ ok=false; break; } s+=v; s2+=v*v; } if(!ok) continue;
+    var mu=s/20, sd=Math.sqrt(Math.max(0,s2/20-mu*mu)); m[i]=mu; u[i]=mu+2*sd; l[i]=mu-2*sd; if(sd>0) pb[i]=(c[i]-l[i])/(4*sd); if(mu>0) w[i]=4*sd/mu; }
+  S._bb={m:m,u:u,l:l,pb:pb,w:w}; return S._bb; }
 function chartDraw(){
   var cv=document.getElementById("cv"); if(!cv) return; var S=CH.data, MM=XM(), DD=XD(); if(!S||!MM||!DD||!CH.view) return; if(cv.clientWidth<=40) return;   /* not laid out yet: the size watcher draws it when it is */
   var q=chartGeom(cv), W=q.W, Hp=q.Hp, Hz=q.Hz, H=q.H, dpr=window.devicePixelRatio||1, live=CH.bk=="live"&&MKT!="us";
@@ -355,6 +362,7 @@ function chartDraw(){
   var lo0=lo, hi0=hi;
   if(CH.o.bl&&!live) for(k=a;k<=b;k++){ v=S.bl[k]; if(v!=null&&v>=lo0*.85) lo=Math.min(lo,v); }
   if(CH.o.sl&&!live) for(k=a;k<=b;k++){ v=S.sl[k]; if(v!=null&&v<=hi0*1.15&&v>=lo0*.85){ hi=Math.max(hi,v); lo=Math.min(lo,v); } }
+  var BB=CH.o.bb?bbands(S):null; if(BB) for(k=a;k<=b;k++){ v=BB.u[k]; if(v!=null&&v<=hi0*1.15) hi=Math.max(hi,v); v=BB.l[k]; if(v!=null&&v>=lo0*.85) lo=Math.min(lo,v); }
   if(fut){ ["q10","q90"].forEach(function(qn){ CH.cone.q[qn].forEach(function(r_){ var pv=Math.max(lo0*.75,Math.min(hi0*1.25,CH.cone.p0*(1+r_))); lo=Math.min(lo,pv); hi=Math.max(hi,pv); }); }); }
   var pad=(hi-lo)*.07||hi*.02; lo-=pad; hi+=pad; var Y=function(p){return 6+(hi-p)/(hi-lo)*(Hp-12)};
   var zlo=-4, zhi=2.5; for(k=a;k<=b;k++){ v=S.z[k]; if(v!=null){ zlo=Math.min(zlo,v); zhi=Math.max(zhi,v); } } zlo=Math.max(zlo,-9); var Z0=Hp+q.G, Yz=function(z){return Z0+4+(zhi-Math.max(zlo,Math.min(zhi,z)))/(zhi-zlo)*(Hz-8)};
@@ -367,6 +375,9 @@ function chartDraw(){
   g.textAlign="center"; var lastM=-1, lastX=-99; for(k=a;k<=b;k++){ var dd=String(MM.d[k]||""), mo=+dd.slice(4,6); if(mo!=lastM){ lastM=mo; var xx=X(k); if(k>a&&xx-lastX>44){ g.strokeStyle=c.line; g.beginPath(); g.moveTo(Math.round(xx-bw/2)+.5,q.Hall); g.lineTo(Math.round(xx-bw/2)+.5,q.Hall+4); g.stroke(); g.fillStyle=c.mut; g.fillText(MON[mo-1]+(mo==1?" "+dd.slice(2,4):""),Math.max(16,Math.min(q.PW-12,xx)),H-9); lastX=xx; } } }
   /* buy line and sell level */
   var path=function(arr,color,dash,wd){ g.strokeStyle=color; g.lineWidth=wd||1.4; g.setLineDash(dash||[]); g.beginPath(); var pen=false; for(var i=a;i<=b;i++){ var y=arr[i]; if(y==null||y<lo||y>hi){ pen=false; continue; } if(pen) g.lineTo(X(i),Y(y)); else g.moveTo(X(i),Y(y)); pen=true; } g.stroke(); g.setLineDash([]); };
+  if(BB){ var segs=[], cur=null, cy=function(p_){ return Y(Math.max(lo,Math.min(hi,p_))); }; for(k=a;k<=b;k++){ if(BB.u[k]!=null){ if(!cur){ cur=[]; segs.push(cur); } cur.push(k); } else cur=null; }
+    g.globalAlpha=.07; g.fillStyle=c.ink2; segs.forEach(function(sg){ g.beginPath(); sg.forEach(function(k_,i_){ if(i_) g.lineTo(X(k_),cy(BB.u[k_])); else g.moveTo(X(k_),cy(BB.u[k_])); }); for(var i_=sg.length-1;i_>=0;i_--) g.lineTo(X(sg[i_]),cy(BB.l[sg[i_]])); g.closePath(); g.fill(); });
+    g.globalAlpha=.55; path(BB.u,c.ink2,[],1); path(BB.l,c.ink2,[],1); path(BB.m,c.ink2,[1,3],1); g.globalAlpha=1; }
   if(CH.o.sl&&!live) path(S.sl,c.sea,[2,3],1.2); if(CH.o.bl&&!live) path(S.bl,c.lamp,[5,4],1.6);
   /* candles */
   var body=Math.max(1,Math.min(14,bw*.68));
@@ -418,10 +429,11 @@ function chartDraw(){
 function chartReadout(k){
   var el=document.getElementById("readout"), S=CH.data, MM=XM(); if(!el||!S||!MM) return; var cl=S.c[k], pc=k>0?S.c[k-1]:null, w=MM.wx[k], wn=["calm","clouds","storm","deep storm"][w]||"";
   var live=CH.bk=="live"&&MKT!="us", note=""; (live?S.lt:S.tr).forEach(function(t){ if(t[0]==k) note="bought at "+px(t[2])+(live?" (your live rule, tested: 5% of the account)":" ("+pct(t[5],1,false)+" of the account)"); if(t[1]==k) note="sold at "+px(t[3])+", "+pct(t[4])+" ("+(live||t[6]!=0?"40 sessions":"the stretch was gone")+")"; });
+  var BBr=CH.o.bb?bbands(S):null, pbv=BBr?BBr.pb[k]:null, bwv=BBr?BBr.w[k]:null;
   var evv=live?((S.e4[k]!=null&&D.rebound40)?D.rebound40.bands[S.e4[k]].gain:null):S.e[k], hvv=live?((S.h4[k]!=null&&D.hold40)?D.hold40.bands[S.h4[k]].rest:null):S.hv[k];
   if(!live) S.x.forEach(function(e){ if(e[0]==k&&e[1]!=0) note="crossed into the buy zone: not bought, "+(e[1]<0?"one buy a day or no free slot":gbText(e[1])); });
   el.innerHTML='<span><b>'+dt(mdate(k))+'</b></span>'+(cl!=null?'<span>O '+px(S.o[k]!=null?S.o[k]:cl)+' H '+px(S.h[k])+' L '+px(S.l[k])+' C <b>'+px(cl)+'</b>'+(pc?' <span class="'+cls(cl/pc-1)+'">'+pct(cl/pc-1)+'</span>':'')+'</span>':'<span>no trade</span>')
-    +'<span>Z <b>'+(S.z[k]!=null?String(S.z[k]).replace("-","−"):"n/a")+'</b></span>'+(evv!=null?'<span>rebound <b>'+pct(evv)+'</b></span>':'')+(hvv!=null?'<span>hold <b>'+pct(hvv)+'</b></span>':'')+(live?'':'<span style="color:var(--lamp)">buy line '+px(S.bl[k])+'</span><span style="color:var(--sea)">sell level '+px(S.sl[k])+'</span>')+'<span>'+wn+'</span>'+(note?'<span style="flex-basis:100%;color:var(--ink)">'+note+'</span>':'');
+    +'<span>Z <b>'+(S.z[k]!=null?String(S.z[k]).replace("-","−"):"n/a")+'</b></span>'+(pbv!=null?'<span>%B <b>'+pbv.toFixed(2).replace("-","−")+'</b> · band width '+pct(bwv,1,false)+'</span>':'')+(evv!=null?'<span>rebound <b>'+pct(evv)+'</b></span>':'')+(hvv!=null?'<span>hold <b>'+pct(hvv)+'</b></span>':'')+(live?'':'<span style="color:var(--lamp)">buy line '+px(S.bl[k])+'</span><span style="color:var(--sea)">sell level '+px(S.sl[k])+'</span>')+'<span>'+wn+'</span>'+(note?'<span style="flex-basis:100%;color:var(--ink)">'+note+'</span>':'');
 }
 function chartBind(){
   var cv=document.getElementById("cv"); if(!cv) return; var pts={}, start=null, moved=false, pinch=null;
@@ -581,10 +593,10 @@ function vChart(){
   var live=CH.bk=="live"&&!us, bkb=function(k,l){return '<button data-cbk="'+k+'" aria-pressed="'+(CH.bk==k)+'">'+l+'</button>'};
   var h='<section class="view"><div class="block">'+mktSeg()+'<div class="eyebrow" style="margin-top:14px">Chart · '+(us?'US 200 · ':'')+'candles with '+(live?'your live rule\'s trades':'the swing\'s signals')+'</div><div class="pick"><button class="step" id="sym-prev" aria-label="Previous stock">‹</button><select class="inp" id="sym" aria-label="Choose a stock">'+symOptions()+'</select><button class="step" id="sym-next" aria-label="Next stock">›</button><button class="star" id="sym-fav" aria-pressed="'+fav+'" aria-label="'+(fav?"Remove from":"Add to")+' my stocks">★</button></div>'
     +(r?'<div class="chips"><span class="chip"><b class="num" style="color:var(--ink)">'+px(r.c)+'</b>&nbsp;<span class="'+cls(r.chg)+'">'+pct(r.chg)+'</span></span>'+(r.st?'<span class="st '+r.st+'">'+STN[r.st]+'</span>':'')+'<span class="chip">Z '+String(r.z).replace("-","−")+'</span><span class="chip">buy line '+px(r.line)+(r.need!=null&&!r.inz?" ("+pct(r.need)+")":"")+'</span>'+(us&&r.opt?'<span class="chip">options #'+r.opt+'</span>':'')+(us&&r.new?'<span class="chip" style="color:var(--bad)">new: under 3 years</span>':'')+'</div>':'')+'</div>'
-    +'<div class="block"><div class="chartbox"><div class="readout" id="readout"></div><canvas id="cv" height="440" aria-label="Candlestick chart of '+esc(CH.sym)+'"></canvas></div><div class="cbar">'+(us?'':'<div class="seg" role="group" aria-label="Trades of">'+bkb("swing","Swing")+bkb("live","Live")+'</div>')+'<div class="seg" role="group" aria-label="Range">'+rb(63,"3M")+rb(126,"6M")+rb(252,"1Y")+rb(380,"All")+'</div><div class="fchips" role="group" aria-label="Show">'+(live?'':tg("bl","Buy line")+tg("sl","Sell level"))+tg("tr","Trades")+tg("wx","Weather")+tg("cone","Cone")+'</div></div>'
+    +'<div class="block"><div class="chartbox"><div class="readout" id="readout"></div><canvas id="cv" height="440" aria-label="Candlestick chart of '+esc(CH.sym)+'"></canvas></div><div class="cbar">'+(us?'':'<div class="seg" role="group" aria-label="Trades of">'+bkb("swing","Swing")+bkb("live","Live")+'</div>')+'<div class="seg" role="group" aria-label="Range">'+rb(63,"3M")+rb(126,"6M")+rb(252,"1Y")+rb(380,"All")+'</div><div class="fchips" role="group" aria-label="Show">'+(live?'':tg("bl","Buy line")+tg("sl","Sell level"))+tg("bb","Bollinger")+tg("tr","Trades")+tg("wx","Weather")+tg("cone","Cone")+'</div></div>'
     +'<p class="note" id="chartnote">Loading prices…</p>'
-    +'<div class="chips">'+(live?'':'<span class="chip"><i style="background:var(--lamp)"></i>buy line: the close that puts stretch Z at '+String(LINE).replace("-","−")+'</span><span class="chip"><i style="background:var(--sea)"></i>sell level: stretch Z 0</span>')+'<span class="chip">▲ bought · ▼ sold</span>'+(live?'':'<span class="chip"><i style="background:none;border:1.6px solid var(--lamp)"></i>crossed, not bought</span>')+'<span class="chip"><i style="background:var(--storm)"></i>storm · deep</span><span class="chip"><i style="background:var(--sea);opacity:.45"></i>cone: where similar past cases stood, 1 to 40 sessions on</span><span class="chip"><i style="background:var(--good);opacity:.55"></i>Edge pane: bars Rebound Edge</span><span class="chip"><i style="background:var(--ink2);height:3px;border-radius:2px"></i>line Hold Edge</span></div>'
-    +'<p class="note">Drag to move, pinch or scroll to zoom, tap a candle to read it. Prices are adjusted for dividends'+(us?' and splits':'')+'. '+(us?'Trades are the swing replayed on this history exactly as round 84 tested it on the US 200: price-only, from 2001, idle money earning nothing. The US paper record starts after the close of '+dt(U.swing.rule.start)+'. The Edge pane: bars are the Rebound Edge on every session the stock was stretched; the line is the Hold Edge on every session a swing trade was held. Both formulas come from 23 markets outside the US.':live?'Trades are your live rule replayed on this history (5 positions of 5%, most volatile first, each held 40 sessions): the tested book, not your own record. The Edge pane shows the 40-session versions, the ones in your daily list: bars on every session the stock was stretched (Rebound Edge 40), a line on every session a trade was held (Hold Edge 40). Each shows its group\'s past average: what Saudi trades with a like reading did.':'Trades are the tested swing book replayed on this history; your paper record starts '+dt(D.swing.rule.start)+'. The Edge pane: bars are the Rebound Edge on every session the stock was stretched; the line is the Hold Edge on every session a swing trade was held, until its sale was due.')+' The cone shows only when the stock is stretched now. Green: strong; red: weak. Descriptive: neither pane is a buy or sell signal.</p></div>'
+    +'<div class="chips">'+(live?'':'<span class="chip"><i style="background:var(--lamp)"></i>buy line: the close that puts stretch Z at '+String(LINE).replace("-","−")+'</span><span class="chip"><i style="background:var(--sea)"></i>sell level: stretch Z 0</span>')+'<span class="chip"><i style="background:var(--ink2);opacity:.5"></i>Bollinger Bands (20, 2)</span>'+'<span class="chip">▲ bought · ▼ sold</span>'+(live?'':'<span class="chip"><i style="background:none;border:1.6px solid var(--lamp)"></i>crossed, not bought</span>')+'<span class="chip"><i style="background:var(--storm)"></i>storm · deep</span><span class="chip"><i style="background:var(--sea);opacity:.45"></i>cone: where similar past cases stood, 1 to 40 sessions on</span><span class="chip"><i style="background:var(--good);opacity:.55"></i>Edge pane: bars Rebound Edge</span><span class="chip"><i style="background:var(--ink2);height:3px;border-radius:2px"></i>line Hold Edge</span></div>'
+    +'<p class="note">Drag to move, pinch or scroll to zoom, tap a candle to read it. Prices are adjusted for dividends'+(us?' and splits':'')+'. '+(us?'Trades are the swing replayed on this history exactly as round 84 tested it on the US 200: price-only, from 2001, idle money earning nothing. The US paper record starts after the close of '+dt(U.swing.rule.start)+'. The Edge pane: bars are the Rebound Edge on every session the stock was stretched; the line is the Hold Edge on every session a swing trade was held. Both formulas come from 23 markets outside the US.':live?'Trades are your live rule replayed on this history (5 positions of 5%, most volatile first, each held 40 sessions): the tested book, not your own record. The Edge pane shows the 40-session versions, the ones in your daily list: bars on every session the stock was stretched (Rebound Edge 40), a line on every session a trade was held (Hold Edge 40). Each shows its group\'s past average: what Saudi trades with a like reading did.':'Trades are the tested swing book replayed on this history; your paper record starts '+dt(D.swing.rule.start)+'. The Edge pane: bars are the Rebound Edge on every session the stock was stretched; the line is the Hold Edge on every session a swing trade was held, until its sale was due.')+' Bollinger Bands: the 20-session average (dotted) with lines 2 standard deviations above and below it; the shaded band widens when the stock is volatile. %B in the readout: where the close sits, 0 = on the lower band, 1 = on the upper band, below 0 = under it. For reading only: round 98 tested buying a close under the lower band (US 200, in an uptrend) and it failed in 2020-26. The cone shows only when the stock is stretched now. Green: strong; red: weak. Descriptive: neither pane is a buy or sell signal.</p></div>'
     +'<div id="chartside"></div>';
   return h+'</section>';
 }
@@ -766,27 +778,32 @@ function vResearch(){
   var h='<section class="view"><div class="block"><div class="eyebrow">Research</div><div class="fchips" role="group" aria-label="Research section">'+tabs.map(function(t){return '<button data-res="'+t[0]+'" aria-pressed="'+(resTab==t[0])+'">'+t[1]+'</button>'}).join("")+'</div></div>';
   return h+({evidence:vEvidence,ideas:vIdeas,selloffs:vSelloffs,sizing:vSizing,edge:vEdge,hold:vHold,us:vUS}[resTab]||vEvidence)()+'</section>';
 }
-/* ---------- strategies: the strategy book (every strategy, every buy signal, bought or skipped, and what it did; 2026-12-14) ---------- */
-var SI=null, SIERR=null, SDOC={}, SOLD={}, SROWS={}, SKEY=null, SPER="2013-26", SFILT="all", SYEAR="all", SQ="", SN=100, SSHOWOLD=false, CHOICE=null, CHOICEERR=null, SSAVING=false, SLOADING={};
-try{ SKEY=localStorage.getItem("fable.skey")||null; }catch(x){}
-function sByKey(k){ return SI&&(SI.strategies||[]).filter(function(x){return x.key==k})[0]; }
+/* ---------- strategies: the strategy book (every strategy, every buy signal, bought or skipped, and what it did; 2026-12-14). Two markets
+   (2026-12-15): Saudi (fable/s_*) and the US rules of round 98 (us/s_*); each keeps its own state, and a load writes into the state it began with. ---------- */
+function mkS(m,key){ return {m:m,SI:null,SIERR:null,SDOC:{},SOLD:{},SROWS:{},SKEY:key||null,SPER:m=="us"?"2020-26":"2013-26",SLOADING:{}}; }
+var SS={sa:mkS("sa"),us:mkS("us")}, SMKT="sa", SFILT="all", SYEAR="all", SQ="", SN=100, SSHOWOLD=false, CHOICE=null, CHOICEU=null, CHOICEERR=null, SSAVING=false;
+try{ SS.sa.SKEY=localStorage.getItem("fable.skey")||null; SS.us.SKEY=localStorage.getItem("fable.uskey")||null; if(localStorage.getItem("fable.smkt")=="us") SMKT="us"; }catch(x){}
+function SC(){ return SS[SMKT]; }
+function sPfx(m){ return m=="us"?"us/s_":"fable/s_"; }
+function myChoice(){ return SMKT=="us"?CHOICEU:CHOICE; }
+function sByKey(k,st){ st=st||SC(); return st.SI&&(st.SI.strategies||[]).filter(function(x){return x.key==k})[0]; }
 function sRedraw(){ if(view=="strategies") render(); }
-function sLoad(){ if(!DB||SI||SLOADING.idx) return; SLOADING.idx=true;
-  DB.doc("fable/s_index").get().then(function(s){ SLOADING.idx=false;
-    if(!s.exists){ SIERR="The strategy book has not been written yet. It arrives with the daily refresh."; }
-    else { SI=s.data(); SIERR=null; if(!SKEY||!sByKey(SKEY)) SKEY=(CHOICE&&sByKey(CHOICE.key))?CHOICE.key:"swing"; sDoc(SKEY); }
-    sRedraw(); }).catch(function(e){ SLOADING.idx=false; SIERR="The strategy book could not be loaded ("+why(e)+")."; sRedraw(); }); }
-function sDoc(k){ if(!DB||SDOC[k]||SLOADING[k]) return; SLOADING[k]=true;
-  DB.doc("fable/s_"+k).get().then(function(s){ SLOADING[k]=false; SDOC[k]=s.exists?s.data():{missing:true}; sRedraw(); }).catch(function(e){ SLOADING[k]=false; SDOC[k]={err:why(e)}; sRedraw(); }); }
-function sOld(k){ if(!DB||SOLD[k]||SLOADING["o"+k]) return; SLOADING["o"+k]=true;
-  DB.doc("fable/s_"+k+"_old").get().then(function(s){ SLOADING["o"+k]=false; SOLD[k]=s.exists?s.data():{missing:true}; sRedraw(); }).catch(function(e){ SLOADING["o"+k]=false; SOLD[k]={err:why(e)}; sRedraw(); }); }
-function sRows(k,old){ var c=(old?"o":"n")+k, doc=old?SOLD[k]:SDOC[k]; if(SROWS[c]) return SROWS[c]; if(!doc||!doc.sig) return null;
-  var f=doc.sig, n=(doc.fields||[]).length||14, o=[]; for(var i=0;i+n<=f.length;i+=n) o.push(f.slice(i,i+n)); SROWS[c]=o; return o; }
+function sLoad(){ var st=SC(), m=st.m; if(!DB||st.SI||st.SLOADING.idx) return; st.SLOADING.idx=true;
+  DB.doc(sPfx(m)+"index").get().then(function(s){ st.SLOADING.idx=false;
+    if(!s.exists){ st.SIERR=m=="us"?"The US strategy book has not been written yet. It arrives with the daily US refresh.":"The strategy book has not been written yet. It arrives with the daily refresh."; }
+    else { st.SI=s.data(); st.SIERR=null; var ch=m=="us"?CHOICEU:CHOICE; if(!st.SKEY||!sByKey(st.SKEY,st)) st.SKEY=(ch&&sByKey(ch.key,st))?ch.key:"swing"; sDoc(st.SKEY,st); }
+    sRedraw(); }).catch(function(e){ st.SLOADING.idx=false; st.SIERR="The strategy book could not be loaded ("+why(e)+")."; sRedraw(); }); }
+function sDoc(k,st){ st=st||SC(); if(!DB||st.SDOC[k]||st.SLOADING[k]) return; st.SLOADING[k]=true;
+  DB.doc(sPfx(st.m)+k).get().then(function(s){ st.SLOADING[k]=false; st.SDOC[k]=s.exists?s.data():{missing:true}; sRedraw(); }).catch(function(e){ st.SLOADING[k]=false; st.SDOC[k]={err:why(e)}; sRedraw(); }); }
+function sOld(k,st){ st=st||SC(); if(!DB||st.SOLD[k]||st.SLOADING["o"+k]) return; st.SLOADING["o"+k]=true;
+  DB.doc(sPfx(st.m)+k+"_old").get().then(function(s){ st.SLOADING["o"+k]=false; st.SOLD[k]=s.exists?s.data():{missing:true}; sRedraw(); }).catch(function(e){ st.SLOADING["o"+k]=false; st.SOLD[k]={err:why(e)}; sRedraw(); }); }
+function sRows(k,old){ var st=SC(), c=(old?"o":"n")+k, doc=old?st.SOLD[k]:st.SDOC[k]; if(st.SROWS[c]) return st.SROWS[c]; if(!doc||!doc.sig) return null;
+  var f=doc.sig, n=(doc.fields||[]).length||14, o=[]; for(var i=0;i+n<=f.length;i+=n) o.push(f.slice(i,i+n)); st.SROWS[c]=o; return o; }
 function ymd(n){ if(!n) return null; n=String(n); return n.slice(0,4)+"-"+n.slice(4,6)+"-"+n.slice(6,8); }
 function n1(x){ return x==null||!isFinite(x)?"n/a":Number(x).toFixed(1); }
-function sAct(a){ var t=(SI&&SI.actions||{})[String(a)]||"not bought"; return a==1?"bought":"skipped: "+t; }
-function sExit(w){ return (SI&&SI.exits||{})[String(w)]||""; }
-function sWx(w){ return w>=0?((SI&&SI.weather||[])[w]||""):""; }
+function sAct(a){ var SI=SC().SI, t=(SI&&SI.actions||{})[String(a)]||"not bought"; return a==1?"bought":"skipped: "+t; }
+function sExit(w,s){ var SI=SC().SI; return (w==0&&s&&s.exit0)||(SI&&SI.exits||{})[String(w)]||""; }
+function sWx(w){ var SI=SC().SI; return w>=0?((SI&&SI.weather||[])[w]||""):""; }
 var SKIND=["daily cross","weekly cross","calm-weather dip"];
 function sCurve(s,ref){
   var c=s.curve; if(!c||!c.v||c.v.length<2) return "";
@@ -794,65 +811,75 @@ function sCurve(s,ref){
   var lo=Math.min.apply(null,all), hi=Math.max.apply(null,all); if(hi-lo<1e-6){ hi+=.01; lo-=.01; }
   var X=function(i){return L+(W-L-Rr)*i/(n-1)}, Y=function(v){return Tp+(H-Tp-Bt)*(hi-v)/(hi-lo)};
   var line=function(v,col,wid){ var p=[]; for(var i=0;i<v.length&&i<n;i++) if(v[i]!=null) p.push(X(i).toFixed(1)+","+Y(v[i]).toFixed(1)); return '<polyline fill="none" stroke="'+col+'" stroke-width="'+wid+'" points="'+p.join(" ")+'"/>'; };
-  var g="", yr=null, ticks=[lo,1,hi].filter(function(v,i,a){return a.indexOf(v)==i&&v>=lo&&v<=hi});
+  var g="", yr=null, step=n>800?4:2, ticks=[lo,1,hi].filter(function(v,i,a){return a.indexOf(v)==i&&v>=lo&&v<=hi});
   ticks.forEach(function(v){ g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--muted)" font-family="var(--mono)">'+pct(v-1,0)+'</text>'; });
-  for(var i=0;i<n;i++){ var y=String(c.d[i]).slice(0,4); if(y!=yr&&(+y)%2==0){ yr=y; g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="var(--mono)">'+y+'</text>'; } else if(y!=yr) yr=y; }
+  for(var i=0;i<n;i++){ var y=String(c.d[i]).slice(0,4); if(y!=yr&&(+y)%step==0){ yr=y; g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="var(--mono)">'+y+'</text>'; } else if(y!=yr) yr=y; }
   return '<svg class="scurve" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Account value of '+esc(s.name)+(ref?' and '+esc(ref.name):'')+', weekly">'+g+(ref&&ref.curve?line(ref.curve.v,"var(--sea)",1.5):'')+line(c.v,"var(--lamp)",2.2)+'</svg>';
 }
 function vStrategies(){
   sLoad();
-  var h='<section class="view"><div class="block"><div class="eyebrow">Strategies</div><h1 class="h2">The strategy book</h1><p class="lead">Every strategy you can follow, with every buy signal it gave: bought or skipped, and what each one did afterwards under its own sale rule. Pick the one you want to work with.</p></div>';
+  var st=SC(), SI=st.SI, SIERR=st.SIERR, SKEY=st.SKEY, SDOC=st.SDOC, SOLD=st.SOLD, SLOADING=st.SLOADING, us=SMKT=="us", MYC=myChoice(), y0=us?"2001":"2013";
+  var h='<section class="view"><div class="block"><div class="eyebrow">Strategies</div><h1 class="h2">The strategy book</h1>'
+   +'<div class="fchips" role="group" aria-label="Market"><button data-smkt="sa" aria-pressed="'+(!us)+'">Saudi</button><button data-smkt="us" aria-pressed="'+us+'">US 200</button></div>'
+   +(us?'<p class="lead">The four US rules tested in round 98, each with every buy signal it gave since 2001: bought or skipped, and what each one did afterwards under its own sale rule. Paper only: nothing US is traded.</p>'
+       :'<p class="lead">Every strategy you can follow, with every buy signal it gave: bought or skipped, and what each one did afterwards under its own sale rule. Pick the one you want to work with.</p>')+'</div>';
   if(!SI) return h+'<div class="block"><p class="note">'+esc(SIERR||"Loading the strategy book…")+'</p></div></section>';
-  var mine=CHOICE&&sByKey(CHOICE.key);
-  h+='<div class="panel spick">'+(mine?'<b>You work with: '+esc(mine.name)+'</b><span class="note">Chosen '+esc(dshort(CHOICE.at))+'. Open another strategy below to change it.</span>':'<b>No strategy chosen yet.</b><span class="note">Open a strategy below and press “Work with this one”. Your choice is saved in this terminal; it changes nothing in your live list.</span>')+'</div>';
-  var PERS=["2013-26","2020-26","2023-26","2013-19","2004-12"], P=SPER;
-  h+='<div class="block"><div class="eyebrow">All strategies, side by side</div><div class="fchips" role="group" aria-label="Years">'+PERS.map(function(p){return '<button data-sper="'+p+'" aria-pressed="'+(P==p)+'">'+p+'</button>'}).join("")+'</div>'
-   +'<div class="scroll"><table class="tb stab"><thead><tr><th>Strategy</th><th>Signals a year</th><th>Bought a year</th><th>Winners</th><th>Average trade</th><th>Worst trade</th><th>Growth a year</th><th>Worst fall</th><th>Growth per fall</th><th>With interest</th></tr></thead><tbody>'
-   +SI.strategies.map(function(s){ var p=(s.periods||{})[P], sel=s.key==SKEY, my=CHOICE&&CHOICE.key==s.key;
+  var mine=MYC&&sByKey(MYC.key);
+  h+='<div class="panel spick">'+(mine?'<b>'+(us?'Your US choice (paper): ':'You work with: ')+esc(mine.name)+'</b><span class="note">Chosen '+esc(dshort(MYC.at))+'. Open another '+(us?'rule':'strategy')+' below to change it.</span>'
+     :'<b>No '+(us?'US rule':'strategy')+' chosen yet.</b><span class="note">Open '+(us?'a rule':'a strategy')+' below and press “Work with this one”. Your choice is saved in this terminal; it changes nothing in your live list.</span>')+'</div>';
+  if(us&&SI.repro&&SI.repro.length) h+='<div class="warn"><b>Not the same as when tested:</b> '+esc(SI.repro.join("; "))+'. Yahoo may have revised old prices.</div>';
+  var PERS=us?(SI.periods||["2020-26"]):["2013-26","2020-26","2023-26","2013-19","2004-12"], P=st.SPER;
+  h+='<div class="block"><div class="eyebrow">All '+(us?'US rules':'strategies')+', side by side</div><div class="fchips" role="group" aria-label="Years">'+PERS.map(function(p){return '<button data-sper="'+p+'" aria-pressed="'+(P==p)+'">'+p+'</button>'}).join("")+'</div>'
+   +'<div class="scroll"><table class="tb stab"><thead><tr><th>Strategy</th><th>Signals a year</th><th>Bought a year</th><th>Winners</th><th>Average trade</th><th>Worst trade</th><th>Growth a year</th><th>Worst fall</th><th>Growth per fall</th>'+(us?'':'<th>With interest</th>')+'</tr></thead><tbody>'
+   +SI.strategies.map(function(s){ var p=(s.periods||{})[P], sel=s.key==SKEY, my=MYC&&MYC.key==s.key;
      return '<tr data-skey="'+esc(s.key)+'"'+(sel?' class="sel" aria-current="true"':'')+'><td><button class="lnk" data-skey="'+esc(s.key)+'">'+esc(s.name)+'</button>'+(my?' <span class="chip ok"><i></i>yours</span>':'')+'<br><small>'+esc(s.status)+'</small></td>'
-      +(p?('<td>'+n1(p.signals_py)+'</td><td>'+n1(p.py)+'</td><td>'+pct(p.win,0,false)+'</td><td class="'+cls(p.avg)+'">'+pct(p.avg)+'</td><td class="'+cls(p.worst)+'">'+pct(p.worst)+'</td><td class="'+cls(p.g)+'">'+pct(p.g)+'</td><td>'+pct(p.dd,1,false)+'</td><td>'+(p.ratio==null?'n/a':Number(p.ratio).toFixed(2))+'</td><td>'+(p.gi==null?'—':pct(p.gi))+'</td>')
-         :'<td colspan="9"><small>No record for these years: it uses the live gates, which start in 2013.</small></td>')+'</tr>'; }).join("")
-   +'</tbody></table></div><p class="note">Growth a year and worst fall are for the whole account with idle money earning nothing ("with interest": idle money at the T-bill rate). Growth per fall = growth a year divided by the worst fall: higher is better. Each strategy is replayed from 2013 on the same prices as your live list; the price-only ones also from 2004.</p></div>';
-  var s=sByKey(SKEY); if(!s) return h+'</section>'; sDoc(s.key); var doc=SDOC[s.key], my2=CHOICE&&CHOICE.key==s.key;
+      +(p?('<td>'+n1(p.signals_py)+'</td><td>'+n1(p.py)+'</td><td>'+pct(p.win,0,false)+'</td><td class="'+cls(p.avg)+'">'+pct(p.avg)+'</td><td class="'+cls(p.worst)+'">'+pct(p.worst)+'</td><td class="'+cls(p.g)+'">'+pct(p.g)+'</td><td>'+pct(p.dd,1,false)+'</td><td>'+(p.ratio==null?'n/a':Number(p.ratio).toFixed(2))+'</td>'+(us?'':'<td>'+(p.gi==null?'—':pct(p.gi))+'</td>'))
+         :'<td colspan="'+(us?8:9)+'"><small>No record for these years: it uses the live gates, which start in 2013.</small></td>')+'</tr>'; }).join("")
+   +'</tbody></table></div><p class="note">'+(us?esc(SI.note||"")+' Growth per fall = growth a year divided by the worst fall: higher is better.'
+     :'Growth a year and worst fall are for the whole account with idle money earning nothing ("with interest": idle money at the T-bill rate). Growth per fall = growth a year divided by the worst fall: higher is better. Each strategy is replayed from 2013 on the same prices as your live list; the price-only ones also from 2004.')+'</p></div>';
+  var s=sByKey(SKEY); if(!s) return h+'</section>'; sDoc(s.key); var doc=SDOC[s.key], my2=MYC&&MYC.key==s.key;
   h+='<div class="block" id="s-detail"><div class="eyebrow">'+esc(s.status)+' · since '+esc(dshort(s.since))+'</div><h2 class="h2">'+esc(s.name)+'</h2><p class="lead">'+esc(s.text)+'</p><p class="note">'+esc(s.note)+'</p>'
    +(my2?'<p><span class="chip ok"><i></i>This is the one you work with</span></p>':'<p><button class="sbtn" id="s-choose"'+(SSAVING?' disabled':'')+'>'+(SSAVING?'Saving…':'Work with this one')+'</button></p>')+(CHOICEERR?'<p class="note">'+esc(CHOICEERR)+'</p>':'')+'</div>';
-  var rows=["2004-12","2004-06","2007-09","2010-12","2013-19","2020-26","2023-26","2013-26"].filter(function(p){return s.periods&&s.periods[p]});
+  var rows=(us?(SI.plist||[]):["2004-12","2004-06","2007-09","2010-12","2013-19","2020-26","2023-26","2013-26"]).filter(function(p){return s.periods&&s.periods[p]});
   h+='<div class="block"><div class="eyebrow">Its numbers by period</div><div class="scroll"><table class="tb sper"><thead><tr><th>Years</th><th>Signals a year</th><th>Bought a year</th><th>Winners</th><th>Average trade</th><th>Worst trade</th><th>Held (sessions)</th><th>Growth a year</th><th>Worst fall</th><th>Growth per fall</th><th>Skipped signals: average</th></tr></thead><tbody>'
-   +rows.map(function(p){ var x=s.periods[p]; return '<tr><td>'+p+(p<"2013"?' <small>library</small>':'')+'</td><td>'+n1(x.signals_py)+'</td><td>'+n1(x.py)+'</td><td>'+pct(x.win,0,false)+'</td><td class="'+cls(x.avg)+'">'+pct(x.avg)+'</td><td class="'+cls(x.worst)+'">'+pct(x.worst)+'</td><td>'+(x.held==null?'n/a':x.held)+'</td><td class="'+cls(x.g)+'">'+pct(x.g)+'</td><td>'+pct(x.dd,1,false)+'</td><td>'+(x.ratio==null?'n/a':Number(x.ratio).toFixed(2))+'</td><td class="'+cls(x.skip_avg)+'">'+(x.skip_avg==null?'—':pct(x.skip_avg)+' <small>'+pct(x.skip_win,0,false)+' won</small>')+'</td></tr>'; }).join("")
-   +'</tbody></table></div><p class="note">"Skipped signals: average" is what the signals it did not buy (slots full, day limit, already held, …) would have made under the same sale rule.</p></div>';
-  var pk=s.pick||{}, pks=["2004-12","2013-26","2020-26"].filter(function(p){return pk[p]&&pk[p].days});
+   +rows.map(function(p){ var x=s.periods[p]; return '<tr><td>'+p+(!us&&p<"2013"?' <small>library</small>':'')+'</td><td>'+n1(x.signals_py)+'</td><td>'+n1(x.py)+'</td><td>'+pct(x.win,0,false)+'</td><td class="'+cls(x.avg)+'">'+pct(x.avg)+'</td><td class="'+cls(x.worst)+'">'+pct(x.worst)+'</td><td>'+(x.held==null?'n/a':x.held)+'</td><td class="'+cls(x.g)+'">'+pct(x.g)+'</td><td>'+pct(x.dd,1,false)+'</td><td>'+(x.ratio==null?'n/a':Number(x.ratio).toFixed(2))+'</td><td class="'+cls(x.skip_avg)+'">'+(x.skip_avg==null?'—':pct(x.skip_avg)+' <small>'+pct(x.skip_win,0,false)+' won</small>')+'</td></tr>'; }).join("")
+   +'</tbody></table></div><p class="note">"Skipped signals: average" is what the signals it did not buy (slots full, day limit, already held, …) would have made under the same sale rule.'+(us?' Round 98 chose its rule from 2001-19 and tested it once on 2020-26.':'')+'</p></div>';
+  var pk=s.pick||{}, pks=(us?(SI.pickp||[]):["2004-12","2013-26","2020-26"]).filter(function(p){return pk[p]&&pk[p].days});
   if(pks.length) h+='<div class="block"><div class="eyebrow">Which signal to buy on a busy day</div><p class="lead">Every strategy here buys the most volatile signal first. On days with two or more signals, this is what the most volatile one, the second, and a random signal of the same day did afterwards under this strategy\'s own sale, bought or not.</p><div class="scroll"><table class="tb sper"><thead><tr><th>Years</th><th>Busy days</th><th>Most volatile</th><th>Second</th><th>A random signal</th><th>Most volatile against random</th></tr></thead><tbody>'
-   +pks.map(function(p){ var v=pk[p], c=function(x){ return x?('<span class="'+cls(x.avg)+'">'+pct(x.avg)+'</span> <small>'+pct(x.win,0,false)+' won</small>'):'—'; }; return '<tr><td>'+p+(p<"2013"?' <small>library</small>':'')+'</td><td>'+v.days+'</td><td>'+c(v.first)+'</td><td>'+c(v.second)+'</td><td>'+c(v.random)+'</td><td>'+(v.gain==null?'—':'<span class="'+cls(v.gain)+'">'+pct(v.gain)+'</span> <small>better on '+pct(v.better,0,false)+' of days</small>')+'</td></tr>'; }).join("")
-   +'</tbody></table></div><p class="note">A learned pick score was tested twice (rounds 95 and 96: five versions, trained on every stretched-stock signal since 2002, walk-forward). None picked better than "most volatile first", so this order stays. Each signal below shows its place in its day\'s order.</p></div>';
-  var ref=sByKey(s.key=="swing"?"A":"swing");
-  h+='<div class="block"><div class="eyebrow">Account value since 2013, weekly · <span style="color:var(--lamp)">'+esc(s.name)+'</span> against <span style="color:var(--sea)">'+esc(ref?ref.name:"")+'</span></div>'+sCurve(s,ref)+'</div>';
+   +pks.map(function(p){ var v=pk[p], c=function(x){ return x?('<span class="'+cls(x.avg)+'">'+pct(x.avg)+'</span> <small>'+pct(x.win,0,false)+' won</small>'):'—'; }; return '<tr><td>'+p+(!us&&p<"2013"?' <small>library</small>':'')+'</td><td>'+v.days+'</td><td>'+c(v.first)+'</td><td>'+c(v.second)+'</td><td>'+c(v.random)+'</td><td>'+(v.gain==null?'—':'<span class="'+cls(v.gain)+'">'+pct(v.gain)+'</span> <small>better on '+pct(v.better,0,false)+' of days</small>')+'</td></tr>'; }).join("")
+   +'</tbody></table></div><p class="note">'+(us?'Round 97 also tried, on the US 200 (2006-19), a learned score of which stretched stock would get back to normal: it sorted them worse than volatility alone, so this order stays. ':'A learned pick score was tested twice (rounds 95 and 96: five versions, trained on every stretched-stock signal since 2002, walk-forward). None picked better than "most volatile first", so this order stays. ')
+     +'Each signal below shows its place in its day\'s order.</p><p class="note"><b>History, not a forecast:</b> of past stretched stocks (a first close at stretch Z -2 or lower), about 7 in 10 got back to normal (stretch Z 0) within 40 sessions: Saudi 60% in 2006-12 and 73% in 2013-19, US 71% in 2006-19. Round 97 tried to tell in advance which ones would; no model could, so no odds are shown.</p></div>';
+  var ref=us?sByKey(s.key==SI.refkey?SI.refalt:SI.refkey):sByKey(s.key=="swing"?"A":"swing");
+  h+='<div class="block"><div class="eyebrow">Account value since '+y0+', weekly · <span style="color:var(--lamp)">'+esc(s.name)+'</span> against <span style="color:var(--sea)">'+esc(ref?ref.name:"")+'</span></div>'+sCurve(s,ref)+'</div>';
   var yrs=Object.keys(s.years||{}).sort();
-  if(yrs.length) h+='<div class="block"><div class="eyebrow">Year by year since 2013</div><div class="scroll"><table class="tb"><thead><tr><th>Year</th>'+yrs.map(function(y){return '<th>'+esc(y)+'</th>'}).join("")+'</tr></thead><tbody><tr><td>Trades bought</td>'+yrs.map(function(y){return '<td>'+s.years[y][0]+'</td>'}).join("")+'</tr><tr><td>Account</td>'+yrs.map(function(y){var v=s.years[y][1];return '<td class="'+cls(v)+'">'+pct(v)+'</td>'}).join("")+'</tr></tbody></table></div></div>';
+  if(yrs.length) h+='<div class="block"><div class="eyebrow">Year by year since '+y0+'</div><div class="scroll"><table class="tb"><thead><tr><th>Year</th>'+yrs.map(function(y){return '<th>'+esc(y)+'</th>'}).join("")+'</tr></thead><tbody><tr><td>Trades bought</td>'+yrs.map(function(y){return '<td>'+s.years[y][0]+'</td>'}).join("")+'</tr><tr><td>Account</td>'+yrs.map(function(y){var v=s.years[y][1];return '<td class="'+cls(v)+'">'+pct(v)+'</td>'}).join("")+'</tr></tbody></table></div></div>';
   if(!doc||SLOADING[s.key]) return h+'<div class="block"><p class="note">Loading its signals…</p></div></section>';
   if(doc.err||doc.missing) return h+'<div class="block"><p class="note">Its signals could not be loaded'+(doc.err?' ('+esc(doc.err)+')':'')+'.</p></div></section>';
-  var nw=doc.now||{}, hp=function(p,due){ return '<tr><td><button class="lnk" data-chart="'+esc(p.sym)+'">'+esc(p.sym)+'</button> <small>'+esc(p.name||"")+'</small></td><td>'+pct(p.w,1,false)+'</td><td>'+esc(dshort(p.bought))+'</td><td>'+px(p.entry)+'</td><td>'+px(p.last)+'</td><td class="'+cls(p.ret)+'">'+pct(p.ret)+'</td><td>'+(p.held==null?'':p.held)+'</td><td>'+(due?'<b>sell at the next open</b>':(p.sell?esc(dshort(p.sell)):'when the stretch is gone'))+'</td></tr>'; };
-  h+='<div class="block"><div class="eyebrow">Its book at the '+esc(dshort(doc.asof))+' close · a replay since 2013, not your account</div>'
+  var nw=doc.now||{}, hp=function(p,due){ return '<tr><td><button class="lnk" data-chart="'+esc(p.sym)+'" data-mkt="'+SMKT+'">'+esc(p.sym)+'</button> <small>'+esc(p.name||"")+'</small></td><td>'+pct(p.w,1,false)+'</td><td>'+esc(dshort(p.bought))+'</td><td>'+px(p.entry)+'</td><td>'+px(p.last)+'</td><td class="'+cls(p.ret)+'">'+pct(p.ret)+'</td><td>'+(p.held==null?'':p.held)+'</td><td>'+(due?'<b>sell at the next open</b>':(p.sell?esc(dshort(p.sell)):(us?'at its sale rule':'when the stretch is gone')))+'</td></tr>'; };
+  h+='<div class="block"><div class="eyebrow">Its book at the '+esc(dshort(doc.asof))+' close · a replay since '+y0+', '+(us?'paper only':'not your account')+'</div>'
    +((nw.held||[]).length+(nw.due||[]).length?'<div class="scroll"><table class="tb"><thead><tr><th>Held</th><th>Size</th><th>Bought</th><th>Price</th><th>Last</th><th>So far</th><th>Sessions</th><th>Sale</th></tr></thead><tbody>'+(nw.due||[]).map(function(p){return hp(p,true)}).join("")+(nw.held||[]).map(function(p){return hp(p,false)}).join("")+'</tbody></table></div>':'<p class="note">Nothing held.</p>')
    +((nw.buys||[]).length?'<p><b>Buys at the next open:</b> '+nw.buys.map(function(b){return esc(b.sym)+' <small>'+esc(b.name||"")+' · '+pct(b.w,1,false)+'</small>'}).join(", ")+'</p>':'<p class="note">No buy for the next open.</p>')
-   +'<p class="note">Invested: '+pct(nw.invested,1,false)+' of the account. Your live list is the record of what you hold.</p></div>';
+   +'<p class="note">Invested: '+pct(nw.invested,1,false)+' of the account'+(us?' after the next open. Nothing US is traded.':'. Your live list is the record of what you hold.')+'</p></div>';
   var R_=sRows(s.key,false)||[], Ro=[]; if(SSHOWOLD&&s.old){ sOld(s.key); Ro=sRows(s.key,true)||[]; }
   var all=Ro.concat(R_), years={}, dcnt={}; all.forEach(function(r){ years[String(r[0]).slice(0,4)]=1; dcnt[r[0]]=(dcnt[r[0]]||0)+1; });
   var q=SQ.trim().toUpperCase(), F=all.filter(function(r){ return (SFILT=="all"||(SFILT=="bought"?r[5]==1:r[5]!=1))&&(SYEAR=="all"||String(r[0]).slice(0,4)==SYEAR)&&(!q||String(r[1]).toUpperCase().indexOf(q)>=0||(NMQ(r[1]).toUpperCase().indexOf(q)>=0)); }).reverse();
   var nb=F.filter(function(r){return r[5]==1}), done=F.filter(function(r){return r[10]!=null&&r[8]}), wins=done.filter(function(r){return r[10]>0}).length, avg=done.length?done.reduce(function(a,r){return a+r[10]},0)/done.length:null;
-  h+='<div class="block"><div class="eyebrow">Every signal'+(SSHOWOLD&&s.old?' since 2004':' since 2013')+'</div>'
+  var since=us?(SSHOWOLD&&s.old?s.ofrom:s.rfrom):(SSHOWOLD&&s.old?2004:2013), oldLab=us?(s.ofrom+'-'+String(s.rfrom-1).slice(2)):'2004-12';
+  h+='<div class="block"><div class="eyebrow">Every signal since '+since+'</div>'
    +'<div class="cbar"><div class="fchips" role="group" aria-label="Show">'+[["all","All"],["bought","Bought"],["skipped","Skipped"]].map(function(f){return '<button data-sfilt="'+f[0]+'" aria-pressed="'+(SFILT==f[0])+'">'+f[1]+'</button>'}).join("")
-   +(s.old?'<button data-sold="1" aria-pressed="'+SSHOWOLD+'">Include 2004-12</button>':'')+'</div>'
+   +(s.old?'<button data-sold="1" aria-pressed="'+SSHOWOLD+'">Include '+esc(oldLab)+'</button>':'')+'</div>'
    +'<div class="fchips"><select id="s-year" aria-label="Year"><option value="all">Every year</option>'+Object.keys(years).sort().reverse().map(function(y){return '<option value="'+esc(y)+'"'+(SYEAR==y?' selected':'')+'>'+esc(y)+'</option>'}).join("")+'</select>'
    +'<input id="s-q" type="search" placeholder="Stock" value="'+esc(SQ)+'" aria-label="Find a stock" autocomplete="off"></div></div>'
-   +'<p class="note">'+F.length+' signals shown, '+nb.length+' bought. Finished ones: '+done.length+', '+(done.length?Math.round(100*wins/done.length)+'% ended up, average '+pct(avg):'n/a')+' (bought and skipped together, under the strategy\'s own sale rule, after 0.4% costs).</p>'
-   +(SSHOWOLD&&s.old&&!SOLD[s.key]?'<p class="note">Loading 2004-12…</p>':'')
-   +'<div class="scroll"><table class="tb ssig"><thead><tr><th>Signal</th><th>Stock</th><th>Result</th><th>What happened</th><th>Sessions</th><th>Sale</th><th>Stretch Z</th><th>Weather</th></tr></thead><tbody>'
-   +F.slice(0,SN).map(function(r){ var held=!r[8]&&r[6]; return '<tr class="'+(r[5]==1?'b':'k')+'"><td>'+esc(dshort(ymd(r[0])))+'</td><td><b>'+esc(r[1])+'</b> <small>'+esc(NMQ(r[1]).slice(0,18))+'</small></td><td class="'+cls(r[10])+'">'+(r[10]==null?'—':pct(r[10]))+(held?' <small>open</small>':'')+'</td><td>'+(r[5]==1?'<b>bought</b>'+(r[13]?' <small>'+pct(r[13],1,false)+'</small>':''):'<small>skipped: '+esc(sAct(r[5]).replace("skipped: ",""))+'</small>')+(dcnt[r[0]]>1&&r[14]?' <small>· #'+r[14]+' of '+dcnt[r[0]]+' by volatility</small>':'')+'</td><td>'+(r[6]?r[11]:'')+'</td><td><small>'+esc(r[6]?sExit(r[12]):'buy at the next open')+'</small></td><td>'+(r[2]==null?'':Number(r[2]).toFixed(2))+'</td><td><small>'+esc(sWx(r[3]))+(r[4]?' · '+esc(SKIND[r[4]]||''):'')+'</small></td></tr>'; }).join("")
+   +'<p class="note">'+F.length+' signals shown, '+nb.length+' bought. Finished ones: '+done.length+', '+(done.length?Math.round(100*wins/done.length)+'% ended up, average '+pct(avg):'n/a')+' (bought and skipped together, under the strategy\'s own sale rule, after 0.4% costs).'
+     +(us&&s.ofrom&&+s.ofrom>2001?' Signals before '+s.ofrom+' are too many to keep here; their numbers are in the tables above.':'')+'</p>'
+   +(SSHOWOLD&&s.old&&!SOLD[s.key]?'<p class="note">Loading '+esc(oldLab)+'…</p>':'')
+   +'<div class="scroll"><table class="tb ssig"><thead><tr><th>Signal</th><th>Stock</th><th>Result</th><th>What happened</th><th>Sessions</th><th>Sale</th><th>'+esc(s.zname||"Stretch Z")+'</th><th>Weather</th></tr></thead><tbody>'
+   +F.slice(0,SN).map(function(r){ var held=!r[8]&&r[6]; return '<tr class="'+(r[5]==1?'b':'k')+'"><td>'+esc(dshort(ymd(r[0])))+'</td><td><b>'+esc(r[1])+'</b> <small>'+esc(NMQ(r[1]).slice(0,18))+'</small></td><td class="'+cls(r[10])+'">'+(r[10]==null?'—':pct(r[10]))+(held?' <small>open</small>':'')+'</td><td>'+(r[5]==1?'<b>bought</b>'+(r[13]?' <small>'+pct(r[13],1,false)+'</small>':''):'<small>skipped: '+esc(sAct(r[5]).replace("skipped: ",""))+'</small>')+(dcnt[r[0]]>1&&r[14]?' <small>· #'+r[14]+' of '+dcnt[r[0]]+' by volatility</small>':'')+'</td><td>'+(r[6]?r[11]:'')+'</td><td><small>'+esc(r[6]?sExit(r[12],s):'buy at the next open')+'</small></td><td>'+(r[2]==null?'':Number(r[2]).toFixed(2))+'</td><td><small>'+esc(sWx(r[3]))+(r[4]?' · '+esc(SKIND[r[4]]||''):'')+'</small></td></tr>'; }).join("")
    +'</tbody></table></div>'+(F.length>SN?'<p><button class="sbtn ghost" data-smore="1">Show '+Math.min(100,F.length-SN)+' more</button></p>':'')
-   +'<p class="note">Result: from the buy at the next open to the sale, after 0.4% costs; "open" = not sold yet, valued at the last close. A skipped signal shows what it would have made.</p></div>';
+   +'<p class="note">Result: from the buy at the next open to the sale, after 0.4% costs; "open" = not sold yet, valued at the last close. A skipped signal shows what it would have made.'+(us?' Weather here is the US market\'s, from US market momentum.':'')+'</p></div>';
   return h+'</section>';
 }
-function NMQ(sym){ var s=String(sym).split("~")[0]; return (SI&&SI.names&&SI.names[s])||""; }
+function NMQ(sym){ var SI=SC().SI, s=String(sym).split("~")[0]; return (SI&&SI.names&&SI.names[s])||""; }
 
 /* ---------- shell ---------- */
 var VIEWS={today:vToday,scanner:vScanner,chart:vChart,books:vBooks,strategies:vStrategies,research:vResearch};
@@ -870,14 +897,15 @@ function stepSym(dir){ var X_=XD(); if(!X_) return; var list=(X_.scan||[]).map(f
 window.addEventListener("hashchange",route);
 $("#tabs").addEventListener("click",function(e){ var b=e.target.closest("button[data-v]"); if(b) go(b.dataset.v); });
 main.addEventListener("click",function(e){
-  var t=e.target.closest("[data-chart],[data-go],[data-book],[data-size],[data-scanf],[data-range],[data-tog],[data-res],[data-cbk],[data-mset],[data-skey],[data-sper],[data-sfilt],[data-smore],[data-sold],#s-choose,#sz-minus,#sz-plus,#sym-prev,#sym-next,#sym-fav"); if(!t||!D) return;
-  if(t.dataset.skey){ if(SKEY!=t.dataset.skey){ SKEY=t.dataset.skey; SN=100; SYEAR="all"; CHOICEERR=null; try{localStorage.setItem("fable.skey",SKEY)}catch(x){} } render(); var dd=$("#s-detail"); if(dd&&t.tagName=="BUTTON") dd.scrollIntoView({block:"start"}); return; }
-  if(t.dataset.sper){ SPER=t.dataset.sper; render(); return; }
+  var t=e.target.closest("[data-chart],[data-go],[data-book],[data-size],[data-scanf],[data-range],[data-tog],[data-res],[data-cbk],[data-mset],[data-skey],[data-sper],[data-sfilt],[data-smore],[data-sold],[data-smkt],#s-choose,#sz-minus,#sz-plus,#sym-prev,#sym-next,#sym-fav"); if(!t||!D) return;
+  if(t.dataset.skey){ var st_=SC(); if(st_.SKEY!=t.dataset.skey){ st_.SKEY=t.dataset.skey; SN=100; SYEAR="all"; CHOICEERR=null; try{localStorage.setItem(SMKT=="us"?"fable.uskey":"fable.skey",st_.SKEY)}catch(x){} } render(); var dd=$("#s-detail"); if(dd&&t.tagName=="BUTTON") dd.scrollIntoView({block:"start"}); return; }
+  if(t.dataset.sper){ SC().SPER=t.dataset.sper; render(); return; }
+  if(t.dataset.smkt){ if(SMKT!=t.dataset.smkt){ SMKT=t.dataset.smkt=="us"?"us":"sa"; SN=100; SYEAR="all"; SSHOWOLD=false; CHOICEERR=null; try{localStorage.setItem("fable.smkt",SMKT)}catch(x){} } render(); return; }
   if(t.dataset.sfilt){ SFILT=t.dataset.sfilt; SN=100; render(); return; }
   if(t.dataset.smore){ SN+=100; render(); return; }
   if(t.dataset.sold){ SSHOWOLD=!SSHOWOLD; SN=100; SYEAR="all"; render(); return; }
-  if(t.id=="s-choose"){ var s_=sByKey(SKEY); if(!s_||!DB||SSAVING) return; SSAVING=true; CHOICEERR=null; render();
-    DB.doc("prefs/choice").set({key:s_.key,name:s_.name,at:new Date().toISOString().slice(0,10)}).then(function(){ SSAVING=false; render(); }).catch(function(er){ SSAVING=false; CHOICEERR="Your choice could not be saved ("+why(er)+")."; render(); }); return; }
+  if(t.id=="s-choose"){ var s_=sByKey(SC().SKEY); if(!s_||!DB||SSAVING) return; SSAVING=true; CHOICEERR=null; render();
+    DB.doc(SMKT=="us"?"prefs/choice_us":"prefs/choice").set({key:s_.key,name:s_.name,at:new Date().toISOString().slice(0,10)}).then(function(){ SSAVING=false; render(); }).catch(function(er){ SSAVING=false; CHOICEERR="Your choice could not be saved ("+why(er)+")."; render(); }); return; }
   if(t.dataset.mset){ setMkt(t.dataset.mset); scanF="all"; scanQ=""; render(); return; }
   if(t.dataset.cbk){ CH.bk=t.dataset.cbk=="live"?"live":"swing"; try{localStorage.setItem("fable.cbk",CH.bk)}catch(x){} render(); return; }
   if(t.dataset.chart){ setMkt(t.dataset.mkt||"sa"); pickSym(t.dataset.chart); go("chart"); return; }
@@ -919,12 +947,13 @@ function loadChunk(n,mk){ mk=mk||MKT; var us=mk=="us", C_=us?UCHUNK:CHUNK, key=(
   if(!db){ gone("This view cannot reach the terminal's data. Open the page inside Claude, signed in."); return; }
   DB=db; DBOK=true; var seen=null;
   db.doc("fable/latest").onSnapshot(function(s){ if(!s.exists){ gone("No export has been written yet. It arrives after the daily run."); return; }
-    D=s.data(); if(D.swing&&D.swing.rule){ LINE=D.swing.rule.line; TARGET=D.swing.rule.target; } if(D.asof!=seen){ seen=D.asof; CHUNK={}; CH.data=null; M=null; LOADERR={}; loadMarket(); SI=null; SIERR=null; SDOC={}; SOLD={}; SROWS={}; SLOADING={}; } render(); }, function(){ gone("The data connection stopped. Reload the page."); });
+    D=s.data(); if(D.swing&&D.swing.rule){ LINE=D.swing.rule.line; TARGET=D.swing.rule.target; } if(D.asof!=seen){ seen=D.asof; CHUNK={}; CH.data=null; M=null; LOADERR={}; loadMarket(); SS.sa=mkS("sa",SS.sa.SKEY); } render(); }, function(){ gone("The data connection stopped. Reload the page."); });
   db.doc("prefs/choice").onSnapshot(function(s){ CHOICE=s.exists?s.data():null; if(D&&view=="strategies") render(); }, function(){});
+  db.doc("prefs/choice_us").onSnapshot(function(s){ CHOICEU=s.exists?s.data():null; if(D&&view=="strategies"&&SMKT=="us") render(); }, function(){});
   db.collection("days").orderBy("asof","desc").limit(30).onSnapshot(function(q){ LOG=q.docs.map(function(x){return x.data()}); if(D&&view=="books") render(); }, function(){});
   var useen=null; db.doc("us/latest").onSnapshot(function(s){ if(!s.exists){ UERR="not written yet"; if(D&&MKT=="us") render(); return; }
-    U=s.data(); UERR=null; if(U.asof!=useen){ useen=U.asof; UCHUNK={}; UM=null; Object.keys(LOADERR).forEach(function(k){ if(k.charAt(0)=="u") delete LOADERR[k]; }); if(MKT=="us"){ CH.data=null; } }
-    if(D&&(view=="today"||(MKT=="us"&&(view=="scanner"||view=="chart"))||(view=="research"&&resTab=="us"))) render(); }, function(e){ UERR=why(e); if(D&&MKT=="us") render(); });
+    U=s.data(); UERR=null; if(U.asof!=useen){ var fresh=useen!=null; useen=U.asof; UCHUNK={}; UM=null; Object.keys(LOADERR).forEach(function(k){ if(k.charAt(0)=="u") delete LOADERR[k]; }); if(MKT=="us"){ CH.data=null; } if(fresh) SS.us=mkS("us",SS.us.SKEY); }
+    if(D&&(view=="today"||(MKT=="us"&&(view=="scanner"||view=="chart"))||(view=="research"&&resTab=="us")||(view=="strategies"&&SMKT=="us"))) render(); }, function(e){ UERR=why(e); if(D&&MKT=="us") render(); });
 }).catch(function(){ gone("The data could not be loaded. Reload the page."); });
 })();
 </script>

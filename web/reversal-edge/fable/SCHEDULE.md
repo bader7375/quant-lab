@@ -35,3 +35,11 @@ collection, which the task already lists, so the stored task text is unchanged. 
 needs as `fable/s_*=<version>`; when it is missing the planner stops before writing anything and says so, and the task's "If it
 prints STOP, do what it says" covers that. If the strategy book could not be built, the rest uploads as before and the book in
 the terminal stays as it was.
+
+## The US strategy book in the daily refresh (2026-12-15)
+`run_us.sh` now also runs `strategies_us.py` (about 12 seconds), and `upload_plan.py` uploads its documents with the US part: the
+US charts first, then `us/s_<rule>` and `us/s_index`, then `us/latest`. They live in the `us` collection, which the task already
+lists, so the stored task text is unchanged. They share one version, which `upload_plan.py` needs as `us/s_*=<version>`; the task's
+"adding collection/doc=<v> for any document whose version differs" and "If it prints STOP, do what it says" cover that. If the US
+book could not be built, `run_us.sh` prints "FAILED at the US strategy book" and the rest of the US part uploads as before.
+`--us-book` uploads the US book alone when the US close did not move (used once, for the first upload).

@@ -1,11 +1,13 @@
 """Plan the daily upload of the Fable terminal's database: which documents to write, in which batches, with which versions.
 It never writes anything itself; it prints the batches for the ArtifactData tool (one JSON array per line) and saves them as files.
 
-Usage: python3 upload_plan.py <work folder> <store folder> [collection=version ...] [collection/doc=version ...] [--force-saudi] [--force-us]
+Usage: python3 upload_plan.py <work folder> <store folder> [collection=version ...] [collection/doc=version ...] [--force-saudi] [--force-us] [--us-book]
   <store folder>: where the current documents were saved with ArtifactData list/query out_dir (fable/, chart/, us/, uschart/, days/).
   Versions come from those list results: "chart=5" is the version of every chart document, "chart/market=4" overrides one.
   "fable=<v>" is the version of fable/latest. The strategy book (fable/s_index, fable/s_<key>, fable/s_<key>_old; strategies.py) is
-  written as one set, so its documents share a version: pass "fable/s_*=<v>" (or fable/s_<name>=<v> for one that differs).
+  written as one set, so its documents share a version: pass "fable/s_*=<v>" (or fable/s_<name>=<v> for one that differs). The US
+  strategy book (us/s_index, us/s_<key>, us/s_<key>_old; strategies_us.py) likewise: "us/s_*=<v>". --us-book uploads the US book alone
+  when the US close did not move (for example after a change to the book itself).
 A market is uploaded only when its new close is later than the stored one (or with --force-<market>). Chart documents go first and
 the "latest" documents last, so the terminal never points at chart data that is not there yet. A day's record (days/<close>) is
 written once and never rewritten. Each batch stays under the 1 MiB request limit and 50 writes."""
@@ -22,9 +24,9 @@ for a in args[2:]:
 def stored(coll):
     return {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(D, coll, "*.json"))}
 def version(coll, doc):
-    if coll == "fable" and doc.startswith("s_"):                                # the strategy book: its own version, never fable/latest's
-        v = VER.get(f"{coll}/{doc}", VER.get("fable/s_*"))
-        if v is None: raise SystemExit(f"STOP: the strategy book documents (fable/s_...) need their version: pass fable/s_*=<version> (they share one; see the fable listing), and fable/{doc}=<version> for any that differs. Nothing was written.")
+    if coll in ("fable", "us") and doc.startswith("s_"):                        # a strategy book: its own version, never the latest document's
+        v = VER.get(f"{coll}/{doc}", VER.get(f"{coll}/s_*"))
+        if v is None: raise SystemExit(f"STOP: the strategy book documents ({coll}/s_...) need their version: pass {coll}/s_*=<version> (they share one; see the {coll} listing), and {coll}/{doc}=<version> for any that differs. Nothing was written.")
         return v
     v = VER.get(f"{coll}/{doc}", VER.get(coll))
     if v is None: raise SystemExit(f"STOP: {coll}/{doc} exists in the store but no version was given (pass {coll}={'{version}'} or {coll}/{doc}={'{version}'})")
@@ -83,9 +85,28 @@ else:
     else: notes.append(f"Saudi: no day_{new_sa}.json: the day record is missing")
     last.append(write("fable", "latest", os.path.join(FD, "fable_latest.json")))
 # ---- US 200
+def us_book():
+    ub = sorted(glob.glob(os.path.join(UD, "us_s_*.json"))); ub_asof = read_asof(os.path.join(UD, "us_s_index.json"))     # the US strategy book (strategies_us.py)
+    if not ub: notes.append("US: no strategy book files (strategies_us.py did not run): the US book in the terminal stays as it was"); return
+    if ub_asof != new_us: notes.append(f"US: the strategy book is for {ub_asof}, not {new_us}: not uploaded, the US book in the terminal stays as it was"); return
+    old_idx = os.path.join(D, "us", "s_index.json")
+    if os.path.exists(old_idx):
+        miss = {f"s_{x['key']}" for x in json.load(open(old_idx)).get("strategies", [])} - stored("us")
+        if miss: raise SystemExit(f"STOP: the saved listing of us misses {', '.join(sorted(miss))}: list us again and follow next_cursor until it ends. Nothing was written.")
+    have = set(); keys = [x["key"] for x in json.load(open(os.path.join(UD, "us_s_index.json")))["strategies"]]
+    for f in ub:
+        doc = "s_" + os.path.basename(f)[5:-5]
+        if doc == "s_index": continue
+        have.add(doc); charts.append(write("us", doc, f))
+    for doc in sorted(d_ for d_ in stored("us") if d_.startswith("s_") and d_ != "s_index" and d_ not in have):
+        charts.append((dict(op="delete", collection="us", doc_id=doc, if_version=version("us", doc)), 0))
+    charts.append(write("us", "s_index", os.path.join(UD, "us_s_index.json"))); have.add("s_index")
+    notes.append(f"US: the strategy book ({len(keys)} rules, {len(have)} documents) goes with it")
 new_us, old_us = read_asof(os.path.join(UD, "us_latest.json")), read_asof(os.path.join(D, "us", "latest.json"))
 if new_us is None: notes.append("US: no export found (us/us_latest.json is missing): nothing to upload")
-elif old_us is not None and new_us <= old_us and "--force-us" not in flags: notes.append(f"US: the export is for the {new_us} close, the terminal already has {old_us}: skipped")
+elif old_us is not None and new_us <= old_us and "--force-us" not in flags:
+    notes.append(f"US: the export is for the {new_us} close, the terminal already has {old_us}: skipped" + (" (the US strategy book alone is uploaded: --us-book)" if "--us-book" in flags else ""))
+    if "--us-book" in flags: us_book()
 else:
     notes.append(f"US: upload the {new_us} close (the terminal has {old_us or 'nothing'})")
     files = sorted(glob.glob(os.path.join(UD, "us_chart_*.json")), key=lambda f: int(re.findall(r"\d+", os.path.basename(f))[0]))
@@ -94,6 +115,7 @@ else:
         doc = "c" + re.findall(r"\d+", os.path.basename(f))[0]; have.add(doc); charts.append(write("uschart", doc, f))
     charts.append(write("uschart", "market", os.path.join(UD, "us_market.json"))); have.add("market")
     for doc in sorted(stored("uschart") - have): charts.append((dict(op="delete", collection="uschart", doc_id=doc, if_version=version("uschart", doc)), 0))
+    us_book()
     last.append(write("us", "latest", os.path.join(UD, "us_latest.json")))
 
 def pack(items):
