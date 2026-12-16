@@ -208,6 +208,18 @@ What the strategy book now shows instead, on days with two or more signals (the 
 The most volatile one beat a random pick in every strategy and period checked (+0.3 to +5.2 points a trade). Details:
 research/r95/RESULTS.md, research/r96/RESULTS.md.
 
+## Round 99: patient capital, less risk and more trades for A, Bader and Swing 3 a day? (2026-12-16)
+Your request: "decreasing the risk + have more trades ... bring something brilliant"; your answer to the limits: "Defaults".
+The idea came from the design years: the signals these strategies skip did better than the ones they buy, and the first third
+of each sell-off's signals did worst. Five changes were tested (wait for market depth, a budget that grows with the market's
+fall, second chance for repeat signals, sell when the stretch is gone, 36 positions of 1%). **Nothing found**: no change held in
+both 2013-19 and 2004-12, so 2020-26 was not opened. Two lessons:
+- Waiting for the market to be 20% down helped in 2013-19 (A: worst fall 5.2% instead of 6.0%) and hurt in 2004-12, when the
+  2006 and 2008 crashes kept falling far past that point.
+- 36 positions of 1% gave both goals with the gates in 2013-19 (A: 17.6 trades a year instead of 8.4, worst fall 3.9% instead of
+  6.0%), but failed without the gates in 2004-12. Swing 3 a day is already this idea on the swing.
+Details: research/r99/RESULTS.md.
+
 ## Rounds 97-98: a volatility reversal indicator, Bollinger Bands, a US strategy (2026-12-15)
 Your request: "build indicator that predicts reversals based on volatility. Smart one. Also add bollinger band. Create strategy
 for us market."

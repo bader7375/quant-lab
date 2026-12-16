@@ -188,3 +188,52 @@ if MODE == "repro":
         gap = float((eq.loc["2004":] - e0.loc["2004":]).abs().max()); ok = (mine == ref) and gap < 1e-9; allok &= ok
         say(f"{s['name']:28s} 2004-12 trades: book {len(ref)}, this engine {len(mine)}, same {mine == ref} | curve gap {gap:.1e} -> {'REPRODUCED' if ok else 'DIFFERENT'}")
     say("repro with the old years:", "PASS" if allok else "FAIL")
+
+if MODE == "design":
+    S = load_snapshot(); BY = saudi_book(S); BL = library_book()
+    say(f"Saudi panel (frozen {S['dates'][-1].date()}): {BY.N} stocks, read to 2019-12-31 here | library {BL.N} stocks, 2004-12 | [{time.time() - T0:.0f}s]")
+    def both(r):
+        e1, t1, _ = run(BL, dict(r, gated=False), D1[0]); e2, t2, _ = run(BY, r, D2[0], end=D2[1])
+        return dict(D1=dict(perf=perf(e1, *D1), trades=stats(BL, t1, *D1)), D2=dict(perf=perf(e2, *D2), trades=stats(BY, t2, *D2)))
+    OUT = {}
+    for key in BASES:
+        base = both(rule_of(key)); O = OUT[key] = dict(base=base, singles={}, combos={}, sizes={}, chosen=None, k=None)
+        rel = lambda R, e: R[e]["perf"]["ratio"] / base[e]["perf"]["ratio"]; more = lambda R, e: R[e]["trades"]["per_year"] / base[e]["trades"]["per_year"]
+        say(f"\n######## {BASES[key]['name']} | base: 2004-12 (price only) {fmt(base['D1']['perf'])} {base['D1']['trades']['per_year']:.1f}/yr | "
+            f"2013-19 {fmt(base['D2']['perf'])} {fs(base['D2']['trades'])}")
+        say("== step 1: single changes (rel = growth per fall against the base; trades against the base; 2004-12 | 2013-19)"); keep = []
+        for nm in [n for n in CHANGES if applies(key, n)]:
+            R = both(rule_of(key, [nm])); r1, r2, m1, m2 = rel(R, "D1"), rel(R, "D2"), more(R, "D1"), more(R, "D2")
+            risk_k = bool(r1 >= 1 and r2 >= 1 and R["D1"]["perf"]["dd"] <= base["D1"]["perf"]["dd"] + 1e-12 and R["D2"]["perf"]["dd"] <= base["D2"]["perf"]["dd"] + 1e-12)
+            sig_k = bool(m1 >= 1.2 and m2 >= 1.2 and r1 >= .9 and r2 >= .9); kept = risk_k or sig_k
+            if kept: keep.append(nm)
+            O["singles"][nm] = dict(R=R, rel=[r1, r2], more=[m1, m2], kept=kept, why=" + ".join(w for w, f in (("risk", risk_k), ("signals", sig_k)) if f))
+            say(f"{nm:48s} 2004-12 {fmt(R['D1']['perf'])} {R['D1']['trades']['per_year']:5.1f}/yr | 2013-19 {fmt(R['D2']['perf'])} {R['D2']['trades']['per_year']:5.1f}/yr | "
+                f"rel {r1:4.2f} {r2:4.2f} | trades x{m1:4.2f} x{m2:4.2f} | {'KEPT (' + O['singles'][nm]['why'] + ')' if kept else 'dropped'}")
+        say(f"kept: {keep if keep else 'none'}")
+        groups = lambda c: [CHANGES[x]["group"] for x in c]
+        combos = [c for n in (1, 2, 3, 4) for c in itertools.combinations(keep, n) if len(set(groups(c))) == len(c)]
+        say(f"== step 2: {len(combos)} combinations (eligible: trades x 1.2+ in 2013-19 and 1.0+ in 2004-12, rel 1+ in both)"); best = None
+        for c in combos:
+            R = O["singles"][c[0]]["R"] if len(c) == 1 else both(rule_of(key, c)); r1, r2, m1, m2 = rel(R, "D1"), rel(R, "D2"), more(R, "D1"), more(R, "D2")
+            ok = bool(m2 >= 1.2 and m1 >= 1.0 and r1 >= 1 and r2 >= 1); score = min(r1, r2); nm = " + ".join(x.split(" ")[0] for x in c)
+            O["combos"][nm] = dict(changes=list(c), R=R, rel=[r1, r2], more=[m1, m2], eligible=ok, score=score)
+            if ok and (best is None or score > best[1] + 1e-12): best = (c, score)
+            say(f"{nm:14s} 2004-12 {fmt(R['D1']['perf'])} {R['D1']['trades']['per_year']:5.1f}/yr | 2013-19 {fmt(R['D2']['perf'])} {R['D2']['trades']['per_year']:5.1f}/yr | "
+                f"rel {r1:4.2f} {r2:4.2f} | trades x{m1:4.2f} x{m2:4.2f} | {'eligible' if ok else '-'}")
+        if best is None: say(f"no eligible combination: no variant for {BASES[key]['name']}"); continue
+        O["chosen"] = list(best[0]); say(f"chosen: {' + '.join(best[0])} (smaller rel {best[1]:.2f})")
+        say("== step 3: size (largest k with the worst fall no bigger than the base's in both eras, at most 100% invested, positions of 1%+)"); kbest = None
+        r0 = rule_of(key, best[0])
+        for k in KS:
+            if r0["size"] * k < .01 - 1e-12: say(f"k {k:4.2f}: positions under 1% of the account: not allowed"); continue
+            R = both(rule_of(key, best[0], k))
+            ok = bool(R["D1"]["perf"]["dd"] <= base["D1"]["perf"]["dd"] + 1e-12 and R["D2"]["perf"]["dd"] <= base["D2"]["perf"]["dd"] + 1e-12
+                      and max(R["D1"]["trades"]["most"], R["D2"]["trades"]["most"]) <= 1.0 + 1e-9)
+            O["sizes"][str(k)] = dict(R=R, ok=ok)
+            if ok: kbest = k
+            say(f"k {k:4.2f} (positions {100 * r0['size'] * k:.2f}%): 2004-12 {fmt(R['D1']['perf'])} most in {100 * R['D1']['trades']['most']:3.0f}% | "
+                f"2013-19 {fmt(R['D2']['perf'])} {R['D2']['trades']['per_year']:5.1f}/yr, most in {100 * R['D2']['trades']['most']:3.0f}% | {'meets the risk bar' if ok else 'does not'}")
+        O["k"] = kbest; say(f"size: k = {kbest}" if kbest else f"no size meets the risk bar: no variant for {BASES[key]['name']}")
+        if not kbest: O["chosen"] = None
+    json.dump(OUT, open(os.path.join(HERE, "r99_design.json"), "w"), indent=1, default=float); say(f"\nsaved r99_design.json [{time.time() - T0:.0f}s]")

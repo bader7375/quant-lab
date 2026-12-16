@@ -1,0 +1,37 @@
+Saudi panel (frozen 2026-12-16): 273 stocks, read to 2019-12-31 here | library 153 stocks, 2004-12 | [2s]
+
+######## Strategy A | base: 2004-12 (price only)  +2.1% / 14.4% ( 0.15) 11.9/yr | 2013-19  +2.4% /  6.0% ( 0.40)   8.4/yr,  76% won, +11.8%, worst  -28%, most in  25%
+== step 1: single changes (rel = growth per fall against the base; trades against the base; 2004-12 | 2013-19)
+D15 wait until the market is 15% down            2004-12  +2.1% / 14.4% ( 0.15)  11.4/yr | 2013-19  +2.5% /  5.9% ( 0.42)   7.9/yr | rel 1.01 1.05 | trades x0.96 x0.93 | KEPT (risk)
+D20 wait until the market is 20% down            2004-12  +1.8% / 14.4% ( 0.12)  10.6/yr | 2013-19  +2.7% /  5.2% ( 0.52)   7.0/yr | rel 0.85 1.31 | trades x0.89 x0.83 | dropped
+G budget grows with the market's fall            2004-12  +1.8% / 14.4% ( 0.12)  10.9/yr | 2013-19  +2.5% /  5.3% ( 0.48)   7.9/yr | rel 0.85 1.19 | trades x0.92 x0.93 | dropped
+R second chance (a repeat signal can be bought)  2004-12  +2.8% / 16.1% ( 0.17)  12.4/yr | 2013-19  +2.7% /  5.9% ( 0.45)   8.9/yr | rel 1.20 1.13 | trades x1.05 x1.05 | dropped
+X sell when the stretch is gone                  2004-12  +0.5% / 13.9% ( 0.04)  12.8/yr | 2013-19  +1.4% /  6.0% ( 0.23)   9.4/yr | rel 0.27 0.59 | trades x1.07 x1.12 | dropped
+M more, smaller positions (36 of 1%, 3 a day)    2004-12  +1.0% / 16.0% ( 0.06)  23.0/yr | 2013-19  +2.5% /  3.9% ( 0.65)  17.6/yr | rel 0.42 1.62 | trades x1.93 x2.08 | dropped
+kept: ['D15 wait until the market is 15% down']
+== step 2: 1 combinations (eligible: trades x 1.2+ in 2013-19 and 1.0+ in 2004-12, rel 1+ in both)
+D15            2004-12  +2.1% / 14.4% ( 0.15)  11.4/yr | 2013-19  +2.5% /  5.9% ( 0.42)   7.9/yr | rel 1.01 1.05 | trades x0.96 x0.93 | -
+no eligible combination: no variant for Strategy A
+
+######## Bader strategy | base: 2004-12 (price only)  +3.2% / 19.4% ( 0.17) 6.4/yr | 2013-19  +2.4% /  6.1% ( 0.39)   4.7/yr,  70% won, +10.4%, worst  -22%, most in  25%
+== step 1: single changes (rel = growth per fall against the base; trades against the base; 2004-12 | 2013-19)
+D15 wait until the market is 15% down            2004-12  +3.5% / 17.7% ( 0.20)   6.3/yr | 2013-19  +2.1% /  6.1% ( 0.34)   4.4/yr | rel 1.17 0.87 | trades x0.98 x0.94 | dropped
+D20 wait until the market is 20% down            2004-12  +2.6% / 17.7% ( 0.15)   5.7/yr | 2013-19  +1.9% /  6.8% ( 0.28)   4.1/yr | rel 0.88 0.72 | trades x0.88 x0.88 | dropped
+G budget grows with the market's fall            2004-12  +2.7% / 17.7% ( 0.15)   5.8/yr | 2013-19  +2.4% /  6.1% ( 0.39)   4.4/yr | rel 0.90 0.99 | trades x0.90 x0.94 | dropped
+R second chance (a repeat signal can be bought)  2004-12  +2.9% / 18.1% ( 0.16)   6.6/yr | 2013-19  +2.9% /  5.0% ( 0.58)   5.1/yr | rel 0.97 1.49 | trades x1.02 x1.09 | dropped
+X sell when the stretch is gone                  2004-12  +2.9% / 11.8% ( 0.25)   7.2/yr | 2013-19  +1.9% /  5.0% ( 0.38)   5.4/yr | rel 1.48 0.97 | trades x1.12 x1.15 | dropped
+M more, smaller positions (36 of 1%, 3 a day)    2004-12  -0.4% / 18.3% (-0.02)  18.9/yr | 2013-19  +2.8% /  4.4% ( 0.65)  15.3/yr | rel -0.14 1.66 | trades x2.93 x3.24 | dropped
+kept: none
+== step 2: 0 combinations (eligible: trades x 1.2+ in 2013-19 and 1.0+ in 2004-12, rel 1+ in both)
+no eligible combination: no variant for Bader strategy
+
+######## Swing 3 a day | base: 2004-12 (price only)  +1.4% / 20.0% ( 0.07) 24.8/yr | 2013-19  +2.5% /  4.2% ( 0.59)  16.0/yr,  86% won, +11.4%, worst  -20%, most in  38%
+== step 1: single changes (rel = growth per fall against the base; trades against the base; 2004-12 | 2013-19)
+D15 wait until the market is 15% down            2004-12  +1.3% / 20.0% ( 0.07)  24.0/yr | 2013-19  +2.5% /  4.2% ( 0.60)  15.6/yr | rel 0.96 1.00 | trades x0.97 x0.97 | dropped
+D20 wait until the market is 20% down            2004-12  +1.1% / 20.0% ( 0.06)  22.1/yr | 2013-19  +2.4% /  4.2% ( 0.57)  14.7/yr | rel 0.81 0.96 | trades x0.89 x0.92 | dropped
+G budget grows with the market's fall            2004-12  +1.4% / 20.0% ( 0.07)  24.8/yr | 2013-19  +2.5% /  4.2% ( 0.59)  16.0/yr | rel 1.00 1.00 | trades x1.00 x1.00 | dropped
+kept: none
+== step 2: 0 combinations (eligible: trades x 1.2+ in 2013-19 and 1.0+ in 2004-12, rel 1+ in both)
+no eligible combination: no variant for Swing 3 a day
+
+saved r99_design.json [3s]

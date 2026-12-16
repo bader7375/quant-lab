@@ -2,6 +2,13 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+22. DONE 2026-12-16 at the user's request ("Now let's focus on Saudi Stock theses three strategies. My focus in two decreasing the risk
+   + have more trades ... bring something brilliant"; then "Defaults"): round 99 (r99/RESULTS.md), patient capital for Strategy A, Bader
+   and Swing 3 a day: wait for market depth, a budget that grows with the market's fall, second chance for repeat signals, sell when
+   the stretch is gone, 36 positions of 1%. NOTHING FOUND: no change held in both design eras, so the confirm years stayed closed.
+   Learned: later signals in a sell-off are better, but the market's fall is not a reliable clock for it (helped 2013-19, hurt
+   2004-12); 36 small positions gave both goals with the gates in 2013-19 (A 17.6 vs 8.4 trades a year, worst fall 3.9% vs 6.0%) but
+   failed without them in 2004-12. OPEN (the user's yes): a narrow round on A and Bader with 36 positions of 1%, judged on 2020-26.
 21. DONE 2026-12-15 at the user's request ("So let's build indicator that predicts reversals based on volatility. Smart one. Also add
    bollinger band. Create strategy for us market."): round 97 (r97/RESULTS.md), Reversal Odds from volatility, Bollinger and range
    measures, Saudi and US: NO INDICATOR (odds 12-30 points off everywhere; sorted worse than volatility alone in 2 of 3 eras, below a coin in the third;
