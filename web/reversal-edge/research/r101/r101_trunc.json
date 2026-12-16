@@ -1,0 +1,45 @@
+{
+ "cuts": [
+  {
+   "cut": "2014-12-25",
+   "buys": 15,
+   "sales": 6,
+   "next_buys": 0,
+   "next_sales": 3,
+   "gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "cut": "2016-06-30",
+   "buys": 42,
+   "sales": 42,
+   "next_buys": 0,
+   "next_sales": 0,
+   "gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "cut": "2020-03-26",
+   "buys": 102,
+   "sales": 96,
+   "next_buys": 3,
+   "next_sales": 3,
+   "gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  },
+  {
+   "cut": "2026-06-25",
+   "buys": 210,
+   "sales": 210,
+   "next_buys": 0,
+   "next_sales": 0,
+   "gap": 0.0,
+   "candidates_same": true,
+   "ok": true
+  }
+ ],
+ "all_pass": true
+}

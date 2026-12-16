@@ -1,0 +1,14 @@
+library to 2012-12-31 | live panel cut at 2019-12-31 [2s]
+2004-12 Swing 3 a day (price only):  +1.4% / 20.0% ( 0.07), most invested 50%
+2013-19 Swing 3 a day:  +2.5% /  4.2% ( 0.59), most invested 38%
+w 2.5%: 2004-12  +0.5% /  1.0% ( 0.53) most in 15% | 2013-19  +1.5% /  1.5% ( 1.02) most in 22% -> meets the bound
+w 5.0%: 2004-12  +1.0% /  1.9% ( 0.54) most in 30% | 2013-19  +3.0% /  2.9% ( 1.03) most in 45% -> meets the bound
+size: w = 5.0%
+2004-12: 0.4%  +1.0% /  1.9% ( 0.54) | 0.8%  +0.8% /  1.9% ( 0.44) |   8.7 trades/yr on 26 days,  65% won, +2.36% a trade, worst  -6.8% | worst day -1.8% | beside Swing 3 a day  +2.4% / 20.4% ( 0.12) (alone  +1.4% / 20.0% ( 0.07))
+2013-19: 0.4%  +3.0% /  2.9% ( 1.03) | 0.8%  +2.7% /  3.0% ( 0.91) |  13.3 trades/yr on 31 days,  71% won, +4.57% a trade, worst -21.8% | worst day -2.0% | beside Swing 3 a day  +5.5% /  6.0% ( 0.91) (alone  +2.5% /  4.2% ( 0.59))
+   part 2004-08:  +0.5% /  0.8% ( 0.59) 4.8 trades a year
+   part 2009-12:  +1.7% /  1.9% ( 0.91) 13.5 trades a year
+   part 2013-16:  +3.6% /  2.9% ( 1.24) 13.5 trades a year
+   part 2017-19:  +2.2% /  1.5% ( 1.50) 13.0 trades a year
+design: requirements met; the confirm step may run once
+saved r101_design.json [3s]

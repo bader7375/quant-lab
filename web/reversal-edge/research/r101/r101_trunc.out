@@ -1,0 +1,5 @@
+cut 2014-12-25: buys 15 / 15, sales 6 / 6, next-morning orders 0 buys 3 sales (full: 0, 3), gap 0.0e+00, candidates same True -> PASS
+cut 2016-06-30: buys 42 / 42, sales 42 / 42, next-morning orders 0 buys 0 sales (full: 0, 0), gap 0.0e+00, candidates same True -> PASS
+cut 2020-03-26: buys 102 / 102, sales 96 / 96, next-morning orders 3 buys 3 sales (full: 3, 3), gap 0.0e+00, candidates same True -> PASS
+cut 2026-06-25: buys 210 / 210, sales 210 / 210, next-morning orders 0 buys 0 sales (full: 0, 0), gap 0.0e+00, candidates same True -> PASS
+truncation test: PASS at every cut

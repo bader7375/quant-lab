@@ -1,0 +1,27 @@
+confirm, once: the relief day at w = 5.0% | live panel to 2026-12-16
+2020-26: 0.4%  +0.9% /  3.4% ( 0.27) | 0.8%  +0.5% /  3.5% ( 0.16) |  18.5 trades/yr on 43 days,  57% won, +1.01% a trade, worst -21.8% | worst day -2.6%
+         beside Swing 3 a day  +2.1% /  5.2% ( 0.41) against Swing 3 a day alone  +1.2% /  3.1% ( 0.40)
+2023-26: 0.4%  -0.2% /  3.1% (-0.06) | 0.8%  -0.5% /  3.4% (-0.15) |  15.9 trades/yr on 21 days,  44% won, -0.24% a trade, worst -14.0% | worst day -1.2%
+         beside Swing 3 a day  +0.5% /  3.3% ( 0.15) against Swing 3 a day alone  +0.7% /  1.7% ( 0.41)
+random picks 2020-26: rule +0.9% a year | random median +0.3% | rule beats 94% of 200 draws
+random picks 2023-26: rule -0.2% a year | random median +0.1% | rule beats 26% of 200 draws
+  1 growth > 0 at 0.4% (2020-26, 2023-26): NO
+  2 growth > 0 at 0.8% (2020-26, 2023-26): NO
+  3 beats 80% of random draws (2020-26): yes
+  4 beside Swing 3 a day, growth per fall at least its own (2020-26, 2023-26): NO
+confirm checks 1-4: FAIL (check 5: r101.py trunc)
+
+== reported, not judged
+one session late               2020-26  +1.2% /  3.1% ( 0.40) | 2023-26  +0.0% /  3.1% ( 0.02)
+idle money at interest         2020-26  +3.7% /  3.4% ( 1.10) | 2023-26  +4.1% /  1.8% ( 2.32)
+depth limit 25%                2020-26  +0.6% /  3.4% ( 0.18) 13/yr | 2023-26  +0.3% /  1.6% ( 0.20) 11/yr
+depth limit 35%                2020-26  +1.0% /  3.6% ( 0.28) 20/yr | 2023-26  -0.3% /  3.6% (-0.09) 17/yr
+no depth limit                 2020-26  +1.0% /  3.6% ( 0.28) 20/yr | 2023-26  -0.3% /  3.6% (-0.09) 17/yr
+market rise 1.0%               2020-26  +1.8% /  5.9% ( 0.30) 36/yr | 2023-26  -0.3% /  5.6% (-0.06) 33/yr
+market rise 2.0%               2020-26  +0.2% /  2.5% ( 0.10) 9/yr | 2023-26  -0.1% /  2.3% (-0.03) 8/yr
+hold 3 sessions                2020-26  +0.9% /  2.5% ( 0.38) 19/yr | 2023-26  -0.1% /  1.6% (-0.08) 16/yr
+hold 10 sessions               2020-26  +2.4% /  3.7% ( 0.63) 19/yr | 2023-26  +1.0% /  2.7% ( 0.37) 16/yr
+2 stocks                       2020-26  +0.7% /  2.7% ( 0.28) 12/yr | 2023-26  +0.0% /  1.9% ( 0.00) 11/yr
+4 stocks                       2020-26  +1.4% /  4.7% ( 0.29) 25/yr | 2023-26  -0.5% /  4.2% (-0.12) 21/yr
+calendar years (short | Swing 3 a day | both): 2014: +3.4/+0.4/+3.7 2015: +5.6/+5.9/+11.8 2016: +5.4/+8.1/+14.0 2017: +0.5/+0.3/+0.8 2018: +4.3/+2.6/+7.0 2019: +1.8/+0.4/+2.2 2020: +1.7/+2.9/+4.5 2021: +2.3/-0.1/+2.2 2022: +3.2/+2.9/+6.2 2023: -0.3/+0.2/-0.1 2024: -0.3/+0.5/+0.2 2025: +2.2/+1.5/+3.7 2026: -2.3/+0.7/-1.7
+saved r101_confirm.json [3s]
