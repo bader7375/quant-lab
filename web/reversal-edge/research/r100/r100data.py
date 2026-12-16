@@ -44,7 +44,8 @@ def panel(era, end=None, n=None):
         C, H, L = C.reindex(columns=B.cols), H.reindex(columns=B.cols), L.reindex(columns=B.cols)
     _, fall = turn_index(C, VAL.reindex(index=B.dates, columns=B.cols), elig.reindex(index=B.dates, columns=B.cols))
     X = feats(B, C, H.reindex(index=B.dates, columns=B.cols), L.reindex(index=B.dates, columns=B.cols), VAL.reindex(index=B.dates, columns=B.cols))
-    X.update(fall=fall.reindex(B.dates).values, gate=gate, wx=SBk.prep(B)["wx"])
+    X.update(fall=fall.reindex(B.dates).values, gate=gate, wx=SBk.prep(B)["wx"], val=VAL.reindex(index=B.dates, columns=B.cols).values,
+             idx=_.reindex(B.dates).values)
     return B, X
 
 
