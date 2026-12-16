@@ -1,0 +1,14 @@
+library 153 stocks to 2012-12-31 | live panel cut at 2019-12-31 (273 stocks) [2s]
+2004-12 Swing 3 a day (price only):  +1.4% / 20.0% ( 0.07), most invested 50%
+2013-19 Swing 3 a day:  +2.5% /  4.2% ( 0.59), most invested 38%
+== size: the largest w with the worst fall no bigger than Swing 3 a day's in each era, at most 100% invested beside it
+w  2.5%: 2004-12  +1.9% /  4.2% ( 0.45) most in 8% | 2013-19  +0.8% /  1.2% ( 0.71) most in 8% -> meets the bound
+w  5.0%: 2004-12  +3.7% /  8.3% ( 0.45) most in 15% | 2013-19  +1.6% /  2.3% ( 0.71) most in 15% -> meets the bound
+w  7.5%: 2004-12  +5.6% / 12.3% ( 0.46) most in 22% | 2013-19  +2.5% /  3.5% ( 0.71) most in 22% -> meets the bound
+w 10.0%: 2004-12  +7.4% / 16.1% ( 0.46) most in 30% | 2013-19  +3.3% /  4.6% ( 0.71) most in 30% -> does not
+size: w = 7.5%
+== design requirements at w (growth > 0 at 0.4% and 0.8%, at least 20 trades a year, both eras)
+2004-12: 0.4%  +5.6% / 12.3% ( 0.46) | 0.8%  +3.6% / 13.4% ( 0.27) |  64.0 trades/yr on 192 days,  59% won, +1.18% a trade, worst -18.9% | worst day -2.4% | beside Swing 3 a day  +7.0% / 20.4% ( 0.35) (alone  +1.4% / 20.0% ( 0.07)) -> met
+2013-19: 0.4%  +2.5% /  3.5% ( 0.71) | 0.8%  +1.5% /  4.0% ( 0.38) |  30.4 trades/yr on 71 days,  58% won, +1.09% a trade, worst -15.6% | worst day -2.0% | beside Swing 3 a day  +5.0% /  4.2% ( 1.19) (alone  +2.5% /  4.2% ( 0.59)) -> met
+design: requirements met; the confirm step may run once
+saved r100_design.json [3s]

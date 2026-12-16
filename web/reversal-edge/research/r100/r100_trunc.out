@@ -1,0 +1,5 @@
+cut 2014-12-25: buys so far 51 / 51, sales 51 / 51, next-morning orders 0 buys 0 sales (full history: 0, 0), curve gap 0.0e+00, candidates same True -> PASS
+cut 2016-06-30: buys so far 114 / 114, sales 114 / 114, next-morning orders 0 buys 0 sales (full history: 0, 0), curve gap 0.0e+00, candidates same True -> PASS
+cut 2020-03-26: buys so far 231 / 231, sales 231 / 231, next-morning orders 0 buys 0 sales (full history: 0, 0), curve gap 0.0e+00, candidates same True -> PASS
+cut 2026-06-25: buys so far 359 / 359, sales 359 / 359, next-morning orders 0 buys 0 sales (full history: 0, 0), curve gap 0.0e+00, candidates same True -> PASS
+truncation test: PASS at every cut
