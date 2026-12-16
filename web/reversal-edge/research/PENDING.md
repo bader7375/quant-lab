@@ -2,6 +2,14 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+23. DONE 2026-12-16 at the user's request ("let's keep swing 3 trader for bigger swings trade. Let make (Saudi/swing/short) beside
+   saudi and Us classifications ... a short reversal trade ... I will give all tokens to find me one"): rounds 100 and 101
+   (r100/RESULTS.md, r101/RESULTS.md). Explorations on 2004-19 (about 600 variants): single-stock oversold signals lose once each
+   day counts once; the short edge was market-wide overreaction. Round 100, calm-day shock bounce: FAIL (2020-26 +0.8%, 2023-26
+   -0.4% a year). Round 101, relief day after a storm: FAIL (+0.9%, -0.2%). Both beat random picks in 2020-26 and lost in 2023-26.
+   Truncation tests passed. The terminal's Strategies view has a Saudi short option with both rules as research to watch
+   (fable/strategies_short.py, refreshed daily). Swing 3 a day stays the strategy for bigger swings. Not chosen, for the record:
+   the relief day held 10 sessions made money in both confirm periods, but that is known only from them: watch-only if wanted.
 22. DONE 2026-12-16 at the user's request ("Now let's focus on Saudi Stock theses three strategies. My focus in two decreasing the risk
    + have more trades ... bring something brilliant"; then "Defaults"): round 99 (r99/RESULTS.md), patient capital for Strategy A, Bader
    and Swing 3 a day: wait for market depth, a budget that grows with the market's fall, second chance for repeat signals, sell when

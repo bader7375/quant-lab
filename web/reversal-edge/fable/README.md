@@ -21,6 +21,7 @@ scheduled tasks are untouched.
 | `brief.py` | the daily brief in plain sentences, written from that export |
 | `strategies.py` | **the strategy book** (2026-12-14): every strategy you can follow (Strategy A, Bader strategy, Market returned, the ladder, the swing, the round 92-94 research rules), every buy signal it gave since 2013 (2004 for price-only ones), bought or skipped and why, what each signal did under the strategy's own sale rule, its account and its book at the last close |
 | `strategies_us.py` | **the US strategy book** (2026-12-15): the four US rules of round 98 (the US swing, Bollinger reversion, the 2-day RSI dip, the swing plus calm dips), every buy signal since 2001, bought or skipped and why, what each did under the rule's own sale, its account and its book at the last close. It checks that it reproduces round 98 and the US view |
+| `strategies_short.py` | **the Saudi short book** (2026-12-16): the short reversal rules of rounds 100-101 (calm-day shock bounce, relief day), held days not weeks, with their signals since 2013 (2004-12 from the library), results and book. Both failed their tests: research to watch. It checks that it reproduces the rounds |
 | `bookparts.py` | the parts both strategy books share: numbers by period, the flat signal list, the pick evidence, the weekly curve, the calendar years |
 | `run.sh` | export + brief + strategy book, after the live pipeline has refreshed the data |
 | `run_us.sh` | the US 200: Yahoo prices, the US documents and the US strategy book |
@@ -33,7 +34,7 @@ scheduled tasks are untouched.
 
 Research: `research/r71` (reproduce, no look-ahead, ranges, gate test), `r72` (24 other markets), `r73` (the ladder on Saudi), `r74`
 (entry timing), `r75` (the idle-money assumption), `r76` (anatomy of a buy-zone cross), `r77` (the swing chosen abroad: stopped at
-the Saudi design gate), `r78` (the Fable swing: confirmed against the live rule), `r79` (36 changes to the swing: none adopted), `r80` (Rebound Edge: tested, verdict descriptive), `r81` (the swing with and without Rebound Edge: no rule that uses it is better), `r82` (Hold Edge: descriptive, not an exit rule; the stop question), `r83` (both indicators for the live plan's 40-session hold: descriptive; in the live list), `r84` (the 200 US stocks with the most options activity: the swing, the live plan's shape and both indicators, description only), `r92` to `r96` (old years, more signals, the pick score), `r97` (Reversal Odds from volatility: no indicator), `r98` (a US strategy: the Bollinger rule failed; the US swing stays). Each has PREREG.md written before its run and RESULTS.md.
+the Saudi design gate), `r78` (the Fable swing: confirmed against the live rule), `r79` (36 changes to the swing: none adopted), `r80` (Rebound Edge: tested, verdict descriptive), `r81` (the swing with and without Rebound Edge: no rule that uses it is better), `r82` (Hold Edge: descriptive, not an exit rule; the stop question), `r83` (both indicators for the live plan's 40-session hold: descriptive; in the live list), `r84` (the 200 US stocks with the most options activity: the swing, the live plan's shape and both indicators, description only), `r92` to `r96` (old years, more signals, the pick score), `r97` (Reversal Odds from volatility: no indicator), `r98` (a US strategy: the Bollinger rule failed; the US swing stays), `r99` (patient capital for A, Bader, Swing 3 a day: nothing found), `r100`-`r101` (Saudi short: the calm-day shock bounce and the relief day, both failed in 2023-26). Each has PREREG.md written before its run and RESULTS.md.
 
 ## The three rules side by side
 | | live (plan Z, what you trade) | **the Fable swing (on paper)** | the ladder (on paper) |
@@ -82,7 +83,8 @@ Six views, one page, built for the phone:
   account), and every signal with filters (bought / skipped, year, stock). "Work with this one" saves your choice in the
   terminal's database (`prefs/choice`); it changes nothing in your live list. A Saudi | US 200 switch (2026-12-15) shows the four US
   rules of round 98 the same way, with every signal since 2001 (busy rules keep their older signals in fewer years); the US choice is
-  `prefs/choice_us`. Nothing US is traded.
+  `prefs/choice_us`. Nothing US is traded. A third option, Saudi short (2026-12-16), shows the short reversal rules of rounds
+  100-101 the same way (`fable/s_short_*`; choice `prefs/choice_short`); none has passed, they are there to be watched.
 - **Research**: the evidence tables, every change that was tested and rejected (Ideas), the US 200 results (round 84), every sell-off since 2013, a position-size calculator, and the edge map (average next 5 sessions by stretch and weather).
 
 **US 200** (round 84, on paper, for watching): a Saudi | US 200 switch on the Scanner and the Chart shows the 200 US-listed stocks with

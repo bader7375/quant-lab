@@ -208,6 +208,19 @@ What the strategy book now shows instead, on days with two or more signals (the 
 The most volatile one beat a random pick in every strategy and period checked (+0.3 to +5.2 points a trade). Details:
 research/r95/RESULTS.md, research/r96/RESULTS.md.
 
+## Rounds 100-101: Saudi short, a short reversal trade (2026-12-16)
+Your request: "let's keep swing 3 trader for bigger swings trade. Let make (Saudi/swing/short) ... a short reversal trade ... I
+will give all tokens to find me one." Two pre-registered searches, explored on 2004-19 and tested once on 2020-26:
+
+| Rule | 2004-12 | 2013-19 | 2020-26 | 2023-26 | Verdict |
+|---|---|---|---|---|---|
+| Calm-day shock bounce (round 100): market down 1.5%+ in calm weather -> the 3 biggest fallers, sold next open | +5.6% / 12.3% | +2.5% / 3.5% | +0.8% / 3.4% | **-0.4%** / 3.4% | FAIL |
+| Relief day (round 101): first strong up day after a storm -> the 3 most stretched, sold 5 sessions later | +1.0% / 1.9% | +3.0% / 2.9% | +0.9% / 3.4% | **-0.2%** / 3.1% | FAIL |
+
+Both made money and beat random picks in 2020-26, then lost in 2023-26: the short bounce in Saudi stocks paid until 2022 and has
+not since. Single-stock oversold signals (2-day RSI, Bollinger, down streaks, 5-day losers) lost money once each day counts once.
+The Strategies view now has a third option, Saudi short, with both rules as research to watch. Details: research/r100, r101.
+
 ## Round 99: patient capital, less risk and more trades for A, Bader and Swing 3 a day? (2026-12-16)
 Your request: "decreasing the risk + have more trades ... bring something brilliant"; your answer to the limits: "Defaults".
 The idea came from the design years: the signals these strategies skip did better than the ones they buy, and the first third

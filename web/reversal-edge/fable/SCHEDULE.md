@@ -43,3 +43,9 @@ lists, so the stored task text is unchanged. They share one version, which `uplo
 "adding collection/doc=<v> for any document whose version differs" and "If it prints STOP, do what it says" cover that. If the US
 book could not be built, `run_us.sh` prints "FAILED at the US strategy book" and the rest of the US part uploads as before.
 `--us-book` uploads the US book alone when the US close did not move (used once, for the first upload).
+
+## The Saudi short book in the daily refresh (2026-12-16)
+`run.sh` now also runs `strategies_short.py` after `strategies.py` (about 5 seconds). `upload_plan.py` uploads its documents
+(`fable/s_short_<rule>`, `fable/s_short_<rule>_old`, `fable/s_short_index`) with the Saudi strategy book. They keep their own
+version, which the planner needs as `fable/s_short_*=<version>`; without it, it stops before writing anything and says so. If the
+short book could not be built, `run.sh` prints "FAILED at the Saudi short book" and the terminal keeps the short book it has.

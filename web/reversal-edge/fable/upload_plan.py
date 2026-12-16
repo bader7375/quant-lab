@@ -7,7 +7,8 @@ Usage: python3 upload_plan.py <work folder> <store folder> [collection=version .
   "fable=<v>" is the version of fable/latest. The strategy book (fable/s_index, fable/s_<key>, fable/s_<key>_old; strategies.py) is
   written as one set, so its documents share a version: pass "fable/s_*=<v>" (or fable/s_<name>=<v> for one that differs). The US
   strategy book (us/s_index, us/s_<key>, us/s_<key>_old; strategies_us.py) likewise: "us/s_*=<v>". --us-book uploads the US book alone
-  when the US close did not move (for example after a change to the book itself).
+  when the US close did not move (for example after a change to the book itself). The Saudi short book (fable/s_short_*;
+  strategies_short.py) goes with the Saudi book and keeps its own version: "fable/s_short_*=<v>" (the longest matching * wins).
 A market is uploaded only when its new close is later than the stored one (or with --force-<market>). Chart documents go first and
 the "latest" documents last, so the terminal never points at chart data that is not there yet. A day's record (days/<close>) is
 written once and never rewritten. Each batch stays under the 1 MiB request limit and 50 writes."""
@@ -23,10 +24,16 @@ for a in args[2:]:
 
 def stored(coll):
     return {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(D, coll, "*.json"))}
+def wild(coll, doc):
+    """the longest matching collection/prefix* version. The Saudi short book's documents (s_short_...) keep their own version:
+    only fable/s_short_* (or the document itself) covers them, never the main book's fable/s_*."""
+    key = f"{coll}/{doc}"; c = [k for k in VER if k.endswith("*") and key.startswith(k[:-1])]
+    if doc.startswith("s_short_"): c = [k for k in c if k[:-1].startswith(f"{coll}/s_short_")]
+    return VER[max(c, key=len)] if c else None
 def version(coll, doc):
     if coll in ("fable", "us") and doc.startswith("s_"):                        # a strategy book: its own version, never the latest document's
-        v = VER.get(f"{coll}/{doc}", VER.get(f"{coll}/s_*"))
-        if v is None: raise SystemExit(f"STOP: the strategy book documents ({coll}/s_...) need their version: pass {coll}/s_*=<version> (they share one; see the {coll} listing), and {coll}/{doc}=<version> for any that differs. Nothing was written.")
+        v = VER.get(f"{coll}/{doc}", wild(coll, doc))
+        if v is None: raise SystemExit(f"STOP: the strategy book documents ({coll}/s_...) need their version: pass {coll}/s_*=<version> (they share one; see the {coll} listing; the Saudi short book's fable/s_short_*=<version>), and {coll}/{doc}=<version> for any that differs. Nothing was written.")
         return v
     v = VER.get(f"{coll}/{doc}", VER.get(coll))
     if v is None: raise SystemExit(f"STOP: {coll}/{doc} exists in the store but no version was given (pass {coll}={'{version}'} or {coll}/{doc}={'{version}'})")
@@ -70,15 +77,22 @@ else:
         if os.path.exists(old_idx):                                         # a listing that stopped at a page break would make stored documents look new
             miss = {f"s_{x['key']}" for x in json.load(open(old_idx)).get("strategies", [])} - stored("fable")
             if miss: raise SystemExit(f"STOP: the saved listing of fable misses {', '.join(sorted(miss))}: list fable again and follow next_cursor until it ends. Nothing was written.")
-        have = set()
-        for f in sb:
+        have = set(); si = os.path.join(FD, "strat_short_index.json"); short_ok = read_asof(si) == new_sa    # the Saudi short book (strategies_short.py), same close
+        if os.path.exists(si) and not short_ok: notes.append(f"Saudi: the short book is for {read_asof(si)}, not {new_sa}: not uploaded, the terminal keeps its own")
+        old_sh = os.path.join(D, "fable", "s_short_index.json")
+        if short_ok and os.path.exists(old_sh):
+            miss = {f"s_short_{x['key']}" for x in json.load(open(old_sh)).get("strategies", [])} - stored("fable")
+            if miss: raise SystemExit(f"STOP: the saved listing of fable misses {', '.join(sorted(miss))}: list fable again and follow next_cursor until it ends. Nothing was written.")
+        for f in sorted(sb, key=lambda f: os.path.basename(f).endswith("_index.json")):              # the indexes after their documents
             doc = "s_" + os.path.basename(f)[6:-5]
-            if doc == "s_index": continue
+            if doc == "s_index" or (doc.startswith("s_short_") and not short_ok): continue
             have.add(doc); charts.append(write("fable", doc, f))
         for doc in sorted(d_ for d_ in stored("fable") if d_.startswith("s_") and d_ != "s_index" and d_ not in have):
+            if doc.startswith("s_short_") and not short_ok: continue                                  # the short book did not run today: keep the terminal's
             charts.append((dict(op="delete", collection="fable", doc_id=doc, if_version=version("fable", doc)), 0))
         charts.append(write("fable", "s_index", os.path.join(FD, "strat_index.json"))); have.add("s_index")
-        notes.append(f"Saudi: the strategy book ({len(keys)} strategies, {len(have)} documents) goes with it")
+        nsh = len([h for h in have if h.startswith("s_short_")])
+        notes.append(f"Saudi: the strategy book ({len(keys)} strategies, {len(have) - nsh} documents) goes with it" + (f", and the Saudi short book ({nsh} documents)" if nsh else ""))
     day = os.path.join(FD, f"day_{new_sa}.json")
     if new_sa in stored("days"): notes.append(f"Saudi: days/{new_sa} already exists: kept as it is")
     elif os.path.exists(day): last.append(write("days", new_sa, day))
