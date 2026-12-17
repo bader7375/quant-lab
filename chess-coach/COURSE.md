@@ -31,6 +31,7 @@ The course states this honestly to the student: no app makes a grandmaster by it
 - **Test-out.** Any lesson can be tested directly ("I already know this"). Starting from the beginning wastes no time on what you know.
 - **Review.** Missed positions come back on SM-2 intervals. Reviews come first in "the next step" when 10 or more are due.
 - **Woodpecker cycles per level.** A fixed set of the level's positions (120 at level 1), solved in cycles. Each cycle is timed and scored, and the goal is the same accuracy in less time.
+- **Practice games (apply).** These are full games against Maia at a rating you choose, with no hints. Stockfish reviews every move afterwards. Each mistake is explained from the engine's lines and linked to the lesson that teaches it, and it becomes a review position. The home page counts game mistakes by lesson, so your games point you to what to study.
 - **Level exam.** 30 fixed positions never shown elsewhere, covering the whole level. 80% passes, and passing opens the next level.
 
 ## The levels (syllabus)

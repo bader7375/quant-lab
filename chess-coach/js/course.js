@@ -27,10 +27,11 @@ function reviewCard(id, ok) { const c = CS.cards[id]; if (!c) return; sm2(c, ok 
 /* ---------- items ---------- */
 function asItem(x) {
   if (x.kind === "puzzle") return puzzleItem(x);
-  if (x.kind === "pos") return { kind: "pos", id: x.i, fen: x.f, rating: x.r || 1200, themes: [], skill: "strategy", note: x.x ? `في المباراة الأصلية لُعبت هنا ${x.x}.` : x.san ? `لعب الأستاذ هنا ${x.san}.` : null };
+  if (x.kind === "pos") return { kind: "pos", id: x.i, fen: x.f, rating: x.r || 1200, themes: [], skill: "strategy", note: x.own ? `في مباراتك لعبت هنا ${x.own}.` : x.x ? `في المباراة الأصلية لُعبت هنا ${x.x}.` : x.san ? `لعب الأستاذ هنا ${x.san}.` : null };
   return { kind: "basic", id: x.i, basic: x.basic };
 }
 function contextOf(x) {
+  if (x.kind === "pos" && x.own) return `<p class="note">من مباراتك: لعبت هنا <bdi class="mv">${esc(x.own)}</bdi> وكانت خطأ. جد نقلة أفضل.</p>`;
   if (x.kind === "pos" && x.x) return `<p class="note">موقف من مباراة حقيقية: لاعب لعب هنا <bdi class="mv">${esc(x.x)}</bdi> وخسر مادة. جد نقلة آمنة وجيدة.</p>`;
   if (x.kind === "pos" && x.w) return `<p class="note">من مباراة ${esc(x.w)} ضد ${esc(x.bl)} (${esc(x.y)}). لا تكتيك هنا: جد نقلة تحسّن موقعك.</p>`;
   if (x.kind === "pos" && x.result) return `<p class="note">ملك وبيدق: النتيجة الصحيحة ${x.result === "draw" ? "تعادل" : "فوز الأبيض"}. جد النقلة التي تحققها.</p>`;
@@ -173,11 +174,12 @@ async function renderHome() {
       <li><b>المراجعة</b> <span class="note">${due ? `مستحق الآن: ${POS(due)}` : "لا شيء مستحق الآن"}</span> ${due ? `<button class="btn quiet" id="go-rev">راجع</button>` : ""}</li>
       <li><b>الدرس التالي</b> <span class="note">خطوة واحدة على الأقل: افهم، أو تدرّب، أو أثبت</span></li>
       <li><b>دورة التكتيك</b> <span class="note">20 موقفًا من مجموعة المستوى الثابتة${W ? ` · الدورة ${W.cycle}، الموقف ${W.pos + 1} من ${d.woodpecker.length}` : ""}</span> <button class="btn quiet" id="go-wood">ابدأ 20</button></li>
-      <li><b>مباراة</b> <span class="note">العب مباراة جادة كل يوم أو يومين، ثم افحص أخطاءها: هنا تطبّق ما تعلّمت.</span></li></ol></section>
+      <li><b>مباراة</b> <span class="note">مباراة كاملة كل يوم أو يومين، ثم مراجعة أخطائها: هنا تطبّق ما تعلّمت.</span> <button class="btn quiet" id="go-game">${GS().open ? "أكمل مباراتك" : "العب"}</button></li></ol></section>
     <section><h3 class="sect">دروس المستوى 1</h3><div class="lgrid">${d.lessons.map((L, i) => { const s = CS.lessons[L.id]; const best = s && s.tests.length ? Math.max(...s.tests.map((t) => t.ok)) : null;
       const stt = lessonDone(L.id) ? "s-done" : s && s.learned ? "s-part" : "s-new";
       return `<button class="lcard ${stt}" data-l="${L.id}"><span class="lnum">${i + 1}</span><span class="ltr t-${L.track}">${TRACKS[L.track]}</span><b>${esc(L.title)}</b>
-        <span class="lst">${stt === "s-done" ? `✓ اجتزت الاختبار ${best}/8` : stt === "s-part" ? `تعلّمت · التمرين ${s.work.done.length}/${L.work.length}${best != null ? ` · أفضل اختبار ${best}/8` : ""}` : "لم تبدأ"}</span></button>`; }).join("")}</div></section>
+        ${gameMistakesFor(L.id) ? `<span class="gbadge">في مبارياتك: ${gameMistakesFor(L.id)}</span>` : ""}<span class="lst">${stt === "s-done" ? `✓ اجتزت الاختبار ${best}/8` : stt === "s-part" ? `تعلّمت · التمرين ${s.work.done.length}/${L.work.length}${best != null ? ` · أفضل اختبار ${best}/8` : ""}` : "لم تبدأ"}</span></button>`; }).join("")}</div></section>
+    ${gamesHomeHtml()}
     <section class="cols">
       <div class="panel"><h3>دورات التكتيك (Woodpecker)</h3><p class="note">${d.woodpecker.length} موقفًا ثابتًا من تكتيكات المستوى. تحلّها كلها، ثم تعيدها في دورة جديدة أسرع. الهدف: الدقة نفسها في نصف الوقت.</p>
         ${W && W.cycles.length ? `<div class="tbl"><table><thead><tr><th>الدورة</th><th>صحيحة</th><th>الوقت</th></tr></thead><tbody>${W.cycles.map((c, i) => `<tr><td class="num">${i + 1}</td><td class="num">${c.ok}/${c.n}</td><td class="num">${Math.round(c.secs / 60)} د</td></tr>`).join("")}</tbody></table></div>` : ""}
@@ -193,6 +195,7 @@ async function renderHome() {
   const gr = $("#go-rev", el); if (gr) gr.onclick = runReview;
   for (const id of ["#go-wood", "#go-wood2"]) { const b = $(id, el); if (b) b.onclick = () => runWood(1); }
   const ge = $("#go-exam", el); if (ge) ge.onclick = () => runExam(1);
+  const gg = $("#go-game", el); if (gg) gg.onclick = openGame; wireGamesHome(el);
   for (const b of el.querySelectorAll("[data-l]")) b.onclick = () => openLesson(b.dataset.l);
 }
 
@@ -326,6 +329,8 @@ function route() {
   const h = location.hash.slice(1);
   if (h.startsWith("lesson-")) return openLesson(h.slice(7));
   if (h === "progress") return renderProgress();
+  if (h === "game") return openGame();
+  if (h.startsWith("game-review-")) return gameReview(h.slice(12));
   return renderHome();
 }
 async function boot() {
@@ -335,6 +340,7 @@ async function boot() {
     .catch(() => { stE.textContent = "Stockfish: تعذّر التشغيل"; stE.className = "chip bad"; });
   await Store.init(); stS.textContent = { db: "تقدمك محفوظ", local: "تقدمك في هذا المتصفح فقط", memory: "تقدمك مؤقت" }[Store.kind]; stS.className = "chip " + (Store.kind === "memory" ? "warn" : "ok");
   C.syl = await fetchJSON("data/course/syllabus.json"); CS = (await Store.get("course/state")) || CS0(); await levelData(1);
+  for (const [id, it] of Object.entries(CS.mine || {})) C.index[id] = it; // positions from your own games
   for (const b of document.querySelectorAll("#nav button")) b.onclick = () => (b.dataset.view === "progress" ? renderProgress() : home());
   window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (document.body.dataset.route !== h) { document.body.dataset.route = h; route(); } });
   document.body.dataset.route = location.hash.slice(1); route();

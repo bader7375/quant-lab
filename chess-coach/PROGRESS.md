@@ -594,3 +594,47 @@ The user asked for the whole training style and material to be replaced, startin
   
   Fixed during the build: class collisions with the old stylesheet (`.part` absolute, `.hero` gradient), a comment hiding code, and Arabic count agreement.
 - **Next.** Levels 2-7 need many more rated positions than the 2,303 puzzles shipped. The plan is the full Lichess puzzle database (`database.lichess.org`, CC0), which this environment blocks, so access was requested. Practice games inside the course (an "apply" step against Maia at the level's rating, with a post-game check) are not built yet.
+
+### Practice games inside the course (2026-12-17, by request)
+
+This is the "apply" loop that links what you learn in puzzles to your play in games. It is built in `js/course-game.js`.
+
+- **Game.**
+  - You play against Maia (1100-1900, a move sampled like a real player of that rating, never under 1%); a weakened Stockfish stands in if Maia fails.
+  - Colour: alternating (the default), White or Black.
+  - No hints and no take-backs. Resign is two-step. One game is open at a time and resumes where it stopped.
+  - Your thinking time is recorded for each move.
+  - The optional «توقّف قبل كل نقلة» shows your move and asks whether you checked the strongest reply, with play/change buttons.
+  - While you think, Stockfish analyses every position in the background (depth 14, `low` jobs).
+  - The game offers to stop once Stockfish has scored it ±10 pawns for three of your moves.
+  - The opponent defaults to 1900, the user's earlier choice, and can be lowered on the setup screen.
+- **Review.**
+  - Any position not yet analysed is analysed in the foreground.
+  - Each of your moves is graded by the drop in winning chances (`wp()`): 20 or more is a blunder, 10 or more a mistake, 5 or more an inaccuracy. The thresholds use the unrounded drop: a 9.6 rounded to 10 once listed a mistake with no explanation.
+  - Each mistake is explained from the engine's lines and linked to a Level 1 lesson. The checks run in this order:
+    1. a missed mate (L1-07/L1-12);
+    2. a mate allowed;
+    3. the opponent's threat (a null-move search) that your move ignored (L1-02);
+    4. what the opponent's best reply does: fork, pin, skewer, discovered attack (L1-03..06) or a hung piece (L1-01);
+    5. the tactic you missed, using the same tags on the best move;
+    6. king-and-pawn (L1-09) or queen/rook against a bare king (L1-08);
+    7. an opening rule in the first 10 moves (L1-10);
+    8. otherwise the safety question, for a blunder (L1-02), or a quiet improvement (L1-11).
+  - The screen shows the board with your move (red) and the best (green), stepping through your move and the reply or through the best line.
+  - It names the lesson most of the game's mistakes point to.
+  - It compares your thinking time on mistakes with your other moves (shown only when it differs by 3 seconds or more).
+  - Every mistake becomes a review position (`CS.mine`) and can be practised at once.
+- **Home page.**
+  - The daily plan has a play/continue button.
+  - «مبارياتك» shows the last games (blunders and mistakes) and bars of game mistakes by lesson over the last 10 games, which open the lesson.
+  - Lesson cards show «في مبارياتك: N».
+- **Storage.** Games are db docs `cgames/<id>`; summaries are kept in `CS.game.last`.
+- **Tested headless** (`games.mjs`), no page errors:
+  - a 12-move game with two deliberately weak moves, left and resumed;
+  - resignation;
+  - background analysis complete when the game ended (25 of 25 positions);
+  - the review found both weak moves. In one run: «تركت الفيل على g4 بلا حماية كافية» → lesson 1, and «الخصم كان يهدد Bxd1 قبل نقلتك» → lesson 2;
+  - practising the mistakes;
+  - the home table, bars and badges;
+  - the confirm option;
+  - 390 px for game and review.
