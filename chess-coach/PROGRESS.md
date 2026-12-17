@@ -543,3 +543,54 @@ Bugs found and fixed during testing: an engine-queue deadlock, inverted square c
 2. When the user asks: re-enable game import + diagnosis (from `33e8e7f`) and build mode 6 tap-only (tap the moves you think were mistakes, then compare).
 3. More master games for guess-the-move, chosen per concept; more strategic positions (STS-style) for mode 1.
 4. Republish: `index.html` with `files` for `chess.js`, `stockfish.js`, `js/*.js`, `data/*.json`, to the same URL.
+
+## The Grandmaster Path (2026-12-17): the course replaces the journey
+
+The user asked for the whole training style and material to be replaced, starting from the beginning, built like a $10,000 course to make a grandmaster, with each step studied. The design and its sources are in `COURSE.md`: serious solo study (Charness 2005, Burgoyne 2019), the spiral by levels with every lesson tested (Yusupov, Steps Method), Woodpecker cycles, endgames by class (Silman), and candidate moves (Dvoretsky).
+
+- **Page.**
+  - The new `index.html` loads only `chess.js`, the piece images, `js/core.js` (Store, Engine, Board, the Solver with its hint ladder, SM-2) and `js/course.js`. The old app stays in the repository as `v1.html`, with its `js/` files and its db documents (`journey/state`, `games`) untouched.
+  - Course state is one db doc, `course/state`.
+- **Structure.**
+  - 7 levels (`data/course/syllabus.json`): the foundation (to 1200), club player, advanced club, strong player, expert, candidate master, master. Each level lists its lessons.
+  - Level 1 is built: `data/course/L1.json`, made by `tools/course/build_L1.mjs` from `tools/course/L1-lessons.mjs`.
+- **A lesson.**
+  - **افهم:** why it matters and the concept, then guided positions you try first. Feedback comes on a wrong move: the opponent's reply from Stockfish and a hint, then «show the solution» after 2 misses. Then the explanation and the line, stepped on the board with arrows. The lesson ends with the rule, how to spot it, and common mistakes. «Test me directly» lets you test out.
+  - **تدرّب:** the workbook (10-20 real positions) through the Solver with the hint ladder. Positions missed on the first try become review cards.
+  - **أثبت:** 8 positions with no hints, 5 on the theme and 3 from earlier lessons. It passes at 6/8 with 4/5 on the theme; each retry draws new positions.
+- **Level 1, 12 lessons:**
+  1. hanging pieces and counting;
+  2. the safety routine (checks, captures, threats);
+  3. fork;
+  4. pin;
+  5. skewer and x-ray;
+  6. discovered attack and double check;
+  7. mate in one and the back rank;
+  8. queen and rook mates (played against Stockfish's defence within the fastest mate plus 4/6 moves; stalemate or a lost piece fails);
+  9. king and pawn (square, opposition);
+  10. opening principles and traps;
+  11. piece activity (master positions);
+  12. mate in two.
+- **Material.**
+  - 42 guided positions: real Lichess puzzles (CC0), master and club games, and positions built for the lesson.
+  - Every guided position is checked by the build with Stockfish 17.1 (depth 18, MultiPV 8): mates keep the fastest mate (basic mates within 2 of it, a mate in one or two exactly); draws must keep the draw; other positions accept moves within 30 cp of the best. The accepted moves are stored, and other moves are judged live with the same rule. `samePiece` steps accept only moves of the answer's piece.
+  - Workbook and test sets are drawn by theme and rating without repeats; there is a 120-position Woodpecker set and a 30-position exam.
+  - Each explanation was re-checked against its board. Errors I found and fixed: the f1 rook protecting Qxf7#, the black king inside the pawn's square but blocked, the recapture from h3, and a missing black king.
+- **Also on the home page:**
+  - the next step: reviews first when 10 or more are due, then the current lesson's step, then the exam;
+  - a daily plan;
+  - the 12 lesson cards;
+  - Woodpecker cycles: a fixed 120 in sessions of 20, each cycle timed and scored, the goal the same accuracy in less time;
+  - the level exam: 30 positions, 24 to pass, opened after the 12 lessons;
+  - the 7-level map;
+  - «why this method».
+  
+  «تقدمي» shows per-lesson workbook accuracy, best test, review cards and the Woodpecker table.
+- **Tested headless** (`course.mjs` in the session scratchpad), no page errors:
+  - lesson 1 end to end: 3 guided positions with one deliberate mistake, the workbook with a ladder case, a test passed 8/8 that opens lesson 2;
+  - the queen mate against Stockfish;
+  - review of a missed position, Woodpecker progress, the progress page, the exam;
+  - 390 px for home and lesson with nothing off-screen.
+  
+  Fixed during the build: class collisions with the old stylesheet (`.part` absolute, `.hero` gradient), a comment hiding code, and Arabic count agreement.
+- **Next.** Levels 2-7 need many more rated positions than the 2,303 puzzles shipped. The plan is the full Lichess puzzle database (`database.lichess.org`, CC0), which this environment blocks, so access was requested. Practice games inside the course (an "apply" step against Maia at the level's rating, with a post-game check) are not built yet.

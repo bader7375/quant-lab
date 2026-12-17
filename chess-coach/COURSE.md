@@ -1,0 +1,56 @@
+# The Grandmaster Path (الطريق إلى أستاذ كبير): course design
+
+This replaces the chapter journey, daily session and line trainer as the way the app teaches. It keeps the base:
+- Stockfish 17.1 (WASM);
+- Maia opponents;
+- the masters tree;
+- the board, the solver and storage.
+
+Everything the student sees is new: the structure, the lesson format, the material and the progression.
+
+## What the design rests on
+
+1. **Serious study alone is the strongest predictor of chess skill.** Total hours of serious solo study predicted current and peak rating better than formal instruction or tournament play (Charness, Tuffiash, Krampe, Reingold, Vasyukova 2005, re-analysed by Burgoyne et al. 2019). The course is therefore study-first: every lesson is mostly solving, not reading. Games are the place to apply, not the main teacher.
+2. **A spiral curriculum by level, each step tested before the next.** This is how the two best-known systematic schools are built:
+   - Artur Yusupov's nine books form three levels (Fundamentals, Beyond the Basics, Mastery), with tactics, strategy, endgames and openings in every book. Each chapter is a lesson followed by test puzzles, and each book ends with a final test.
+   - The Dutch Steps Method (Brunia and van Wijgerden, 1987) uses small building blocks and workbooks of exercises sorted by subject.
+3. **Volume and repetition make patterns automatic.** The Woodpecker Method (Smith and Tikkanen) solves the same fixed set of puzzles in cycles, each cycle faster. Its evidence is anecdotal; part of its value is plainly that it keeps people solving. The course uses it as one track, not as the whole method.
+4. **Endgames by rating class.** Silman's Complete Endgame Course teaches only what each class needs, plus one class ahead: opposition and basic pawn endings first; Lucena and Philidor around 1400-1600; opposite-coloured bishops later.
+5. **Calculation and candidate moves.** Dvoretsky trained calculation with exercises that force you to list candidate moves and to look for the opponent's ideas as well as your own (prophylaxis).
+
+The course states this honestly to the student: no app makes a grandmaster by itself. It takes years of daily serious study and tournament games. The course supplies the structure, the material and the checking.
+
+## Structure
+
+- **7 levels** by rating, from the foundation (to about 1200) to grandmaster level (2200+). A level is about 12 lessons, a Woodpecker set and a final exam.
+- **Tracks inside every level** (the spiral): tactics (T), calculation and thinking (C), strategy (S), endgames (E), openings (O).
+- **A lesson always has the same three steps:**
+  1. **افهم (Understand).** Why it matters, the idea, 3-4 guided positions, the rule in one sentence, how to spot it, and common mistakes. In each guided position you try first; then the explanation and the line are played on the board with arrows.
+  2. **تدرّب (Workbook).** About 16 real positions on the theme (Lichess puzzles, CC0, already verified by Lichess with Stockfish, or positions from real games judged by our Stockfish), from easy to harder. They use the solver's hint ladder. Positions missed on the first try become review cards (SM-2).
+  3. **أثبت (Test).** 8 new positions without hints: 5 on the lesson's theme and 3 from earlier lessons (interleaving). The lesson is passed at 6/8 overall with at least 4/5 on the theme. A failed test is retried with a new draw from the lesson's test pool.
+- **Test-out.** Any lesson can be tested directly ("I already know this"). Starting from the beginning wastes no time on what you know.
+- **Review.** Missed positions come back on SM-2 intervals. Reviews come first in "the next step" when 10 or more are due.
+- **Woodpecker cycles per level.** A fixed set of the level's positions (120 at level 1), solved in cycles. Each cycle is timed and scored, and the goal is the same accuracy in less time.
+- **Level exam.** 30 fixed positions never shown elsewhere, covering the whole level. 80% passes, and passing opens the next level.
+
+## The levels (syllabus)
+
+| Level | Rating | Lessons |
+|---|---|---|
+| 1. الأساس (Foundation) | to 1200 | hanging pieces and counting; the safety routine (checks, captures, threats); fork; pin; skewer and x-ray; discovered attack and double check; mate in one and the back rank; mating with queen and rook; king and pawn (square, opposition); opening principles and early traps; piece activity and a simple plan; mate in two |
+| 2. لاعب نادٍ (Club player) | 1200-1400 | deflection; attraction (decoy); removing the defender; overloading; in-between move; trapped pieces; mating patterns (smothered, Arabian, Anastasia, Boden); forcing lines (calculate 3 moves); key squares and the outside passed pawn; your repertoire with White; good and bad bishop; weak pawns |
+| 3. نادٍ متقدم (Advanced club) | 1400-1600 | combining motifs; attacking the castled king (Greek gift, opening the h-file); defence and counter-attack; visualisation (calculate without moving); Lucena and Philidor; minor-piece endings; imbalances (Silman); pawn structures (IQP, Carlsbad, chains); your repertoire with Black; prophylaxis; open files and the seventh rank; exchanges: what to trade |
+| 4. لاعب قوي (Strong player) | 1600-1800 | candidate moves and the tree (Kotov, Dvoretsky); quiet moves in combinations; positional sacrifices; space; opposite-coloured bishops; active rook in rook endings (Vancura); queen against pawn; the initiative; the two bishops; transformation of advantages; model games of the classics; analysing your own games |
+| 5. خبير (Expert) | 1800-2000 | dynamic balance; defensive technique; triangulation and corresponding squares; rook endings in depth; knight against bishop; attack with opposite castling; typical middlegames of your openings; decision-making in time trouble; exchange sacrifices; complex calculation; prophylactic thinking; deep repertoire |
+| 6. مرشح أستاذ (Candidate master) | 2000-2200 | Dvoretsky-style calculation exercises; strategic planning in closed positions; the core of endgame theory; preparation against an opponent; converting won positions; positional judgement against the engine |
+| 7. أستاذ (Master to grandmaster) | 2200+ | deep calculation; complex balanced positions; modern opening theory with the engine; psychology and practical decisions; tournament preparation; studying your own play at scale |
+
+Level 1 is built in full. The higher levels are listed in the app with their lessons and open when their material is built. Levels 2 and up need many more rated positions than the 2,303 puzzles in `data/puzzles.json`; the plan is the full Lichess puzzle database (CC0, millions of rated, themed puzzles).
+
+## Data and verification
+
+- `data/course/syllabus.json` holds the 7 levels and their lesson titles. `data/course/L1.json` holds level 1's lessons, their workbook, test, Woodpecker and exam sets.
+- `tools/course/build_L1.mjs` builds `L1.json`:
+  - it checks every guided position with Stockfish 17.1: the position is legal, the accepted first move is Stockfish's best or within 30 cp of it (mates: the mate is kept), and the shown line is legal;
+  - it draws the sets from the puzzles and pools by theme and rating, with no position used twice across workbook, test, Woodpecker and exam.
+- Workbook and test positions come from Lichess puzzles (solutions checked by Lichess with Stockfish) or from real game positions judged by our Stockfish at solve time.
