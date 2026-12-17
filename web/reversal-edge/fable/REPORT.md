@@ -208,6 +208,26 @@ What the strategy book now shows instead, on days with two or more signals (the 
 The most volatile one beat a random pick in every strategy and period checked (+0.3 to +5.2 points a trade). Details:
 research/r95/RESULTS.md, research/r96/RESULTS.md.
 
+## Round 105: can a trained model help decide? (2026-12-17)
+Your question: "what if we train model to understand the market and help with taking decision"
+- Two trained models are already in your live gates: the **market model** (16 market measures -> the whole market's next 20
+  sessions) and the **stock ranker** (42 measures per stock -> which stocks do better than the others).
+- **The market model can't steer the money.** It barely predicts the market's next 20 sessions (rank correlation +0.02 in
+  2013-19, where 0 means no link). Letting it decide when the trend book holds money cut growth from +9.3% a year to +4.7% or less
+  on the design years, so it stopped there. A volatility dial without a model didn't help either.
+- **The stock ranker helps choose.** Buying only the trend signals it puts at 50% or higher passed its registered test:
+
+| growth a year / worst fall | 2013-19 | 2020-26 | 2023-26 |
+|---|---|---|---|
+| Trend in profitable companies (round 104) | +9.3% / 14.1% | +10.4% / 22.4% | +7.4% / 22.4% |
+| the same + stock ranker 50%+ | +9.8% / 12.7% | +13.5% / 20.9% | +9.6% / 18.3% |
+| Strategy A + trend book with ranker, 25% of the account | +4.9% / 8.1% | +4.6% / 7.6% | +3.6% / 3.6% |
+| Strategy A + trend book with ranker, 75% of the account | +9.9% / 12.2% | +11.5% / 17.8% | +8.4% / 12.1% |
+
+- **Its costs:** on the design years some nearby lines (30%, 60%, 70%) did worse than no filter; the ranker's past readings move
+  a little each day when it is refitted. It is in the strategy book next to the plain trend book. Nothing you trade has changed.
+  Details: research/r105/RESULTS.md.
+
 ## Round 104: trend in profitable companies (2026-12-17)
 Your request: "I am not satisfied. Find something better like trading in trend or the one is profitable company. Think smarter."
 - **The idea:** buy profitable companies (a cash dividend in the last 400 days, not loss-making in the latest accounts) when they

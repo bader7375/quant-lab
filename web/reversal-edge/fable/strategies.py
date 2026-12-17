@@ -57,6 +57,14 @@ S_ = [dict(key="A", name="Strategy A", status="live", since="2026-12-03", fam="p
                 "trade changes without your yes.",
            zname="% above its 100-day average", exit0="closed below its 100-session average", exit1="storm: the book sold everything",
            sellnote="when it closes below its 100-session average"),
+      dict(key="trendR", name="Trend in profitable companies + stock ranker", status="research", since="2026-12-17", fam="trend", gated=True, ml=0.5,
+           text="The trend book above, buying only signals the stock ranker (the live list's ML rank) puts at 50% or higher at the signal close.",
+           note="Round 105 (17 Dec): the trained stock ranker passed as a filter on 2020-26 (+13.5% a year, worst fall 20.9%, against +10.4% and 22.4% "
+                "without it; 2023-26 +9.6% / 18.3% against +7.4% / 22.4%). On the design years some nearby lines (30%, 60%, 70%) did worse than no "
+                "filter, and the ranker's past readings move a little when it is refitted each day. The market model did not help at all. Research "
+                "only: nothing you trade changes without your yes.",
+           zname="% above its 100-day average", exit0="closed below its 100-session average", exit1="storm: the book sold everything",
+           sellnote="when it closes below its 100-session average"),
       dict(key="swingP", name="Swing, price only", status="research", since="2026-12-13", fam="swing", gated=False, line=-2.5, target=0.0, cap=40, slots=12, per_day=1, base=1 / 48, deep=2.0,
            text="The Fable swing without the live gates (price data only), so it can be tested back to 2004.",
            note="Rounds 92-93: twice the signals of the Fable swing, weaker trades, deeper falls (21% in 2008). Research only."),
@@ -225,7 +233,7 @@ def main():
     for s in S_:
         t1 = time.time()
         if s["fam"] == "plan": eq0, eqi, rows, kind, extra = run_plan(BY, s, "2013-01-01", wk_ok=WK_OK, gate=gate_mr if s.get("turn") else None)
-        elif s["fam"] == "trend": eq0, eqi, rows, kind, extra = TB.book(BY, PB.P, WORK, "2013-01-01")
+        elif s["fam"] == "trend": eq0, eqi, rows, kind, extra = TB.book(BY, PB.P, WORK, "2013-01-01", ml=s.get("ml"))
         else: eq0, eqi, rows, kind, extra = run_swing(BY, s, "2013-01-01")
         if s["key"] == "swing": assert float((SBk.simulate(BY, gate=SR.gate(BY), wplan=SR.WPLAN, slots=SR.SLOTS, per_day=SR.PER_DAY, base=SR.BASE, start="2013-01-01")[0] - eqi).abs().max()) < 1e-12
         pers = {k: v for k, v in PER.items() if k != "2004-12"}; st = stats(BY, rows, eq0, eqi, pers)
@@ -239,7 +247,9 @@ def main():
         for k_ in ("zname", "exit0", "exit1", "sellnote"):
             if s.get(k_): ent[k_] = s[k_]
         if tr:
-            ok_, msg_ = TB.reproduces(BY, rows); ent["repro"] = msg_; print(f"  trend in profitable companies reproduces round 104: {'yes' if ok_ else 'NO'} ({msg_})", flush=True)
+            rnd = "105" if s.get("ml") else "104"
+            ok_, msg_ = TB.reproduces(BY, rows, os.path.join(HERE, "..", "research", f"r{rnd}", f"r{rnd}_trades.json")); ent["repro"] = msg_
+            print(f"  {s['name'].lower()} reproduces round {rnd}: {'yes' if ok_ else 'NO'} ({msg_})", flush=True)
         if not s["gated"] and BL is not None:
             if s["fam"] == "plan": e0, _, rows2, kind2, _ = run_plan(BL, s, "2004-01-01")
             else: e0, _, rows2, kind2, _ = run_swing(BL, s, "2004-01-01")

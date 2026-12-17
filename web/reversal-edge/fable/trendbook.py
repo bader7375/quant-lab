@@ -27,22 +27,24 @@ def measures(B, P, work, until=None):
     return X
 
 
-def signals(B, X):
+def signals(B, X, ml=None):
+    """ml: optional stock-ranker line (round 105: 0.5 = only signals the ranker puts at 50% or higher)."""
     C = X["C"]; base = B.EL & (X["nb"] >= 250) & np.isfinite(C)
-    return base & X["paid"] & ~X["loss"] & (C >= X[RULE["look"]]) & (C > X[RULE["up"]])
+    s = base & X["paid"] & ~X["loss"] & (C >= X[RULE["look"]]) & (C > X[RULE["up"]])
+    return s if ml is None else s & (np.nan_to_num(B.PCT, nan=-1.0) >= ml)
 
 
-def run(B, X, start="2013-01-01", cash=False, log=None, final=None):
-    sig = signals(B, X); storm = X["wx"] >= 2; rk = -np.nan_to_num(X["vol"], nan=9)
+def run(B, X, start="2013-01-01", cash=False, log=None, final=None, ml=None):
+    sig = signals(B, X, ml); storm = X["wx"] >= 2; rk = -np.nan_to_num(X["vol"], nan=9)
     return TS.simulate(B, X, sig, rk, exit_kind="ma", ma_key=RULE["exit"], start=start, slots=RULE["slots"], w=RULE["w"], per_day=RULE["per_day"],
                        side=RULE["side"], cash=cash, force_exit=storm, regime=~storm, log=log, final=final)
 
 
-def book(B, P, work, start="2013-01-01"):
+def book(B, P, work, start="2013-01-01", ml=None):
     """-> eq (trades only), eq with interest, rows (the strategy book's signal rows), kind, extra (for the book at the last close)."""
     X = measures(B, P, work); log = []; fin = {}
-    eq0, inv, TR = run(B, X, start, cash=False, log=log, final=fin); eqi, _, _ = run(B, X, start, cash=True)
-    sig = signals(B, X); storm = X["wx"] >= 2; T = B.T; Of, Cf, Cl = B.Of, B.Cf, B.Cl; ma = X[RULE["exit"]]; i0 = int(np.searchsorted(B.dates.values, np.datetime64(start)))
+    eq0, inv, TR = run(B, X, start, cash=False, log=log, final=fin, ml=ml); eqi, _, _ = run(B, X, start, cash=True, ml=ml)
+    sig = signals(B, X, ml); storm = X["wx"] >= 2; T = B.T; Of, Cf, Cl = B.Of, B.Cf, B.Cl; ma = X[RULE["exit"]]; i0 = int(np.searchsorted(B.dates.values, np.datetime64(start)))
     held = np.zeros((T, B.N), bool)
     for r in TR.itertuples():
         xo = T if r.xo is None or not np.isfinite(r.xo) else int(r.xo); held[r.d1:xo, r.j] = True
@@ -79,10 +81,10 @@ def book(B, P, work, start="2013-01-01"):
     return eq0, eqi, rows, (lambda i, j: 0), dict(final=fin, X=X, Z=Z, TR=TR)
 
 
-def reproduces(B, rows):
-    """round 104 check: the trades the rule made on the frozen panel (research/r104/r104_trades.json, to its 2026-12-16 close) against
-    this replay. -> (True/False, a short note)."""
-    try: ref = json.load(open(os.path.join(R104, "r104_trades.json")))
+def reproduces(B, rows, ref_file=os.path.join(R104, "r104_trades.json")):
+    """the tested trades on the frozen panel (research/r104/r104_trades.json, or r105's for the ranker version, to the 2026-12-16
+    close) against this replay. -> (True/False, a short note)."""
+    try: ref = json.load(open(ref_file))
     except Exception as x: return None, f"no reference ({x})"
     d = B.dates; cut = pd.Timestamp(ref["asof"]); k = int(np.searchsorted(d.values, np.datetime64(cut), side="right"))
     mine = set()

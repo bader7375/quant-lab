@@ -53,9 +53,11 @@ short book could not be built, `run.sh` prints "FAILED at the Saudi short book" 
 ## Trend in profitable companies in the daily refresh (2026-12-17)
 `strategies.py` now also builds the trend book of round 104 (`trendbook.py`, about 1 second; it reads the live dividend record
 in `<work>/edge26/data/div`) as one more strategy: `fable/s_trend`, listed in `fable/s_index`. Nothing else changes in the task.
-Two documents of the main book are out of step with the others since their first upload on 2026-12-17: `fable/s_index` is one
-version ahead of the other `fable/s_<strategy>` documents and `fable/s_trend` four behind (all rewritten together every day, so
-the gaps stay). Pass them as their own keys, read from the `fable` listing, for example
-`'fable/s_*=6' 'fable/s_index=7' 'fable/s_trend=2'`; the task's "adding collection/doc=<v> for any document whose version differs"
-covers it. Without them, the wildcard would give them the wrong version and the batch would be refused (nothing written).
-The strategy book's log prints "trend in profitable companies reproduces round 104: yes" while Yahoo has not revised the past.
+Since 2026-12-17 three documents of the main book are out of step with the others (all are rewritten together every day, so
+the gaps stay): `fable/s_index` is two versions ahead of the other `fable/s_<strategy>` documents, `fable/s_trend` four behind and
+`fable/s_trendR` (round 105, the trend book with the stock ranker filter) five behind. Pass them as their own keys, read from the
+`fable` listing, for example `'fable/s_*=6' 'fable/s_index=8' 'fable/s_trend=2' 'fable/s_trendR=1'`; the task's "adding
+collection/doc=<v> for any document whose version differs" covers it. Without them, the wildcard would give them the wrong version
+and the batch would be refused (nothing written).
+The strategy book's log prints "... reproduces round 104: yes" and "... + stock ranker reproduces round 105: yes" while Yahoo has
+not revised the past and the ranker's daily refit has not moved a past reading across the 50% line.

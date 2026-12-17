@@ -2,6 +2,11 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+26. OPEN since 2026-12-17 (the user: "what if we train model to understand the market and help with taking decision"): round 105
+   (r105/RESULTS.md). The market model cannot steer the money (rank correlation +0.02 with the next 20 sessions, 2013-19; stopped
+   on the design years). The stock ranker as a filter on the trend book (50%+) PASSED its registered test: 2020-26 +13.5% / 20.9%
+   (plain trend book +10.4% / 22.4%). In the strategy book as "Trend in profitable companies + stock ranker" (doc fable/s_trendR).
+   Joins decision 25: if the user trades the trend book, with or without the ranker filter.
 25. OPEN since 2026-12-17 (the user: "I am not satisfied. Find something better like trading in trend or the one is profitable
    company. Think smarter"): round 104 (r104/RESULTS.md). "Trend in profitable companies" PASSED all six registered tests and is in
    the Fable strategy book as research (fable/trendbook.py, doc fable/s_trend). Nothing traded changed.
