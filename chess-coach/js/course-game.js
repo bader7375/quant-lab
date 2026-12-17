@@ -51,7 +51,7 @@ async function openGame() {
   const S = GS(); setRoute("game");
   if (S.open) { const G = await Store.get("cgames/" + S.open); if (G && !G.done) return playGame(G); S.open = null; csSave(); }
   const lastCol = (S.last[S.last.length - 1] || {}).color;
-  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button><div><span class="eyebrow">طبّق ما تعلّمت</span><h2>مباراة كاملة</h2>
+  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ الأكاديمية</button><div><span class="eyebrow">طبّق ما تعلّمت</span><h2>مباراة كاملة</h2>
       <p class="note">بلا تلميحات وبلا تراجع، كمباراة حقيقية. بعدها تراجع كل خطأ، وتعرف أي درس يعالجه، ويصبح الموقف تمرينًا لك.</p></div></div>
     <form class="panel gsetup" id="gs">
       <div class="row"><span>تلعب بـ</span><div class="seg" role="radiogroup" aria-label="اللون">${[["alt", `بالتناوب (${lastCol === "w" ? "الأسود" : "الأبيض"} الآن)`], ["w", "الأبيض"], ["b", "الأسود"]].map(([v, t]) => `<label><input type="radio" name="gc" value="${v}" ${S.color === v ? "checked" : ""}><span>${t}</span></label>`).join("")}</div></div>
@@ -70,7 +70,7 @@ async function openGame() {
 function playGame(G) {
   const S = GS(); const me = G.color; const g = new Chess(); for (const u of G.moves) uciMove(g, u); setRoute("game");
   let token = 0, t0 = now(), offered = {};
-  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button><div><span class="eyebrow">مباراة تطبيق</span><h2>أنت ${me === "w" ? "بالأبيض" : "بالأسود"} ضد لاعب ${G.rating}</h2></div></div>
+  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ الأكاديمية</button><div><span class="eyebrow">مباراة تطبيق</span><h2>أنت ${me === "w" ? "بالأبيض" : "بالأسود"} ضد لاعب ${G.rating}</h2></div></div>
     <div class="train keep"><div class="boardwrap"><div class="boardcap"><span class="turn" id="gt"></span><span class="note" id="gst"></span></div><div class="board" id="gb"></div><div id="gconf"></div></div>
       <div class="panel side"><p class="note"><b>قبل كل نقلة:</b> ماذا يهدد الخصم؟ ثم كشاتي، أسري، تهديداتي. ثم: ما أقوى رد على نقلتي؟</p>
         <div class="moves gmoves" id="gm"></div><div id="goffer"></div>
@@ -137,7 +137,7 @@ function playGame(G) {
 async function gameReview(id) {
   setRoute("game-review-" + id);
   const G = await Store.get("cgames/" + id); if (!G) return home();
-  const box = V(); box.innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button><div><span class="eyebrow">مراجعة المباراة</span><h2>أحلّل نقلاتك...</h2><p class="note" id="rp"></p></div></div>`;
+  const box = V(); box.innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ الأكاديمية</button><div><span class="eyebrow">مراجعة المباراة</span><h2>أحلّل نقلاتك...</h2><p class="note" id="rp"></p></div></div>`;
   $("#l-back").onclick = home;
   if (!G.review) {
     const N = G.moves.length;
@@ -209,7 +209,7 @@ async function buildReview(G) {
 function renderReview(G) {
   const R = G.review; const d = C.lv[1]; const lessonTitle = (id) => { const L = d.lessons.find((x) => x.id === id); return L ? `الدرس ${d.lessons.indexOf(L) + 1}: ${L.title}` : id; };
   const top = Object.entries(R.lessons).sort((a, b) => b[1] - a[1])[0];
-  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button><div><span class="eyebrow">مراجعة المباراة · أنت ${G.color === "w" ? "بالأبيض" : "بالأسود"} ضد لاعب ${G.rating}</span><h2>${{ win: "فزت", loss: "خسرت", draw: "تعادل" }[G.result] || ""}: ${esc(G.reason)}</h2></div></div>
+  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ الأكاديمية</button><div><span class="eyebrow">مراجعة المباراة · أنت ${G.color === "w" ? "بالأبيض" : "بالأسود"} ضد لاعب ${G.rating}</span><h2>${{ win: "فزت", loss: "خسرت", draw: "تعادل" }[G.result] || ""}: ${esc(G.reason)}</h2></div></div>
     <div class="kpis">${[["نقلات جيدة", R.acc == null ? "–" : R.acc + "%"], ["أخطاء فادحة", R.counts.blunder], ["أخطاء", R.counts.mistake], ["غير دقيقة", R.counts.inacc]].map(([a, b]) => `<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join("")}</div>
     ${R.secsBad != null && R.secsOk != null && R.mistakes.length && Math.max(R.secsBad, R.secsOk) >= 3 && Math.abs(R.secsBad - R.secsOk) >= 3 ? `<p class="callout">${R.secsBad < R.secsOk ? `أخطاؤك لُعبت في متوسط ${SECS(R.secsBad)}، وبقية نقلاتك في ${SECS(R.secsOk)}: أغلب الخطأ يأتي من السرعة. قبل النقلة: افحص أقوى رد.` : `أخطاؤك لُعبت في متوسط ${SECS(R.secsBad)}، وبقية نقلاتك في ${SECS(R.secsOk)}: الوقت لم يكن المشكلة، الفحص هو المشكلة.`}</p>` : ""}
     ${top ? `<div class="panel next"><span class="eyebrow">الدرس الذي تحتاجه من هذه المباراة</span><h3>${esc(lessonTitle(top[0]))}</h3><p class="note">يعالج ${cnt(top[1], "خطأً واحدًا", "خطأين", "أخطاء", "خطأً")} من أخطائك في هذه المباراة.</p><div class="row"><button class="btn" data-lesson="${top[0]}">افتح الدرس</button><button class="btn quiet" id="rv-own">تدرّب على أخطاء هذه المباراة (${R.mistakes.length})</button></div></div>`
@@ -245,7 +245,7 @@ function practiseOwn(G) {
   V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المراجعة</button><div><span class="eyebrow">أخطاؤك أنت</span><h2>جد النقلة الأفضل حيث أخطأت</h2><p class="note">Stockfish يحكم: نقلة قريبة من الأفضل تكفي.</p></div></div><div id="po"></div>`;
   $("#l-back").onclick = () => gameReview(G.id);
   runSet($("#po"), items, { title: "من مباراتك", ladder: true, onItem: (x, r) => { reviewCard(x.i, r.ok); csSave(); }, onStop: () => gameReview(G.id),
-    onEnd: (res) => { $("#po").innerHTML = `<div class="panel"><h3>انتهى</h3><p>${res.filter((r) => r.ok).length} من ${res.length} صحيحة من المحاولة الأولى. هذه المواقف تعود في المراجعة.</p><div class="row"><button class="btn" id="po-h">المستوى 1</button></div></div>`; $("#po-h").onclick = home; } });
+    onEnd: (res) => { $("#po").innerHTML = `<div class="panel"><h3>انتهى</h3><p>${res.filter((r) => r.ok).length} من ${res.length} صحيحة من المحاولة الأولى. هذه المواقف تعود في المراجعة.</p><div class="row"><button class="btn" id="po-h">الأكاديمية</button></div></div>`; $("#po-h").onclick = home; } });
 }
 
 /* ---------- on the home page ---------- */

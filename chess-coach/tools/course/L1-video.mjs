@@ -2,7 +2,7 @@
    Authoring format, one array of scenes per lesson. Each scene starts from `fen` ('START' = the initial position)
    or from where the previous scene ended, plays `moves` (SAN, space separated), then shows `arrows`/`marks`/`box`/`area`
    and speaks `say`. [Nf6+] in `say` is a move (read aloud as words), a bare e4 is a square.
-   Checks run by build_L1_video.mjs: every move legal; `expect` pieces stand where the text says (c3=wN);
+   Checks run by build_video.mjs: every move legal; `expect` pieces stand where the text says (c3=wN);
    `best`: the scene's first move is Stockfish's best by a clear margin (or the only mate); `mate`: the scene ends in mate;
    `stalemate`: that move (not played) would be stalemate; `win`/`draw`: Stockfish's verdict on the scene's end position;
    `{box}` in the text becomes the lone king's box size (exact, as in the exercise).
@@ -26,7 +26,7 @@ export const VIDEO = {
     { moves: 'Nxe5', best: true, arrows: 'g4d1:bad', expect: 'd1=wQ g4=bB', say: 'والأبيض يلعب [Nxe5]: يأخذ بيدقًا ويترك وزيره للفيل!' },
     { think: 6, say: 'أنت الأسود. الوزير على d1 بلا حماية. هل تأخذه؟ افحص أولًا: ما كشات الأبيض بعد أن تأخذ؟' },
     { moves: 'Bxd1', say: 'الأسود أخذ الوزير دون فحص: [Bxd1].' },
-    { moves: 'Bxf7+ Ke7', say: '[Bxf7+]: كش، والملك مجبر على [Ke7].' },
+    { moves: 'Bxf7+ Ke7', say: '[Bxf7+]، والملك مجبر أن يذهب إلى e7.' },
     { moves: 'Nd5#', mate: true, say: '[Nd5#]: كش مات بالقطع الصغيرة. فخ قديم مشهور باسم كش مات ليغال.' },
     { fen: 'rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R b KQkq - 0 5', moves: 'dxe5 Qxg4', best: true, say: 'الصحيح كان [dxe5]: يأخذ الحصان. بعد [Qxg4] يخسر الأسود بيدقًا واحدًا، لا المباراة.' },
     { say: 'الروتين: قبل أن تلمس قطعة اسأل: ماذا يهدد الخصم؟ ثم: كشاتي، أسري، تهديداتي. وبعد أن تختار نقلة: ما أقوى رد عليها؟ الآن دورك.' },

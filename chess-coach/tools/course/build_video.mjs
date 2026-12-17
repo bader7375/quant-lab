@@ -1,9 +1,11 @@
-/* Checks the narrated scenes (tools/course/L1-video.mjs) and writes data/course/L1-video.json.
+/* Checks the narrated scenes of a level (tools/course/L<n>-video.mjs) and writes data/course/L<n>-video.json.
    Every move must be legal; `expect` placements must hold; `best` = Stockfish's best by a clear margin (or the only mate);
    `mate` = the scene ends in mate; `stalemate` = that move would stalemate; `win`/`draw` = Stockfish's verdict;
-   `only` = the scene's first move is the only legal move. {box} is replaced by the exact box size.
-   Run: node tools/course/build_L1_video.mjs */
-import fs from 'fs'; import { createRequire } from 'module'; import { Pool } from '../sfpool.mjs'; import { VIDEO } from './L1-video.mjs';
+   `only` = the scene's first move is the only legal move; `quiet` = a quiet master move: being Stockfish's best is enough;
+   `kpkonly` = the first move is the only winning move and `kpkwin` = the scene ends won for White (exact solver, kpk.mjs).
+   {box} is replaced by the exact box size. Run: node tools/course/build_video.mjs <level>   (default 1) */
+import fs from 'fs'; import { createRequire } from 'module'; import { Pool } from '../sfpool.mjs'; import { solveKPK } from './kpk.mjs';
+const LEVEL = +(process.argv[2] || 1); const { VIDEO } = await import(`./L${LEVEL}-video.mjs`); const KPK = solveKPK();
 const require = createRequire(import.meta.url); const { Chess } = require('../../chess.js'); const Facts = require('../../js/facts.js');
 const R = new URL('../../', import.meta.url).pathname;
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
@@ -35,12 +37,14 @@ for (const [id, scenes] of Object.entries(VIDEO)) {
       const top = a.lines[0], second = a.lines[1]; const topSan = new Chess(fen).move(top.pv[0], { sloppy: true }).san;
       const ok = m && topSan === m.san && (top.mate != null ? top.mate > 0 && !(second && second.mate != null && second.mate > 0 && second.mate <= top.mate) : !second || s * (top.cpWhite - second.cpWhite) >= 100);
       const okQuiet = m && topSan === m.san; // a quiet master move: best is enough
-      if (!(ok || (okQuiet && id === 'L1-11') || (okQuiet && id === 'L1-10') || (okQuiet && id === 'L1-02'))) err(id, i, `best: ${first} vs Stockfish ${topSan} ${top.mate != null ? '#' + top.mate : top.cpWhite} / ${second ? (second.mate != null ? '#' + second.mate : second.cpWhite) : '-'}`);
+      if (!(ok || (okQuiet && (sc.quiet || id === 'L1-11' || id === 'L1-10' || id === 'L1-02')))) err(id, i, `best: ${first} vs Stockfish ${topSan} ${top.mate != null ? '#' + top.mate : top.cpWhite} / ${second ? (second.mate != null ? '#' + second.mate : second.cpWhite) : '-'}`);
     }
     if (sc.moves) for (const s of sc.moves.split(' ')) { const m = g.move(s, { sloppy: true }); if (!m) { err(id, i, `illegal move ${s} in ${g.fen()}`); break; } if (m.san !== s) err(id, i, `SAN ${s} is written ${m.san}`); moves.push({ san: m.san, uci: m.from + m.to + (m.promotion || '') }); }
     fen = g.fen();
     if (sc.expect) for (const e of sc.expect.split(' ')) { const [sq, pc] = e.split('='); const p = g.get(sq); if (!p || p.color !== pc[0] || p.type !== pc[1].toLowerCase()) err(id, i, `expect ${e}, found ${p ? p.color + p.type : 'empty'}`); }
     if (sc.mate && !g.in_checkmate()) err(id, i, 'not mate');
+    if (sc.kpkonly) { const win = KPK.moves(start).filter((m) => m.result === 'win').map((m) => m.san); if (win.length !== 1 || win[0] !== moves[0]?.san) err(id, i, `kpkonly: winning moves ${win.join(' ')}`); }
+    if (sc.kpkwin && KPK.result(fen) !== 'win') err(id, i, `kpkwin: ${KPK.result(fen)} in ${fen}`);
     if (sc.stalemate) { const h = new Chess(fen); const m = h.move(sc.stalemate, { sloppy: true }); if (!m || !h.in_stalemate()) err(id, i, `${sc.stalemate} is not stalemate`); }
     if (sc.win || sc.draw) { const a = await pool.analyse(fen, { depth: 24 }); const l = a.lines[0]; const cpW = l ? l.cpWhite : 0;
       if (sc.win && !(sc.win === 'w' ? cpW >= 300 : cpW <= -300)) err(id, i, `win ${sc.win}? Stockfish ${cpW}`);
@@ -63,5 +67,5 @@ for (const [id, scenes] of Object.entries(VIDEO)) {
 }
 pool.close();
 if (errors.length) { console.log('ERRORS\n' + errors.join('\n')); process.exit(1); }
-fs.writeFileSync(R + 'data/course/L1-video.json', JSON.stringify({ about: 'Narrated lesson openings (tools/course/L1-video.mjs, checked by build_L1_video.mjs).', lessons: out }));
-console.log('no errors; wrote data/course/L1-video.json');
+fs.writeFileSync(R + `data/course/L${LEVEL}-video.json`, JSON.stringify({ about: `Narrated lesson openings (tools/course/L${LEVEL}-video.mjs, checked by build_video.mjs).`, lessons: out }));
+console.log(`no errors; wrote data/course/L${LEVEL}-video.json`);

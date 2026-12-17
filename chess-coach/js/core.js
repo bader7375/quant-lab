@@ -135,10 +135,15 @@ const Engine = {
   },
 };
 /* Win-probability loss of playing `uci` in `fen` for the side to move, with the engine's refutation. */
-async function judgeMove(fen, uci, { expected = null, base = null, tol = 5 } = {}) {
+async function judgeMove(fen, uci, { expected = null, base = null, tol = 5, only = null } = {}) {
   const after = fenAfter(fen, uci); const g = new Chess(after);
   const s = sideOf(fen) === "w" ? 1 : -1;
   if (expected && uci === expected) return { correct: true, loss: 0, after, refutation: [], reply: null };
+  if (only) { /* proved answers (an exact endgame solver): every other move is wrong; the engine only shows the reply */
+    if (only.includes(uci)) return { correct: true, loss: 0, after, refutation: [], reply: null };
+    const a = g.game_over() ? { lines: [], best: null } : await Engine.analyse(after, { depth: 15, movetime: 1200 });
+    return { correct: false, loss: 50, after, refutation: a.lines[0] ? pvToSan(after, a.lines[0].pv, 6) : [], reply: a.best };
+  }
   if (g.in_checkmate()) return { correct: true, loss: 0, after, refutation: [], reply: null };
   const b = base || await Engine.analyse(fen, { depth: 16, movetime: 1500 });
   const a = await Engine.analyse(after, { depth: 15, movetime: 1200 });
@@ -326,7 +331,7 @@ function Solver(root, item, opts = {}) {
     if (step === 0 && R.firstMove == null) { R.firstMove = m.san; R.seconds = Math.round((now() - R.t0) / 1000); }
     prompt.innerHTML = `<span class="note">Stockfish يتحقق...</span>`;
     const expected = item.sol ? item.sol[step] : null;
-    const j = await judgeMove(fen, m.uci, { expected, base: step === 0 && item.kind === "pos" ? base : null });
+    const j = await judgeMove(fen, m.uci, { expected, base: step === 0 && item.kind === "pos" ? base : null, only: step === 0 && item.only ? item.only : null });
     if (j.correct) {
       const alt = expected && m.uci !== expected;
       fen = j.after;

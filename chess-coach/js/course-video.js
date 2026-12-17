@@ -2,7 +2,7 @@
 /* The narrated lesson opening ("شاهد"): a board that plays itself while captions (and an Arabic voice, where the device
    has one) explain. Scenes come from data/course/L1-video.json (written and checked by tools/course/build_L1_video.mjs).
    The voice is the browser's own speech synthesis: no voice -> captions only, advancing at reading speed. */
-const VID = { data: null, voice: null, voices: false };
+const VID = { data: {}, voice: null, voices: false };
 const VSPEECH = (() => { try { return window.speechSynthesis || null; } catch (e) { return null; } })();
 function vidPickVoice() {
   if (!VSPEECH) return null;
@@ -24,13 +24,14 @@ function sanAr(san) {
   const m = core.match(/^([KQRBN])?([a-h])?([1-8])?(x)?([a-h][1-8])(?:=([QRBN]))?$/); if (!m) return san;
   return `${m[1] ? PIECE_AR[m[1]] : "البيدق"} ${m[4] ? "يأخذ على" : "إلى"} ${sqAr(m[5])}${m[6] ? `، ويترقى إلى ${PROMO_AR[m[6]]}` : ""}${tail}`;
 }
-const speakable = (t) => t.replace(/\[([^\]]+)\]/g, (_, s) => sanAr(s)).replace(/العمود ([a-h])(?![a-z0-9])/g, (_, f) => `العمود ${FILE_AR[f]}`).replace(/(^|[^a-z])([a-h])([1-8])(?![0-9])/g, (_, p, f, r) => p + sqAr(f + r));
+/* "[Re1+]: كش على الصف" would be read "... كش: كش على الصف": say "check" once */
+const speakable = (t) => t.replace(/\[([^\]]+)\]/g, (_, s) => sanAr(s)).replace(/، كش مات: كش مات/g, "، كش مات").replace(/، كش: كش/g, "، كش").replace(/العمود ([a-h])(?![a-z0-9])/g, (_, f) => `العمود ${FILE_AR[f]}`).replace(/(^|[^a-z])([a-h])([1-8])(?![0-9])/g, (_, p, f, r) => p + sqAr(f + r));
 /* Captions: moves and squares as left-to-right islands inside the Arabic text. */
 const vidCaption = (t) => t.split(/(\[[^\]]+\])/).map((part) => (/^\[.+\]$/.test(part) ? `<bdi class="mv">${esc(part.slice(1, -1))}</bdi>`
   : esc(part).replace(/(^|[^a-zA-Z])([a-h][1-8])(?![0-9])/g, (_, p, sq) => `${p}<bdi>${sq}</bdi>`))).join("");
 const readMs = (t) => Math.max(2600, t.length * 72);
 
-async function vidData() { if (!VID.data) VID.data = await fetchJSON("data/course/L1-video.json"); return VID.data; }
+async function vidData(n = 1) { if (!VID.data[n]) VID.data[n] = await fetchJSON(`data/course/L${n}-video.json`); return VID.data[n]; }
 function vidMinutes(V) { return Math.max(1, Math.round(V.secs / 60)); }
 
 /* The player. V = {scenes:[{fen, moves:[{san,uci}], say, arrows, marks, think, last}]}. */

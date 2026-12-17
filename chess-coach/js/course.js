@@ -11,6 +11,12 @@ const MOVES = (n) => cnt(n, "نقلة واحدة", "نقلتين", "نقلات",
 const SQS = (n) => cnt(n, "مربع واحد", "مربعان", "مربعات", "مربعًا");
 const TRACKS = { T: "التكتيك", C: "الحساب والتفكير", S: "الاستراتيجية", E: "النهايات", O: "الافتتاح" };
 const C = { syl: null, lv: {}, index: {} };
+/* levels: a level opens when the previous level's exam is passed (the exam can be taken any time, as a test-out) */
+const levelOfId = (id) => +((String(id).match(/^L(\d+)-/) || [])[1] || 1);
+const builtLevel = (n) => !!(C.syl && C.syl.levels[n - 1] && C.syl.levels[n - 1].built);
+const unlockedLevel = (n) => n === 1 || !!CS.passedLevels[n - 1];
+function curLevel() { let n = CS.level || 1; while (n > 1 && !(builtLevel(n) && unlockedLevel(n))) n--; return n; }
+const toLevel = (n) => { CS.level = n; csSave(); home(); };
 let CS = null;
 const CS0 = () => ({ v: 1, started: now(), lessons: {}, cards: {}, wood: {}, exam: {}, passedLevels: {} });
 const csSave = () => { CS.t = now(); Store.set("course/state", CS); };
@@ -28,12 +34,22 @@ function reviewCard(id, ok) { const c = CS.cards[id]; if (!c) return; sm2(c, ok 
 /* ---------- items ---------- */
 function asItem(x) {
   if (x.kind === "puzzle") return puzzleItem(x);
-  if (x.kind === "pos") return { kind: "pos", id: x.i, fen: x.f, rating: x.r || 1200, themes: [], skill: "strategy", note: x.own ? `في مباراتك لعبت هنا ${x.own}.` : x.x ? `في المباراة الأصلية لُعبت هنا ${x.x}.` : x.san ? `لعب الأستاذ هنا ${x.san}.` : null };
+  if (x.kind === "pos") {
+    const it = { kind: "pos", id: x.i, fen: x.f, rating: x.r || 1200, themes: [], skill: "strategy", note: x.own ? `في مباراتك لعبت هنا ${x.own}.` : x.x ? `في المباراة الأصلية لُعبت هنا ${x.x}.` : x.san ? `لعب الأستاذ هنا ${x.san}.` : null };
+    if (x.ok) { /* answers proved exactly (king and pawn): only these moves are right, whatever a short search says */
+      const us = x.ok.map((san) => { const g = new Chess(x.f); const m = g.move(san, { sloppy: true }); return m ? m.from + m.to + (m.promotion || "") : null; }).filter(Boolean);
+      if (us.length) { it.sol = [us[0]]; it.only = us; }
+    }
+    return it;
+  }
   return { kind: "basic", id: x.i, basic: x.basic };
 }
 function contextOf(x) {
   if (x.kind === "pos" && x.own) return `<p class="note">من مباراتك: لعبت هنا <bdi class="mv">${esc(x.own)}</bdi> وكانت خطأ. جد نقلة أفضل.</p>`;
   if (x.kind === "pos" && x.x) return `<p class="note">موقف من مباراة حقيقية: لاعب لعب هنا <bdi class="mv">${esc(x.x)}</bdi> وخسر مادة. جد نقلة آمنة وجيدة.</p>`;
+  if (x.kind === "pos" && x.pool === "l2-breaks") return `<p class="note">من مباراة ${esc(x.w)} ضد ${esc(x.bl)} (${esc(x.y)}). ابحث عن دفعة بيدق تفتح خطًّا لقطعك.</p>`;
+  if (x.kind === "pos" && x.pool === "l2-weak") return `<p class="note">من مباراة ${esc(x.w)} ضد ${esc(x.bl)} (${esc(x.y)}). للخصم بيدق ضعيف${x.target ? ` على <bdi>${esc(x.target)}</bdi>` : ""}: جد نقلة تزيد الضغط عليه.</p>`;
+  if (x.kind === "pos" && x.pool === "kpk") return `<p class="note">ملك وبيدق: النتيجة الصحيحة ${x.result === "draw" ? "تعادل" : "فوز الأبيض"}، ونقلة واحدة فقط تحققها (محسوبة بالتحليل الكامل). جدها.</p>`;
   if (x.kind === "pos" && x.w) return `<p class="note">من مباراة ${esc(x.w)} ضد ${esc(x.bl)} (${esc(x.y)}). لا تكتيك هنا: جد نقلة تحسّن موقعك.</p>`;
   if (x.kind === "pos" && x.result) return `<p class="note">ملك وبيدق: النتيجة الصحيحة ${x.result === "draw" ? "تعادل" : "فوز الأبيض"}. جد النقلة التي تحققها.</p>`;
   if (x.kind === "pos" && x.pool === "ch02-punish") return `<p class="note">موقف من مباراة حقيقية: الخصم أخطأ في نقلته الأخيرة. ماذا ترك بلا حماية؟ عاقبه.</p>`;
@@ -145,6 +161,7 @@ function Guide(root, L, { onDone }) {
     async function judge(m) {
       if (st.ok.includes(m.san)) return true;
       if (st.rule.piece && m.piece !== st.rule.piece) return false;
+      if (st.rule.kind === "exact") return false; /* the exact solver proved the listed moves are the only ones */
       const a = await Engine.analyse(st.fen, { depth: 16, movetime: 1500, searchmoves: [m.uci] }); const l = a.lines[0]; if (!l) return false;
       const s = me === "w" ? 1 : -1;
       if (st.rule.kind === "mate") return l.mate != null && l.mate > 0 && l.mate <= st.rule.mate + st.rule.slack;
@@ -186,25 +203,29 @@ const V = () => $("#v-main");
 /* the route is kept in the address without firing hashchange (a re-render would cut a running exercise) */
 function setRoute(h) { document.body.dataset.route = h; if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch {} } window.scrollTo?.(0, 0); }
 function home() { setRoute("home"); renderHome(); }
-function nextStep(d) {
+function nextStep(d, lv = 1) {
   const due = dueCards().length;
   if (due >= 10) return { k: "review", t: `المراجعة (مستحق الآن: ${POS(due)})`, d: "المواقف التي أخطأت فيها تعود قبل أن تُنسى. ابدأ بها." };
   const L = d.lessons.find((x) => !lessonDone(x.id));
-  if (!L) return CS.passedLevels[1] ? { k: "done", t: "أنهيت المستوى 1", d: "المستوى 2 قيد الإعداد. حتى ذلك الحين: دورات التكتيك والمراجعة يوميًّا." } : (CS.examRun && CS.examRun[1] && CS.examRun[1].res.length ? { k: "exam", t: `أكمل اختبار المستوى 1 (${CS.examRun[1].res.length} من ${CS.examRun[1].ids.length})`, d: "تقدّمك في الاختبار محفوظ. أكمل من حيث توقفت." } : { k: "exam", t: "اختبار المستوى 1", d: "30 موقفًا من كل دروس المستوى. 24 صحيحة تفتح المستوى التالي." });
+  if (!L) {
+    const XR = CS.examRun && CS.examRun[lv] && CS.examRun[lv].res.length ? CS.examRun[lv] : null;
+    if (CS.passedLevels[lv]) return builtLevel(lv + 1) ? { k: "level", n: lv + 1, t: `انتقل إلى المستوى ${lv + 1}: ${C.syl.levels[lv].ar}`, d: "اجتزت هذا المستوى، والمستوى التالي مفتوح الآن." } : { k: "done", t: `أنهيت المستوى ${lv}`, d: `المستوى ${lv + 1} قيد الإعداد. حتى ذلك الحين: دورات التكتيك والمراجعة يوميًّا.` };
+    return XR ? { k: "exam", n: lv, t: `أكمل اختبار المستوى ${lv} (${XR.res.length} من ${XR.ids.length})`, d: "تقدّمك في الاختبار محفوظ. أكمل من حيث توقفت." } : { k: "exam", n: lv, t: `اختبار المستوى ${lv}`, d: `${POS(d.exam.length)} من كل دروس المستوى. ${Math.ceil(0.8 * d.exam.length)} صحيحة تفتح المستوى التالي.` };
+  }
   const s = LS(L.id); const n = d.lessons.indexOf(L) + 1;
   if (!s.learned) return { k: "lesson", L, tab: "learn", t: `الدرس ${n}: ${L.title}`, d: "افهم الفكرة وحلّ المواقف الموجّهة." };
   if (s.work.done.length < L.work.length) return { k: "lesson", L, tab: "work", t: `الدرس ${n}: التمرين (${s.work.done.length} من ${L.work.length})`, d: "مواقف حقيقية على الفكرة نفسها، من الأسهل إلى الأصعب." };
   return { k: "lesson", L, tab: "test", t: `الدرس ${n}: الاختبار`, d: "8 مواقف بلا تلميحات. 6 صحيحة تنهي الدرس." };
 }
 function goStep(ns) {
-  if (ns.k === "review") return runReview(); if (ns.k === "exam") return runExam(1); if (ns.k === "lesson") return openLesson(ns.L.id, ns.tab);
+  if (ns.k === "review") return runReview(); if (ns.k === "exam") return runExam(ns.n); if (ns.k === "level") return toLevel(ns.n); if (ns.k === "lesson") return openLesson(ns.L.id, ns.tab);
 }
 async function renderHome() {
-  const d = await levelData(1); const el = V(); const ns = nextStep(d);
-  const passed = d.lessons.filter((x) => lessonDone(x.id)).length; const due = dueCards().length; const W = CS.wood[1]; const XR = CS.examRun && CS.examRun[1] && CS.examRun[1].res.length ? CS.examRun[1] : null;
+  const lv = curLevel(); const d = await levelData(lv); const el = V(); const ns = nextStep(d, lv); const LV = C.syl.levels[lv - 1];
+  const passed = d.lessons.filter((x) => lessonDone(x.id)).length; const due = dueCards().length; const W = CS.wood[lv]; const XR = CS.examRun && CS.examRun[lv] && CS.examRun[lv].res.length ? CS.examRun[lv] : null;
   el.innerHTML = `
-    <section class="chero"><div><span class="eyebrow">${esc(C.syl.title)}</span><h2>المستوى 1: ${esc(C.syl.levels[0].ar)}</h2>
-      <p class="lead">${esc(C.syl.levels[0].focus)}</p></div>
+    <section class="chero"><div><span class="eyebrow">${esc(C.syl.title)}</span><h2>المستوى ${lv}: ${esc(LV.ar)}</h2>
+      <p class="lead">${esc(LV.focus)}</p></div>
       <div class="meter" role="img" aria-label="الدروس المنجزة ${passed} من ${d.lessons.length}"><b>${passed}<small>/${d.lessons.length}</small></b><span>دروس منجزة</span><i style="width:${Math.round(100 * passed / d.lessons.length)}%"></i></div></section>
     <section class="panel next"><span class="eyebrow">خطوتك التالية</span><h3>${esc(ns.t)}</h3><p class="note">${esc(ns.d)}</p>
       ${ns.k !== "done" ? `<div class="row"><button class="btn big" id="go-next">ابدأ</button></div>` : ""}</section>
@@ -213,7 +234,7 @@ async function renderHome() {
       <li><b>الدرس التالي</b> <span class="note">خطوة واحدة على الأقل: افهم، أو تدرّب، أو أثبت</span></li>
       <li><b>دورة التكتيك</b> <span class="note">20 موقفًا من مجموعة المستوى الثابتة${W ? ` · الدورة ${W.cycle}، الموقف ${W.pos + 1} من ${d.woodpecker.length}` : ""}</span> <button class="btn quiet" id="go-wood">ابدأ 20</button></li>
       <li><b>مباراة</b> <span class="note">مباراة كاملة كل يوم أو يومين، ثم مراجعة أخطائها: هنا تطبّق ما تعلّمت.</span> <button class="btn quiet" id="go-game">${GS().open ? "أكمل مباراتك" : "العب"}</button></li></ol></section>
-    <section><h3 class="sect">دروس المستوى 1</h3><div class="lgrid">${d.lessons.map((L, i) => { const s = CS.lessons[L.id]; const best = bestTest(s);
+    <section><h3 class="sect">دروس المستوى ${lv}</h3><div class="lgrid">${d.lessons.map((L, i) => { const s = CS.lessons[L.id]; const best = bestTest(s);
       const stt = lessonDone(L.id) ? "s-done" : s && s.learned ? "s-part" : "s-new";
       return `<button class="lcard ${stt}" data-l="${L.id}"><span class="lnum">${i + 1}</span><span class="ltr t-${L.track}">${TRACKS[L.track]}</span><b>${esc(L.title)}</b>
         ${gameMistakesFor(L.id) ? `<span class="gbadge">في مبارياتك: ${gameMistakesFor(L.id)}</span>` : ""}<span class="lst">${stt === "s-done" ? `✓ اجتزت الاختبار <bdi>${testScore(best)}</bdi>` : stt === "s-part" ? `تعلّمت · التمرين ${s.work.done.length}/${L.work.length}${best ? ` · أفضل اختبار <bdi>${testScore(best)}</bdi>` : ""}` : "لم تبدأ"}</span></button>`; }).join("")}</div></section>
@@ -222,30 +243,36 @@ async function renderHome() {
       <div class="panel"><h3>دورات التكتيك (Woodpecker)</h3><p class="note">${d.woodpecker.length} موقفًا ثابتًا من تكتيكات المستوى. تحلّها كلها، ثم تعيدها في دورة جديدة أسرع. الهدف: الدقة نفسها في نصف الوقت.</p>
         ${W && W.cycles.length ? `<div class="tbl"><table><thead><tr><th>الدورة</th><th>صحيحة</th><th>الوقت</th></tr></thead><tbody>${W.cycles.map((c, i) => `<tr><td class="num">${i + 1}</td><td class="num">${c.ok}/${c.n}</td><td class="num">${Math.round(c.secs / 60)} د</td></tr>`).join("")}</tbody></table></div>` : ""}
         <div class="row"><button class="btn quiet" id="go-wood2">${W ? `أكمل الدورة ${W.cycle}` : "ابدأ الدورة الأولى"}</button></div></div>
-      <div class="panel"><h3>اختبار المستوى 1</h3><p class="note">30 موقفًا لم تَرَها في الدروس، من كل المستوى، بلا تلميحات. النجاح 24 من 30 (80%).</p>
-        ${(CS.exam[1] || []).length ? `<p>محاولاتك: ${CS.exam[1].map((e) => `<bdi>${e.ok}/${e.n}</bdi>${e.pass ? " ✓" : ""}`).join("، ")}</p>` : ""}
-        <div class="row"><button class="btn quiet" id="go-exam" ${passed < d.lessons.length ? "disabled" : ""}>${passed < d.lessons.length ? `يُفتح بعد الدروس الـ${d.lessons.length} (${passed}/${d.lessons.length})` : XR ? `أكمل الاختبار (${XR.res.length} من ${XR.ids.length})` : "ابدأ الاختبار"}</button>${XR && passed >= d.lessons.length ? `<button class="btn quiet" id="go-exam-new">ابدأ من جديد</button>` : ""}</div></div>
+      <div class="panel"><h3>اختبار المستوى ${lv}</h3><p class="note">${POS(d.exam.length)} لم تَرَها في الدروس، من كل المستوى، بلا تلميحات. النجاح ${Math.ceil(0.8 * d.exam.length)} من ${d.exam.length} (80%)، ويفتح المستوى التالي.</p>
+        ${passed < d.lessons.length && !CS.passedLevels[lv] ? `<p class="note">تعرف هذا المستوى؟ تستطيع أن تختبر نفسك الآن قبل أن تنهي الدروس.</p>` : ""}
+        ${(CS.exam[lv] || []).length ? `<p>محاولاتك: ${CS.exam[lv].map((e) => `<bdi>${e.ok}/${e.n}</bdi>${e.pass ? " ✓" : ""}`).join("، ")}</p>` : ""}
+        <div class="row"><button class="btn quiet" id="go-exam">${XR ? `أكمل الاختبار (${XR.res.length} من ${XR.ids.length})` : passed < d.lessons.length ? "اختبر نفسك الآن" : "ابدأ الاختبار"}</button>${XR ? `<button class="btn quiet" id="go-exam-new">ابدأ من جديد</button>` : ""}</div></div>
     </section>
-    <section><h3 class="sect">المستويات السبعة</h3><div class="levels">${C.syl.levels.map((Lv) => `<details class="lvx ${Lv.n === 1 ? "cur" : ""}"><summary><span class="lvn">${Lv.n}</span><b>${esc(Lv.ar)}</b><span class="note">${esc(Lv.rating)}</span><span class="state ${CS.passedLevels[Lv.n] ? "on" : Lv.built ? "open" : "next"}">${CS.passedLevels[Lv.n] ? "اجتزته" : Lv.built ? "مفتوح" : "قيد الإعداد"}</span></summary>
-      <p class="note">${esc(Lv.focus)}</p>${Lv.lessons ? `<ol class="lvl">${Lv.lessons.map(([t, x]) => `<li><span class="ltr t-${t}">${TRACKS[t]}</span> ${esc(x)}</li>`).join("")}</ol>` : `<p class="note">${d.lessons.length} درسًا، مفصّلة أعلاه.</p>`}</details>`).join("")}</div></section>
+    <section><h3 class="sect">المستويات السبعة</h3><div class="levels">${C.syl.levels.map((Lv) => { const open = Lv.built && unlockedLevel(Lv.n);
+      const st = CS.passedLevels[Lv.n] ? ["on", "اجتزته"] : open ? ["open", Lv.n === lv ? "الحالي" : "مفتوح"] : Lv.built ? ["next", "مقفل"] : ["next", "قيد الإعداد"];
+      return `<details class="lvx ${Lv.n === lv ? "cur" : ""}"><summary><span class="lvn">${Lv.n}</span><b>${esc(Lv.ar)}</b><span class="note">${esc(Lv.rating)}</span><span class="state ${st[0]}">${st[1]}</span></summary>
+      <p class="note">${esc(Lv.focus)}</p>${Lv.n === lv ? `<p class="note">${d.lessons.length} درسًا، مفصّلة أعلاه.</p>` : Lv.lessons ? `<ol class="lvl">${Lv.lessons.map(([t, x]) => `<li><span class="ltr t-${t}">${TRACKS[t]}</span> ${esc(x)}</li>`).join("")}</ol>` : ""}
+      ${Lv.n !== lv && open ? `<div class="row"><button class="btn" data-lv="${Lv.n}">افتح المستوى ${Lv.n}</button></div>` : Lv.built && !open ? `<p class="note">يُفتح عندما تجتاز اختبار المستوى ${Lv.n - 1}، وتستطيع أن تأخذ ذلك الاختبار في أي وقت.</p>` : ""}</details>`; }).join("")}</div></section>
     <details class="panel method"><summary><b>لماذا هذه الطريقة؟</b></summary><ul class="facts">${C.syl.method.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></details>`;
   const gn = $("#go-next", el); if (gn) gn.onclick = () => goStep(ns);
   const gr = $("#go-rev", el); if (gr) gr.onclick = runReview;
-  for (const id of ["#go-wood", "#go-wood2"]) { const b = $(id, el); if (b) b.onclick = () => runWood(1); }
-  const ge = $("#go-exam", el); if (ge) ge.onclick = () => runExam(1);
-  const gx = $("#go-exam-new", el); if (gx) gx.onclick = () => runExam(1, true);
+  for (const id of ["#go-wood", "#go-wood2"]) { const b = $(id, el); if (b) b.onclick = () => runWood(lv); }
+  const ge = $("#go-exam", el); if (ge) ge.onclick = () => runExam(lv);
+  const gx = $("#go-exam-new", el); if (gx) gx.onclick = () => runExam(lv, true);
+  for (const b of el.querySelectorAll("[data-lv]")) b.onclick = (e) => { e.preventDefault(); toLevel(+b.dataset.lv); };
   const gg = $("#go-game", el); if (gg) gg.onclick = openGame; wireGamesHome(el);
   for (const b of el.querySelectorAll("[data-l]")) b.onclick = () => openLesson(b.dataset.l);
 }
 
 /* ---------- a lesson ---------- */
 async function openLesson(id, tab) {
-  const d = await levelData(1); const L = d.lessons.find((x) => x.id === id); if (!L) return home();
+  const lv = levelOfId(id); if (!builtLevel(lv)) return home(); const d = await levelData(lv); const L = d.lessons.find((x) => x.id === id); if (!L) return home();
+  if (CS.level !== lv) { CS.level = lv; csSave(); }
   const s = LS(id); const n = d.lessons.indexOf(L) + 1; setRoute("lesson-" + id);
   tab = tab || (!s.learned ? "learn" : s.work.done.length < L.work.length ? "work" : "test");
   const best = bestTest(s);
-  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button>
-      <div><span class="eyebrow">المستوى 1 · الدرس ${n} من ${d.lessons.length} · <span class="ltr t-${L.track}">${TRACKS[L.track]}</span></span><h2>${esc(L.title)}</h2><p class="note">${esc(L.goal)}</p></div></div>
+  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى ${lv}</button>
+      <div><span class="eyebrow">المستوى ${lv} · الدرس ${n} من ${d.lessons.length} · <span class="ltr t-${L.track}">${TRACKS[L.track]}</span></span><h2>${esc(L.title)}</h2><p class="note">${esc(L.goal)}</p></div></div>
     <nav class="ltabs" aria-label="خطوات الدرس">
       <button data-tab="learn" class="${tab === "learn" ? "on" : ""}"><i>1</i>افهم ${s.learned ? "✓" : ""}</button>
       <button data-tab="work" class="${tab === "work" ? "on" : ""}"><i>2</i>تدرّب <small>${s.work.done.length}/${L.work.length}</small></button>
@@ -269,7 +296,7 @@ function learnTab(body, L, s, d) {
   $("#g-skip", body) && ($("#g-skip", body).onclick = () => openLesson(L.id, "test"));
   let player = null;
   /* watch first: the narrated opening of the lesson (if this lesson has one) */
-  vidData().then((VD) => {
+  vidData(levelOfId(L.id)).then((VD) => {
     const V = VD.lessons[L.id]; const vb = $("#v-box", body); if (!V || !vb) return;
     vb.innerHTML = `<div class="panel vcard"><div><span class="eyebrow">شاهد أولًا</span><h3>شرح الدرس (${vidMinutes(V) === 1 ? "دقيقة تقريبًا" : `${vidMinutes(V)} دقائق تقريبًا`})${s.watched ? " ✓" : ""}</h3><p class="note">لوحة تتحرك وصوت يشرح الفكرة على مواقف حقيقية، ثم تحلّ أنت.</p></div><button class="btn big" id="v-go">▶ شاهد الشرح</button></div>`;
     $("#v-go", vb).onclick = () => {
@@ -341,7 +368,7 @@ function testTab(body, L, s, d) {
         $("#t-run", body).innerHTML = `<div class="panel result ${pass ? "pass" : "fail"}"><h3>${pass ? "اجتزت الدرس" : "لم تجتز بعد"}</h3><p class="big">${ok}/${n}${themeN < n ? ` <span class="note">(فكرة الدرس ${theme}/${themeN})</span>` : ""}</p>
           <p>${pass ? "الفكرة ثابتة عندك الآن. المواقف التي أخطأت فيها ستعود في المراجعة." : "هذا طبيعي: الفكرة تحتاج تكرارًا. حلّ المراجعة، أعد قراءة القاعدة، ثم اختبر من جديد."}</p>
           ${pass ? `<p class="note">الخطوة الأقوى الآن: مباراة تطبّق فيها الفكرة. المراجعة بعدها تربط كل خطأ بدرسه.</p>` : ""}
-          <div class="row">${pass && nextL ? `<button class="btn big" id="r-next">الدرس التالي: ${esc(nextL.title)}</button>` : ""}${pass ? `<button class="btn" id="r-game">طبّق في مباراة</button>` : ""}<button class="btn quiet" id="r-home">المستوى 1</button>${!pass ? `<button class="btn" id="r-again">اختبار جديد</button>` : ""}</div></div>`;
+          <div class="row">${pass && nextL ? `<button class="btn big" id="r-next">الدرس التالي: ${esc(nextL.title)}</button>` : ""}${pass ? `<button class="btn" id="r-game">طبّق في مباراة</button>` : ""}<button class="btn quiet" id="r-home">المستوى ${levelOfId(L.id)}</button>${!pass ? `<button class="btn" id="r-again">اختبار جديد</button>` : ""}</div></div>`;
         const rn = $("#r-next", body); if (rn) rn.onclick = () => openLesson(nextL.id);
         const rg = $("#r-game", body); if (rg) rg.onclick = openGame;
         $("#r-home", body).onclick = home; const ra = $("#r-again", body); if (ra) ra.onclick = () => openLesson(L.id, "test");
@@ -353,23 +380,23 @@ function testTab(body, L, s, d) {
 function runReview() {
   const ids = shuffle(dueCards()).slice(0, 20); const items = ids.map((id) => C.index[id]).filter(Boolean);
   if (!items.length) return home(); setRoute("review");
-  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button><div><span class="eyebrow">المراجعة</span><h2>مراجعة: ${POS(items.length)}</h2><p class="note">مواقف أخطأت فيها من قبل. ما تصيبه يبتعد (بعد يوم، ثم 3 أيام، ثم أكثر)، وما تخطئ فيه يعود بعد 10 دقائق.</p></div></div><div id="rv"></div>`;
+  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ الأكاديمية</button><div><span class="eyebrow">المراجعة</span><h2>مراجعة: ${POS(items.length)}</h2><p class="note">مواقف أخطأت فيها من قبل. ما تصيبه يبتعد (بعد يوم، ثم 3 أيام، ثم أكثر)، وما تخطئ فيه يعود بعد 10 دقائق.</p></div></div><div id="rv"></div>`;
   $("#l-back").onclick = home;
   runSet($("#rv"), items, { title: "مراجعة", ladder: true, onItem: (x, r) => { reviewCard(x.i, r.ok); csSave(); }, onStop: home,
-    onEnd: (res) => { $("#rv").innerHTML = `<div class="panel"><h3>انتهت المراجعة</h3><p>${res.filter((r) => r.ok).length} من ${res.length} صحيحة من المحاولة الأولى.</p><div class="row"><button class="btn" id="rv-h">المستوى 1</button></div></div>`; $("#rv-h").onclick = home; } });
+    onEnd: (res) => { $("#rv").innerHTML = `<div class="panel"><h3>انتهت المراجعة</h3><p>${res.filter((r) => r.ok).length} من ${res.length} صحيحة من المحاولة الأولى.</p><div class="row"><button class="btn" id="rv-h">الأكاديمية</button></div></div>`; $("#rv-h").onclick = home; } });
 }
 async function runWood(n) {
   const d = await levelData(n); const W = CS.wood[n] = CS.wood[n] || { cycle: 1, pos: 0, cycles: [], cur: { n: 0, ok: 0, secs: 0, start: now() } };
   const items = d.woodpecker.slice(W.pos, W.pos + 20); setRoute("woodpecker");
   const prev = W.cycles[W.cycles.length - 1];
-  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button><div><span class="eyebrow">دورات التكتيك (Woodpecker)</span><h2>الدورة ${W.cycle}: المواقف ${W.pos + 1}-${W.pos + items.length} من ${d.woodpecker.length}</h2>
+  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى ${n}</button><div><span class="eyebrow">دورات التكتيك (Woodpecker) · المستوى ${n}</span><h2>الدورة ${W.cycle}: المواقف ${W.pos + 1}-${W.pos + items.length} من ${d.woodpecker.length}</h2>
     <p class="note">حلّ بسرعة ودقة: بلا تلميحات، الخطأ يُظهر الحل فورًا. ${prev ? `الدورة السابقة: ${prev.ok}/${prev.n} في ${Math.round(prev.secs / 60)} دقيقة. الهدف الآن: الدقة نفسها في وقت أقل.` : "الدورة الأولى تأخذ وقتًا. الدورات التالية تصبح أسرع."}</p></div></div><div id="wd"></div>`;
   $("#l-back").onclick = home;
   runSet($("#wd"), items, { title: `الدورة ${W.cycle}`, ladder: false,
     onItem: (x, r) => { W.pos++; W.cur.n++; W.cur.secs += r.secs; if (r.ok) W.cur.ok++; else addCard(x, "wood");
       if (W.pos >= d.woodpecker.length) { W.cycles.push({ ...W.cur, end: now() }); W.cycle++; W.pos = 0; W.cur = { n: 0, ok: 0, secs: 0, start: now() }; }
       csSave(); },
-    onStop: home, onEnd: (res) => { $("#wd").innerHTML = `<div class="panel"><h3>انتهت الجلسة</h3><p>${res.filter((r) => r.ok).length} من ${res.length} صحيحة، في ${Math.round(res.reduce((a, r) => a + r.secs, 0) / 60)} دقيقة.</p><div class="row"><button class="btn" id="wd-more">20 أخرى</button><button class="btn quiet" id="wd-h">المستوى 1</button></div></div>`; $("#wd-more").onclick = () => runWood(n); $("#wd-h").onclick = home; } });
+    onStop: home, onEnd: (res) => { $("#wd").innerHTML = `<div class="panel"><h3>انتهت الجلسة</h3><p>${res.filter((r) => r.ok).length} من ${res.length} صحيحة، في ${Math.round(res.reduce((a, r) => a + r.secs, 0) / 60)} دقيقة.</p><div class="row"><button class="btn" id="wd-more">20 أخرى</button><button class="btn quiet" id="wd-h">المستوى ${n}</button></div></div>`; $("#wd-more").onclick = () => runWood(n); $("#wd-h").onclick = home; } });
 }
 /* The level exam. The run (order and answers so far) is saved, so stopping part-way and coming back continues it. */
 async function runExam(n, fresh = false) {
@@ -377,7 +404,7 @@ async function runExam(n, fresh = false) {
   let run = CS.examRun[n];
   if (fresh || !run || run.res.length >= run.ids.length || !run.ids.every((id) => C.index[id])) { run = CS.examRun[n] = { ids: shuffle(d.exam).map((x) => x.i), res: [], t: now() }; csSave(); }
   const total = run.ids.length; const pass0 = Math.ceil(0.8 * total);
-  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button><div><span class="eyebrow">اختبار المستوى ${n}</span><h2>${POS(total)}، بلا تلميحات</h2><p class="note">خذ وقتك في كل موقف. النجاح ${pass0} من ${total}. تستطيع التوقف والعودة: تقدّمك محفوظ.</p></div></div><div id="ex"></div>`;
+  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى ${n}</button><div><span class="eyebrow">اختبار المستوى ${n}</span><h2>${POS(total)}، بلا تلميحات</h2><p class="note">خذ وقتك في كل موقف. النجاح ${pass0} من ${total}. تستطيع التوقف والعودة: تقدّمك محفوظ.</p></div></div><div id="ex"></div>`;
   $("#l-back").onclick = home;
   const finish = () => {
     const res = run.res; const ok = res.filter((r) => r.ok).length; const pass = ok >= pass0;
@@ -385,9 +412,10 @@ async function runExam(n, fresh = false) {
     const byLesson = {}; for (const r of res) { const x = C.index[r.id]; const L = x && d.lessons.find((y) => y.id === x.lesson); if (L && !r.ok) byLesson[L.title] = (byLesson[L.title] || 0) + 1; }
     const weak = Object.entries(byLesson).sort((p, q) => q[1] - p[1]);
     $("#ex").innerHTML = `<div class="panel result ${pass ? "pass" : "fail"}"><h3>${pass ? `اجتزت المستوى ${n}` : "لم تجتز بعد"}</h3><p class="big">${ok}/${res.length}</p>
-      <p>${pass ? "مبروك. المستوى التالي يُفتح عندما تجهز مادته." : "راجع الدروس التي أخطأت في مواقفها، وأكمل دورات التكتيك، ثم أعد الاختبار."}</p>
+      <p>${pass ? (builtLevel(n + 1) ? `مبروك. المستوى ${n + 1} مفتوح الآن.` : "مبروك. المستوى التالي يُفتح عندما تجهز مادته.") : "راجع الدروس التي أخطأت في مواقفها، وأكمل دورات التكتيك، ثم أعد الاختبار."}</p>
       ${weak.length ? `<p class="note">أخطاؤك حسب الدرس: ${weak.map(([t, c]) => `${esc(t)} (${c})`).join("، ")}</p>` : ""}
-      <div class="row"><button class="btn" id="ex-h">المستوى 1</button></div></div>`; $("#ex-h").onclick = home;
+      <div class="row">${pass && builtLevel(n + 1) ? `<button class="btn big" id="ex-next">إلى المستوى ${n + 1}</button>` : ""}<button class="btn quiet" id="ex-h">المستوى ${n}</button></div></div>`; $("#ex-h").onclick = home;
+    const xn = $("#ex-next"); if (xn) xn.onclick = () => toLevel(n + 1);
   };
   const left = run.ids.slice(run.res.length).map((id) => C.index[id]);
   if (!left.length) return finish();
@@ -397,12 +425,12 @@ async function runExam(n, fresh = false) {
 
 /* ---------- progress ---------- */
 async function renderProgress() {
-  const d = await levelData(1); const el = V(); setRoute("progress");
+  const lv = curLevel(); const d = await levelData(lv); const el = V(); setRoute("progress");
   const rows = d.lessons.map((L, i) => { const s = CS.lessons[L.id] || { work: { done: [], first: [] }, tests: [] }; const wAcc = s.work.done.length ? Math.round(100 * s.work.first.length / s.work.done.length) : null; const best = bestTest(s);
     return `<tr><td class="num">${i + 1}</td><td>${esc(L.title)}</td><td>${TRACKS[L.track]}</td><td class="num">${wAcc == null ? "–" : wAcc + "%"}</td><td class="num">${best ? testScore(best) : "–"}</td><td>${s.passed ? "✓" : ""}</td></tr>`; }).join("");
-  const W = CS.wood[1]; const due = dueCards().length; const cards = Object.keys(CS.cards).length;
-  el.innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button><div><span class="eyebrow">تقدمي</span><h2>المستوى 1</h2></div></div>
-    <div class="kpis">${[["دروس منجزة", d.lessons.filter((x) => lessonDone(x.id)).length + "/12"], ["مواقف في المراجعة", `${cards}`], ["مستحقة الآن", `${due}`], ["دورات التكتيك", W ? `${W.cycles.length} كاملة` : "0"]].map(([a, b]) => `<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join("")}</div>
+  const W = CS.wood[lv]; const due = dueCards().length; const cards = Object.keys(CS.cards).length;
+  el.innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى ${lv}</button><div><span class="eyebrow">تقدمي</span><h2>المستوى ${lv}</h2></div></div>
+    <div class="kpis">${[["دروس منجزة", d.lessons.filter((x) => lessonDone(x.id)).length + "/" + d.lessons.length], ["مواقف في المراجعة", `${cards}`], ["مستحقة الآن", `${due}`], ["دورات التكتيك", W ? `${W.cycles.length} كاملة` : "0"]].map(([a, b]) => `<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join("")}</div>
     <div class="panel"><h3>الدروس</h3><div class="tbl"><table><thead><tr><th>#</th><th>الدرس</th><th>المسار</th><th>التمرين (أول محاولة)</th><th>أفضل اختبار</th><th>اجتزت</th></tr></thead><tbody>${rows}</tbody></table></div></div>
     ${W && W.cycles.length ? `<div class="panel"><h3>دورات التكتيك</h3><div class="tbl"><table><thead><tr><th>الدورة</th><th>صحيحة</th><th>الوقت</th><th>متوسط الموقف</th></tr></thead><tbody>${W.cycles.map((c, i) => `<tr><td class="num">${i + 1}</td><td class="num">${c.ok}/${c.n}</td><td class="num">${Math.round(c.secs / 60)} د</td><td class="num">${Math.round(c.secs / c.n)} ث</td></tr>`).join("")}</tbody></table></div></div>` : ""}`;
   $("#l-back").onclick = home;
@@ -423,12 +451,13 @@ async function boot() {
   Engine.start().then(() => { stE.textContent = `Stockfish 17.1 (${Engine.kind === "wasm" ? "WASM" : "asm.js"}): جاهز`; stE.className = "chip ok"; })
     .catch(() => { stE.textContent = "Stockfish: تعذّر التشغيل"; stE.className = "chip bad"; });
   await Store.init(); stS.textContent = { db: "تقدمك محفوظ", local: "تقدمك في هذا المتصفح فقط", memory: "تقدمك مؤقت" }[Store.kind]; stS.className = "chip " + (Store.kind === "memory" ? "warn" : "ok");
-  C.syl = await fetchJSON("data/course/syllabus.json"); CS = (await Store.get("course/state")) || CS0(); await levelData(1);
+  C.syl = await fetchJSON("data/course/syllabus.json"); CS = (await Store.get("course/state")) || CS0();
+  for (let n = 1; n <= C.syl.levels.length; n++) if (builtLevel(n) && unlockedLevel(n)) await levelData(n); // their review cards need the positions
   for (const [id, it] of Object.entries(CS.mine || {})) C.index[id] = it; // positions from your own games
   for (const b of document.querySelectorAll("#nav button")) b.onclick = () => (b.dataset.view === "progress" ? renderProgress() : home());
   window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (document.body.dataset.route !== h) { document.body.dataset.route = h; route(); } });
   document.body.dataset.route = location.hash.slice(1); route();
   try { SAMPLE = window.claude ? await window.claude.use("sample") : null; } catch { SAMPLE = null; }
-  window.COURSE_DEBUG = { state: () => CS, C, nextStep: () => nextStep(C.lv[1]) };
+  window.COURSE_DEBUG = { state: () => CS, C, nextStep: () => nextStep(C.lv[curLevel()], curLevel()), curLevel };
 }
 boot();
