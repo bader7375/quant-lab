@@ -1,0 +1,224 @@
+
+######## live: 2010-02-22 .. 2019-12-31, 273 stocks
+
+# the book: 20 positions of 5%, up to 3 buys a day, lowest volatility first; idle money earns nothing
+  B55   ATR3   all     -        | 2013-19 +6.2% DD 46.0% ratio 0.14 |  792 trades (113.2/yr) win 40% avg +1.4% held 31 | invested 74%
+                                  | 2013-16 +5.5% DD 46.0% || 2017-19 +7.0% DD 13.2%
+  B55   ATR3   all     notstorm | 2013-19 +5.5% DD 44.3% ratio 0.12 |  779 trades (111.4/yr) win 42% avg +1.2% held 30 | invested 71%
+                                  | 2013-16 +4.7% DD 44.3% || 2017-19 +6.3% DD 11.1%
+  B55   ATR3   all     idx>200  | 2013-19 +7.7% DD 31.0% ratio 0.25 |  611 trades (87.3/yr) win 43% avg +2.0% held 29 | invested 53%
+                                  | 2013-16 +10.6% DD 26.2% || 2017-19 +3.8% DD 9.9%
+  B55   ATR3   paid    -        | 2013-19 +6.2% DD 26.8% ratio 0.23 |  656 trades (93.8/yr) win 44% avg +1.4% held 32 | invested 64%
+                                  | 2013-16 +11.5% DD 22.5% || 2017-19 -0.5% DD 15.8%
+  B55   ATR3   paid    notstorm | 2013-19 +6.0% DD 28.0% ratio 0.21 |  641 trades (91.6/yr) win 44% avg +1.4% held 32 | invested 62%
+                                  | 2013-16 +10.7% DD 22.8% || 2017-19 -0.3% DD 15.1%
+  B55   ATR3   paid    idx>200  | 2013-19 +5.2% DD 27.8% ratio 0.19 |  530 trades (75.8/yr) win 44% avg +1.5% held 30 | invested 48%
+                                  | 2013-16 +11.2% DD 16.9% || 2017-19 -2.6% DD 16.4%
+  B55   ATR3   steady  -        | 2013-19 +6.4% DD 25.8% ratio 0.25 |  618 trades (88.3/yr) win 44% avg +1.6% held 32 | invested 60%
+                                  | 2013-16 +10.5% DD 24.4% || 2017-19 +1.2% DD 12.7%
+  B55   ATR3   steady  notstorm | 2013-19 +6.3% DD 26.6% ratio 0.24 |  604 trades (86.3/yr) win 45% avg +1.6% held 32 | invested 58%
+                                  | 2013-16 +10.2% DD 23.2% || 2017-19 +1.1% DD 13.1%
+  B55   ATR3   steady  idx>200  | 2013-19 +5.6% DD 26.2% ratio 0.21 |  496 trades (70.9/yr) win 44% avg +1.7% held 30 | invested 45%
+                                  | 2013-16 +10.7% DD 17.0% || 2017-19 -1.1% DD 14.4%
+  B55   ATR5   all     -        | 2013-19 +4.7% DD 48.6% ratio 0.10 |  386 trades (55.2/yr) win 45% avg +2.2% held 70 | invested 83%
+                                  | 2013-16 -0.2% DD 48.6% || 2017-19 +11.3% DD 12.3%
+  B55   ATR5   all     notstorm | 2013-19 +3.2% DD 48.5% ratio 0.07 |  381 trades (54.5/yr) win 43% avg +1.7% held 69 | invested 80%
+                                  | 2013-16 -1.4% DD 48.5% || 2017-19 +9.6% DD 14.7%
+  B55   ATR5   all     idx>200  | 2013-19 +4.5% DD 34.9% ratio 0.13 |  315 trades (45.0/yr) win 43% avg +2.5% held 65 | invested 62%
+                                  | 2013-16 +3.0% DD 32.7% || 2017-19 +6.4% DD 17.7%
+  B55   ATR5   paid    -        | 2013-19 +9.6% DD 26.7% ratio 0.36 |  309 trades (44.2/yr) win 55% avg +4.6% held 82 | invested 77%
+                                  | 2013-16 +8.1% DD 26.7% || 2017-19 +11.4% DD 10.3%
+  B55   ATR5   paid    notstorm | 2013-19 +9.6% DD 27.0% ratio 0.35 |  307 trades (43.9/yr) win 53% avg +4.6% held 80 | invested 75%
+                                  | 2013-16 +7.9% DD 27.0% || 2017-19 +11.5% DD 8.2%
+  B55   ATR5   paid    idx>200  | 2013-19 +6.9% DD 25.3% ratio 0.27 |  265 trades (37.9/yr) win 49% avg +3.9% held 75 | invested 61%
+                                  | 2013-16 +7.4% DD 23.3% || 2017-19 +6.0% DD 10.2%
+  B55   ATR5   steady  -        | 2013-19 +8.8% DD 26.0% ratio 0.34 |  309 trades (44.2/yr) win 53% avg +4.2% held 79 | invested 75%
+                                  | 2013-16 +7.4% DD 26.0% || 2017-19 +10.5% DD 10.0%
+  B55   ATR5   steady  notstorm | 2013-19 +9.6% DD 25.3% ratio 0.38 |  306 trades (43.7/yr) win 52% avg +4.7% held 79 | invested 74%
+                                  | 2013-16 +7.5% DD 25.3% || 2017-19 +12.2% DD 9.0%
+  B55   ATR5   steady  idx>200  | 2013-19 +7.2% DD 25.9% ratio 0.28 |  259 trades (37.0/yr) win 50% avg +4.3% held 76 | invested 60%
+                                  | 2013-16 +6.0% DD 24.4% || 2017-19 +8.6% DD 10.1%
+  B55   MA100  all     -        | 2013-19 +4.1% DD 54.0% ratio 0.08 |  406 trades (58.0/yr) win 36% avg +1.9% held 63 | invested 81%
+                                  | 2013-16 -3.1% DD 54.0% || 2017-19 +14.2% DD 11.9%
+  B55   MA100  all     notstorm | 2013-19 +4.2% DD 51.0% ratio 0.08 |  376 trades (53.8/yr) win 38% avg +2.1% held 66 | invested 79%
+                                  | 2013-16 -3.0% DD 51.0% || 2017-19 +14.7% DD 11.5%
+  B55   MA100  all     idx>200  | 2013-19 +4.9% DD 34.4% ratio 0.14 |  280 trades (40.0/yr) win 38% avg +2.8% held 68 | invested 61%
+                                  | 2013-16 +2.8% DD 33.5% || 2017-19 +7.6% DD 11.9%
+  B55   MA100  paid    -        | 2013-19 +10.0% DD 26.0% ratio 0.38 |  345 trades (49.3/yr) win 44% avg +4.3% held 69 | invested 75%
+                                  | 2013-16 +9.1% DD 26.0% || 2017-19 +11.0% DD 11.2%
+  B55   MA100  paid    notstorm | 2013-19 +9.6% DD 26.4% ratio 0.36 |  326 trades (46.6/yr) win 45% avg +4.4% held 72 | invested 74%
+                                  | 2013-16 +8.5% DD 26.4% || 2017-19 +10.9% DD 11.2%
+  B55   MA100  paid    idx>200  | 2013-19 +7.8% DD 23.4% ratio 0.33 |  254 trades (36.3/yr) win 43% avg +4.6% held 74 | invested 59%
+                                  | 2013-16 +8.5% DD 22.4% || 2017-19 +6.7% DD 9.5%
+  B55   MA100  steady  -        | 2013-19 +8.6% DD 27.4% ratio 0.31 |  349 trades (49.9/yr) win 43% avg +3.6% held 66 | invested 73%
+                                  | 2013-16 +7.8% DD 27.4% || 2017-19 +9.5% DD 10.8%
+  B55   MA100  steady  notstorm | 2013-19 +8.3% DD 27.9% ratio 0.30 |  329 trades (47.0/yr) win 43% avg +3.8% held 69 | invested 72%
+                                  | 2013-16 +7.1% DD 27.9% || 2017-19 +9.8% DD 10.6%
+  B55   MA100  steady  idx>200  | 2013-19 +6.6% DD 23.4% ratio 0.28 |  264 trades (37.7/yr) win 41% avg +3.7% held 69 | invested 58%
+                                  | 2013-16 +7.6% DD 22.5% || 2017-19 +5.2% DD 9.9%
+  B120  ATR3   all     -        | 2013-19 +5.2% DD 39.9% ratio 0.13 |  752 trades (107.5/yr) win 42% avg +1.2% held 30 | invested 67%
+                                  | 2013-16 +6.6% DD 39.9% || 2017-19 +3.3% DD 12.4%
+  B120  ATR3   all     notstorm | 2013-19 +4.5% DD 38.3% ratio 0.12 |  731 trades (104.5/yr) win 43% avg +1.1% held 29 | invested 65%
+                                  | 2013-16 +6.8% DD 38.3% || 2017-19 +1.2% DD 11.4%
+  B120  ATR3   all     idx>200  | 2013-19 +3.8% DD 34.7% ratio 0.11 |  593 trades (84.8/yr) win 39% avg +1.1% held 29 | invested 52%
+                                  | 2013-16 +8.6% DD 25.9% || 2017-19 -2.5% DD 16.5%
+  B120  ATR3   paid    -        | 2013-19 +5.6% DD 23.4% ratio 0.24 |  569 trades (81.3/yr) win 46% avg +1.5% held 32 | invested 56%
+                                  | 2013-16 +10.1% DD 18.8% || 2017-19 -0.3% DD 13.2%
+  B120  ATR3   paid    notstorm | 2013-19 +5.1% DD 25.3% ratio 0.20 |  564 trades (80.6/yr) win 47% avg +1.4% held 32 | invested 54%
+                                  | 2013-16 +9.6% DD 18.9% || 2017-19 -0.8% DD 14.0%
+  B120  ATR3   paid    idx>200  | 2013-19 +3.8% DD 29.0% ratio 0.13 |  489 trades (69.9/yr) win 43% avg +1.2% held 31 | invested 45%
+                                  | 2013-16 +8.8% DD 18.7% || 2017-19 -2.7% DD 16.3%
+  B120  ATR3   steady  -        | 2013-19 +5.2% DD 21.4% ratio 0.24 |  528 trades (75.5/yr) win 46% avg +1.5% held 33 | invested 52%
+                                  | 2013-16 +8.7% DD 18.8% || 2017-19 +0.5% DD 10.9%
+  B120  ATR3   steady  notstorm | 2013-19 +4.7% DD 23.1% ratio 0.21 |  523 trades (74.8/yr) win 47% avg +1.4% held 32 | invested 51%
+                                  | 2013-16 +8.2% DD 18.9% || 2017-19 +0.1% DD 11.5%
+  B120  ATR3   steady  idx>200  | 2013-19 +3.9% DD 25.4% ratio 0.15 |  451 trades (64.5/yr) win 44% avg +1.3% held 31 | invested 42%
+                                  | 2013-16 +7.8% DD 17.7% || 2017-19 -1.3% DD 13.1%
+  B120  ATR5   all     -        | 2013-19 +7.4% DD 38.1% ratio 0.19 |  367 trades (52.5/yr) win 48% avg +3.3% held 69 | invested 78%
+                                  | 2013-16 +5.1% DD 38.1% || 2017-19 +10.2% DD 11.1%
+  B120  ATR5   all     notstorm | 2013-19 +6.7% DD 39.8% ratio 0.17 |  369 trades (52.8/yr) win 47% avg +3.0% held 67 | invested 75%
+                                  | 2013-16 +4.4% DD 39.8% || 2017-19 +9.5% DD 13.1%
+  B120  ATR5   all     idx>200  | 2013-19 +3.7% DD 37.1% ratio 0.10 |  305 trades (43.6/yr) win 42% avg +2.3% held 68 | invested 62%
+                                  | 2013-16 +3.0% DD 35.6% || 2017-19 +4.4% DD 17.0%
+  B120  ATR5   paid    -        | 2013-19 +9.4% DD 22.8% ratio 0.41 |  283 trades (40.5/yr) win 52% avg +4.9% held 83 | invested 72%
+                                  | 2013-16 +8.1% DD 22.8% || 2017-19 +10.9% DD 10.6%
+  B120  ATR5   paid    notstorm | 2013-19 +9.6% DD 22.5% ratio 0.43 |  278 trades (39.7/yr) win 53% avg +5.1% held 84 | invested 72%
+                                  | 2013-16 +8.1% DD 22.5% || 2017-19 +11.5% DD 9.6%
+  B120  ATR5   paid    idx>200  | 2013-19 +6.0% DD 28.7% ratio 0.21 |  259 trades (37.0/yr) win 47% avg +3.6% held 78 | invested 61%
+                                  | 2013-16 +5.9% DD 26.5% || 2017-19 +6.0% DD 9.4%
+  B120  ATR5   steady  -        | 2013-19 +9.4% DD 24.1% ratio 0.39 |  281 trades (40.2/yr) win 54% avg +5.0% held 81 | invested 70%
+                                  | 2013-16 +8.3% DD 24.1% || 2017-19 +10.8% DD 10.1%
+  B120  ATR5   steady  notstorm | 2013-19 +10.1% DD 23.8% ratio 0.42 |  273 trades (39.0/yr) win 55% avg +5.5% held 83 | invested 70%
+                                  | 2013-16 +8.1% DD 23.8% || 2017-19 +12.6% DD 9.4%
+  B120  ATR5   steady  idx>200  | 2013-19 +7.5% DD 25.9% ratio 0.29 |  244 trades (34.9/yr) win 52% avg +4.7% held 81 | invested 60%
+                                  | 2013-16 +7.0% DD 24.2% || 2017-19 +7.9% DD 9.4%
+  B120  MA100  all     -        | 2013-19 +5.3% DD 40.0% ratio 0.13 |  342 trades (48.9/yr) win 42% avg +2.6% held 71 | invested 78%
+                                  | 2013-16 +1.5% DD 40.0% || 2017-19 +10.3% DD 12.8%
+  B120  MA100  all     notstorm | 2013-19 +6.7% DD 36.8% ratio 0.18 |  323 trades (46.2/yr) win 44% avg +3.4% held 73 | invested 75%
+                                  | 2013-16 +2.8% DD 36.8% || 2017-19 +11.7% DD 12.1%
+  B120  MA100  all     idx>200  | 2013-19 +4.1% DD 32.9% ratio 0.12 |  269 trades (38.5/yr) win 38% avg +2.5% held 71 | invested 61%
+                                  | 2013-16 +2.9% DD 32.0% || 2017-19 +5.6% DD 13.1%
+  B120  MA100  paid    -        | 2013-19 +9.5% DD 20.0% ratio 0.47 |  288 trades (41.2/yr) win 49% avg +4.9% held 77 | invested 70%
+                                  | 2013-16 +10.6% DD 20.0% || 2017-19 +7.8% DD 10.8%
+  B120  MA100  paid    notstorm | 2013-19 +9.3% DD 20.0% ratio 0.46 |  281 trades (40.2/yr) win 49% avg +4.9% held 78 | invested 69%
+                                  | 2013-16 +10.2% DD 19.8% || 2017-19 +7.9% DD 11.3%
+  B120  MA100  paid    idx>200  | 2013-19 +6.4% DD 25.9% ratio 0.25 |  244 trades (34.9/yr) win 41% avg +4.1% held 76 | invested 58%
+                                  | 2013-16 +8.3% DD 23.7% || 2017-19 +3.7% DD 9.7%
+  B120  MA100  steady  -        | 2013-19 +8.5% DD 22.6% ratio 0.37 |  277 trades (39.6/yr) win 47% avg +4.5% held 77 | invested 67%
+                                  | 2013-16 +8.7% DD 22.6% || 2017-19 +7.9% DD 10.2%
+  B120  MA100  steady  notstorm | 2013-19 +8.4% DD 22.4% ratio 0.38 |  270 trades (38.6/yr) win 48% avg +4.6% held 78 | invested 66%
+                                  | 2013-16 +8.4% DD 22.4% || 2017-19 +8.3% DD 10.0%
+  B120  MA100  steady  idx>200  | 2013-19 +6.3% DD 24.7% ratio 0.26 |  232 trades (33.2/yr) win 44% avg +4.1% held 76 | invested 56%
+                                  | 2013-16 +7.0% DD 22.9% || 2017-19 +5.3% DD 9.7%
+  B250  ATR3   all     -        | 2013-19 +4.9% DD 33.5% ratio 0.15 |  610 trades (87.2/yr) win 44% avg +1.3% held 31 | invested 57%
+                                  | 2013-16 +6.7% DD 31.1% || 2017-19 +2.3% DD 11.9%
+  B250  ATR3   all     notstorm | 2013-19 +4.8% DD 31.3% ratio 0.15 |  592 trades (84.6/yr) win 44% avg +1.3% held 31 | invested 56%
+                                  | 2013-16 +7.8% DD 28.7% || 2017-19 +0.6% DD 13.5%
+  B250  ATR3   all     idx>200  | 2013-19 +6.7% DD 22.3% ratio 0.30 |  497 trades (71.0/yr) win 45% avg +2.0% held 31 | invested 47%
+                                  | 2013-16 +10.9% DD 17.4% || 2017-19 +1.1% DD 12.9%
+  B250  ATR3   paid    -        | 2013-19 +6.5% DD 20.0% ratio 0.32 |  454 trades (64.9/yr) win 48% avg +2.1% held 33 | invested 45%
+                                  | 2013-16 +11.0% DD 15.6% || 2017-19 +0.6% DD 9.4%
+  B250  ATR3   paid    notstorm | 2013-19 +6.5% DD 19.9% ratio 0.33 |  446 trades (63.8/yr) win 49% avg +2.2% held 32 | invested 44%
+                                  | 2013-16 +11.1% DD 15.2% || 2017-19 +0.7% DD 9.0%
+  B250  ATR3   paid    idx>200  | 2013-19 +6.3% DD 17.4% ratio 0.36 |  392 trades (56.0/yr) win 49% avg +2.4% held 32 | invested 38%
+                                  | 2013-16 +12.3% DD 10.3% || 2017-19 -1.3% DD 10.2%
+  B250  ATR3   steady  -        | 2013-19 +5.5% DD 20.1% ratio 0.27 |  431 trades (61.6/yr) win 48% avg +1.9% held 32 | invested 43%
+                                  | 2013-16 +9.2% DD 17.0% || 2017-19 +0.6% DD 7.9%
+  B250  ATR3   steady  notstorm | 2013-19 +5.6% DD 20.0% ratio 0.28 |  423 trades (60.5/yr) win 49% avg +2.0% held 32 | invested 42%
+                                  | 2013-16 +9.2% DD 16.6% || 2017-19 +0.7% DD 8.0%
+  B250  ATR3   steady  idx>200  | 2013-19 +5.7% DD 16.4% ratio 0.35 |  369 trades (52.8/yr) win 49% avg +2.3% held 32 | invested 36%
+                                  | 2013-16 +10.6% DD 11.2% || 2017-19 -0.7% DD 8.6%
+  B250  ATR5   all     -        | 2013-19 +5.9% DD 37.2% ratio 0.16 |  319 trades (45.6/yr) win 49% avg +3.1% held 72 | invested 71%
+                                  | 2013-16 +3.6% DD 37.2% || 2017-19 +8.7% DD 11.3%
+  B250  ATR5   all     notstorm | 2013-19 +5.1% DD 38.0% ratio 0.13 |  310 trades (44.3/yr) win 49% avg +2.8% held 72 | invested 69%
+                                  | 2013-16 +2.8% DD 38.0% || 2017-19 +7.9% DD 14.2%
+  B250  ATR5   all     idx>200  | 2013-19 +6.4% DD 27.6% ratio 0.23 |  258 trades (36.9/yr) win 50% avg +3.9% held 75 | invested 59%
+                                  | 2013-16 +6.0% DD 27.6% || 2017-19 +6.7% DD 11.9%
+  B250  ATR5   paid    -        | 2013-19 +7.3% DD 27.9% ratio 0.26 |  258 trades (36.9/yr) win 54% avg +4.3% held 79 | invested 63%
+                                  | 2013-16 +5.8% DD 25.8% || 2017-19 +9.1% DD 9.1%
+  B250  ATR5   paid    notstorm | 2013-19 +7.1% DD 29.2% ratio 0.24 |  255 trades (36.5/yr) win 54% avg +4.3% held 79 | invested 62%
+                                  | 2013-16 +5.5% DD 25.4% || 2017-19 +9.2% DD 8.8%
+  B250  ATR5   paid    idx>200  | 2013-19 +7.7% DD 22.7% ratio 0.34 |  214 trades (30.6/yr) win 55% avg +5.3% held 82 | invested 54%
+                                  | 2013-16 +7.7% DD 18.2% || 2017-19 +7.6% DD 8.7%
+  B250  ATR5   steady  -        | 2013-19 +8.0% DD 24.8% ratio 0.32 |  240 trades (34.3/yr) win 54% avg +5.0% held 81 | invested 60%
+                                  | 2013-16 +7.5% DD 23.0% || 2017-19 +8.6% DD 9.4%
+  B250  ATR5   steady  notstorm | 2013-19 +7.9% DD 25.4% ratio 0.31 |  239 trades (34.2/yr) win 54% avg +5.0% held 80 | invested 59%
+                                  | 2013-16 +7.3% DD 22.6% || 2017-19 +8.6% DD 9.1%
+  B250  ATR5   steady  idx>200  | 2013-19 +7.9% DD 19.1% ratio 0.42 |  208 trades (29.7/yr) win 56% avg +5.6% held 81 | invested 52%
+                                  | 2013-16 +9.3% DD 15.6% || 2017-19 +6.0% DD 9.4%
+  B250  MA100  all     -        | 2013-19 +5.8% DD 35.2% ratio 0.16 |  292 trades (41.7/yr) win 45% avg +3.2% held 75 | invested 70%
+                                  | 2013-16 +2.7% DD 35.2% || 2017-19 +9.8% DD 12.1%
+  B250  MA100  all     notstorm | 2013-19 +5.2% DD 32.7% ratio 0.16 |  281 trades (40.2/yr) win 44% avg +3.0% held 76 | invested 69%
+                                  | 2013-16 +3.1% DD 32.7% || 2017-19 +7.9% DD 12.7%
+  B250  MA100  all     idx>200  | 2013-19 +5.5% DD 26.3% ratio 0.21 |  236 trades (33.7/yr) win 41% avg +3.6% held 77 | invested 58%
+                                  | 2013-16 +4.6% DD 26.3% || 2017-19 +6.4% DD 11.4%
+  B250  MA100  paid    -        | 2013-19 +8.2% DD 20.3% ratio 0.40 |  240 trades (34.3/yr) win 50% avg +5.0% held 79 | invested 60%
+                                  | 2013-16 +8.8% DD 19.1% || 2017-19 +7.3% DD 9.8%
+  B250  MA100  paid    notstorm | 2013-19 +8.0% DD 21.9% ratio 0.36 |  236 trades (33.7/yr) win 50% avg +4.9% held 80 | invested 60%
+                                  | 2013-16 +8.5% DD 18.7% || 2017-19 +7.1% DD 9.5%
+  B250  MA100  paid    idx>200  | 2013-19 +6.8% DD 21.2% ratio 0.32 |  206 trades (29.4/yr) win 47% avg +4.8% held 79 | invested 52%
+                                  | 2013-16 +8.8% DD 17.0% || 2017-19 +4.1% DD 9.9%
+  B250  MA100  steady  -        | 2013-19 +7.5% DD 20.2% ratio 0.37 |  228 trades (32.6/yr) win 50% avg +4.8% held 79 | invested 57%
+                                  | 2013-16 +8.6% DD 19.4% || 2017-19 +6.0% DD 9.8%
+  B250  MA100  steady  notstorm | 2013-19 +7.5% DD 20.8% ratio 0.36 |  223 trades (31.9/yr) win 50% avg +4.9% held 80 | invested 56%
+                                  | 2013-16 +8.4% DD 19.0% || 2017-19 +6.1% DD 9.5%
+  B250  MA100  steady  idx>200  | 2013-19 +6.8% DD 18.4% ratio 0.37 |  193 trades (27.6/yr) win 48% avg +5.2% held 80 | invested 49%
+                                  | 2013-16 +9.2% DD 15.6% || 2017-19 +3.7% DD 9.9%
+
+######## old: 2001-12-31 .. 2012-12-31, 153 stocks
+
+# the book: 20 positions of 5%, up to 3 buys a day, lowest volatility first; idle money earns nothing
+  B55   ATR3   all     -        | 2004-12 +18.9% DD 58.9% ratio 0.32 | 1049 trades (116.6/yr) win 42% avg +3.9% held 30 | invested 65%
+                                  | 2004-08 +36.6% DD 39.4% || 2009-12 -0.1% DD 38.3%
+  B55   ATR3   all     notstorm | 2004-12 +18.5% DD 57.6% ratio 0.32 | 1028 trades (114.2/yr) win 41% avg +3.9% held 29 | invested 62%
+                                  | 2004-08 +37.9% DD 39.3% || 2009-12 -2.0% DD 40.0%
+  B55   ATR3   all     idx>200  | 2004-12 +17.9% DD 53.1% ratio 0.34 |  846 trades (94.0/yr) win 40% avg +4.5% held 30 | invested 52%
+                                  | 2004-08 +37.7% DD 37.4% || 2009-12 -2.9% DD 33.1%
+  B55   ATR5   all     -        | 2004-12 +17.2% DD 59.8% ratio 0.29 |  527 trades (58.6/yr) win 46% avg +8.0% held 67 | invested 74%
+                                  | 2004-08 +27.4% DD 52.3% || 2009-12 +5.6% DD 28.0%
+  B55   ATR5   all     notstorm | 2004-12 +17.3% DD 56.0% ratio 0.31 |  515 trades (57.2/yr) win 46% avg +8.1% held 66 | invested 71%
+                                  | 2004-08 +30.6% DD 51.7% || 2009-12 +2.6% DD 31.8%
+  B55   ATR5   all     idx>200  | 2004-12 +15.9% DD 54.2% ratio 0.29 |  443 trades (49.2/yr) win 47% avg +8.5% held 64 | invested 59%
+                                  | 2004-08 +33.8% DD 43.4% || 2009-12 -3.2% DD 32.8%
+  B55   MA100  all     -        | 2004-12 +16.2% DD 67.7% ratio 0.24 |  498 trades (55.3/yr) win 38% avg +8.3% held 65 | invested 75%
+                                  | 2004-08 +22.8% DD 61.8% || 2009-12 +8.5% DD 29.8%
+  B55   MA100  all     notstorm | 2004-12 +14.5% DD 64.7% ratio 0.22 |  477 trades (53.0/yr) win 37% avg +8.0% held 65 | invested 73%
+                                  | 2004-08 +24.5% DD 60.3% || 2009-12 +3.2% DD 31.2%
+  B55   MA100  all     idx>200  | 2004-12 +14.3% DD 62.4% ratio 0.23 |  371 trades (41.2/yr) win 38% avg +10.1% held 69 | invested 60%
+                                  | 2004-08 +27.4% DD 56.9% || 2009-12 -0.2% DD 27.3%
+  B120  ATR3   all     -        | 2004-12 +22.7% DD 41.2% ratio 0.55 |  899 trades (99.9/yr) win 44% avg +5.0% held 30 | invested 56%
+                                  | 2004-08 +42.9% DD 31.2% || 2009-12 +1.4% DD 33.8%
+  B120  ATR3   all     notstorm | 2004-12 +22.6% DD 40.9% ratio 0.55 |  883 trades (98.1/yr) win 44% avg +5.1% held 30 | invested 54%
+                                  | 2004-08 +44.0% DD 31.2% || 2009-12 +0.2% DD 34.2%
+  B120  ATR3   all     idx>200  | 2004-12 +18.1% DD 49.7% ratio 0.36 |  788 trades (87.6/yr) win 41% avg +4.8% held 30 | invested 48%
+                                  | 2004-08 +37.4% DD 36.4% || 2009-12 -2.3% DD 32.5%
+  B120  ATR5   all     -        | 2004-12 +23.9% DD 43.0% ratio 0.56 |  475 trades (52.8/yr) win 50% avg +10.6% held 67 | invested 66%
+                                  | 2004-08 +36.8% DD 42.9% || 2009-12 +9.5% DD 27.5%
+  B120  ATR5   all     notstorm | 2004-12 +24.3% DD 43.2% ratio 0.56 |  468 trades (52.0/yr) win 50% avg +11.2% held 66 | invested 64%
+                                  | 2004-08 +39.7% DD 42.9% || 2009-12 +7.4% DD 31.6%
+  B120  ATR5   all     idx>200  | 2004-12 +17.7% DD 53.4% ratio 0.33 |  429 trades (47.7/yr) win 48% avg +9.5% held 64 | invested 57%
+                                  | 2004-08 +34.8% DD 45.9% || 2009-12 -0.6% DD 32.5%
+  B120  MA100  all     -        | 2004-12 +18.8% DD 54.6% ratio 0.34 |  386 trades (42.9/yr) win 42% avg +11.5% held 75 | invested 68%
+                                  | 2004-08 +31.4% DD 54.3% || 2009-12 +4.7% DD 27.4%
+  B120  MA100  all     notstorm | 2004-12 +17.5% DD 53.8% ratio 0.33 |  374 trades (41.6/yr) win 43% avg +11.3% held 76 | invested 66%
+                                  | 2004-08 +31.5% DD 53.4% || 2009-12 +2.2% DD 29.5%
+  B120  MA100  all     idx>200  | 2004-12 +13.8% DD 66.0% ratio 0.21 |  327 trades (36.3/yr) win 40% avg +11.3% held 77 | invested 58%
+                                  | 2004-08 +28.5% DD 60.4% || 2009-12 -2.1% DD 30.1%
+  B250  ATR3   all     -        | 2004-12 +20.4% DD 40.2% ratio 0.51 |  741 trades (82.3/yr) win 44% avg +5.4% held 29 | invested 47%
+                                  | 2004-08 +42.0% DD 17.4% || 2009-12 -2.1% DD 29.5%
+  B250  ATR3   all     notstorm | 2004-12 +20.3% DD 39.3% ratio 0.52 |  726 trades (80.7/yr) win 44% avg +5.5% held 29 | invested 45%
+                                  | 2004-08 +42.1% DD 16.5% || 2009-12 -2.2% DD 28.5%
+  B250  ATR3   all     idx>200  | 2004-12 +20.1% DD 38.3% ratio 0.52 |  688 trades (76.5/yr) win 44% avg +5.7% held 28 | invested 41%
+                                  | 2004-08 +41.5% DD 18.7% || 2009-12 -2.2% DD 28.5%
+  B250  ATR5   all     -        | 2004-12 +23.2% DD 40.1% ratio 0.58 |  423 trades (47.0/yr) win 50% avg +11.6% held 63 | invested 57%
+                                  | 2004-08 +42.2% DD 24.1% || 2009-12 +3.0% DD 26.6%
+  B250  ATR5   all     notstorm | 2004-12 +23.8% DD 41.2% ratio 0.58 |  406 trades (45.1/yr) win 50% avg +12.2% held 63 | invested 55%
+                                  | 2004-08 +44.1% DD 22.0% || 2009-12 +2.5% DD 28.8%
+  B250  ATR5   all     idx>200  | 2004-12 +22.4% DD 39.0% ratio 0.58 |  388 trades (43.1/yr) win 50% avg +12.2% held 61 | invested 51%
+                                  | 2004-08 +43.8% DD 24.1% || 2009-12 +0.1% DD 29.1%
+  B250  MA100  all     -        | 2004-12 +18.7% DD 57.6% ratio 0.32 |  318 trades (35.3/yr) win 44% avg +14.0% held 79 | invested 59%
+                                  | 2004-08 +36.3% DD 42.5% || 2009-12 -0.1% DD 29.7%
+  B250  MA100  all     notstorm | 2004-12 +17.5% DD 57.1% ratio 0.31 |  308 trades (34.2/yr) win 44% avg +13.5% held 80 | invested 58%
+                                  | 2004-08 +36.1% DD 41.3% || 2009-12 -2.3% DD 30.5%
+  B250  MA100  all     idx>200  | 2004-12 +18.9% DD 54.8% ratio 0.35 |  278 trades (30.9/yr) win 46% avg +16.0% held 82 | invested 54%
+                                  | 2004-08 +38.6% DD 40.2% || 2009-12 -1.8% DD 29.8%

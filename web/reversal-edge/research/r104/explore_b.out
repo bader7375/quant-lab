@@ -1,0 +1,56 @@
+# worst falls, 20 x 5%, paid, lowest volatility first
+  B55 ATR5: -26.7% 2014-09-17 -> 2016-09-28 (back 2019-04-03); -9.4% 2019-05-01 -> 2019-05-29 (back 2019-07-16); -6.8% 2013-08-21 -> 2013-09-05 (back 2013-11-07)
+  B120 MA100: -20.0% 2014-09-10 -> 2016-11-15 (back 2019-04-25); -10.8% 2019-05-01 -> 2019-05-29 (back 2019-12-05); -8.6% 2013-08-21 -> 2013-09-05 (back 2013-11-05)
+  B250 MA100: -20.3% 2014-09-17 -> 2017-03-12 (back 2019-12-08); -9.3% 2013-08-21 -> 2013-09-05 (back 2013-12-18); -5.4% 2014-06-10 -> 2014-06-29 (back 2014-08-03)
+  B250 ATR5: -27.9% 2014-09-17 -> 2017-03-14 (back 2019-12-19); -8.6% 2013-08-21 -> 2013-09-05 (back 2014-01-05); -6.2% 2014-06-11 -> 2014-06-24 (back 2014-08-04)
+  equal-weight market: -61.6% 2014-09-09 -> 2016-10-18 (back not yet); -10.8% 2013-08-21 -> 2013-09-05 (back 2013-12-18); -7.7% 2013-04-14 -> 2013-05-15 (back 2013-07-22)
+
+# what lowers the fall (paid universe)
+ B55 ATR5
+  base 20x5%, low vol first          | +9.6% DD 26.7% ratio 0.36 |  309 trades (44.2/yr) win 55% avg +4.6% held 82 | invested 77% | 13-16 +8.1%/27% 17-19 +11.4%/10%
+  storm: sell all, no buys           | +9.6% DD 19.3% ratio 0.50 |  392 trades (56.0/yr) win 54% avg +3.6% held 57 | invested 67% | 13-16 +10.0%/19% 17-19 +9.0%/9%
+  deep: sell all, no buys            | +9.6% DD 25.4% ratio 0.38 |  321 trades (45.9/yr) win 54% avg +4.5% held 77 | invested 75% | 13-16 +8.5%/25% 17-19 +11.0%/10%
+  30 x 3.3%                          | +7.6% DD 26.2% ratio 0.29 |  466 trades (66.6/yr) win 50% avg +3.7% held 74 | invested 70% | 13-16 +9.5%/26% 17-19 +4.8%/11%
+  36 x 2.8%                          | +6.5% DD 24.5% ratio 0.27 |  520 trades (74.3/yr) win 48% avg +3.5% held 73 | invested 65% | 13-16 +8.7%/24% 17-19 +3.4%/11%
+  20 x 5%, 1 buy a day               | +10.6% DD 25.6% ratio 0.42 |  311 trades (44.5/yr) win 52% avg +5.0% held 79 | invested 75% | 13-16 +10.1%/26% 17-19 +11.1%/10%
+  size by volatility (2.5-7.5%)      | +10.4% DD 27.6% ratio 0.38 |  273 trades (39.0/yr) win 53% avg +4.5% held 82 | invested 79% | 13-16 +8.9%/28% 17-19 +12.5%/11%
+  strongest 6 months first           | +10.4% DD 25.0% ratio 0.42 |  310 trades (44.3/yr) win 53% avg +5.0% held 81 | invested 77% | 13-16 +9.9%/25% 17-19 +10.9%/11%
+  ML rank first                      | +8.4% DD 31.4% ratio 0.27 |  316 trades (45.2/yr) win 52% avg +4.1% held 81 | invested 78% | 13-16 +5.9%/31% 17-19 +11.6%/11%
+  most volatile first                | +8.9% DD 30.1% ratio 0.30 |  312 trades (44.6/yr) win 52% avg +4.3% held 82 | invested 78% | 13-16 +6.8%/30% 17-19 +11.7%/12%
+  random order (30 draws)            | growth +9.0% (range +7.7%..+10.3%), DD 29.0% (range 25.0%..32.4%)
+ B120 MA100
+  base 20x5%, low vol first          | +9.5% DD 20.0% ratio 0.47 |  288 trades (41.2/yr) win 49% avg +4.9% held 77 | invested 70% | 13-16 +10.6%/20% 17-19 +7.8%/11%
+  storm: sell all, no buys           | +9.3% DD 14.1% ratio 0.66 |  335 trades (47.9/yr) win 47% avg +4.1% held 60 | invested 63% | 13-16 +12.6%/13% 17-19 +4.9%/13%
+  deep: sell all, no buys            | +9.5% DD 19.0% ratio 0.50 |  288 trades (41.2/yr) win 49% avg +4.9% held 76 | invested 69% | 13-16 +10.8%/19% 17-19 +7.7%/11%
+  30 x 3.3%                          | +6.6% DD 22.2% ratio 0.30 |  374 trades (53.5/yr) win 45% avg +4.0% held 76 | invested 60% | 13-16 +9.0%/20% 17-19 +3.1%/9%
+  36 x 2.8%                          | +6.7% DD 20.7% ratio 0.32 |  404 trades (57.8/yr) win 46% avg +4.5% held 77 | invested 55% | 13-16 +10.0%/18% 17-19 +2.3%/8%
+  20 x 5%, 1 buy a day               | +8.5% DD 21.4% ratio 0.40 |  280 trades (40.0/yr) win 48% avg +4.5% held 78 | invested 69% | 13-16 +8.4%/21% 17-19 +8.3%/10%
+  size by volatility (2.5-7.5%)      | +12.9% DD 19.1% ratio 0.68 |  246 trades (35.2/yr) win 51% avg +6.2% held 78 | invested 73% | 13-16 +14.3%/19% 17-19 +11.1%/11%
+  strongest 6 months first           | +9.6% DD 20.6% ratio 0.47 |  292 trades (41.7/yr) win 46% avg +5.0% held 76 | invested 70% | 13-16 +11.7%/21% 17-19 +6.8%/11%
+  ML rank first                      | +9.2% DD 20.6% ratio 0.45 |  287 trades (41.0/yr) win 48% avg +4.8% held 77 | invested 70% | 13-16 +10.1%/21% 17-19 +7.9%/11%
+  most volatile first                | +10.4% DD 20.2% ratio 0.52 |  288 trades (41.2/yr) win 48% avg +5.5% held 77 | invested 70% | 13-16 +12.5%/20% 17-19 +7.5%/11%
+  random order (30 draws)            | growth +9.5% (range +7.9%..+11.1%), DD 20.1% (range 18.6%..21.6%)
+ B250 MA100
+  base 20x5%, low vol first          | +8.2% DD 20.3% ratio 0.40 |  240 trades (34.3/yr) win 50% avg +5.0% held 79 | invested 60% | 13-16 +8.8%/19% 17-19 +7.3%/10%
+  storm: sell all, no buys           | +8.1% DD 15.8% ratio 0.51 |  274 trades (39.2/yr) win 48% avg +4.3% held 63 | invested 54% | 13-16 +10.8%/12% 17-19 +4.4%/12%
+  deep: sell all, no buys            | +8.5% DD 19.1% ratio 0.45 |  238 trades (34.0/yr) win 50% avg +5.2% held 79 | invested 60% | 13-16 +9.2%/18% 17-19 +7.6%/10%
+  30 x 3.3%                          | +7.7% DD 16.4% ratio 0.47 |  278 trades (39.7/yr) win 51% avg +6.1% held 82 | invested 48% | 13-16 +10.8%/15% 17-19 +3.6%/8%
+  36 x 2.8%                          | +7.8% DD 15.6% ratio 0.50 |  291 trades (41.6/yr) win 53% avg +7.1% held 84 | invested 43% | 13-16 +11.5%/14% 17-19 +3.0%/7%
+  20 x 5%, 1 buy a day               | +8.2% DD 19.8% ratio 0.41 |  233 trades (33.3/yr) win 51% avg +5.1% held 80 | invested 59% | 13-16 +8.8%/18% 17-19 +7.3%/10%
+  size by volatility (2.5-7.5%)      | +11.5% DD 19.3% ratio 0.59 |  208 trades (29.7/yr) win 51% avg +6.9% held 82 | invested 64% | 13-16 +12.0%/19% 17-19 +10.6%/11%
+  strongest 6 months first           | +9.4% DD 19.0% ratio 0.49 |  241 trades (34.5/yr) win 49% avg +5.8% held 79 | invested 61% | 13-16 +11.2%/18% 17-19 +7.0%/10%
+  ML rank first                      | +8.7% DD 19.7% ratio 0.44 |  239 trades (34.2/yr) win 50% avg +5.3% held 80 | invested 60% | 13-16 +9.5%/18% 17-19 +7.5%/10%
+  most volatile first                | +9.4% DD 19.2% ratio 0.49 |  243 trades (34.7/yr) win 49% avg +5.7% held 79 | invested 61% | 13-16 +11.0%/18% 17-19 +7.3%/10%
+  random order (30 draws)            | growth +8.8% (range +7.2%..+9.9%), DD 19.7% (range 17.8%..21.4%)
+ B250 ATR5
+  base 20x5%, low vol first          | +7.3% DD 27.9% ratio 0.26 |  258 trades (36.9/yr) win 54% avg +4.3% held 79 | invested 63% | 13-16 +5.8%/26% 17-19 +9.1%/9%
+  storm: sell all, no buys           | +8.2% DD 20.3% ratio 0.40 |  298 trades (42.6/yr) win 54% avg +4.1% held 60 | invested 54% | 13-16 +8.5%/17% 17-19 +7.8%/9%
+  deep: sell all, no buys            | +7.5% DD 25.5% ratio 0.29 |  263 trades (37.6/yr) win 53% avg +4.3% held 76 | invested 61% | 13-16 +6.6%/23% 17-19 +8.4%/9%
+  30 x 3.3%                          | +7.5% DD 20.4% ratio 0.37 |  303 trades (43.3/yr) win 55% avg +5.5% held 79 | invested 50% | 13-16 +8.8%/18% 17-19 +5.6%/8%
+  36 x 2.8%                          | +6.5% DD 18.4% ratio 0.35 |  325 trades (46.5/yr) win 54% avg +5.4% held 79 | invested 44% | 13-16 +7.9%/17% 17-19 +4.6%/7%
+  20 x 5%, 1 buy a day               | +8.3% DD 24.1% ratio 0.34 |  252 trades (36.0/yr) win 53% avg +4.9% held 80 | invested 62% | 13-16 +7.5%/22% 17-19 +9.1%/9%
+  size by volatility (2.5-7.5%)      | +8.9% DD 27.2% ratio 0.33 |  225 trades (32.2/yr) win 58% avg +4.9% held 83 | invested 66% | 13-16 +6.3%/27% 17-19 +12.4%/10%
+  strongest 6 months first           | +8.5% DD 26.5% ratio 0.32 |  250 trades (35.7/yr) win 54% avg +5.2% held 82 | invested 63% | 13-16 +7.9%/24% 17-19 +9.3%/9%
+  ML rank first                      | +7.8% DD 27.0% ratio 0.29 |  248 trades (35.5/yr) win 55% avg +4.8% held 83 | invested 64% | 13-16 +6.9%/25% 17-19 +8.9%/10%
+  most volatile first                | +7.8% DD 26.8% ratio 0.29 |  252 trades (36.0/yr) win 54% avg +4.7% held 81 | invested 63% | 13-16 +6.7%/25% 17-19 +9.2%/9%
+  random order (30 draws)            | growth +7.7% (range +6.5%..+8.8%), DD 26.8% (range 24.6%..28.6%)
