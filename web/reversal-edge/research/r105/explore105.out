@@ -1,0 +1,16 @@
+# (1) the market model against the next 20 sessions of the equal-weight market (close to close)
+  2013-19: rank correlation +0.016 (market momentum alone, reversed: +0.047) | next 20 sessions by model fifth, lowest -> highest: -0.2% +0.6% -0.1% -1.6% +1.0% | model > 0 on 31% of days: +0.2% vs -0.2%
+  2013-16: rank correlation +0.047 (market momentum alone, reversed: -0.031) | next 20 sessions by model fifth, lowest -> highest: +0.1% +0.2% -1.8% +0.1% +1.2% | model > 0 on 43% of days: +0.2% vs -0.2%
+  2017-19: rank correlation -0.074 (market momentum alone, reversed: +0.230) | next 20 sessions by model fifth, lowest -> highest: +0.3% +0.3% -0.4% -0.4% -0.4% | model > 0 on 15% of days: +0.1% vs -0.1%
+
+# (2)-(3) the trend book (round 104 rule), growth / worst fall / ratio, 2013-19
+  T0 weather handoff (round 104)                       +9.3% / 14.1% / 0.66 |  335 trades | invested 63% | 13-16 +12.6%/12.5% 17-19 +4.9%/12.8%
+  no handoff                                           +9.5% / 20.0% / 0.47 |  288 trades | invested 70% | 13-16 +10.6%/20.0% 17-19 +7.8%/10.8%
+  T1 weather handoff + buy only when the model > 0     +4.7% / 13.6% / 0.34 |  209 trades | invested 42% | 13-16 +9.4%/13.0% 17-19 -1.5%/9.4%
+  T2 model handoff: out when the model < 0             -1.8% / 12.4% / -0.14 |  396 trades | invested 8% | 13-16 -1.3%/7.7% 17-19 -2.6%/7.8%
+  T3 either: out in storm or when the model < 0        -1.6% / 11.2% / -0.14 |  388 trades | invested 7% | 13-16 -0.9%/6.1% 17-19 -2.7%/8.0%
+  T4 weather + out when the model is in its lowest 20% +4.1% / 13.1% / 0.31 |  748 trades | invested 40% | 13-16 +7.9%/10.3% 17-19 -0.9%/12.1%
+  T4 weather + out when the model is in its lowest 33% +2.2% / 14.8% / 0.15 |  750 trades | invested 28% | 13-16 +4.6%/11.3% 17-19 -1.1%/11.2%
+  V volatility dial (target 10% a year), weather handoff +7.4% / 15.8% / 0.47 |  353 trades | invested 48% | 13-16 +10.0%/10.8% 17-19 +3.8%/11.9%
+  V volatility dial (target 15% a year), weather handoff +8.6% / 17.1% / 0.50 |  347 trades | invested 57% | 13-16 +11.8%/12.5% 17-19 +4.4%/12.4%
+  V volatility dial (target 20% a year), weather handoff +9.2% / 15.2% / 0.61 |  344 trades | invested 61% | 13-16 +12.6%/12.8% 17-19 +4.5%/12.7%
