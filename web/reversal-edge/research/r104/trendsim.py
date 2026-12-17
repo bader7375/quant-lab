@@ -17,10 +17,13 @@ def _exit_now(kind, c, peak, atr_e, k_atr, ma):
 
 
 def simulate(B, X, cand, rank, exit_kind="atr", k_atr=3.0, ma_key="sma100", cap=None, slots=20, w=0.05, per_day=3, side=0.002,
-             regime=None, start=None, end=None, cash=False, late=0, pick=None, force_exit=None, size=None):
+             regime=None, start=None, end=None, cash=False, late=0, pick=None, force_exit=None, size=None, log=None, final=None):
     """-> (equity Series, invested-share Series, trades DataFrame). pick: optional function(t, list of candidate j, k) -> chosen
     list (used for random picks); otherwise the top of `rank`. force_exit: bool per close, sell everything at the next open.
-    size: optional table of position sizes (fraction of the account) used instead of w."""
+    size: optional table of position sizes (fraction of the account) used instead of w. log: optional list that receives
+    (close t, stock j, code) for every candidate and what became of it (1 chosen, -1 day limit, 0 no free slot, -7 weather,
+    -9 not traded at the open, -4 not enough cash); final: optional dict that receives the sales and buys pending after the
+    last close. Neither changes what is traded."""
     T = B.T; Of, Cl, Cf = B.Of, B.Cl, B.Cf; atr = X["atr"]; ma = X.get(ma_key) if exit_kind in ("ma", "both") else None
     s = 0 if start is None else int(np.searchsorted(B.dates.values, np.datetime64(start)))
     e = T if end is None else int(np.searchsorted(B.dates.values, np.datetime64(end), side="right"))
@@ -32,9 +35,13 @@ def simulate(B, X, cand, rank, exit_kind="atr", k_atr=3.0, ma_key="sma100", cap=
             out.append((p["i"], j, p["d1"], p["px"], t, px, px * (1 - side) / (p["px"] * (1 + side)) - 1, p["w"]))
         for j, i in sorted([(j, i) for j, (d, i) in buys.items() if d == t], key=lambda x: -rk[x[1], x[0]]):   # buys at the open
             del buys[j]
-            if j in pos or len(pos) >= slots or not (np.isfinite(Cl[t, j]) and Of[t, j] > 0): continue
+            if j in pos or len(pos) >= slots or not (np.isfinite(Cl[t, j]) and Of[t, j] > 0):
+                if log is not None: log.append((i, j, 0 if (j not in pos and len(pos) >= slots) else -9))
+                continue
             ww = w if size is None else size[i, j]; amt = ww * eq_prev
-            if cash_ < amt * 0.999: continue
+            if cash_ < amt * 0.999:
+                if log is not None: log.append((i, j, -4))
+                continue
             cash_ -= amt; pos[j] = dict(sh=amt / (Of[t, j] * (1 + side)), px=Of[t, j], d1=t, i=i, peak=Of[t, j], atr=atr[i, j], w=ww)
         if cash: cash_ *= 1 + B.rate[t]
         held = sum(p["sh"] * Cf[t, j] for j, p in pos.items()); eq[t] = cash_ + held; inv[t] = held / eq[t]; eq_prev = eq[t]
@@ -45,14 +52,21 @@ def simulate(B, X, cand, rank, exit_kind="atr", k_atr=3.0, ma_key="sma100", cap=
             if (force_exit is not None and force_exit[t]) or _exit_now(exit_kind, c, p["peak"], p["atr"], k_atr, None if ma is None else ma[t, j]) \
                     or (cap is not None and t - p["d1"] + 1 >= cap):
                 sells[j] = t + 1 + late
-        if regime is not None and not regime[t]: continue
+        if regime is not None and not regime[t]:
+            if log is not None: log.extend((t, j, -7) for j in np.where(cand[t])[0] if j not in pos)
+            continue
         c_ = [j for j in np.where(cand[t])[0] if j not in pos and j not in buys and np.isfinite(atr[t, j])]
         if not c_: continue
         free = slots - (len(pos) - sum(1 for j in sells if sells[j] <= t + 1 + late)) - len(buys)
         k = min(per_day, free)
-        if k <= 0: continue
+        if k <= 0:
+            if log is not None: log.extend((t, j, 0) for j in c_)
+            continue
         ch = pick(t, c_, k) if pick is not None else sorted(c_, key=lambda j: -rk[t, j])[:k]
         for j in ch: buys[j] = (t + 1 + late, t)
+        if log is not None:
+            chs = set(ch); log.extend((t, j, 1 if j in chs else (-1 if k == per_day else 0)) for j in c_)
+    if final is not None: final.update(sells=sorted(j for j, d in sells.items() if d >= e), buys=sorted((j, i) for j, (d, i) in buys.items() if d >= e))
     for j, p in pos.items():                                                    # still held at the end: marked at the last close
         px = Cf[e - 1, j]; out.append((p["i"], j, p["d1"], p["px"], None, px, px * (1 - side) / (p["px"] * (1 + side)) - 1, p["w"]))
     tr = pd.DataFrame(out, columns=["i", "j", "d1", "entry", "xo", "exit", "net", "w"])

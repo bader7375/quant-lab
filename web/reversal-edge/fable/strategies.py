@@ -10,7 +10,7 @@ in 2013, also on 2004-2012 from the Tadawul library. Growth per calendar year; "
 Signal rows (14 values each, flat, because the database takes no list inside a list): see FIELDS."""
 import os, sys, json, glob, time, numpy as np, pandas as pd, warnings; warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "research", "tadawul"))
-import saudi, swingbook as SBk, swingrule as SR
+import saudi, swingbook as SBk, swingrule as SR, trendbook as TB
 from engine import Book, first_touch
 from bookparts import R, perf, pack, pick_evidence, stats, curve, years
 T0 = time.time(); WORK = saudi.work_dir(); BY, PB = saudi.load()
@@ -19,7 +19,8 @@ now = pd.Timestamp.now(tz="Asia/Riyadh").tz_localize(None); today = now.normaliz
 WK_OK = bool(day.to_period("W-THU") != last.to_period("W-THU"))              # the last close ends its week (the same test as export.py)
 FIELDS = ["date", "sym", "z", "weather", "kind", "action", "bought", "entry", "sold", "exit", "result", "held", "why", "size", "vrank"]   # vrank: place in the day's volatility order (1 = most volatile)
 ACTIONS = {1: "bought", 0: "no free slot", -1: "day limit: more volatile signals were taken", -2: "already held", -3: "its 40-session paper trade was still open",
-           -4: "not enough room left", -5: "waiting for the market to turn", -9: "not bought"}
+           -4: "not enough room left", -5: "waiting for the market to turn", -6: "day limit: calmer signals were taken",
+           -7: "storm weather: the trend book buys nothing", -9: "not bought"}
 EXITS = {0: "the stretch was gone", 1: "time limit", -1: "still open"}
 WEATHER = ["calm", "clouds", "storm", "deep"]
 
@@ -45,6 +46,17 @@ S_ = [dict(key="A", name="Strategy A", status="live", since="2026-12-03", fam="p
            text="The Fable swing with up to 3 new buys a day and 36 positions of 1.4% in every weather (no double size in deep weather).",
            note="Round 94: twice the signals of the same quality and a smaller drawdown than the Fable swing, but 0.1-0.2 points a year less growth in "
                 "2020-26 and 2023-26: it failed the strict test. Research only."),
+      dict(key="trend", name="Trend in profitable companies", status="research", since="2026-12-17", fam="trend", gated=True,
+           text="A profitable company (it paid a cash dividend in the last 400 days and is not loss-making in its latest annual accounts) closes at its "
+                "highest close of the last 120 sessions while above its 200-session average: buy at the next open, at most 3 a day, calmest first, "
+                "20 positions of 5%. Sell at the next open after a close below the 100-session average. After a close in storm or deep weather "
+                "(market momentum -1.18 or lower), sell everything at the next open and buy nothing until it clears: that is when the swing strategies buy.",
+           note="Round 104 (17 Dec): passed all six tests. 2020-26 +10.4% a year with a worst fall of 22.4% (Strategy A +1.2%, 3.9%); next to "
+                "Strategy A with 75% of the account, +9.2% with 17.7%. Most trades lose (4 in 10 win); a few big winners carry it. It is 21.6% below "
+                "its May 2024 high. Signals listed: every buy, and the first day of each run of new highs it skipped. Research only: nothing you "
+                "trade changes without your yes.",
+           zname="% above its 100-day average", exit0="closed below its 100-session average", exit1="storm: the book sold everything",
+           sellnote="when it closes below its 100-session average"),
       dict(key="swingP", name="Swing, price only", status="research", since="2026-12-13", fam="swing", gated=False, line=-2.5, target=0.0, cap=40, slots=12, per_day=1, base=1 / 48, deep=2.0,
            text="The Fable swing without the live gates (price data only), so it can be tested back to 2004.",
            note="Rounds 92-93: twice the signals of the Fable swing, weaker trades, deeper falls (21% in 2008). Research only."),
@@ -213,13 +225,21 @@ def main():
     for s in S_:
         t1 = time.time()
         if s["fam"] == "plan": eq0, eqi, rows, kind, extra = run_plan(BY, s, "2013-01-01", wk_ok=WK_OK, gate=gate_mr if s.get("turn") else None)
+        elif s["fam"] == "trend": eq0, eqi, rows, kind, extra = TB.book(BY, PB.P, WORK, "2013-01-01")
         else: eq0, eqi, rows, kind, extra = run_swing(BY, s, "2013-01-01")
         if s["key"] == "swing": assert float((SBk.simulate(BY, gate=SR.gate(BY), wplan=SR.WPLAN, slots=SR.SLOTS, per_day=SR.PER_DAY, base=SR.BASE, start="2013-01-01")[0] - eqi).abs().max()) < 1e-12
         pers = {k: v for k, v in PER.items() if k != "2004-12"}; st = stats(BY, rows, eq0, eqi, pers)
-        doc = dict(key=s["key"], asof=str(last.date()), day=str(day.date()), fields=FIELDS, sig=pack(BY, rows, kind), now=now_of(BY, s, rows, extra))
+        tr = s["fam"] == "trend"
+        doc = dict(key=s["key"], asof=str(last.date()), day=str(day.date()), fields=FIELDS, sig=pack(BY, rows, kind, Z=extra["Z"] if tr else None),
+                   now=TB.now(BY, rows, extra, nmof, R) if tr else now_of(BY, s, rows, extra))
+        if tr: doc["sig"][14::len(FIELDS)] = [0] * len(doc["sig"][14::len(FIELDS)])      # its own order is calmest first: no volatility place shown
         ent = dict(key=s["key"], name=s["name"], status=s["status"], since=s["since"], text=s["text"], note=s["note"], fam=s["fam"], gated=s["gated"], periods=st,
-                   pick=pick_evidence(BY, rows, {"2013-26": PER["2013-26"], "2020-26": PER["2020-26"]}),
+                   pick={} if tr else pick_evidence(BY, rows, {"2013-26": PER["2013-26"], "2020-26": PER["2020-26"]}),
                    years=years(BY, rows, eq0, "2013-01-01"), curve=curve(eq0, "2013-01-01"), now=dict(held=len(doc["now"]["held"]), due=len(doc["now"]["due"]), buys=len(doc["now"]["buys"]), invested=doc["now"]["invested"]))
+        for k_ in ("zname", "exit0", "exit1", "sellnote"):
+            if s.get(k_): ent[k_] = s[k_]
+        if tr:
+            ok_, msg_ = TB.reproduces(BY, rows); ent["repro"] = msg_; print(f"  trend in profitable companies reproduces round 104: {'yes' if ok_ else 'NO'} ({msg_})", flush=True)
         if not s["gated"] and BL is not None:
             if s["fam"] == "plan": e0, _, rows2, kind2, _ = run_plan(BL, s, "2004-01-01")
             else: e0, _, rows2, kind2, _ = run_swing(BL, s, "2004-01-01")

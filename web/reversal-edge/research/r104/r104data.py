@@ -11,11 +11,12 @@ WORK = os.environ.get("RE_WORK", ""); SNAP = os.path.join(WORK, "r100_snapshot.p
 DIVSNAP = os.path.join(WORK, "r104/r104_div.pkl")          # the dividend record frozen on 2026-12-17 (last ex-date 2026-12-10)
 
 
-def dividends(until=None):
-    """{code: (ex-dates as datetime64[D], amounts)} for cash dividends (type div, amount > 0), from the frozen copy when it exists.
+def dividends(until=None, frozen=True, divdir=None):
+    """{code: (ex-dates as datetime64[D], amounts)} for cash dividends (type div, amount > 0). Research reads the frozen copy when it
+    exists (frozen=True); the daily strategy book reads the live record (frozen=False, divdir = <work>/edge26/data/div).
     until: drop ex-dates after this date (the truncation test)."""
-    if os.path.exists(DIVSNAP): raw = pickle.load(open(DIVSNAP, "rb"))
-    else: raw = {os.path.basename(f)[:-7]: pd.read_csv(f, parse_dates=["date"]) for f in sorted(glob.glob(os.path.join(DIVDIR, "*.SR.csv")))}
+    if frozen and os.path.exists(DIVSNAP): raw = pickle.load(open(DIVSNAP, "rb"))
+    else: raw = {os.path.basename(f)[:-7]: pd.read_csv(f, parse_dates=["date"]) for f in sorted(glob.glob(os.path.join(divdir or DIVDIR, "*.SR.csv")))}
     out = {}
     for c, d in raw.items():
         d = d[(d.type == "div") & (pd.to_numeric(d.value, errors="coerce") > 0)].sort_values("date")

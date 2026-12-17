@@ -208,6 +208,35 @@ What the strategy book now shows instead, on days with two or more signals (the 
 The most volatile one beat a random pick in every strategy and period checked (+0.3 to +5.2 points a trade). Details:
 research/r95/RESULTS.md, research/r96/RESULTS.md.
 
+## Round 104: trend in profitable companies (2026-12-17)
+Your request: "I am not satisfied. Find something better like trading in trend or the one is profitable company. Think smarter."
+- **The idea:** buy profitable companies (a cash dividend in the last 400 days, not loss-making in the latest accounts) when they
+  close at a new 6-month high above their 200-day average; sell after a close below the 100-day average. When the market turns
+  stormy (market momentum -1.18 or lower) the book sells everything and waits: that is exactly when your swing strategies buy, so
+  the same money works in both weathers instead of sitting idle.
+- **It passed all six tests,** written down before 2020-26 was opened: it works alone, the profitable filter matters, the new-high
+  entry beats random buys of the same companies (99 of 100 draws), it improves each swing strategy's account, it survives 0.8%
+  costs, a day late and 9 of 9 neighbouring settings, and a replay cut at three past dates matches trade for trade.
+- **Why it is smarter:** in 2013-19 dividend payers grew +4.8% a year while non-payers lost 2.9%. Limiting a trend book to them
+  roughly halved its worst fall. And its days are unrelated to your swing strategies' days (correlation 0.04), so the pair beats
+  either alone on growth per fall.
+- **The catch:** its falls are bigger than your swing strategies' (worst 22.4%, from May 2024 to March 2026, and it is still 21.6%
+  below that high), it had losing years (2015, 2017, 2022, 2025, 2026), and only 4 trades in 10 win: a few big winners carry it.
+  The storm exit lowered the fall in 2013-19 but not in 2020-26.
+
+Growth a year / worst fall, idle money earning nothing:
+| | 2013-19 | 2020-26 | 2023-26 | trades a year (2020-26) |
+|---|---|---|---|---|
+| Strategy A alone (your live plan) | +2.4% / 6.0% | +1.2% / 3.9% | +1.1% / 3.3% | 9 |
+| Trend in profitable companies alone | +9.3% / 14.1% | +10.4% / 22.4% | +7.4% / 22.4% | 53 |
+| Strategy A + trend with 10% of the account | +3.4% / 6.9% | +2.3% / 4.4% | +1.9% / 3.3% | |
+| Strategy A + trend with 25% | +4.8% / 8.2% | +3.9% / 7.6% | +3.1% / 4.5% | |
+| Strategy A + trend with 75% | +9.6% / 12.5% | +9.2% / 17.7% | +6.8% / 15.6% | |
+| Swing 3 a day + trend with 50% | +7.3% / 8.3% | +6.5% / 12.6% | +4.5% / 9.8% | |
+
+It is in the strategy book (Strategies, Saudi) as research, with every buy since 2013. Today the weather is deep, so it holds
+nothing and buys nothing. Nothing you trade has changed. Details: research/r104/RESULTS.md.
+
 ## Rounds 102-103: the 10-session relief day, watch-only, and an improved version (2026-12-17)
 Your request: "Yes add it as watch only + try to improve it."
 - **Watch-only rule:** the relief day held 10 sessions, as reported in round 101. It is in the Saudi short book, and its record

@@ -2,6 +2,12 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+25. OPEN since 2026-12-17 (the user: "I am not satisfied. Find something better like trading in trend or the one is profitable
+   company. Think smarter"): round 104 (r104/RESULTS.md). "Trend in profitable companies" PASSED all six registered tests and is in
+   the Fable strategy book as research (fable/trendbook.py, doc fable/s_trend). Nothing traded changed.
+   DECISION for the user: trade it next to Strategy A, and with which share of the account (2020-26 growth / worst fall: A alone
+   +1.2% / 3.9%; + trend 10% +2.3% / 4.4%; 25% +3.9% / 7.6%; 75% +9.2% / 17.7%), or keep watching it on paper. Facts to weigh: the
+   book is 21.6% below its May 2024 high now; 4 trades in 10 win; the storm exit's protection did not repeat in 2020-26.
 24. WATCHING since 2026-12-17 at the user's request ("Yes add it as watch only + try to improve it"): rounds 102-103
    (r102/RESULTS.md, r103/RESULTS.md). Two watch-only rules in the Saudi short book:
    - the relief day held 10 sessions (5% a position, up to 90% invested);
