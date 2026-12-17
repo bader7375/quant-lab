@@ -1,0 +1,4 @@
+  cut 2016-06-30: 104 sold trades, 19 open; identical: True
+  cut 2021-06-30: 363 sold trades, 17 open; identical: True
+  cut 2025-06-30: 602 sold trades, 3 open; identical: True
+T6 no look-ahead: True

@@ -1,0 +1,79 @@
+# every candidate (payers, handoff), idle money earning nothing
+  B120/MA100                             2013-19 +9.3% DD 14.1% ratio 0.66 |  335 trades win 44% avg +3.6% held 62 | invested 63%
+  B120/MA100                             2020-26 +10.4% DD 22.4% ratio 0.46 |  369 trades win 40% avg +5.5% held 51 | invested 61%
+  B120/MA100                             2023-26 +7.4% DD 22.4% ratio 0.33 |  241 trades win 35% avg +3.1% held 45 | invested 60%
+  B120/MA100                             2013-26 +9.9% DD 22.4% ratio 0.44 |  704 trades win 42% avg +4.6% held 56 | invested 62%
+  B120/MA100                             2020-22 +14.6% DD 20.7% ratio 0.70 |  128 trades win 48% avg +10.1% held 62 | invested 62%
+  B250/MA100                             2013-19 +8.1% DD 15.8% ratio 0.51 |  274 trades win 45% avg +3.6% held 65 | invested 54%
+  B250/MA100                             2020-26 +12.1% DD 20.1% ratio 0.60 |  317 trades win 41% avg +7.0% held 55 | invested 56%
+  B250/MA100                             2023-26 +7.5% DD 18.1% ratio 0.41 |  206 trades win 36% avg +3.5% held 47 | invested 53%
+  B250/MA100                             2013-26 +10.1% DD 20.1% ratio 0.50 |  591 trades win 43% avg +5.5% held 59 | invested 55%
+  B250/MA100                             2020-22 +18.5% DD 20.1% ratio 0.92 |  111 trades win 50% avg +13.6% held 69 | invested 60%
+  B55/ATR5                               2013-19 +9.6% DD 19.3% ratio 0.50 |  392 trades win 53% avg +3.4% held 58 | invested 67%
+  B55/ATR5                               2020-26 +4.7% DD 37.3% ratio 0.13 |  460 trades win 37% avg +2.4% held 46 | invested 65%
+  B55/ATR5                               2023-26 -0.6% DD 37.3% ratio -0.02 |  281 trades win 33% avg +0.4% held 43 | invested 65%
+  B55/ATR5                               2013-26 +7.2% DD 37.3% ratio 0.19 |  852 trades win 44% avg +2.8% held 51 | invested 66%
+  B55/ATR5                               2020-22 +12.3% DD 18.1% ratio 0.68 |  179 trades win 41% avg +5.5% held 50 | invested 64%
+  B250/ATR5                              2013-19 +8.2% DD 20.3% ratio 0.40 |  298 trades win 53% avg +3.9% held 61 | invested 54%
+  B250/ATR5                              2020-26 +9.4% DD 24.0% ratio 0.39 |  366 trades win 43% avg +4.3% held 48 | invested 55%
+  B250/ATR5                              2023-26 +3.2% DD 24.0% ratio 0.13 |  222 trades win 38% avg +1.6% held 44 | invested 53%
+  B250/ATR5                              2013-26 +8.8% DD 24.0% ratio 0.37 |  664 trades win 47% avg +4.1% held 54 | invested 54%
+  B250/ATR5                              2020-22 +18.1% DD 12.9% ratio 1.41 |  144 trades win 50% avg +8.5% held 55 | invested 58%
+  B120/MA100 all stocks                  2013-19 +7.2% DD 24.3% ratio 0.30 |  402 trades win 41% avg +2.3% held 56 | invested 69%
+  B120/MA100 all stocks                  2020-26 +12.6% DD 31.3% ratio 0.40 |  434 trades win 38% avg +5.7% held 48 | invested 67%
+  B120/MA100 all stocks                  2023-26 +9.0% DD 31.3% ratio 0.29 |  274 trades win 34% avg +3.5% held 45 | invested 67%
+  B120/MA100 all stocks                  2013-26 +9.9% DD 31.3% ratio 0.32 |  836 trades win 39% avg +4.1% held 52 | invested 68%
+  B120/MA100 all stocks                  2020-22 +17.5% DD 22.3% ratio 0.79 |  160 trades win 44% avg +9.4% held 52 | invested 66%
+  B120/MA100 with interest (information) 2013-19 +9.7% DD 13.6% ratio 0.71 |  335 trades win 44% avg +3.6% held 62 | invested 62%
+  B120/MA100 with interest (information) 2020-26 +11.7% DD 20.7% ratio 0.57 |  369 trades win 40% avg +5.5% held 51 | invested 61%
+  B120/MA100 with interest (information) 2023-26 +9.2% DD 19.6% ratio 0.47 |  241 trades win 35% avg +3.1% held 45 | invested 60%
+  B120/MA100 with interest (information) 2013-26 +10.7% DD 20.7% ratio 0.52 |  704 trades win 42% avg +4.6% held 56 | invested 62%
+  B120/MA100 with interest (information) 2020-22 +15.2% DD 20.7% ratio 0.73 |  128 trades win 48% avg +10.1% held 62 | invested 62%
+  pick, year by year: {2013: '+28.8%', 2014: '+22.4%', 2015: '-0.6%', 2016: '+2.5%', 2017: '-6.7%', 2018: '+12.0%', 2019: '+11.2%', 2020: '+6.7%', 2021: '+43.2%', 2022: '-1.4%', 2023: '+39.5%', 2024: '+6.1%', 2025: '-3.3%', 2026: '-7.3%'}
+
+# one account: swing strategy + the pick
+  Strategy A     2013-19: alone +2.4% DD 6.0% ratio 0.40 | + trend 75%: +9.6% DD 12.5% ratio 0.77
+  Strategy A     2020-26: alone +1.2% DD 3.9% ratio 0.31 | + trend 75%: +9.2% DD 17.7% ratio 0.52
+  Strategy A     2023-26: alone +1.1% DD 3.3% ratio 0.34 | + trend 75%: +6.8% DD 15.6% ratio 0.44
+  Strategy A     2013-26: alone +1.8% DD 6.0% ratio 0.30 | + trend 75%: +9.4% DD 17.7% ratio 0.53
+  Bader strategy 2013-19: alone +2.4% DD 6.1% ratio 0.39 | + trend 75%: +9.6% DD 12.2% ratio 0.79
+  Bader strategy 2020-26: alone +1.5% DD 4.9% ratio 0.30 | + trend 75%: +9.4% DD 18.3% ratio 0.51
+  Bader strategy 2023-26: alone +1.1% DD 3.1% ratio 0.36 | + trend 75%: +6.8% DD 15.1% ratio 0.45
+  Bader strategy 2013-26: alone +1.9% DD 6.1% ratio 0.32 | + trend 75%: +9.5% DD 18.3% ratio 0.52
+  Swing 3 a day  2013-19: alone +2.5% DD 4.2% ratio 0.59 | + trend 50%: +7.3% DD 8.3% ratio 0.88
+  Swing 3 a day  2020-26: alone +1.2% DD 3.1% ratio 0.40 | + trend 50%: +6.5% DD 12.6% ratio 0.52
+  Swing 3 a day  2023-26: alone +0.7% DD 1.7% ratio 0.41 | + trend 50%: +4.5% DD 9.8% ratio 0.46
+  Swing 3 a day  2013-26: alone +1.9% DD 4.2% ratio 0.44 | + trend 50%: +6.9% DD 12.6% ratio 0.55
+
+# random entries (100 draws): pick beats 99% on 2020-26 growth (median draw +6.9%), 98% on 2023-26 (+3.4%)
+
+# stress and neighbours (pick alone)
+  0.8% costs                             2020-26 +9.2% DD 24.6% ratio 0.38 |  369 trades win 38% avg +5.1% held 51 | invested 61%
+  0.8% costs                             2023-26 +6.1% DD 24.6% ratio 0.25 |  241 trades win 34% avg +2.7% held 45 | invested 60%
+  a day late                             2020-26 +11.0% DD 21.6% ratio 0.51 |  369 trades win 38% avg +5.7% held 51 | invested 61%
+  a day late                             2023-26 +7.6% DD 21.6% ratio 0.35 |  240 trades win 35% avg +3.1% held 46 | invested 60%
+  55-session high                        2020-26 +8.7% DD 30.9% ratio 0.28 |  475 trades win 34% avg +3.8% held 43 | invested 66%
+  55-session high                        2023-26 +4.1% DD 30.9% ratio 0.13 |  315 trades win 29% avg +1.6% held 38 | invested 66%
+  250-session high                       2020-26 +12.1% DD 20.1% ratio 0.60 |  317 trades win 41% avg +7.0% held 55 | invested 56%
+  250-session high                       2023-26 +7.5% DD 18.1% ratio 0.41 |  206 trades win 36% avg +3.5% held 47 | invested 53%
+  sale below the 50-session average      2020-26 +10.1% DD 25.5% ratio 0.40 |  536 trades win 38% avg +3.0% held 32 | invested 56%
+  sale below the 50-session average      2023-26 +5.3% DD 25.5% ratio 0.21 |  323 trades win 33% avg +1.7% held 30 | invested 53%
+  sale below the 200-session average     2020-26 +8.8% DD 29.4% ratio 0.30 |  321 trades win 37% avg +6.5% held 60 | invested 62%
+  sale below the 200-session average     2023-26 +5.9% DD 29.4% ratio 0.20 |  214 trades win 33% avg +3.1% held 53 | invested 62%
+  15 x 6.67%                             2020-26 +12.2% DD 23.7% ratio 0.51 |  305 trades win 39% avg +5.9% held 49 | invested 64%
+  15 x 6.67%                             2023-26 +9.1% DD 23.7% ratio 0.38 |  200 trades win 34% avg +3.5% held 44 | invested 65%
+  30 x 3.33%                             2020-26 +9.4% DD 22.2% ratio 0.43 |  486 trades win 39% avg +5.4% held 52 | invested 54%
+  30 x 3.33%                             2023-26 +5.2% DD 22.2% ratio 0.23 |  310 trades win 35% avg +2.5% held 45 | invested 52%
+  payers two years running               2020-26 +9.2% DD 20.4% ratio 0.45 |  357 trades win 41% avg +4.8% held 52 | invested 59%
+  payers two years running               2023-26 +7.0% DD 20.4% ratio 0.34 |  229 trades win 37% avg +2.9% held 46 | invested 59%
+  handoff only in deep weather           2020-26 +10.1% DD 20.9% ratio 0.48 |  347 trades win 40% avg +5.8% held 61 | invested 70%
+  handoff only in deep weather           2023-26 +8.1% DD 18.6% ratio 0.43 |  221 trades win 39% avg +3.4% held 55 | invested 70%
+  no handoff                             2020-26 +10.0% DD 20.3% ratio 0.49 |  323 trades win 39% avg +6.1% held 70 | invested 76%
+  no handoff                             2023-26 +7.0% DD 20.3% ratio 0.34 |  213 trades win 37% avg +3.1% held 61 | invested 76%
+
+T1 works on its own: True (2020-26 ratio 0.46 vs Strategy A 0.31; 2023-26 growth +7.4%)
+T2 profitable filter matters: True (0.46 vs all stocks 0.40)
+T3 entry matters: True (beats 99% of random draws)
+T4 one account better: True
+T5 stress: True (9 of 9 neighbours positive)
+(T6 is the truncation step) done in 18s

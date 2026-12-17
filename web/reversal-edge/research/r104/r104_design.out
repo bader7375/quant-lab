@@ -1,0 +1,33 @@
+  B120/MA100 payers                      2013-19 +9.3% DD 14.1% ratio 0.66 |  335 trades win 47% avg +4.1% held 60 | invested 63%
+  B120/MA100 payers                      2013-16 +12.6% DD 12.5% ratio 1.01 |  154 trades win 48% avg +6.8% held 79 | invested 60%
+  B120/MA100 payers                      2017-19 +4.9% DD 12.8% ratio 0.38 |  181 trades win 47% avg +1.8% held 43 | invested 65%
+  B120/MA100 all stocks, price only      2004-12 +18.1% DD 51.1% ratio 0.35 |  444 trades win 45% avg +9.3% held 62 | invested 62%
+  B120/MA100 all stocks, price only      2004-08 +33.2% DD 51.1% ratio 0.65 |  187 trades win 62% avg +20.8% held 78 | invested 57%
+  B120/MA100 all stocks, price only      2009-12 +1.7% DD 30.3% ratio 0.05 |  257 trades win 32% avg +1.0% held 51 | invested 69%
+  -> persists in every design sub-period: True
+
+  B250/MA100 payers                      2013-19 +8.1% DD 15.8% ratio 0.51 |  274 trades win 48% avg +4.3% held 63 | invested 54%
+  B250/MA100 payers                      2013-16 +10.8% DD 12.0% ratio 0.90 |  119 trades win 49% avg +6.7% held 84 | invested 50%
+  B250/MA100 payers                      2017-19 +4.4% DD 11.7% ratio 0.38 |  155 trades win 47% avg +2.4% held 46 | invested 59%
+  B250/MA100 all stocks, price only      2004-12 +17.4% DD 52.4% ratio 0.33 |  378 trades win 49% avg +10.3% held 63 | invested 54%
+  B250/MA100 all stocks, price only      2004-08 +35.1% DD 39.3% ratio 0.89 |  157 trades win 68% avg +24.8% held 81 | invested 51%
+  B250/MA100 all stocks, price only      2009-12 -1.4% DD 30.3% ratio -0.05 |  221 trades win 35% avg -0.0% held 49 | invested 58%
+  -> persists in every design sub-period: False
+
+  B55/ATR5 payers                        2013-19 +9.6% DD 19.3% ratio 0.50 |  392 trades win 54% avg +3.6% held 57 | invested 67%
+  B55/ATR5 payers                        2013-16 +10.0% DD 19.3% ratio 0.52 |  189 trades win 55% avg +4.8% held 75 | invested 65%
+  B55/ATR5 payers                        2017-19 +9.0% DD 9.0% ratio 0.99 |  203 trades win 54% avg +2.5% held 40 | invested 70%
+  B55/ATR5 all stocks, price only        2004-12 +18.1% DD 50.4% ratio 0.36 |  632 trades win 47% avg +6.8% held 49 | invested 66%
+  B55/ATR5 all stocks, price only        2004-08 +31.6% DD 50.4% ratio 0.63 |  334 trades win 52% avg +11.3% held 48 | invested 60%
+  B55/ATR5 all stocks, price only        2009-12 +3.3% DD 27.1% ratio 0.12 |  298 trades win 40% avg +1.7% held 50 | invested 75%
+  -> persists in every design sub-period: True
+
+  B250/ATR5 payers                       2013-19 +8.2% DD 20.3% ratio 0.40 |  298 trades win 54% avg +4.0% held 60 | invested 54%
+  B250/ATR5 payers                       2013-16 +8.5% DD 16.7% ratio 0.51 |  141 trades win 54% avg +5.1% held 78 | invested 49%
+  B250/ATR5 payers                       2017-19 +7.8% DD 8.7% ratio 0.89 |  157 trades win 55% avg +3.1% held 43 | invested 60%
+  B250/ATR5 all stocks, price only       2004-12 +22.5% DD 35.8% ratio 0.63 |  495 trades win 50% avg +9.3% held 48 | invested 51%
+  B250/ATR5 all stocks, price only       2004-08 +43.0% DD 24.3% ratio 1.77 |  248 trades win 64% avg +17.7% held 49 | invested 46%
+  B250/ATR5 all stocks, price only       2009-12 +0.9% DD 27.6% ratio 0.03 |  247 trades win 36% avg +0.9% held 46 | invested 58%
+  -> persists in every design sub-period: True
+
+PICK (highest 2013-19 ratio among those that persist): B120/MA100

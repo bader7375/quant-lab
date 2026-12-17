@@ -1,0 +1,24 @@
+{
+ "2016-06-30": {
+  "ok": true,
+  "sold": 104,
+  "open": 19,
+  "diff_sold": 0,
+  "diff_open": 0
+ },
+ "2021-06-30": {
+  "ok": true,
+  "sold": 363,
+  "open": 17,
+  "diff_sold": 0,
+  "diff_open": 0
+ },
+ "2025-06-30": {
+  "ok": true,
+  "sold": 602,
+  "open": 3,
+  "diff_sold": 0,
+  "diff_open": 0
+ },
+ "T6": true
+}

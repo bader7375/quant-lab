@@ -107,3 +107,14 @@ def fmt(r):
     f = lambda x, s="{:+.1%}": "  n/a " if x is None or not np.isfinite(x) else s.format(x)
     return (f"{f(r['g'])} DD {f(r['dd'], '{:.1%}')} ratio {f(r['ratio'], '{:.2f}')} | {r['n']:4d} trades ({r['py']:4.1f}/yr) "
             f"win {f(r['win'], '{:.0%}')} avg {f(r['avg'])} held {f(r['held'], '{:.0f}')} | invested {f(r['exp'], '{:.0%}')}")
+
+
+def episodes(eq, a, b, k=3):
+    """the k worst falls of an account between a and b: depth, high -> low (and the date it was back at the high)."""
+    x = eq.loc[a:b].dropna(); dd = x / x.cummax() - 1; out = []; used = np.zeros(len(x), bool)
+    for _ in range(k):
+        m = np.where(used, 0, dd.values).argmin()
+        if dd.values[m] >= -0.03: break
+        pk = x.iloc[:m + 1].values.argmax(); rec = np.where(x.values[m:] >= x.values[pk])[0]; r = m + rec[0] if len(rec) else len(x) - 1
+        used[pk:r + 1] = True; out.append(f"{dd.values[m]:.1%} {x.index[pk].date()} -> {x.index[m].date()} (back {x.index[r].date() if len(rec) else 'not yet'})")
+    return "; ".join(out)
