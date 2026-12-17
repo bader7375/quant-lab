@@ -9,6 +9,7 @@ Usage: python3 upload_plan.py <work folder> <store folder> [collection=version .
   strategy book (us/s_index, us/s_<key>, us/s_<key>_old; strategies_us.py) likewise: "us/s_*=<v>". --us-book uploads the US book alone
   when the US close did not move (for example after a change to the book itself). The Saudi short book (fable/s_short_*;
   strategies_short.py) goes with the Saudi book and keeps its own version: "fable/s_short_*=<v>" (the longest matching * wins).
+  The company figures (fable/fin; fundamentals.py) go with the Saudi upload when they are for the same close: pass "fable/fin=<v>".
 A market is uploaded only when its new close is later than the stored one (or with --force-<market>). Chart documents go first and
 the "latest" documents last, so the terminal never points at chart data that is not there yet. A day's record (days/<close>) is
 written once and never rewritten. Each batch stays under the 1 MiB request limit and 50 writes."""
@@ -93,6 +94,9 @@ else:
         charts.append(write("fable", "s_index", os.path.join(FD, "strat_index.json"))); have.add("s_index")
         nsh = len([h for h in have if h.startswith("s_short_")])
         notes.append(f"Saudi: the strategy book ({len(keys)} strategies, {len(have) - nsh} documents) goes with it" + (f", and the Saudi short book ({nsh} documents)" if nsh else ""))
+    fin = os.path.join(FD, "fin_table.json")                                   # the company figures (fundamentals.py), when built today
+    if os.path.exists(fin) and read_asof(fin) == new_sa: charts.append(write("fable", "fin", fin)); notes.append("Saudi: the company figures go with it (fable/fin)")
+    elif os.path.exists(fin): notes.append(f"Saudi: the company figures are for {read_asof(fin)}, not {new_sa}: not uploaded, the terminal keeps its own")
     day = os.path.join(FD, f"day_{new_sa}.json")
     if new_sa in stored("days"): notes.append(f"Saudi: days/{new_sa} already exists: kept as it is")
     elif os.path.exists(day): last.append(write("days", new_sa, day))

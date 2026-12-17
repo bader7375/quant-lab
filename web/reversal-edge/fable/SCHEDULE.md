@@ -53,11 +53,18 @@ short book could not be built, `run.sh` prints "FAILED at the Saudi short book" 
 ## Trend in profitable companies in the daily refresh (2026-12-17)
 `strategies.py` now also builds the trend book of round 104 (`trendbook.py`, about 1 second; it reads the live dividend record
 in `<work>/edge26/data/div`) as one more strategy: `fable/s_trend`, listed in `fable/s_index`. Nothing else changes in the task.
-Since 2026-12-17 three documents of the main book are out of step with the others (all are rewritten together every day, so
-the gaps stay): `fable/s_index` is two versions ahead of the other `fable/s_<strategy>` documents, `fable/s_trend` four behind and
-`fable/s_trendR` (round 105, the trend book with the stock ranker filter) five behind. Pass them as their own keys, read from the
-`fable` listing, for example `'fable/s_*=6' 'fable/s_index=8' 'fable/s_trend=2' 'fable/s_trendR=1'`; the task's "adding
-collection/doc=<v> for any document whose version differs" covers it. Without them, the wildcard would give them the wrong version
-and the batch would be refused (nothing written).
+Since 2026-12-17 some documents of the `fable` collection are out of step with the others (all are rewritten together every day,
+so the gaps stay; read each from the listing): `fable/s_index` is two versions ahead of the other `fable/s_<strategy>` documents,
+`fable/s_trend` four behind, `fable/s_trendR` (round 105, the trend book with the stock ranker) five behind, and `fable/fin` (the
+company figures, below) has its own. Pass them as their own keys, for example `'fable/s_*=7' 'fable/s_index=9' 'fable/s_trend=3'
+'fable/s_trendR=2' 'fable/fin=1'`; the task's "adding collection/doc=<v> for any document whose version differs" covers it. Without
+them, the wildcard would give them the wrong version and the batch would be refused (nothing written).
 The strategy book's log prints "... reproduces round 104: yes" and "... + stock ranker reproduces round 105: yes" while Yahoo has
 not revised the past and the ranker's daily refit has not moved a past reading across the 50% line.
+
+## Company figures in the daily refresh (2026-12-17)
+`run.sh` now ends with `fundamentals.py --fetch`: it downloads Yahoo's company accounts again for every stock whose saved copy is
+older than 6 days (about 3 minutes once a week, nothing on the other days), then builds `<work>/fable/fin_table.json` and
+`<work>/fable/financials.xlsx`. `upload_plan.py` uploads the table as `fable/fin` with the Saudi part when it is for the same close.
+If the step fails, `run.sh` prints "FAILED at the company figures" and goes on; the terminal keeps the figures it has.
+The chart documents now also carry the stock ranker's reading each session (`ml`, 0-100), for the chart's ranker pane.

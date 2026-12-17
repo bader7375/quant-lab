@@ -309,7 +309,8 @@ def chart_doc(j):
         if p["j"] == j: lt += [int(p["d1"] - a0), None, rp(Of[p["d1"], j]), None, R(Cl[i, j] / Of[p["d1"], j] - 1, 4)]; h4 += he_path(j, int(p["d1"]), T_, "40")
     return dict(o=[rp(x) for x in Oo[sl, j]], h=[rp(x) for x in Hh[sl, j]], l=[rp(x) for x in Ll[sl, j]], c=[rp(x) for x in Cl[sl, j]], z=[R(x, 2) for x in Zs[sl, j]], bl=[rp(x) for x in BLs[sl, j]], sl=[rp(x) for x in SLs[sl, j]],
                 nbl=rp(BLn[j]), nsl=rp(SLn[j]), tr=[v for r in tr for v in r], x=[v for r in xs for v in r], ev=[v for t in range(a0, T_) if np.isfinite(REDGE[t, j]) for v in (int(t - a0), round(float(100 * REDGE[t, j]), 1))],
-                hv=hv, lt=lt, h4=h4, e4=[v for t in range(a0, T_) if E4B[t, j] >= 0 for v in (int(t - a0), int(E4B[t, j]))], name=nm(j)[:34], sec=industry(cols[j]))    # tr: 8 values a trade, x: 2 values a cross (flat: the database takes no list inside a list)
+                hv=hv, lt=lt, h4=h4, e4=[v for t in range(a0, T_) if E4B[t, j] >= 0 for v in (int(t - a0), int(E4B[t, j]))], name=nm(j)[:34], sec=industry(cols[j]),
+                ml=[None if not np.isfinite(x) else int(round(100 * x)) for x in PB.PCTv[sl, j]])    # ml: the stock ranker's reading each session, 0-100 (2026-12-17)    # tr: 8 values a trade, x: 2 values a cross (flat: the database takes no list inside a list)
 extra = {cols.index(p["sym"]) for g_ in (BOOKS["live"], BOOKS["fable"], REPLAY["live"], REPLAY["fable"], SWB, SWR) for p in list(g_.get("held", [])) + list(g_.get("due", []))}
 cj = sorted(set(liqj) | extra, key=lambda j: cols[j]); CH = 12; chart_index = {}; outdir_ = os.path.join(WORK, "fable"); os.makedirs(outdir_, exist_ok=True)
 for f_ in glob.glob(os.path.join(outdir_, "chart_*.json")): os.remove(f_)

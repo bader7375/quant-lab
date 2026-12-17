@@ -208,6 +208,17 @@ What the strategy book now shows instead, on days with two or more signals (the 
 The most volatile one beat a random pick in every strategy and period checked (+0.3 to +5.2 points a trade). Details:
 research/r95/RESULTS.md, research/r96/RESULTS.md.
 
+## The chart and the company figures (2026-12-17)
+Your request: "i want the ranker as indicator in chart. also, I want things to add to the chart down help me. create things useful.
+I want to extract data financialy for all the stocks latest data. and tell the most importent thing in i should know"
+- **Chart, new panes below the price:** the stock ranker each session (50% line = your live gate and the trend book's line) and
+  strength against the market (the last 60 sessions). On the price: the 100- and 200-day averages and the 6-month high (the trend
+  book's lines), the trend book's buys and sales (diamonds) and the days a dividend went ex (D). Each one has an on/off switch.
+- **Company card under the chart:** the latest accounts (market value, P/E, yield, return on equity, profit and its growth, margin,
+  debt, free cash flow), and the trend book's checklist for the stock today.
+- **Company figures for every stock:** Scanner -> Company figures (sort and filter), and a spreadsheet with Yahoo's figures in blue
+  and the ratios as formulas. Accounts are refreshed weekly by the daily task.
+
 ## Round 105: can a trained model help decide? (2026-12-17)
 Your question: "what if we train model to understand the market and help with taking decision"
 - Two trained models are already in your live gates: the **market model** (16 market measures -> the whole market's next 20
