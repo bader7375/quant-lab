@@ -1,0 +1,20 @@
+library to 2012-12-31 | live panel cut at 2019-12-31 [3s]
+W1 (watch, as reported): 2004-12  +1.9% /  3.8% ( 0.49)  8.7/yr | 2013-19  +2.8% / 12.1% ( 0.23) 15.4/yr, most in 90% | parts +1.0% +6.8% +4.2% +5.4%
+== single changes (rel = growth per fall against W1; kept: rel 1.05+ in both eras and every part above 0 per relief day)
+X15 hold 15 sessions                                   2004-12  +2.5% /  6.1% ( 0.40)  8.7/yr | 2013-19  +5.0% / 12.3% ( 0.41) 14.2/yr, most in 90% | parts +1.9% +8.3% +8.5% +5.2% | rel 0.82 1.76 | -
+X20 hold 20 sessions                                   2004-12  +3.3% /  5.8% ( 0.57)  8.7/yr | 2013-19  +5.0% / 12.8% ( 0.39) 13.7/yr, most in 90% | parts +3.0% +11.5% +10.0% +5.8% | rel 1.16 1.67 | KEPT
+Z0 sell when the stretch is gone (20 sessions at most) 2004-12  +1.9% /  5.1% ( 0.38)  8.7/yr | 2013-19  +3.3% / 11.5% ( 0.29) 14.4/yr, most in 90% | parts +2.0% +7.8% +5.1% +6.1% | rel 0.77 1.23 | -
+P1 most volatile of the stretched (-2 or lower)        2004-12  +0.8% /  3.4% ( 0.25)  4.3/yr | 2013-19  +0.8% / 10.3% ( 0.08)  7.3/yr, most in 75% | parts -4.7% +6.5% +2.0% +7.2% | rel 0.50 0.34 | -
+P2 only stocks up on the relief day                    2004-12  +1.8% /  3.5% ( 0.52)  8.7/yr | 2013-19  +3.0% / 12.4% ( 0.24) 15.4/yr, most in 90% | parts +0.8% +7.4% +5.2% +7.7% | rel 1.06 1.04 | -
+K2 2 stocks a day                                      2004-12  +1.2% /  2.7% ( 0.43)  5.8/yr | 2013-19  +1.9% /  8.9% ( 0.21) 10.3/yr, most in 60% | parts +0.3% +5.2% +3.5% +7.4% | rel 0.87 0.90 | -
+K4 4 stocks a day                                      2004-12  +2.3% /  5.4% ( 0.43) 11.6/yr | 2013-19  +3.3% / 14.1% ( 0.24) 20.0/yr, most in 100% | parts +0.5% +6.8% +4.5% +6.3% | rel 0.88 1.01 | -
+B9 at most 9 positions                                 2004-12  +1.5% /  3.8% ( 0.40)  8.3/yr | 2013-19  +2.0% /  8.4% ( 0.24) 11.6/yr, most in 45% | parts +1.0% +6.8% +4.2% +5.4% | rel 0.81 1.01 | -
+D25 market less than 25% down                          2004-12  +1.6% /  1.8% ( 0.86)  7.3/yr | 2013-19  +1.8% /  6.7% ( 0.28) 11.2/yr, most in 90% | parts +3.5% +6.0% +2.9% +5.4% | rel 1.75 1.19 | KEPT
+S0 storm still on that day                             2004-12  +1.9% /  3.2% ( 0.59)  7.3/yr | 2013-19  +2.5% / 12.1% ( 0.20) 11.6/yr, most in 90% | parts +1.5% +7.3% +3.8% +7.8% | rel 1.20 0.88 | -
+kept: ['X20 hold 20 sessions', 'D25 market less than 25% down']
+== 3 combinations (W2: the highest smaller rel, at least 1.05; growth above 0 at 0.8% in both eras; most invested 50% or less)
+X20                  2004-12  +3.3% /  5.8% ( 0.57)  8.7/yr | 2013-19  +5.0% / 12.8% ( 0.39) 13.7/yr, most in 90% | parts +3.0% +11.5% +10.0% +5.8% | rel 1.16 1.67 | 0.8%  +3.1% /  6.1% ( 0.51) /  +4.7% / 12.9% ( 0.37) | -
+D25                  2004-12  +1.6% /  1.8% ( 0.86)  7.3/yr | 2013-19  +1.8% /  6.7% ( 0.28) 11.2/yr, most in 90% | parts +3.5% +6.0% +2.9% +5.4% | rel 1.75 1.19 | 0.8%  +1.4% /  2.0% ( 0.71) /  +1.6% /  6.8% ( 0.24) | -
+X20 + D25            2004-12  +2.5% /  2.9% ( 0.86)  7.3/yr | 2013-19  +2.5% /  6.9% ( 0.36) 10.3/yr, most in 90% | parts +7.8% +9.3% +2.5% +5.8% | rel 1.75 1.57 | 0.8%  +2.4% /  3.1% ( 0.77) /  +2.3% /  7.0% ( 0.33) | -
+no W2: no combination qualifies; only W1 is watched
+saved r102_design.json [4s]
