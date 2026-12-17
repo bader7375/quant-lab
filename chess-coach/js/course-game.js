@@ -71,7 +71,7 @@ function playGame(G) {
   const S = GS(); const me = G.color; const g = new Chess(); for (const u of G.moves) uciMove(g, u); setRoute("game");
   let token = 0, t0 = now(), offered = {};
   V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button><div><span class="eyebrow">مباراة تطبيق</span><h2>أنت ${me === "w" ? "بالأبيض" : "بالأسود"} ضد لاعب ${G.rating}</h2></div></div>
-    <div class="train"><div class="boardwrap"><div class="boardcap"><span class="turn" id="gt"></span><span class="note" id="gst"></span></div><div class="board" id="gb"></div><div id="gconf"></div></div>
+    <div class="train keep"><div class="boardwrap"><div class="boardcap"><span class="turn" id="gt"></span><span class="note" id="gst"></span></div><div class="board" id="gb"></div><div id="gconf"></div></div>
       <div class="panel side"><p class="note"><b>قبل كل نقلة:</b> ماذا يهدد الخصم؟ ثم كشاتي، أسري، تهديداتي. ثم: ما أقوى رد على نقلتي؟</p>
         <div class="moves gmoves" id="gm"></div><div id="goffer"></div>
         <div class="row"><button class="btn quiet" id="gres">استسلم</button></div><p class="note">المباراة محفوظة: تستطيع الخروج والعودة لإكمالها.</p></div></div>`;
@@ -214,7 +214,7 @@ function renderReview(G) {
     ${R.secsBad != null && R.secsOk != null && R.mistakes.length && Math.max(R.secsBad, R.secsOk) >= 3 && Math.abs(R.secsBad - R.secsOk) >= 3 ? `<p class="callout">${R.secsBad < R.secsOk ? `أخطاؤك لُعبت في متوسط ${SECS(R.secsBad)}، وبقية نقلاتك في ${SECS(R.secsOk)}: أغلب الخطأ يأتي من السرعة. قبل النقلة: افحص أقوى رد.` : `أخطاؤك لُعبت في متوسط ${SECS(R.secsBad)}، وبقية نقلاتك في ${SECS(R.secsOk)}: الوقت لم يكن المشكلة، الفحص هو المشكلة.`}</p>` : ""}
     ${top ? `<div class="panel next"><span class="eyebrow">الدرس الذي تحتاجه من هذه المباراة</span><h3>${esc(lessonTitle(top[0]))}</h3><p class="note">يعالج ${cnt(top[1], "خطأً واحدًا", "خطأين", "أخطاء", "خطأً")} من أخطائك في هذه المباراة.</p><div class="row"><button class="btn" data-lesson="${top[0]}">افتح الدرس</button><button class="btn quiet" id="rv-own">تدرّب على أخطاء هذه المباراة (${R.mistakes.length})</button></div></div>`
       : `<div class="panel"><p>لا أخطاء ولا أخطاء فادحة في هذه المباراة عند Stockfish. ${R.counts.inacc ? `${cnt(R.counts.inacc, "نقلة واحدة غير دقيقة", "نقلتان غير دقيقتين", "نقلات غير دقيقة", "نقلة غير دقيقة")} فقط.` : ""}</p></div>`}
-    ${R.mistakes.length ? `<div class="train"><div class="boardwrap"><div class="board" id="rb"></div><div class="row stepper"><button class="btn quiet" data-rs="-1" aria-label="السابقة">→</button><span class="note" id="rst"></span><button class="btn quiet" data-rs="1" aria-label="التالية">←</button></div></div>
+    ${R.mistakes.length ? `<div class="train keep"><div class="boardwrap"><div class="board" id="rb"></div><div class="row stepper"><button class="btn quiet" data-rs="-1" aria-label="السابقة">→</button><span class="note" id="rst"></span><button class="btn quiet" data-rs="1" aria-label="التالية">←</button></div></div>
       <div class="panel side"><div class="mlist">${R.mistakes.map((x, i) => `<button class="chip-mv m-${x.cls}" data-m="${i}"><bdi class="mv">${esc(x.moveNo)} ${esc(x.san)}</bdi></button>`).join("")}</div><div id="rd"></div></div></div>` : ""}`;
   $("#l-back").onclick = home;
   for (const b of document.querySelectorAll("[data-lesson]")) b.onclick = () => openLesson(b.dataset.lesson);

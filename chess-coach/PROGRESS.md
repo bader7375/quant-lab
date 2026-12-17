@@ -638,3 +638,16 @@ This is the "apply" loop that links what you learn in puzzles to your play in ga
   - the home table, bars and badges;
   - the confirm option;
   - 390 px for game and review.
+
+### Level 1 played through as a student; narrated lessons (2026-12-17, by request)
+
+- **Full playthrough** (`fullrun.mjs` in the session scratchpad, Playwright + Stockfish): every guided position (with one wrong try each), all 184 workbook positions (one wrong + ladder per lesson), all 12 lesson tests, a Woodpecker block, the exam (stopped at 10, resumed at 11 of 30, finished), review and progress. 341 positions solved, **0 correct answers judged wrong**, no page errors.
+- **Found and fixed:**
+  - data: the exam was skewed (22/30 forks and mates in 2) → 2-3 per lesson; long puzzles (up to 5 own moves) → at most 3 (4 in pawn endings); lowest ratings first; one illegal king-and-pawn position (`opp-5`, black king in check on White's turn) → legality filter at build time;
+  - queen/rook mates: the "fastest path according to Stockfish" was often wrong (Stockfish without tables reports longer mates) → exact distances by retrograde analysis; fairer limits; the king's box shaded with its size in the workbook; a message that no longer says "the shortest path was 13" after a mate in 12;
+  - lesson 8's test had 7 positions while the result said /8 → tests are always 8 and show the real count; retries start with unseen positions;
+  - phones: the question sat below the board, off-screen → question above the board, feedback below; the exercise scrolls into view;
+  - labels for real-game positions by pool ("the opponent just blundered: punish it", "an opening from a real game: develop, take the centre or castle");
+  - the exam keeps its progress; after a passed test, «طبّق في مباراة» opens a practice game.
+- **Narrated lesson openings (شاهد)** for all 12 lessons (~1-2 min each, 131 scenes): `js/course-video.js` plays the scenes (play/pause, previous/next, voice on/off, skip to the guided positions; "watched" is saved). Demonstration positions are new (not in any Level 1 set): Lichess puzzles, two master games (Ftacnik-Sermek 1994, Bindrich-Sanal 2016), classic traps (Légal, Scholar's mate), solver lines for the mates, and built king-and-pawn positions for the square and the opposition. The voice is the browser's Arabic speech synthesis when the device has one (the platform offers no speech capability to pages), with captions always shown.
+

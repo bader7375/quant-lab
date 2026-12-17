@@ -414,6 +414,28 @@ svg text.mkt.back { fill: var(--ink); }
 .bar i { grid-area: b; display: block; height: 8px; border-radius: 4px; background: var(--blunder); opacity: .8; }
 .bar:hover span { text-decoration: underline; }
 @media (max-width: 640px) { .chero { grid-template-columns: minmax(0, 1fr); } }
+.qtop { display: grid; gap: 8px; min-width: 0; }
+/* the narrated lesson opening */
+.vcard { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; border-color: var(--accent); }
+.vcard h3 { margin: 2px 0 4px; }
+.vplayer { gap: 12px; }
+.vgrid { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 820px) { .vgrid { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+.vside { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.vcap { font-size: 1.12rem; line-height: 1.9; min-height: 5.7em; margin: 0; }
+.vthink { font-family: var(--f-mono); font-size: 1.3rem; color: var(--accent); margin: 0; }
+.vbar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.vbar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.vctl .btn { min-width: 48px; }
+.sq.vbox { box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--arrow-plan) 34%, transparent); }
+/* phones: the question above the board, the feedback below it (games and reviews keep board first) */
+@media (max-width: 820px) {
+  .train:not(.keep) { gap: 10px; }
+  .train:not(.keep) > .side { display: contents; }
+  .train:not(.keep) > .side > * { order: 3; min-width: 0; }
+  .train:not(.keep) > .side > .qtop, .train:not(.keep) > .side > .eyebrow, .train:not(.keep) > .side > .prompt { order: 1; }
+  .train:not(.keep) > .boardwrap { order: 2; }
+}
 </style>
 
 <div id="app" dir="rtl" lang="ar">
@@ -436,4 +458,5 @@ svg text.mkt.back { fill: var(--ink); }
 <script src="js/techniques.js"></script>
 <script src="js/human.js"></script>
 <script src="js/course-game.js"></script>
+<script src="js/course-video.js"></script>
 <script src="js/course.js"></script>

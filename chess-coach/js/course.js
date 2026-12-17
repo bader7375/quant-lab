@@ -8,6 +8,7 @@
 const cnt = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? `${n} ${few}` : `${n} ${many}`);
 const POS = (n) => cnt(n, "موقف واحد", "موقفان", "مواقف", "موقفًا");
 const MOVES = (n) => cnt(n, "نقلة واحدة", "نقلتين", "نقلات", "نقلة");
+const SQS = (n) => cnt(n, "مربع واحد", "مربعان", "مربعات", "مربعًا");
 const TRACKS = { T: "التكتيك", C: "الحساب والتفكير", S: "الاستراتيجية", E: "النهايات", O: "الافتتاح" };
 const C = { syl: null, lv: {}, index: {} };
 let CS = null;
@@ -35,22 +36,28 @@ function contextOf(x) {
   if (x.kind === "pos" && x.x) return `<p class="note">موقف من مباراة حقيقية: لاعب لعب هنا <bdi class="mv">${esc(x.x)}</bdi> وخسر مادة. جد نقلة آمنة وجيدة.</p>`;
   if (x.kind === "pos" && x.w) return `<p class="note">من مباراة ${esc(x.w)} ضد ${esc(x.bl)} (${esc(x.y)}). لا تكتيك هنا: جد نقلة تحسّن موقعك.</p>`;
   if (x.kind === "pos" && x.result) return `<p class="note">ملك وبيدق: النتيجة الصحيحة ${x.result === "draw" ? "تعادل" : "فوز الأبيض"}. جد النقلة التي تحققها.</p>`;
+  if (x.kind === "pos" && x.pool === "ch02-punish") return `<p class="note">موقف من مباراة حقيقية: الخصم أخطأ في نقلته الأخيرة. ماذا ترك بلا حماية؟ عاقبه.</p>`;
+  if (x.kind === "pos" && x.pool === "ch01-opening") return `<p class="note">افتتاح من مباراة حقيقية: جد نقلة تطوّر قطعة، أو تسيطر على المركز، أو تؤمّن ملكك، دون أن تترك شيئًا بلا حماية.</p>`;
   if (x.kind === "pos") return `<p class="note">جد نقلة جيدة (Stockfish يحكم).</p>`;
   return "";
 }
 
-/* A set of positions one after another (workbook, test, review, Woodpecker, exam). */
+/* Bring the exercise into view when its board is not fully on screen (phones: the page header takes the first screen). */
+function fitView(root) { const bd = root.querySelector(".board"); if (!bd) return; const r = bd.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) root.scrollIntoView?.({ block: "start" }); }
+
+/* A set of positions one after another (workbook, test, review, Woodpecker, exam).
+   o: {title, ladder, offset, total, onItem, onEnd, onStop}; offset/total number a set resumed part-way. */
 function runSet(root, items, o) {
-  let k = 0; const res = [];
+  let k = 0; const res = []; const off = o.offset || 0; const total = o.total || items.length;
   const next = () => {
     if (k >= items.length) return o.onEnd(res);
     const x = items[k]; const it = asItem(x); const t0 = now();
-    const label = `<div class="row" style="justify-content:space-between"><span class="eyebrow">${esc(o.title)} · ${k + 1} من ${items.length}</span><button class="btn quiet" data-stop>إيقاف</button></div>${o.ladder === false ? `<p class="note">بلا تلميحات: المحاولة الأولى هي المحسوبة.</p>` : ""}${contextOf(x)}`;
+    const label = `<div class="qtop"><div class="row" style="justify-content:space-between"><span class="eyebrow">${esc(o.title)} · ${off + k + 1} من ${total}</span><button class="btn quiet" data-stop>إيقاف</button></div>${o.ladder === false ? `<p class="note">بلا تلميحات: المحاولة الأولى هي المحسوبة.</p>` : ""}${contextOf(x)}</div>`;
     const done = (R) => { const r = { id: x.i, ok: !!R.correct, secs: Math.round((now() - t0) / 1000) }; res.push(r); if (o.onItem) o.onItem(x, r); k++; next(); };
-    if (it.kind === "basic") BasicMate(root, it, { labelHtml: label, onDone: done });
+    if (it.kind === "basic") BasicMate(root, it, { labelHtml: label, help: o.ladder !== false, onDone: done });
     else Solver(root, it, { askConf: false, ladder: o.ladder !== false, labelHtml: label, onDone: done });
     const s = $("[data-stop]", root); if (s) s.onclick = () => (o.onStop ? o.onStop(res) : home());
-    root.scrollIntoView?.({ block: "start" });
+    fitView(root);
   };
   next();
 }
@@ -69,26 +76,57 @@ function randomBasic(kind) {
   }
   return kind === "kqk" ? "8/8/8/3k4/8/8/8/3QK3 w - - 0 1" : "8/8/8/3k4/8/8/8/R3K3 w - - 0 1";
 }
-async function BasicMate(root, item, { labelHtml = "", onDone }) {
-  root.innerHTML = `<div class="train"><div class="boardwrap"><div class="boardcap"><span class="turn"><i class="w"></i>أنت بالأبيض</span><span class="note" id="bm-n"></span></div><div class="board"></div></div>
+/* The lone king's box: the squares it can reach without stepping on a square White controls
+   (White's lines go through the king's own square). Shrinking it every move is the whole technique. */
+function kingBox(fen) {
+  const G = Facts.grid(new Chess(fen)); const bk = Object.keys(G).find((s) => G[s].type === "k" && G[s].color === "b"); if (!bk) return [];
+  delete G[bk]; const F = "abcdefgh"; const seen = new Set([bk]); const q = [bk];
+  while (q.length) {
+    const s = q.shift(); const f = F.indexOf(s[0]), r = +s[1];
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+      const ff = f + a, rr = r + b; if ((!a && !b) || ff < 0 || ff > 7 || rr < 1 || rr > 8) continue;
+      const t = F[ff] + rr; if (seen.has(t) || G[t] || Facts.attackers(G, t, "w").length) continue; seen.add(t); q.push(t);
+    }
+  }
+  return [...seen];
+}
+async function BasicMate(root, item, { labelHtml = "", help = false, onDone }) {
+  root.innerHTML = `<div class="train"><div class="boardwrap"><div class="boardcap"><span class="turn"><i class="w"></i>أنت بالأبيض</span><span class="note" id="bm-n"></span></div><div class="board"></div><p class="note" id="bm-box" hidden></p></div>
     <div class="panel side">${labelHtml}<p class="prompt" id="bm-p">أجهّز الموقف...</p><div class="done"></div></div></div>`;
-  const board = Board($(".board", root), { interactive: false }); const fen0 = randomBasic(item.basic); const g = new Chess(fen0); const t0 = now();
+  const board = Board($(".board", root), { interactive: false });
+  /* start positions with the exact distance to mate (retrograde analysis, tools/course/kxk.mjs); Stockfish alone
+     often reports a longer mate than the shortest one, so its number is not used as "the fastest path" */
+  if (!C.basic) C.basic = await fetchJSON("data/course/basic.json").catch(() => ({}));
+  const list = C.basic[item.basic] || []; const pick = list.length ? list[Math.floor(Math.random() * list.length)] : null;
+  const fen0 = pick ? pick.f : randomBasic(item.basic); const d = pick ? pick.dtm : item.basic === "kqk" ? 10 : 16; const g = new Chess(fen0); const t0 = now();
+  if (!document.body.contains(root)) return;
   board.update({ fen: fen0, orient: "w" });
-  const a = await Engine.analyse(fen0, { depth: 22, movetime: 2500 }); const d = a.lines[0] && a.lines[0].mate > 0 ? a.lines[0].mate : item.basic === "kqk" ? 10 : 16;
-  const limit = d + (item.basic === "kqk" ? 4 : 6); let n = 0; const R = { correct: false };
+  /* room for a sound human technique: the box method is slower than the shortest path, the rook's most of all
+     (a heuristic "box" player needed up to 7 extra moves with the queen; the rook method needs more). Still inside the 50-move rule. */
+  const limit = d + (item.basic === "kqk" ? 8 : 16); let n = 0; const R = { correct: false };
   const pc = item.basic === "kqk" ? "الوزير" : "الرخ";
-  $("#bm-p", root).innerHTML = `اكسب بالكش مات في <b>${MOVES(limit)}</b> أو أقل (أسرع طريق عند Stockfish: ${MOVES(d)}). Stockfish يدافع بأفضل النقلات. احذر الخنق، ولا تترك ${pc} قرب الملك الأسود.`;
+  $("#bm-p", root).innerHTML = `اكسب بالكش مات في <b>${MOVES(limit)}</b> أو أقل${pick ? ` (أقصر طريق مع أفضل دفاع: ${MOVES(d)})` : ""}. Stockfish يدافع عن الملك الأسود. احذر الخنق، ولا تترك ${pc} قرب الملك الأسود دون حماية.`;
   const count = () => { $("#bm-n", root).textContent = `نقلاتك ${n} من ${limit}`; }; count();
-  const end = (ok, msg) => { R.correct = ok; R.seconds = Math.round((now() - t0) / 1000); board.update({ interactive: false });
+  let prevBox = null;
+  const showBox = () => {
+    if (!help) return; const box = kingBox(g.fen()); const marks = {}; for (const s of box) marks[s] = "vbox";
+    board.update({ marks }); const el = $("#bm-box", root); el.hidden = false;
+    el.innerHTML = `المربعات الملوّنة صندوق الملك الأسود: ${SQS(box.length)}${prevBox != null && box.length < prevBox ? ` (كان ${prevBox}). صغّرته: ممتاز.` : prevBox != null && box.length > prevBox ? ` (كان ${prevBox}). نقلتك أعطته مساحة.` : "."} صغّره في كل نقلة.`;
+    prevBox = box.length;
+  };
+  showBox();
+  const end = (ok, msg) => { R.correct = ok; R.seconds = Math.round((now() - t0) / 1000); board.update({ interactive: false, marks: {} });
     $(".done", root).innerHTML = `<div class="callout ${ok ? "good" : "bad"}"><b>${esc(msg)}</b></div><div class="row"><button class="btn" data-next>التالي</button></div>`; $("[data-next]", root).onclick = () => onDone(R); };
   board.update({ interactive: true, onMove: async (m) => {
     board.update({ interactive: false }); g.move(m.san, { sloppy: true }); n++; count();
-    if (g.in_checkmate()) return end(n <= limit, n <= limit ? `كش مات في ${MOVES(n)}. أسرع طريق كان ${MOVES(d)}.` : `كش مات، لكن في ${MOVES(n)} (الحد ${MOVES(limit)}).`);
+    if (g.in_checkmate()) return end(n <= limit, n > limit ? `كش مات، لكن في ${MOVES(n)} (الحد ${MOVES(limit)}).`
+      : !pick ? `كش مات في ${MOVES(n)}.` : n <= d ? `كش مات في ${MOVES(n)}: بأقصر طريق${n < d ? " (الدفاع لم يكن الأفضل)" : ""}. ممتاز.` : `كش مات في ${MOVES(n)}. أقصر طريق مع أفضل دفاع: ${MOVES(d)}.`);
     if (g.in_stalemate()) return end(false, "خنق: الملك الأسود ليس في كش ولا مربع له. تعادل.");
     if (n >= limit) return end(false, `تجاوزت ${MOVES(limit)} دون كش مات. صغّر الصندوق أسرع.`);
     const r = await Engine.analyse(g.fen(), { depth: 12, movetime: 350 }); if (!document.body.contains(root)) return;
     if (r.best) uciMove(g, r.best); board.update({ fen: g.fen(), last: r.best, interactive: !g.insufficient_material() });
     if (g.insufficient_material()) return end(false, `الملك الأسود أخذ ${pc}: تعادل. أبقِ قطعتك بعيدة عنه أو محمية.`);
+    showBox();
   } });
 }
 
@@ -102,7 +140,7 @@ function Guide(root, L, { onDone }) {
       <div class="row stepper" hidden><button class="btn quiet" data-st="-1" aria-label="السابقة">→</button><span class="note sttext"></span><button class="btn quiet" data-st="1" aria-label="التالية">←</button></div></div>
       <div class="panel side"><span class="eyebrow">${/^[0-9A-Za-z]{5}$/.test(st.src) ? "موقف من مباراة حقيقية (Lichess)" : st.src === "master" ? "من مباراة أساتذة" : st.src === "game" ? "من مباراة بين لاعبين بمستواك" : st.src.startsWith("opp") ? "نهاية بيادق" : "موقف الدرس"}</span>
         <p class="prompt"><b>${esc(st.ask)}</b></p><p class="note" id="g-st">حاول أولًا: انقر القطعة ثم المربع.</p><div id="g-fb"></div></div></div>`;
-    const board = Board($(".board", root), { fen: st.fen, orient: me, interactive: true, onMove });
+    const board = Board($(".board", root), { fen: st.fen, orient: me, interactive: true, onMove }); fitView(root);
     const fb = $("#g-fb", root), stEl = $("#g-st", root);
     async function judge(m) {
       if (st.ok.includes(m.san)) return true;
@@ -152,7 +190,7 @@ function nextStep(d) {
   const due = dueCards().length;
   if (due >= 10) return { k: "review", t: `المراجعة (مستحق الآن: ${POS(due)})`, d: "المواقف التي أخطأت فيها تعود قبل أن تُنسى. ابدأ بها." };
   const L = d.lessons.find((x) => !lessonDone(x.id));
-  if (!L) return CS.passedLevels[1] ? { k: "done", t: "أنهيت المستوى 1", d: "المستوى 2 قيد الإعداد. حتى ذلك الحين: دورات التكتيك والمراجعة يوميًّا." } : { k: "exam", t: "اختبار المستوى 1", d: "30 موقفًا من كل دروس المستوى. 24 صحيحة تفتح المستوى التالي." };
+  if (!L) return CS.passedLevels[1] ? { k: "done", t: "أنهيت المستوى 1", d: "المستوى 2 قيد الإعداد. حتى ذلك الحين: دورات التكتيك والمراجعة يوميًّا." } : (CS.examRun && CS.examRun[1] && CS.examRun[1].res.length ? { k: "exam", t: `أكمل اختبار المستوى 1 (${CS.examRun[1].res.length} من ${CS.examRun[1].ids.length})`, d: "تقدّمك في الاختبار محفوظ. أكمل من حيث توقفت." } : { k: "exam", t: "اختبار المستوى 1", d: "30 موقفًا من كل دروس المستوى. 24 صحيحة تفتح المستوى التالي." });
   const s = LS(L.id); const n = d.lessons.indexOf(L) + 1;
   if (!s.learned) return { k: "lesson", L, tab: "learn", t: `الدرس ${n}: ${L.title}`, d: "افهم الفكرة وحلّ المواقف الموجّهة." };
   if (s.work.done.length < L.work.length) return { k: "lesson", L, tab: "work", t: `الدرس ${n}: التمرين (${s.work.done.length} من ${L.work.length})`, d: "مواقف حقيقية على الفكرة نفسها، من الأسهل إلى الأصعب." };
@@ -163,7 +201,7 @@ function goStep(ns) {
 }
 async function renderHome() {
   const d = await levelData(1); const el = V(); const ns = nextStep(d);
-  const passed = d.lessons.filter((x) => lessonDone(x.id)).length; const due = dueCards().length; const W = CS.wood[1];
+  const passed = d.lessons.filter((x) => lessonDone(x.id)).length; const due = dueCards().length; const W = CS.wood[1]; const XR = CS.examRun && CS.examRun[1] && CS.examRun[1].res.length ? CS.examRun[1] : null;
   el.innerHTML = `
     <section class="chero"><div><span class="eyebrow">${esc(C.syl.title)}</span><h2>المستوى 1: ${esc(C.syl.levels[0].ar)}</h2>
       <p class="lead">${esc(C.syl.levels[0].focus)}</p></div>
@@ -175,18 +213,18 @@ async function renderHome() {
       <li><b>الدرس التالي</b> <span class="note">خطوة واحدة على الأقل: افهم، أو تدرّب، أو أثبت</span></li>
       <li><b>دورة التكتيك</b> <span class="note">20 موقفًا من مجموعة المستوى الثابتة${W ? ` · الدورة ${W.cycle}، الموقف ${W.pos + 1} من ${d.woodpecker.length}` : ""}</span> <button class="btn quiet" id="go-wood">ابدأ 20</button></li>
       <li><b>مباراة</b> <span class="note">مباراة كاملة كل يوم أو يومين، ثم مراجعة أخطائها: هنا تطبّق ما تعلّمت.</span> <button class="btn quiet" id="go-game">${GS().open ? "أكمل مباراتك" : "العب"}</button></li></ol></section>
-    <section><h3 class="sect">دروس المستوى 1</h3><div class="lgrid">${d.lessons.map((L, i) => { const s = CS.lessons[L.id]; const best = s && s.tests.length ? Math.max(...s.tests.map((t) => t.ok)) : null;
+    <section><h3 class="sect">دروس المستوى 1</h3><div class="lgrid">${d.lessons.map((L, i) => { const s = CS.lessons[L.id]; const best = bestTest(s);
       const stt = lessonDone(L.id) ? "s-done" : s && s.learned ? "s-part" : "s-new";
       return `<button class="lcard ${stt}" data-l="${L.id}"><span class="lnum">${i + 1}</span><span class="ltr t-${L.track}">${TRACKS[L.track]}</span><b>${esc(L.title)}</b>
-        ${gameMistakesFor(L.id) ? `<span class="gbadge">في مبارياتك: ${gameMistakesFor(L.id)}</span>` : ""}<span class="lst">${stt === "s-done" ? `✓ اجتزت الاختبار ${best}/8` : stt === "s-part" ? `تعلّمت · التمرين ${s.work.done.length}/${L.work.length}${best != null ? ` · أفضل اختبار ${best}/8` : ""}` : "لم تبدأ"}</span></button>`; }).join("")}</div></section>
+        ${gameMistakesFor(L.id) ? `<span class="gbadge">في مبارياتك: ${gameMistakesFor(L.id)}</span>` : ""}<span class="lst">${stt === "s-done" ? `✓ اجتزت الاختبار <bdi>${testScore(best)}</bdi>` : stt === "s-part" ? `تعلّمت · التمرين ${s.work.done.length}/${L.work.length}${best ? ` · أفضل اختبار <bdi>${testScore(best)}</bdi>` : ""}` : "لم تبدأ"}</span></button>`; }).join("")}</div></section>
     ${gamesHomeHtml()}
     <section class="cols">
       <div class="panel"><h3>دورات التكتيك (Woodpecker)</h3><p class="note">${d.woodpecker.length} موقفًا ثابتًا من تكتيكات المستوى. تحلّها كلها، ثم تعيدها في دورة جديدة أسرع. الهدف: الدقة نفسها في نصف الوقت.</p>
         ${W && W.cycles.length ? `<div class="tbl"><table><thead><tr><th>الدورة</th><th>صحيحة</th><th>الوقت</th></tr></thead><tbody>${W.cycles.map((c, i) => `<tr><td class="num">${i + 1}</td><td class="num">${c.ok}/${c.n}</td><td class="num">${Math.round(c.secs / 60)} د</td></tr>`).join("")}</tbody></table></div>` : ""}
         <div class="row"><button class="btn quiet" id="go-wood2">${W ? `أكمل الدورة ${W.cycle}` : "ابدأ الدورة الأولى"}</button></div></div>
       <div class="panel"><h3>اختبار المستوى 1</h3><p class="note">30 موقفًا لم تَرَها في الدروس، من كل المستوى، بلا تلميحات. النجاح 24 من 30 (80%).</p>
-        ${(CS.exam[1] || []).length ? `<p>محاولاتك: ${CS.exam[1].map((e) => `${e.ok}/${e.n}${e.pass ? " ✓" : ""}`).join("، ")}</p>` : ""}
-        <div class="row"><button class="btn quiet" id="go-exam" ${passed < d.lessons.length ? "disabled" : ""}>${passed < d.lessons.length ? `يُفتح بعد الدروس الـ12 (${passed}/12)` : "ابدأ الاختبار"}</button></div></div>
+        ${(CS.exam[1] || []).length ? `<p>محاولاتك: ${CS.exam[1].map((e) => `<bdi>${e.ok}/${e.n}</bdi>${e.pass ? " ✓" : ""}`).join("، ")}</p>` : ""}
+        <div class="row"><button class="btn quiet" id="go-exam" ${passed < d.lessons.length ? "disabled" : ""}>${passed < d.lessons.length ? `يُفتح بعد الدروس الـ${d.lessons.length} (${passed}/${d.lessons.length})` : XR ? `أكمل الاختبار (${XR.res.length} من ${XR.ids.length})` : "ابدأ الاختبار"}</button>${XR && passed >= d.lessons.length ? `<button class="btn quiet" id="go-exam-new">ابدأ من جديد</button>` : ""}</div></div>
     </section>
     <section><h3 class="sect">المستويات السبعة</h3><div class="levels">${C.syl.levels.map((Lv) => `<details class="lvx ${Lv.n === 1 ? "cur" : ""}"><summary><span class="lvn">${Lv.n}</span><b>${esc(Lv.ar)}</b><span class="note">${esc(Lv.rating)}</span><span class="state ${CS.passedLevels[Lv.n] ? "on" : Lv.built ? "open" : "next"}">${CS.passedLevels[Lv.n] ? "اجتزته" : Lv.built ? "مفتوح" : "قيد الإعداد"}</span></summary>
       <p class="note">${esc(Lv.focus)}</p>${Lv.lessons ? `<ol class="lvl">${Lv.lessons.map(([t, x]) => `<li><span class="ltr t-${t}">${TRACKS[t]}</span> ${esc(x)}</li>`).join("")}</ol>` : `<p class="note">${d.lessons.length} درسًا، مفصّلة أعلاه.</p>`}</details>`).join("")}</div></section>
@@ -195,6 +233,7 @@ async function renderHome() {
   const gr = $("#go-rev", el); if (gr) gr.onclick = runReview;
   for (const id of ["#go-wood", "#go-wood2"]) { const b = $(id, el); if (b) b.onclick = () => runWood(1); }
   const ge = $("#go-exam", el); if (ge) ge.onclick = () => runExam(1);
+  const gx = $("#go-exam-new", el); if (gx) gx.onclick = () => runExam(1, true);
   const gg = $("#go-game", el); if (gg) gg.onclick = openGame; wireGamesHome(el);
   for (const b of el.querySelectorAll("[data-l]")) b.onclick = () => openLesson(b.dataset.l);
 }
@@ -204,13 +243,13 @@ async function openLesson(id, tab) {
   const d = await levelData(1); const L = d.lessons.find((x) => x.id === id); if (!L) return home();
   const s = LS(id); const n = d.lessons.indexOf(L) + 1; setRoute("lesson-" + id);
   tab = tab || (!s.learned ? "learn" : s.work.done.length < L.work.length ? "work" : "test");
-  const best = s.tests.length ? Math.max(...s.tests.map((t) => t.ok)) : null;
+  const best = bestTest(s);
   V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button>
       <div><span class="eyebrow">المستوى 1 · الدرس ${n} من ${d.lessons.length} · <span class="ltr t-${L.track}">${TRACKS[L.track]}</span></span><h2>${esc(L.title)}</h2><p class="note">${esc(L.goal)}</p></div></div>
     <nav class="ltabs" aria-label="خطوات الدرس">
       <button data-tab="learn" class="${tab === "learn" ? "on" : ""}"><i>1</i>افهم ${s.learned ? "✓" : ""}</button>
       <button data-tab="work" class="${tab === "work" ? "on" : ""}"><i>2</i>تدرّب <small>${s.work.done.length}/${L.work.length}</small></button>
-      <button data-tab="test" class="${tab === "test" ? "on" : ""}"><i>3</i>أثبت ${s.passed ? "✓" : best != null ? `<small>${best}/8</small>` : ""}</button></nav>
+      <button data-tab="test" class="${tab === "test" ? "on" : ""}"><i>3</i>أثبت ${s.passed ? "✓" : best ? `<small>${testScore(best)}</small>` : ""}</button></nav>
     <div id="l-body"></div>`;
   $("#l-back").onclick = home;
   for (const b of document.querySelectorAll("[data-tab]")) b.onclick = () => openLesson(id, b.dataset.tab);
@@ -226,10 +265,21 @@ function conceptHtml(L, full) {
     <div><h4>أخطاء شائعة</h4><ul class="facts">${L.mistakes.map((x) => `<li>${fmtText(x)}</li>`).join("")}</ul></div></div>` : ""}</div>`;
 }
 function learnTab(body, L, s, d) {
-  body.innerHTML = conceptHtml(L, false) + `<div class="row"><button class="btn" id="g-start">المواقف الموجّهة (${L.steps.length})</button>${!s.passed ? `<button class="btn quiet" id="g-skip">أعرف هذا: اختبرني مباشرة</button>` : ""}</div><div id="g-box"></div>`;
+  body.innerHTML = `<div id="v-box"></div>` + conceptHtml(L, false) + `<div class="row" id="g-row"><button class="btn" id="g-start">المواقف الموجّهة (${L.steps.length})</button>${!s.passed ? `<button class="btn quiet" id="g-skip">أعرف هذا: اختبرني مباشرة</button>` : ""}</div><div id="g-box"></div>`;
   $("#g-skip", body) && ($("#g-skip", body).onclick = () => openLesson(L.id, "test"));
-  $("#g-start", body).onclick = () => {
-    const box = $("#g-box", body); body.querySelector(".concept").hidden = true; $("#g-start", body).parentElement.hidden = true;
+  let player = null;
+  /* watch first: the narrated opening of the lesson (if this lesson has one) */
+  vidData().then((VD) => {
+    const V = VD.lessons[L.id]; const vb = $("#v-box", body); if (!V || !vb) return;
+    vb.innerHTML = `<div class="panel vcard"><div><span class="eyebrow">شاهد أولًا</span><h3>شرح الدرس (${vidMinutes(V) === 1 ? "دقيقة تقريبًا" : `${vidMinutes(V)} دقائق تقريبًا`})${s.watched ? " ✓" : ""}</h3><p class="note">لوحة تتحرك وصوت يشرح الفكرة على مواقف حقيقية، ثم تحلّ أنت.</p></div><button class="btn big" id="v-go">▶ شاهد الشرح</button></div>`;
+    $("#v-go", vb).onclick = () => {
+      player = LessonVideo(vb, V, { onEnd: () => { if (!s.watched) { s.watched = now(); csSave(); } }, onSkip: () => { player = null; startGuide(); } });
+      $("#v-play", vb).click(); vb.scrollIntoView?.({ block: "start" });
+    };
+  }).catch(() => {});
+  const startGuide = () => {
+    if (player) { player.stop(); player = null; } const vb = $("#v-box", body); if (vb) vb.hidden = true;
+    const box = $("#g-box", body); body.querySelector(".concept").hidden = true; $("#g-row", body).hidden = true;
     Guide(box, L, { onDone: () => {
       if (!s.learned) { s.learned = now(); csSave(); }
       const first = (L._g || []).filter(Boolean).length;
@@ -237,6 +287,7 @@ function learnTab(body, L, s, d) {
       $("#g-work", box).onclick = () => openLesson(L.id, "work"); box.scrollIntoView?.({ block: "start" });
     } });
   };
+  $("#g-start", body).onclick = startGuide;
 }
 function workTab(body, L, s, d) {
   const left = L.work.filter((x) => !s.work.done.includes(x.i));
@@ -253,28 +304,46 @@ function workTab(body, L, s, d) {
     onItem: (x, r) => { s.work.done.push(x.i); if (r.ok) s.work.first.push(x.i); else addCard(x, L.id); csSave(); },
     onStop: () => openLesson(L.id, "work"), onEnd: () => openLesson(L.id, "work") });
 }
+/* The lesson test: always 8 positions not met in the workbook. 5 on the theme and 3 from earlier lessons
+   (lesson 1: all 8 on the theme). Each attempt takes the positions not seen in earlier attempts first. */
+function testPlan(L, s, d) {
+  const idx = d.lessons.indexOf(L); const seen = new Set(s.testSeen || []);
+  const fresh = (arr) => { const sh = shuffle(arr); return [...sh.filter((x) => !seen.has(x.i)), ...sh.filter((x) => seen.has(x.i))]; };
+  const mine = fresh(L.test); const ownN = Math.min(idx > 0 ? 5 : 8, mine.length); const own = mine.slice(0, ownN);
+  let basics = own.filter((x) => x.kind === "basic").length; const prev = [];
+  for (const x of fresh(d.lessons.slice(0, idx).flatMap((y) => y.test))) {
+    if (own.length + prev.length >= 8) break; if (x.kind === "basic") { if (basics >= 1) continue; basics++; } prev.push(x);
+  }
+  const extra = mine.slice(ownN, ownN + Math.max(0, 8 - own.length - prev.length));
+  const themeN = own.length + extra.length; const need = Math.min(4, themeN - 1);
+  return { items: shuffle([...own, ...prev, ...extra]), ownIds: new Set([...own, ...extra].map((x) => x.i)), themeN, need, prevN: prev.length };
+}
+const testScore = (t) => `${t.ok}/${t.n || 8}`;
+const bestTest = (s) => (s && s.tests.length ? s.tests.reduce((a, t) => (t.ok / (t.n || 8) > a.ok / (a.n || 8) ? t : a)) : null);
 function testTab(body, L, s, d) {
-  const last = s.tests[s.tests.length - 1];
-  body.innerHTML = `<div class="panel"><h3>اختبار الدرس</h3><ul class="facts"><li>8 مواقف لم تَرَها في التمرين: 5 على فكرة هذا الدرس و3 من الدروس السابقة.</li><li>بلا تلميحات، والمحاولة الأولى هي المحسوبة.</li><li>تنجح بـ 6 من 8، منها 4 من 5 على فكرة الدرس.</li></ul>
-    ${s.tests.length ? `<p>محاولاتك: ${s.tests.map((t) => `${t.ok}/8${t.pass ? " ✓" : ""}`).join("، ")}</p>` : ""}
-    ${last && !last.pass ? `<p class="note">راجع المواقف التي أخطأت فيها (المراجعة)، ثم أعد الاختبار: كل محاولة تأخذ مواقف أخرى.</p>` : ""}
+  const last = s.tests[s.tests.length - 1]; const plan0 = testPlan(L, s, d); const N = plan0.items.length;
+  body.innerHTML = `<div class="panel"><h3>اختبار الدرس</h3><ul class="facts"><li>${plan0.prevN ? `${POS(N)} لم تَرَها في التمرين: ${plan0.themeN} على فكرة هذا الدرس و${plan0.prevN} من الدروس السابقة.` : `${POS(N)} على فكرة هذا الدرس، لم تَرَها في التمرين.`}</li>
+      <li>بلا تلميحات، والمحاولة الأولى هي المحسوبة.</li><li>تنجح بـ ${Math.ceil(0.75 * N)} من ${N}${plan0.prevN ? `، منها ${plan0.need} من ${plan0.themeN} على فكرة الدرس` : ""}.</li></ul>
+    ${s.tests.length ? `<p>محاولاتك: ${s.tests.map((t) => `<bdi>${testScore(t)}</bdi>${t.pass ? " ✓" : ""}`).join("، ")}</p>` : ""}
+    ${last && !last.pass ? `<p class="note">راجع المواقف التي أخطأت فيها (المراجعة)، ثم أعد الاختبار: كل محاولة تبدأ بمواقف لم تَرَها في المحاولات السابقة.</p>` : ""}
     <div class="row"><button class="btn big" id="t-go">${s.tests.length ? "اختبار جديد" : "ابدأ الاختبار"}</button></div></div><div id="t-run"></div>`;
   $("#t-go", body).onclick = () => {
-    const idx = d.lessons.indexOf(L); const own = shuffle(L.test).slice(0, 5);
-    const prev = shuffle(d.lessons.slice(0, idx).flatMap((x) => x.test)).slice(0, 3); const extra = prev.length < 3 ? shuffle(L.test.filter((x) => !own.includes(x))).slice(0, 3 - prev.length) : [];
-    const items = shuffle([...own, ...prev, ...extra]); const ownIds = new Set(own.map((x) => x.i).concat(extra.map((x) => x.i)));
+    const P = testPlan(L, s, d); const idx = d.lessons.indexOf(L);
+    s.testSeen = [...new Set([...(s.testSeen || []), ...P.items.filter((x) => P.ownIds.has(x.i)).map((x) => x.i)])]; csSave();
     body.querySelector(".panel").hidden = true;
-    runSet($("#t-run", body), items, { title: `اختبار: ${L.title}`, ladder: false,
+    runSet($("#t-run", body), P.items, { title: `اختبار: ${L.title}`, ladder: false,
       onItem: (x, r) => { if (!r.ok) addCard(x, L.id); },
       onStop: () => openLesson(L.id, "test"),
       onEnd: (res) => {
-        const ok = res.filter((r) => r.ok).length; const theme = res.filter((r) => r.ok && ownIds.has(r.id)).length; const themeN = res.filter((r) => ownIds.has(r.id)).length;
-        const pass = ok >= 6 && theme >= Math.min(4, themeN - 1); s.tests.push({ t: now(), ok, n: res.length, theme, themeN, pass }); if (pass && !s.passed) s.passed = now(); csSave();
+        const n = res.length; const ok = res.filter((r) => r.ok).length; const theme = res.filter((r) => r.ok && P.ownIds.has(r.id)).length; const themeN = res.filter((r) => P.ownIds.has(r.id)).length;
+        const pass = ok >= Math.ceil(0.75 * n) && theme >= Math.min(4, themeN - 1); s.tests.push({ t: now(), ok, n, theme, themeN, pass }); if (pass && !s.passed) s.passed = now(); csSave();
         const nextL = d.lessons[idx + 1];
-        $("#t-run", body).innerHTML = `<div class="panel result ${pass ? "pass" : "fail"}"><h3>${pass ? "اجتزت الدرس" : "لم تجتز بعد"}</h3><p class="big">${ok}/8 <span class="note">(فكرة الدرس ${theme}/${themeN})</span></p>
+        $("#t-run", body).innerHTML = `<div class="panel result ${pass ? "pass" : "fail"}"><h3>${pass ? "اجتزت الدرس" : "لم تجتز بعد"}</h3><p class="big">${ok}/${n}${themeN < n ? ` <span class="note">(فكرة الدرس ${theme}/${themeN})</span>` : ""}</p>
           <p>${pass ? "الفكرة ثابتة عندك الآن. المواقف التي أخطأت فيها ستعود في المراجعة." : "هذا طبيعي: الفكرة تحتاج تكرارًا. حلّ المراجعة، أعد قراءة القاعدة، ثم اختبر من جديد."}</p>
-          <div class="row">${pass && nextL ? `<button class="btn big" id="r-next">الدرس التالي: ${esc(nextL.title)}</button>` : ""}<button class="btn quiet" id="r-home">المستوى 1</button>${!pass ? `<button class="btn" id="r-again">اختبار جديد</button>` : ""}</div></div>`;
+          ${pass ? `<p class="note">الخطوة الأقوى الآن: مباراة تطبّق فيها الفكرة. المراجعة بعدها تربط كل خطأ بدرسه.</p>` : ""}
+          <div class="row">${pass && nextL ? `<button class="btn big" id="r-next">الدرس التالي: ${esc(nextL.title)}</button>` : ""}${pass ? `<button class="btn" id="r-game">طبّق في مباراة</button>` : ""}<button class="btn quiet" id="r-home">المستوى 1</button>${!pass ? `<button class="btn" id="r-again">اختبار جديد</button>` : ""}</div></div>`;
         const rn = $("#r-next", body); if (rn) rn.onclick = () => openLesson(nextL.id);
+        const rg = $("#r-game", body); if (rg) rg.onclick = openGame;
         $("#r-home", body).onclick = home; const ra = $("#r-again", body); if (ra) ra.onclick = () => openLesson(L.id, "test");
       } });
   };
@@ -302,20 +371,35 @@ async function runWood(n) {
       csSave(); },
     onStop: home, onEnd: (res) => { $("#wd").innerHTML = `<div class="panel"><h3>انتهت الجلسة</h3><p>${res.filter((r) => r.ok).length} من ${res.length} صحيحة، في ${Math.round(res.reduce((a, r) => a + r.secs, 0) / 60)} دقيقة.</p><div class="row"><button class="btn" id="wd-more">20 أخرى</button><button class="btn quiet" id="wd-h">المستوى 1</button></div></div>`; $("#wd-more").onclick = () => runWood(n); $("#wd-h").onclick = home; } });
 }
-async function runExam(n) {
-  const d = await levelData(n); setRoute("exam");
-  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button><div><span class="eyebrow">اختبار المستوى ${n}</span><h2>30 موقفًا، بلا تلميحات</h2><p class="note">خذ وقتك في كل موقف. النجاح 24 من 30.</p></div></div><div id="ex"></div>`;
+/* The level exam. The run (order and answers so far) is saved, so stopping part-way and coming back continues it. */
+async function runExam(n, fresh = false) {
+  const d = await levelData(n); setRoute("exam"); CS.examRun = CS.examRun || {};
+  let run = CS.examRun[n];
+  if (fresh || !run || run.res.length >= run.ids.length || !run.ids.every((id) => C.index[id])) { run = CS.examRun[n] = { ids: shuffle(d.exam).map((x) => x.i), res: [], t: now() }; csSave(); }
+  const total = run.ids.length; const pass0 = Math.ceil(0.8 * total);
+  V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button><div><span class="eyebrow">اختبار المستوى ${n}</span><h2>${POS(total)}، بلا تلميحات</h2><p class="note">خذ وقتك في كل موقف. النجاح ${pass0} من ${total}. تستطيع التوقف والعودة: تقدّمك محفوظ.</p></div></div><div id="ex"></div>`;
   $("#l-back").onclick = home;
-  runSet($("#ex"), shuffle(d.exam), { title: "اختبار المستوى", ladder: false, onItem: (x, r) => { if (!r.ok) addCard(x, "exam"); }, onStop: home,
-    onEnd: (res) => { const ok = res.filter((r) => r.ok).length; const pass = ok >= 24; (CS.exam[n] = CS.exam[n] || []).push({ t: now(), ok, n: res.length, pass }); if (pass) CS.passedLevels[n] = now(); csSave();
-      $("#ex").innerHTML = `<div class="panel result ${pass ? "pass" : "fail"}"><h3>${pass ? `اجتزت المستوى ${n}` : "لم تجتز بعد"}</h3><p class="big">${ok}/${res.length}</p><p>${pass ? "مبروك. المستوى التالي يُفتح عندما تجهز مادته." : "راجع الدروس التي أخطأت في مواقفها، وأكمل دورات التكتيك، ثم أعد الاختبار."}</p><div class="row"><button class="btn" id="ex-h">المستوى 1</button></div></div>`; $("#ex-h").onclick = home; } });
+  const finish = () => {
+    const res = run.res; const ok = res.filter((r) => r.ok).length; const pass = ok >= pass0;
+    (CS.exam[n] = CS.exam[n] || []).push({ t: now(), ok, n: res.length, pass }); if (pass) CS.passedLevels[n] = now(); delete CS.examRun[n]; csSave();
+    const byLesson = {}; for (const r of res) { const x = C.index[r.id]; const L = x && d.lessons.find((y) => y.id === x.lesson); if (L && !r.ok) byLesson[L.title] = (byLesson[L.title] || 0) + 1; }
+    const weak = Object.entries(byLesson).sort((p, q) => q[1] - p[1]);
+    $("#ex").innerHTML = `<div class="panel result ${pass ? "pass" : "fail"}"><h3>${pass ? `اجتزت المستوى ${n}` : "لم تجتز بعد"}</h3><p class="big">${ok}/${res.length}</p>
+      <p>${pass ? "مبروك. المستوى التالي يُفتح عندما تجهز مادته." : "راجع الدروس التي أخطأت في مواقفها، وأكمل دورات التكتيك، ثم أعد الاختبار."}</p>
+      ${weak.length ? `<p class="note">أخطاؤك حسب الدرس: ${weak.map(([t, c]) => `${esc(t)} (${c})`).join("، ")}</p>` : ""}
+      <div class="row"><button class="btn" id="ex-h">المستوى 1</button></div></div>`; $("#ex-h").onclick = home;
+  };
+  const left = run.ids.slice(run.res.length).map((id) => C.index[id]);
+  if (!left.length) return finish();
+  runSet($("#ex"), left, { title: "اختبار المستوى", ladder: false, offset: run.res.length, total,
+    onItem: (x, r) => { run.res.push(r); if (!r.ok) addCard(x, "exam"); csSave(); }, onStop: home, onEnd: finish });
 }
 
 /* ---------- progress ---------- */
 async function renderProgress() {
   const d = await levelData(1); const el = V(); setRoute("progress");
-  const rows = d.lessons.map((L, i) => { const s = CS.lessons[L.id] || { work: { done: [], first: [] }, tests: [] }; const wAcc = s.work.done.length ? Math.round(100 * s.work.first.length / s.work.done.length) : null; const best = s.tests.length ? Math.max(...s.tests.map((t) => t.ok)) : null;
-    return `<tr><td class="num">${i + 1}</td><td>${esc(L.title)}</td><td>${TRACKS[L.track]}</td><td class="num">${wAcc == null ? "–" : wAcc + "%"}</td><td class="num">${best == null ? "–" : best + "/8"}</td><td>${s.passed ? "✓" : ""}</td></tr>`; }).join("");
+  const rows = d.lessons.map((L, i) => { const s = CS.lessons[L.id] || { work: { done: [], first: [] }, tests: [] }; const wAcc = s.work.done.length ? Math.round(100 * s.work.first.length / s.work.done.length) : null; const best = bestTest(s);
+    return `<tr><td class="num">${i + 1}</td><td>${esc(L.title)}</td><td>${TRACKS[L.track]}</td><td class="num">${wAcc == null ? "–" : wAcc + "%"}</td><td class="num">${best ? testScore(best) : "–"}</td><td>${s.passed ? "✓" : ""}</td></tr>`; }).join("");
   const W = CS.wood[1]; const due = dueCards().length; const cards = Object.keys(CS.cards).length;
   el.innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى 1</button><div><span class="eyebrow">تقدمي</span><h2>المستوى 1</h2></div></div>
     <div class="kpis">${[["دروس منجزة", d.lessons.filter((x) => lessonDone(x.id)).length + "/12"], ["مواقف في المراجعة", `${cards}`], ["مستحقة الآن", `${due}`], ["دورات التكتيك", W ? `${W.cycles.length} كاملة` : "0"]].map(([a, b]) => `<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join("")}</div>
