@@ -1,0 +1,12 @@
+W1: 2004-12  +1.9% /  3.8% ( 0.49) most in 60% | 2013-19  +2.8% / 12.1% ( 0.23) most in 90%
+W1 + D25 at 2.5%: 2004-12  +0.8% /  0.9% ( 0.87) most in 30% | 2013-19  +0.9% /  3.4% ( 0.28) most in 45% -> fits
+W1 + D25 at 3.0%: 2004-12  +1.0% /  1.1% ( 0.87) most in 36% | 2013-19  +1.1% /  4.0% ( 0.28) most in 54% -> over 50%
+W1 + D25 at 4.0%: 2004-12  +1.3% /  1.5% ( 0.86) most in 48% | 2013-19  +1.5% /  5.4% ( 0.28) most in 72% -> over 50%
+W1 + D25 at 5.0%: 2004-12  +1.6% /  1.8% ( 0.86) most in 60% | 2013-19  +1.8% /  6.7% ( 0.28) most in 90% -> over 50%
+W2 candidate: W1 + D25 at 2.5% | rel 1.76 1.19 | parts 2004-08 +3.5% 2009-12 +6.0% 2013-16 +2.9% 2017-19 +5.4% | 0.8%  +0.7% /  1.0% ( 0.72) /  +0.8% /  3.5% ( 0.24)
+  1 growth per fall at least 1.05 x W1's, both eras: yes
+  2 every part above 0 per relief day: yes
+  3 growth above 0 at 0.8%, both eras: yes
+  4 at most 50% invested: yes
+W2: checks 1-4 met (check 5: r103.py trunc)
+saved r103_design.json [2s]

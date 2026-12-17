@@ -1,0 +1,9 @@
+W1 cut 2014-12-25: buys 18 / 18, sales 6 / 6, next-morning orders 0 buys 0 sales (full 0, 0), gap 0.0e+00 -> PASS
+W1 cut 2016-06-30: buys 48 / 48, sales 48 / 48, next-morning orders 0 buys 0 sales (full 0, 0), gap 0.0e+00 -> PASS
+W1 cut 2020-03-26: buys 117 / 117, sales 111 / 111, next-morning orders 3 buys 0 sales (full 3, 0), gap 0.0e+00 -> PASS
+W1 cut 2026-06-25: buys 225 / 225, sales 225 / 225, next-morning orders 0 buys 0 sales (full 0, 0), gap 0.0e+00 -> PASS
+W2 cut 2014-12-25: buys 9 / 9, sales 6 / 6, next-morning orders 0 buys 0 sales (full 0, 0), gap 0.0e+00 -> PASS
+W2 cut 2016-06-30: buys 27 / 27, sales 27 / 27, next-morning orders 0 buys 0 sales (full 0, 0), gap 0.0e+00 -> PASS
+W2 cut 2020-03-26: buys 81 / 81, sales 81 / 81, next-morning orders 0 buys 0 sales (full 0, 0), gap 0.0e+00 -> PASS
+W2 cut 2026-06-25: buys 159 / 159, sales 159 / 159, next-morning orders 0 buys 0 sales (full 0, 0), gap 0.0e+00 -> PASS
+truncation test: PASS at every cut

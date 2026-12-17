@@ -208,6 +208,25 @@ What the strategy book now shows instead, on days with two or more signals (the 
 The most volatile one beat a random pick in every strategy and period checked (+0.3 to +5.2 points a trade). Details:
 research/r95/RESULTS.md, research/r96/RESULTS.md.
 
+## Rounds 102-103: the 10-session relief day, watch-only, and an improved version (2026-12-17)
+Your request: "Yes add it as watch only + try to improve it."
+- **Watch-only rule:** the relief day held 10 sessions, as reported in round 101. It is in the Saudi short book, and its record
+  counts from the 17 Dec 2026 close.
+- **Improvements, judged on 2004-19 only** (this family's 2020-26 results were already seen, so those years can't test it): two
+  changes helped in both eras, waiting for a market less than 25% below its high, and holding 20 sessions. 20 sessions is a
+  4-week swing, not a short trade, so it was left out.
+- **The improved version,** shallow markets only at 2.5% a position, at most 45% invested: growth per fall 1.76 and 1.19 times
+  the watch rule's on the two eras. It is watch-only too.
+
+| | 2004-12 | 2013-19 | 2020-26 (seen) | 2023-26 (seen) | Most invested |
+|---|---|---|---|---|---|
+| Relief day, 10 sessions | +1.9% / 3.8% | +2.8% / 12.1% | +2.4% / 3.7% | +1.0% / 2.7% | 90% |
+| Same, shallow market | +0.8% / 0.9% | +0.9% / 3.4% | +0.5% / 1.6% | +0.4% / 1.2% | 45% |
+
+Review, fixed in advance: at 30 closed watch trades or on 2027-12-31. A rule needs growth above 0 at 0.8% costs, to beat 80% of
+random picks, and a fall no bigger than Swing 3 a day's; even then it only becomes a paper candidate. Details: research/r102,
+r103.
+
 ## Rounds 100-101: Saudi short, a short reversal trade (2026-12-16)
 Your request: "let's keep swing 3 trader for bigger swings trade. Let make (Saudi/swing/short) ... a short reversal trade ... I
 will give all tokens to find me one." Two pre-registered searches, explored on 2004-19 and tested once on 2020-26:

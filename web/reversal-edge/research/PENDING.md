@@ -2,6 +2,13 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+24. WATCHING since 2026-12-17 at the user's request ("Yes add it as watch only + try to improve it"): rounds 102-103
+   (r102/RESULTS.md, r103/RESULTS.md). Two watch-only rules in the Saudi short book:
+   - the relief day held 10 sessions (5% a position, up to 90% invested);
+   - the same in shallow markets (less than 25% below the high; 2.5% a position, up to 45%), chosen on 2004-19 only.
+   REVIEW at 30 closed watch-period trades or on 2027-12-31, whichever is later. A rule becomes a paper candidate only with growth
+   above 0 at 0.8% costs, beating 80% of random draws, and a fall no bigger than Swing 3 a day's over the same days. Live only with
+   the user's yes.
 23. DONE 2026-12-16 at the user's request ("let's keep swing 3 trader for bigger swings trade. Let make (Saudi/swing/short) beside
    saudi and Us classifications ... a short reversal trade ... I will give all tokens to find me one"): rounds 100 and 101
    (r100/RESULTS.md, r101/RESULTS.md). Explorations on 2004-19 (about 600 variants): single-stock oversold signals lose once each
