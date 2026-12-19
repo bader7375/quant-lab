@@ -415,6 +415,24 @@ svg text.mkt.back { fill: var(--ink); }
 .bar:hover span { text-decoration: underline; }
 @media (max-width: 640px) { .chero { grid-template-columns: minmax(0, 1fr); } }
 .qtop { display: grid; gap: 8px; min-width: 0; }
+/* a purpose for every move */
+.planhome { border-color: var(--accent); }
+.jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.job { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; padding: 6px 4px; }
+.job:hover { border-color: var(--accent); }
+.job.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.job.none { font-weight: 400; color: var(--muted); }
+.jobdesc { margin: 6px 0 0; min-height: 1.5em; }
+.method5 { margin: 8px 0; padding-inline-start: 22px; display: grid; gap: 6px; }
+.jobgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; margin: 8px 0; }
+.jobgrid div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 2px; }
+.jobgrid span { font-size: .88rem; color: var(--muted); }
+.readout { margin: 0; }
+.pill-j { display: inline-block; font-size: .78rem; font-weight: 600; padding: 1px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); white-space: nowrap; }
+.mgames { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.mgame { text-align: start; font: inherit; color: inherit; cursor: pointer; display: grid; gap: 4px; }
+.mgame:hover { border-color: var(--accent); }
+.mgame b { font-size: 1.1rem; }
 /* the narrated lesson opening */
 .vcard { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; border-color: var(--accent); }
 .vcard h3 { margin: 2px 0 4px; }
@@ -456,7 +474,9 @@ svg text.mkt.back { fill: var(--ink); }
 <script src="js/core.js"></script>
 <script src="js/facts.js"></script>
 <script src="js/techniques.js"></script>
+<script src="js/plan.js"></script>
 <script src="js/human.js"></script>
 <script src="js/course-game.js"></script>
 <script src="js/course-video.js"></script>
+<script src="js/course-plan.js"></script>
 <script src="js/course.js"></script>

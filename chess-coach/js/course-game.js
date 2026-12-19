@@ -11,7 +11,7 @@
    Games: db docs "cgames/<id>"; a short summary of each game is kept in CS.game.last for the home page. */
 const GAME_RATINGS = [1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900];
 const MOTIF_LESSON = { take: "L1-01", hung: "L1-01", threat: "L1-02", safety: "L1-02", fork: "L1-03", knightfork: "L1-03", pin: "L1-04", skewer: "L1-05", discovered: "L1-06", mate1: "L1-07", backrank: "L1-07", basic: "L1-08", pawns: "L1-09", opening: "L1-10", quiet: "L1-11", mate2: "L1-12" };
-const GS = () => (CS.game = CS.game || { rating: 1900, color: "alt", confirm: false, open: null, last: [] });
+const GS = () => { const g = (CS.game = CS.game || { rating: 1900, color: "alt", confirm: false, open: null, last: [] }); if (g.purpose == null) g.purpose = true; return g; };
 const nullFen = (fen) => { const p = fen.split(" "); p[1] = p[1] === "w" ? "b" : "w"; p[3] = "-"; return p.join(" "); };
 const fenAt = (G, i) => { const g = new Chess(); for (const u of G.moves.slice(0, i)) uciMove(g, u); return g.fen(); };
 const saveGame = (G) => Store.set("cgames/" + G.id, G);
@@ -57,13 +57,14 @@ async function openGame() {
       <div class="row"><span>تلعب بـ</span><div class="seg" role="radiogroup" aria-label="اللون">${[["alt", `بالتناوب (${lastCol === "w" ? "الأسود" : "الأبيض"} الآن)`], ["w", "الأبيض"], ["b", "الأسود"]].map(([v, t]) => `<label><input type="radio" name="gc" value="${v}" ${S.color === v ? "checked" : ""}><span>${t}</span></label>`).join("")}</div></div>
       <div class="row"><label for="gr">الخصم</label><select id="gr">${GAME_RATINGS.map((r) => `<option value="${r}" ${S.rating === r ? "selected" : ""}>يلعب كلاعب ${r}</option>`).join("")}</select></div>
       <p class="note">الخصم شبكة Maia تلعب النقلات التي يلعبها بشر بهذا التقييم، بأخطائهم. اختر خصمًا تستطيع الفوز عليه أحيانًا: الخطأ مكلف، والفوز ممكن. إن خسرت كثيرًا متتاليًا فخفّض التقييم.</p>
+      <label class="tog"><input type="checkbox" id="gpu" ${S.purpose ? "checked" : ""}> قبل كل نقلة: اختر وظيفتها (خطة لكل نقلة)</label>
       <label class="tog"><input type="checkbox" id="gcf" ${S.confirm ? "checked" : ""}> توقّف قبل كل نقلة: افحص ثم أكّد (يبني عادة الفحص)</label>
       <div class="row"><button class="btn big" type="submit">ابدأ المباراة</button></div></form>`;
   $("#l-back").onclick = home;
   $("#gs").onsubmit = (e) => {
-    e.preventDefault(); S.color = (document.querySelector('input[name="gc"]:checked') || {}).value || "alt"; S.rating = +$("#gr").value; S.confirm = $("#gcf").checked;
+    e.preventDefault(); S.color = (document.querySelector('input[name="gc"]:checked') || {}).value || "alt"; S.rating = +$("#gr").value; S.confirm = $("#gcf").checked; S.purpose = $("#gpu").checked;
     const color = S.color === "alt" ? (lastCol === "w" ? "b" : "w") : S.color;
-    const G = { id: "cg" + uid(), t: now(), color, rating: S.rating, moves: [], sans: [], secs: [], ev: [], result: null, reason: "", done: false };
+    const G = { id: "cg" + uid(), t: now(), color, rating: S.rating, moves: [], sans: [], secs: [], ev: [], result: null, reason: "", done: false, purpose: S.purpose, jobs: {} };
     S.open = G.id; csSave(); saveGame(G); playGame(G);
   };
 }
@@ -72,7 +73,7 @@ function playGame(G) {
   let token = 0, t0 = now(), offered = {};
   V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ الأكاديمية</button><div><span class="eyebrow">مباراة تطبيق</span><h2>أنت ${me === "w" ? "بالأبيض" : "بالأسود"} ضد لاعب ${G.rating}</h2></div></div>
     <div class="train keep"><div class="boardwrap"><div class="boardcap"><span class="turn" id="gt"></span><span class="note" id="gst"></span></div><div class="board" id="gb"></div><div id="gconf"></div></div>
-      <div class="panel side"><p class="note"><b>قبل كل نقلة:</b> ماذا يهدد الخصم؟ ثم كشاتي، أسري، تهديداتي. ثم: ما أقوى رد على نقلتي؟</p>
+      <div class="panel side"><p class="note"><b>قبل كل نقلة:</b> ماذا يريد الخصم؟ هل يوجد تكتيك؟ إن لم يوجد: ما وظيفة نقلتي؟ ثم: ما أقوى رد عليها؟</p><div id="gjob"></div>
         <div class="moves gmoves" id="gm"></div><div id="goffer"></div>
         <div class="row"><button class="btn quiet" id="gres">استسلم</button></div><p class="note">المباراة محفوظة: تستطيع الخروج والعودة لإكمالها.</p></div></div>`;
   const alive = () => document.body.dataset.route === "game" && !G.done && !!document.getElementById("gb");
@@ -104,18 +105,32 @@ function playGame(G) {
     if (!offered.w && own.every((e) => s * e.cp >= 1000)) { offered.w = true; $("#goffer").innerHTML = `<div class="callout good">الموقف محسوم لك عند Stockfish منذ ثلاث نقلات. أكمل حتى الكش مات (تدريب على الدرس 8)، أو <button class="btn quiet" id="gclaim">سجّلها فوزًا</button></div>`; $("#gclaim").onclick = () => end("win", "سجّلت الفوز: الموقف محسوم (Stockfish)."); }
     if (!offered.l && own.every((e) => s * e.cp <= -1000)) { offered.l = true; $("#goffer").innerHTML = `<div class="callout bad">الموقف خاسر بوضوح عند Stockfish منذ ثلاث نقلات. تستطيع الاستسلام والانتقال إلى المراجعة.</div>`; }
   }
+  let job = null;
   function yourTurn() {
     if (G.done || checkEnd()) return; const t = ++token; t0 = now(); turn(); $("#gst").textContent = "فكّر، ثم العب."; offerCheck();
-    board.update({ fen: g.fen(), interactive: true, onMove: (m) => {
+    if (G.purpose) { // a purpose first: the board opens once you name the job of your move
+      job = null; const el = $("#gjob"); const prev = el.querySelector(".jobfit"); const keep = prev ? prev.outerHTML : "";
+      el.innerHTML = `<p class="prompt"><b>ما وظيفة نقلتك؟</b></p><div id="gjp"></div>${keep}`;
+      jobPicker($("#gjp"), { unknown: true, onPick: (k) => { if (t !== token) return; job = k; $("#gst").textContent = "الآن العب نقلة تقوم بهذه الوظيفة."; board.update({ fen: g.fen(), interactive: true, onMove: handle }); } });
+      board.update({ fen: g.fen(), interactive: false }); $("#gst").textContent = "اختر وظيفة نقلتك أولًا.";
+      return;
+    }
+    board.update({ fen: g.fen(), interactive: true, onMove: handle });
+    function handle(m) {
       if (t !== token) return;
       if (!S.confirm) return commit(m);
       board.update({ interactive: false, fen: m.fenAfter, last: m.uci });
       $("#gconf").innerHTML = `<div class="callout">نقلتك: <bdi class="mv">${esc(m.san)}</bdi>. هل فحصت أقوى رد للخصم؟<div class="row"><button class="btn" id="gc-ok">العبها</button><button class="btn quiet" id="gc-no">غيّرها</button></div></div>`;
       $("#gc-ok").onclick = () => { $("#gconf").innerHTML = ""; commit(m); };
       $("#gc-no").onclick = () => { $("#gconf").innerHTML = ""; G.rechecks = (G.rechecks || 0) + 1; board.update({ fen: g.fen(), last: G.moves[G.moves.length - 1] || null, interactive: true }); };
-    } });
+    }
   }
   function commit(m) {
+    if (G.purpose && job) { // does the move do the job you named? (facts only: no hint about the move's quality)
+      const fenB = g.fen(); const r = job === "none" ? { ok: null, why: "" } : Plan.checkJob(fenB, m.uci, job);
+      G.jobs = G.jobs || {}; G.jobs[G.moves.length] = { j: job, ok: r.ok, why: r.why };
+      $("#gjob").innerHTML = `<p class="note jobfit">${job === "none" ? `نقلتك ${mv(m.san)}: بلا وظيفة محددة.` : `نقلتك ${mv(m.san)}: «${esc(jobName(job))}» ${r.ok === true ? "✓" : r.ok === false ? "✗" : ""} ${fmtText(r.why)}`}</p>`;
+    }
     board.update({ interactive: false, fen: m.fenAfter, last: m.uci }); g.move(m.san, { sloppy: true });
     G.moves.push(m.uci); G.sans.push(m.san); G.secs[G.moves.length - 1] = Math.round((now() - t0) / 1000); saveGame(strip(G)); moves(); analyseQueue(G, alive);
     if (checkEnd()) return; theirTurn();
@@ -164,10 +179,11 @@ async function buildReview(G) {
     const fenB = fenAt(G, p), fenA = fenAt(G, p + 1); const after = new Chess(fenA);
     let drop = after.in_checkmate() || G.moves[p] === eb.best ? 0 : Math.max(0, wp(s * eb.cp) - wp(s * ea.cp));
     const cls = drop >= 20 ? "blunder" : drop >= 10 ? "mistake" : drop >= 5 ? "inacc" : "good"; counts[cls]++;
-    own.push({ p, drop: Math.round(drop), raw: drop, cls, secs: G.secs[p] ?? null }); // the class uses the unrounded drop
+    own.push({ p, drop: Math.round(drop), raw: drop, cls, secs: G.secs[p] ?? null, job: (G.jobs || {})[p] || null }); // the class uses the unrounded drop
     if (drop < 10) continue;
     const x = own[own.length - 1]; x.ply = p; x.fen = fenB; x.san = G.sans[p]; x.bestUci = eb.best; x.bestSan = sanOf(fenB, eb.best); x.bestLine = pvToSan(fenB, eb.pv, 6); x.refLine = pvToSan(fenA, ea.pv, 5);
     x.moveNo = numberedLine(fenB, [x.san]).split(" ")[0];
+    x.bestJobs = eb.best ? Plan.jobsOf(fenB, eb.best) : [];
     const m = new Chess(fenB).move(x.san, { sloppy: true }); const refU = ea.best; const refM = refU ? new Chess(fenA).move({ from: refU.slice(0, 2), to: refU.slice(2, 4), promotion: refU[4] || "q" }) : null;
     const tOpp = refU ? Tech.tagsOf(fenA, refU) : []; const tBest = eb.best ? Tech.tagsOf(fenB, eb.best) : [];
     const pcs = fenB.split(" ")[0].replace(/[^a-zA-Z]/g, ""); const onlyKP = /^[KkPp]+$/.test(pcs);
@@ -204,7 +220,10 @@ async function buildReview(G) {
   }
   const mistakes = own.filter((o) => o.raw >= 10); const lessons = {}; for (const x of mistakes) lessons[x.lesson] = (lessons[x.lesson] || 0) + 1;
   const timed = (arr) => { const v = arr.map((o) => o.secs).filter((t) => t != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
-  return { acc: own.length ? Math.round(100 * own.filter((o) => o.raw < 5).length / own.length) : null, counts, n: own.length, mistakes, lessons, secsBad: timed(mistakes), secsOk: timed(own.filter((o) => o.raw < 5)), inacc: own.filter((o) => o.cls === "inacc").map((o) => o.p) };
+  // purposes: how many moves had a job, how many did it, and what each kind of job cost you
+  const withJob = own.filter((o) => o.job); const purpose = withJob.length ? { n: own.length, stated: withJob.filter((o) => o.job.j !== "none").length, none: withJob.filter((o) => o.job.j === "none").length, fit: withJob.filter((o) => o.job.ok === true).length, by: {} } : null;
+  if (purpose) for (const o of withJob) { const b = (purpose.by[o.job.j] = purpose.by[o.job.j] || { n: 0, drop: 0, bad: 0 }); b.n++; b.drop += o.raw; if (o.raw >= 10) b.bad++; }
+  return { acc: own.length ? Math.round(100 * own.filter((o) => o.raw < 5).length / own.length) : null, counts, n: own.length, mistakes, lessons, purpose, secsBad: timed(mistakes), secsOk: timed(own.filter((o) => o.raw < 5)), inacc: own.filter((o) => o.cls === "inacc").map((o) => o.p) };
 }
 function renderReview(G) {
   const R = G.review; const d = C.lv[1]; const lessonTitle = (id) => { const L = d.lessons.find((x) => x.id === id); return L ? `الدرس ${d.lessons.indexOf(L) + 1}: ${L.title}` : id; };
@@ -214,6 +233,8 @@ function renderReview(G) {
     ${R.secsBad != null && R.secsOk != null && R.mistakes.length && Math.max(R.secsBad, R.secsOk) >= 3 && Math.abs(R.secsBad - R.secsOk) >= 3 ? `<p class="callout">${R.secsBad < R.secsOk ? `أخطاؤك لُعبت في متوسط ${SECS(R.secsBad)}، وبقية نقلاتك في ${SECS(R.secsOk)}: أغلب الخطأ يأتي من السرعة. قبل النقلة: افحص أقوى رد.` : `أخطاؤك لُعبت في متوسط ${SECS(R.secsBad)}، وبقية نقلاتك في ${SECS(R.secsOk)}: الوقت لم يكن المشكلة، الفحص هو المشكلة.`}</p>` : ""}
     ${top ? `<div class="panel next"><span class="eyebrow">الدرس الذي تحتاجه من هذه المباراة</span><h3>${esc(lessonTitle(top[0]))}</h3><p class="note">يعالج ${cnt(top[1], "خطأً واحدًا", "خطأين", "أخطاء", "خطأً")} من أخطائك في هذه المباراة.</p><div class="row"><button class="btn" data-lesson="${top[0]}">افتح الدرس</button><button class="btn quiet" id="rv-own">تدرّب على أخطاء هذه المباراة (${R.mistakes.length})</button></div></div>`
       : `<div class="panel"><p>لا أخطاء ولا أخطاء فادحة في هذه المباراة عند Stockfish. ${R.counts.inacc ? `${cnt(R.counts.inacc, "نقلة واحدة غير دقيقة", "نقلتان غير دقيقتين", "نقلات غير دقيقة", "نقلة غير دقيقة")} فقط.` : ""}</p></div>`}
+    ${R.purpose ? `<div class="panel"><h3>وظائف نقلاتك</h3><p>ذكرت وظيفة لـ${R.purpose.stated} من ${MOVES(R.purpose.n)}، وقامت النقلة بالوظيفة التي قلتها في ${R.purpose.fit}.${R.purpose.none ? ` «لا أعرف»: ${R.purpose.none}. هذه النقلات هي التي تحتاج خطة.` : ""}</p>
+      <div class="tbl"><table><thead><tr><th>الوظيفة</th><th>نقلات</th><th>متوسط ما خسرته من 100</th><th>أخطاء</th></tr></thead><tbody>${Object.entries(R.purpose.by).sort((a, b) => b[1].n - a[1].n).map(([k, b]) => `<tr><td>${esc(jobName(k))}</td><td class="num">${b.n}</td><td class="num">${Math.round(b.drop / b.n)}</td><td class="num">${b.bad}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
     ${R.mistakes.length ? `<div class="train keep"><div class="boardwrap"><div class="board" id="rb"></div><div class="row stepper"><button class="btn quiet" data-rs="-1" aria-label="السابقة">→</button><span class="note" id="rst"></span><button class="btn quiet" data-rs="1" aria-label="التالية">←</button></div></div>
       <div class="panel side"><div class="mlist">${R.mistakes.map((x, i) => `<button class="chip-mv m-${x.cls}" data-m="${i}"><bdi class="mv">${esc(x.moveNo)} ${esc(x.san)}</bdi></button>`).join("")}</div><div id="rd"></div></div></div>` : ""}`;
   $("#l-back").onclick = home;
@@ -231,6 +252,7 @@ function renderReview(G) {
     const pick = (arr) => { line = arr; line.arrows0 = [{ from: x.bestUci.slice(0, 2), to: x.bestUci.slice(2, 4), color: "good" }, { from: yours[0].u.slice(0, 2), to: yours[0].u.slice(2, 4), color: "bad" }]; fens = [x.fen, ...arr.map((a) => a.fen)]; k = 0; step(); };
     $("#rd").innerHTML = `<p><b><bdi class="mv">${esc(x.moveNo)} ${esc(x.san)}</bdi></b> <span class="pill-c m-${x.cls}">${CLS_AR[x.cls]}</span> <span class="note">خفّضت فرصك ${x.drop} ${x.drop >= 3 && x.drop <= 10 ? "نقاط" : "نقطة"} من 100${x.secs != null ? ` · فكّرت ${x.secs < 1 ? "أقل من ثانية" : SECS(x.secs)}` : ""}</span></p>
       <p>${fmtText(x.text)}</p><p class="note">الأفضل: <bdi class="mv">${esc(numberedLine(x.fen, x.bestLine.slice(0, 5)))}</bdi></p>
+      ${x.job || (x.bestJobs && x.bestJobs.length) ? `<p class="note">${x.job ? `قلت إن وظيفة نقلتك «${esc(jobName(x.job.j))}»${x.job.ok === true ? " وقامت بها" : x.job.ok === false ? " ولم تقم بها" : ""}. ` : ""}${x.bestJobs && x.bestJobs.length ? `وظيفة النقلة الأفضل: ${x.bestJobs.map((k) => `«${esc(jobName(k))}»`).join(" و")}.` : ""}</p>` : ""}
       <div class="row"><button class="btn quiet" id="r-y">شاهد نقلتك والرد</button><button class="btn quiet" id="r-b">شاهد الأفضل</button></div>
       <div class="row"><button class="btn" data-lesson="${x.lesson}">${esc(lessonTitle(x.lesson))}</button></div>`;
     $("#r-y").onclick = () => pick(yours); $("#r-b").onclick = () => pick(best);

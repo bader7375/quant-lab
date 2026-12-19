@@ -659,3 +659,12 @@ This is the "apply" loop that links what you learn in puzzles to your play in ga
 - **Exact king-and-pawn analysis** (`tools/course/kpk.mjs`): 1,272 drills with exactly one correct move; the app judges them by the proved answer (`judgeMove(..., {only})` in core.js) instead of a short engine search.
 - **Levels in the app**: home, lessons, tests, Woodpecker, exam, progress and videos follow the level; a level opens when the previous exam is passed; the exam is available any time as a test-out; the seven-level map has "open level N" buttons; review cards from every open level are loaded at start.
 - **Tools**: `build_L2.mjs`, `l2_pools.mjs`, `L2-lessons.mjs`, `L2-video.mjs`; `build_L1_video.mjs` became `build_video.mjs <level>`.
+
+### خطة لكل نقلة: a purpose for every move (2026-12-19, by request)
+
+The student's point: "You just give techniques... what is the point if I don't have purpose for each move?" The course now has a planning part beside every level, on the home page under the next step.
+- **The method**: five questions every move (what does he want, any tactic, read the position, name the job, blunder check) and nine jobs (`js/plan.js`), with a narrated video.
+- **Plan trainer**: master positions with no tactic to find; read the position (or ask "what does the position say?": material, threats, kings, weak pawns, the worst piece, open files, strong squares, where to play), name the job, play the move. The app checks the move does that job, Stockfish judges it, and the master's move is shown with its jobs.
+- **Model games move by move**: Opera game, Réti-Tartakower, Légal, Fischer-Spassky 6, every move of both sides with its job and reason; guess the master's move after naming its job; scored; resumes where you stopped. Building them caught my own errors: several Fischer-Spassky claims were corrected (the hanging pawns appear only after move 15; 5.Bg5 pins against the bishop, not the queen; 36.Bd3 does not yet see h7), 5...e5 in Réti-Tartakower is not a mistake by Stockfish (8...Nxe4 is), and depth 16 had misjudged the Opera game's 15.Bxd7+ (depth 22 is used).
+- **In your games**: before each move you name its job (or "لا أعرف"); after the move the app says whether it did that job (facts only, no hint about quality). The review counts purposeful moves, what each kind of job cost you, and for each mistake the job you named beside the job of the better move.
+

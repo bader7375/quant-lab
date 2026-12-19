@@ -229,9 +229,11 @@ async function renderHome() {
       <div class="meter" role="img" aria-label="الدروس المنجزة ${passed} من ${d.lessons.length}"><b>${passed}<small>/${d.lessons.length}</small></b><span>دروس منجزة</span><i style="width:${Math.round(100 * passed / d.lessons.length)}%"></i></div></section>
     <section class="panel next"><span class="eyebrow">خطوتك التالية</span><h3>${esc(ns.t)}</h3><p class="note">${esc(ns.d)}</p>
       ${ns.k !== "done" ? `<div class="row"><button class="btn big" id="go-next">ابدأ</button></div>` : ""}</section>
+    ${planHomeHtml()}
     <section class="panel"><h3>يومك (نحو ساعة)</h3><ol class="plan">
       <li><b>المراجعة</b> <span class="note">${due ? `مستحق الآن: ${POS(due)}` : "لا شيء مستحق الآن"}</span> ${due ? `<button class="btn quiet" id="go-rev">راجع</button>` : ""}</li>
       <li><b>الدرس التالي</b> <span class="note">خطوة واحدة على الأقل: افهم، أو تدرّب، أو أثبت</span></li>
+      <li><b>مدرّب الخطة</b> <span class="note">10 مواقف: اختر وظيفة النقلة، ثم العبها</span> <button class="btn quiet" id="go-plan2">ابدأ</button></li>
       <li><b>دورة التكتيك</b> <span class="note">20 موقفًا من مجموعة المستوى الثابتة${W ? ` · الدورة ${W.cycle}، الموقف ${W.pos + 1} من ${d.woodpecker.length}` : ""}</span> <button class="btn quiet" id="go-wood">ابدأ 20</button></li>
       <li><b>مباراة</b> <span class="note">مباراة كاملة كل يوم أو يومين، ثم مراجعة أخطائها: هنا تطبّق ما تعلّمت.</span> <button class="btn quiet" id="go-game">${GS().open ? "أكمل مباراتك" : "العب"}</button></li></ol></section>
     <section><h3 class="sect">دروس المستوى ${lv}</h3><div class="lgrid">${d.lessons.map((L, i) => { const s = CS.lessons[L.id]; const best = bestTest(s);
@@ -260,7 +262,8 @@ async function renderHome() {
   const ge = $("#go-exam", el); if (ge) ge.onclick = () => runExam(lv);
   const gx = $("#go-exam-new", el); if (gx) gx.onclick = () => runExam(lv, true);
   for (const b of el.querySelectorAll("[data-lv]")) b.onclick = (e) => { e.preventDefault(); toLevel(+b.dataset.lv); };
-  const gg = $("#go-game", el); if (gg) gg.onclick = openGame; wireGamesHome(el);
+  const gg = $("#go-game", el); if (gg) gg.onclick = openGame; wireGamesHome(el); wirePlanHome(el);
+  const gp = $("#go-plan2", el); if (gp) gp.onclick = runPlan;
   for (const b of el.querySelectorAll("[data-l]")) b.onclick = () => openLesson(b.dataset.l);
 }
 
@@ -442,6 +445,9 @@ function route() {
   if (h.startsWith("lesson-")) return openLesson(h.slice(7));
   if (h === "progress") return renderProgress();
   if (h === "game") return openGame();
+  if (h === "plan") return runPlan();
+  if (h === "models") return openModels();
+  if (h.startsWith("model-")) return openModel(h.slice(6));
   if (h.startsWith("game-review-")) return gameReview(h.slice(12));
   return renderHome();
 }

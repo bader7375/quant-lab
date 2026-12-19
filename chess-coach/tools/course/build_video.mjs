@@ -5,7 +5,7 @@
    `kpkonly` = the first move is the only winning move and `kpkwin` = the scene ends won for White (exact solver, kpk.mjs).
    {box} is replaced by the exact box size. Run: node tools/course/build_video.mjs <level>   (default 1) */
 import fs from 'fs'; import { createRequire } from 'module'; import { Pool } from '../sfpool.mjs'; import { solveKPK } from './kpk.mjs';
-const LEVEL = +(process.argv[2] || 1); const { VIDEO } = await import(`./L${LEVEL}-video.mjs`); const KPK = solveKPK();
+const LEVEL = process.argv[2] === "P" ? "P" : +(process.argv[2] || 1); const { VIDEO } = await import(`./L${LEVEL}-video.mjs`); const KPK = solveKPK();
 const require = createRequire(import.meta.url); const { Chess } = require('../../chess.js'); const Facts = require('../../js/facts.js');
 const R = new URL('../../', import.meta.url).pathname;
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
