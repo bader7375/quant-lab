@@ -158,6 +158,11 @@ def build():
     summ = dict(n=n, with_accounts=int(T.ni.notna().sum()), profitable=int((prof == True).sum()), loss=int((prof == False).sum()),
                 payers=int((T.dps > 0).sum()), median_pe=rnd(T.pe.median(), 1), median_dy=rnd(T.dy[T.dy > 0].median(), 4), median_roe=rnd(T.roe.median(), 4),
                 growing=int(((T.ni_q > 0) & (T.profit == True)).sum()), last_q=str(T.last_q.dropna().max()) if T.last_q.notna().any() else None)
+    secs = {}                                                                   # each sector's middle values, to read a company against its peers
+    for sec, g in T.groupby("sector"):
+        med = lambda x: rnd(x.dropna().median(), 4) if x.notna().any() else None
+        secs[sec or "Other"] = dict(n=int(len(g)), pe=med(g.pe), dy=med(g.dy[g.dy > 0]), roe=med(g.roe), nm=med(g.nm), de=med(g.de), loss=int((g.profit == False).sum()))
+    summ["sectors"] = secs
     doc = dict(v=1, asof=str(T.pdate.max()), made=time.strftime("%Y-%m-%d %H:%M"), units="money in millions of riyals; ratios as fractions", fields=FIELDS, rows=flat, divs=divs, summary=summ)
     out = os.path.join(WORK, "fable", "fin_table.json"); json.dump(doc, open(out, "w"), separators=(",", ":"), allow_nan=False)
     xl = os.path.join(WORK, "fable", "financials.xlsx"); write_xlsx(T, xl, summ)
