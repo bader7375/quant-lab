@@ -217,7 +217,8 @@ table.stab tr[data-skey]{cursor:pointer}table.stab tr.sel td{background:var(--se
 .scurve{display:block;max-width:100%;height:auto}table.stab td.up,table.sper td.up,table.ssig td.up{color:var(--good)}table.stab td.dn,table.sper td.dn,table.ssig td.dn{color:var(--bad)}table.ssig tr.k td{color:var(--ink2)}table.ssig td:nth-child(2){white-space:nowrap}
 table.stab th,table.sper th,table.ssig th{white-space:normal;letter-spacing:.04em;vertical-align:bottom;line-height:1.25}table.sper td:first-child,table.ssig td:first-child{white-space:nowrap}
 table.ssig td:nth-child(2),table.ssig td:nth-child(4){text-align:left;font-family:var(--sans);white-space:normal}table.ssig td:nth-child(2){min-width:130px}table.ssig td:nth-child(4){min-width:120px}
-.tb.fin td,.tb.fin th{white-space:nowrap}.tb.fin tbody tr{cursor:pointer}
+.tb.fin td,.tb.fin th{white-space:nowrap}.dcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}.dcard h3{margin:0;font:600 19px/1.25 var(--sans)}
+.drow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:start;padding:10px 0 2px;margin-top:10px;border-top:1px solid var(--line)}.drow>b{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:5px}.drow .chips{margin:0;min-width:0;flex-wrap:wrap}.dcard .chip{white-space:normal;max-width:100%}.dcard{min-width:0;overflow-wrap:anywhere}.tb.fin tbody tr{cursor:pointer}
 #s-year,#s-q{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--panel);color:var(--ink)}#s-q{width:9em}
 .verdict .paper .rows{margin-top:4px}
 </style>
@@ -253,7 +254,7 @@ try{ acct=+localStorage.getItem("fable.acct")||0; bookRule=localStorage.getItem(
 var $=function(s){return document.querySelector(s)}, main=$("#main");
 /* the market the scanner and the chart show: Saudi (MKT "sa", data D / M / CHUNK) or the US 200 (MKT "us", data U / UM / UCHUNK; round 84, on paper) */
 function XD(){ return MKT=="us"?U:D; } function XM(){ return MKT=="us"?UM:M; } function XC(){ return MKT=="us"?UCHUNK:CHUNK; }
-var FIN=null, FINST=null, TRD=null, TRDST=null, MIX={}, scanMode="sig", finF="all", finSort="mcap", finQ="", finN=80;   /* company figures (fable/fin) and the trend book's trades (fable/s_trendR), loaded when needed */
+var FIN=null, FINST=null, TRD=null, TRDST=null, TRDNOW=null, SADOC=null, SADOCST=null, MIX={}, scanMode="sig", finF="all", finSort="mcap", finQ="", finN=80;   /* company figures (fable/fin) and the trend book's trades (fable/s_trendR), loaded when needed */
 function setMkt(k){ k=k=="us"?"us":"sa"; if(MKT==k) return; CH.by[MKT]=CH.sym; MKT=k; CH.sym=CH.by[k]; CH.data=null; CH.cone=null; CH.view=null; CH.hover=null; try{localStorage.setItem("fable.mkt",k)}catch(x){} }
 function mktSeg(){ return '<div class="seg mseg" role="group" aria-label="Market"><button data-mset="sa" aria-pressed="'+(MKT=="sa")+'">Saudi</button><button data-mset="us" aria-pressed="'+(MKT=="us")+'">US 200</button></div>'; }
 function usWait(){ return '<section class="view"><div class="block">'+mktSeg()+'<div class="eyebrow" style="margin-top:14px">US 200</div><p class="lead">'+(UERR?'The US view could not be loaded ('+esc(UERR)+').':'Loading the US 200…')+'</p></div></section>'; }
@@ -369,7 +370,10 @@ function loadFin(){ if(!DB||FIN||FINST=="loading") return; FINST="loading";
     if(view=="scanner") render(); else if(view=="chart"){ chartSide(); chartDraw(); } }).catch(function(e){ FINST="The company figures could not be loaded ("+why(e)+")."; if(view=="scanner") render(); else if(view=="chart") chartSide(); }); }
 function loadTrd(){ if(!DB||TRD||TRDST=="loading") return; TRDST="loading";
   DB.doc("fable/s_trendR").get().then(function(s){ var by={}; if(s.exists){ var d=s.data(), n=(d.fields||[]).length||15, f=d.sig||[]; for(var i=0;i+n<=f.length;i+=n){ if(f[i+5]!=1) continue; var sym=String(f[i+1]); (by[sym]=by[sym]||[]).push(f.slice(i,i+n)); } }
-    TRD=by; TRDST=null; if(view=="chart") chartDraw(); }).catch(function(e){ TRD={}; TRDST=why(e); }); }
+    TRD=by; TRDNOW=s.exists?(s.data().now||null):null; TRDST=null; if(view=="chart"){ chartDraw(); chartSide(); } }).catch(function(e){ TRD={}; TRDST=why(e); }); }
+/* Strategy A's book (your live plan, as the strategy book replays it): its positions and orders, for the decision card */
+function loadSA(){ if(!DB||SADOC||SADOCST=="loading") return; SADOCST="loading";
+  DB.doc("fable/s_A").get().then(function(s){ SADOC=s.exists?s.data():{}; SADOCST=null; if(view=="chart") chartSide(); }).catch(function(e){ SADOC={}; SADOCST=why(e); }); }
 function chartDraw(){
   var cv=document.getElementById("cv"); if(!cv) return; var S=CH.data, MM=XM(), DD=XD(); if(!S||!MM||!DD||!CH.view) return; if(cv.clientWidth<=40) return;   /* not laid out yet: the size watcher draws it when it is */
   var q=chartGeom(cv), W=q.W, Hp=q.Hp, Hz=q.Hz, H=q.H, dpr=window.devicePixelRatio||1, live=CH.bk=="live"&&MKT!="us";
@@ -503,12 +507,13 @@ function chartMount(){
     if(note) note.textContent=""; var len=CH.range||126; CH.hover=null; CH.view=null; var N=CH.data.c.length; CH.view=[Math.max(0,N-len),N-1];
     var r0=null; (X_.scan||[]).forEach(function(x){ if(x.sym==CH.sym) r0=x }); var rr=(CH.bk=="live"&&!us)?rbRead40(r0):rbRead(r0,X_), p0=CH.data.c[N-1]; CH.cone=null;
     if(rr&&rr.u!=null&&p0!=null){ var cq={}; Object.keys(rr.cone).forEach(function(qn){ cq[qn]=rr.cone[qn].map(function(v){return v*rr.u}); }); CH.cone={h:X_.rebound.horizons,q:cq,p0:p0}; }
-    chartBind(); chartDraw(); chartSide(); if(!us){ loadFin(); loadTrd(); } };
+    chartBind(); chartDraw(); chartSide(); if(!us){ loadFin(); loadTrd(); loadSA(); } };
   if(C_[n]&&XM()) ready(); else { var sym0=CH.sym; Promise.all([loadChunk(n,mk),loadMarket(mk)]).then(function(){ if(view=="chart"&&CH.sym==sym0&&MKT==mk) ready(); }); }
 }
 function chartSide(){
   if(MKT=="us"){ chartSideUS(); return; }
   var el=document.getElementById("chartside"), S=CH.data; if(!el||!S) return; var r=null; (D.scan||[]).forEach(function(x){ if(x.sym==CH.sym) r=x }); var W=D.weather, h="";
+  h+=decisionCard(r);
   var live=CH.bk=="live", r4=live?rbRead40(r):null;
   if(live){ if(r4){ var c4=rbCol(r4.word);
       h+='<div class="block"><div class="eyebrow">Rebound Edge 40 · your plan\'s 40-session hold</div><div class="edgecard"><b class="num" style="color:'+c4+'">'+pct(r4.gain)+'</b><span><em style="color:'+c4+'">'+r4.word+'</em>on average, a buy at the next open held 40 sessions, in past Saudi trades with a like setup, after costs</span></div>'
@@ -539,6 +544,43 @@ function chartSide(){
       +(r.e!=null?'<p class="note">Edge score '+pct(r.e)+': the average next 5 sessions of a gated stock with this stretch in this weather (Saudi 2013-26, pulled toward 24 other markets). A description, not a forecast for this stock.</p>':'')+'</div>'; }
   el.innerHTML=h+companyBlock()+tradesBlock(S,live);
 }
+/* the decision card (2026-12-20): one verdict per stock from your live plan's book (Strategy A), the trend book (with the stock ranker),
+   the company figures and the chart; then the reasons, marked tested or context, and what would change it. A reading, not an order. */
+function bookPos(now,sym){ if(!now) return null; var f=function(a){ return (a||[]).filter(function(p){return p.sym==sym})[0]; }, b=f(now.buys), d=f(now.due), h=f(now.held); return b?{k:"buy",p:b}:(d?{k:"due",p:d}:(h?{k:"held",p:h}:null)); }
+function fmtM(v){ return v==null?"n/a":(Math.abs(v)>=1e6?(v/1e6).toFixed(2)+" tn":(Math.abs(v)>=1000?(v/1000).toFixed(1)+" bn":Math.round(v)+" m")); }
+function decisionCard(r){
+  if(MKT=="us") return "";
+  var S=CH.data, MM=XM(); if(!S||!MM||!S.c||!S.c.length) return ""; var n=S.c.length-1, cl=S.c[n], TL=trendLines(S), rs=strength(S,MM)[n], ml=S.ml?S.ml[n]:null, wx=MM.wx[n], storm=wx>=2, W=D.weather||{};
+  var f=FIN?FIN.by[CH.sym]:null, sc=(f&&FIN.summary&&FIN.summary.sectors)?(FIN.summary.sectors[f.sector||"Other"]||{}):{};
+  var dl=(FIN&&FIN.divs[CH.sym])||[], lastEx=dl.length>=2?dl[dl.length-2]:null, paid=lastEx?((new Date(mdate(n))-new Date(ymd(lastEx)))/864e5<=400):false;
+  var A=bookPos(SADOC&&SADOC.now,CH.sym), T=bookPos(TRDNOW,CH.sym), loss=!!((r&&r.loss)||(f&&f.profit===false));
+  var m100=TL.m100[n], m200=TL.m200[n], h120=TL.h120[n], above200=cl!=null&&m200!=null&&cl>m200, nearHigh=cl!=null&&h120!=null&&cl>=.95*h120, mlOk=ml!=null&&ml>=50;
+  var swingGates=r?[[storm,"storm weather"],[!!W.pm_ok,"market model positive"],[mlOk,"ranker 50%+"],[!r.loss,"profitable (annual accounts)"]]:[], gatesOk=swingGates.length&&swingGates.every(function(x){return x[0]}), missing=swingGates.filter(function(x){return !x[0]}).map(function(x){return x[1]});
+  var trendOk=paid&&!loss&&mlOk, v, col, why, next="";
+  if(!r){ v="Not traded by your strategies"; col="var(--muted)"; why="It is not liquid enough to be in the scanner, so none of your strategies buys it."; }
+  else if(loss){ v="Avoid: loss-making"; col="var(--bad)"; why=(f&&f.profit===false&&f.ni!=null?"It lost "+fmtM(-f.ni)+" riyals over the last 12 months":"Its latest annual accounts show a loss")+". Your live gate blocks it, and dips in loss-makers did worse in your research (round 33)."; }
+  else if(A&&A.k=="buy"){ v="Buy at the next open: Strategy A"; col="var(--good)"; why="Your live plan's rule gives a buy for the next open ("+pct(A.p.w,1,false)+" of the account). Check it against your live list, which is the record."; }
+  else if(T&&T.k=="buy"){ v="Buy at the next open: trend book (research)"; col="var(--good)"; why="A profitable dividend payer at a 6-month high above its 200-day average, ranker "+ml+"%, no storm: every trend condition holds."; }
+  else if(A&&A.k=="due"){ v="Sell at the next open: Strategy A"; col="var(--sea)"; why="Its 40 sessions are up: bought "+dshort(A.p.bought)+" at "+px(A.p.entry)+", "+pct(A.p.ret)+" so far."; }
+  else if(A){ v="Held by Strategy A"; col="var(--sea)"; why="Bought "+dshort(A.p.bought)+" at "+px(A.p.entry)+", "+pct(A.p.ret)+" so far. It sells at the open of "+(A.p.sell?dshort(A.p.sell):"its 40th session")+", whatever the price (no stop)."; }
+  else if(T&&T.k=="due"){ v="Sell at the next open: trend book"; col="var(--sea)"; why="It closed below its 100-day average, or the weather turned stormy: bought "+dshort(T.p.bought)+" at "+px(T.p.entry)+", "+pct(T.p.ret)+"."; }
+  else if(T){ v="Held by the trend book (research)"; col="var(--sea)"; why="Bought "+dshort(T.p.bought)+" at "+px(T.p.entry)+", "+pct(T.p.ret)+" so far. It sells after a close below the 100-day average ("+px(m100)+" now) or in a storm."; }
+  else if(storm&&r.z!=null&&r.z<=-1.7){ v="Near a swing buy"; col="var(--lamp)"; why="Storm weather and stretch Z "+zs_(r.z)+". Strategy A buys on a first close at stretch Z −2.22 or lower"+(gatesOk?"; its gates pass today.":(missing.length?"; today it would still need: "+missing.join(", ")+".":"."));
+    next="For scale: the swing's buy line (stretch Z "+zs_(LINE)+") is a close of "+px(r.line)+"; Strategy A's line sits a little above it."; }
+  else if(trendOk&&nearHigh){ v="Near a trend buy"; col="var(--lamp)"; why="A profitable dividend payer within 5% of its 6-month high, ranker "+ml+"%.";
+    next=(storm?"The trend book waits for the storm to clear, then buys a close at or above ":"The trend book buys a close at or above ")+px(h120)+(above200?".":", above the 200-day average ("+px(m200)+")."); }
+  else { v="Watch"; col="var(--ink2)"; why="No strategy has a signal close by.";
+    next=(storm?"In this storm, Strategy A would buy a first close at stretch Z −2.22 or lower (now "+zs_(r.z)+")"+(missing.length&&missing.length<swingGates.length?", with "+missing.join(", ")+" also needed":"")+". ":"")+(trendOk?"The trend book would buy "+(storm?"after the storm, ":"")+"a close at or above "+px(h120)+(above200?"":" with the price above the 200-day average ("+px(m200)+")")+".":(paid?"The trend book also needs the ranker at 50% or higher.":"The trend book only buys dividend payers.")); }
+  var ok=function(b,t){ return '<span class="chip" style="'+(b?'':'color:var(--bad)')+'">'+(b?'✓ ':'✕ ')+t+'</span>'; }, ctx=function(t){ return '<span class="chip">'+t+'</span>'; };
+  var gr=f?(f.ni_q!=null?f.ni_q:f.ni_y):null, rel=function(a,b,fm){ fm=fm||fmtN; return a==null||b==null?"":(a<b*.9?" (below its sector, "+fm(b)+")":(a>b*1.1?" (above its sector, "+fm(b)+")":" (about its sector)")); };
+  var biz=f?(ok(f.profit!==false,"profitable, 12 months")+ok(!f.years_loss,f.years_loss+" loss year"+(f.years_loss==1?"":"s")+" of "+f.years)+ok(paid,paid?"pays dividends":"no dividend in 400 days")+(gr!=null?ctx('profit '+pct(gr,0)+(f.ni_q!=null?', last quarter vs a year before':', last year vs the year before')):'')):ctx("no Yahoo accounts");
+  var price=f?(ctx('P/E '+(f.pe!=null?Number(f.pe).toFixed(1)+rel(f.pe,sc.pe):'n/a'))+ctx('yield '+(f.dy?pct(f.dy,1,false)+rel(f.dy,sc.dy,function(x){return pct(x,1,false)}):'none'))+ctx('return on equity '+(f.roe!=null?pct(f.roe,0,false):'n/a'))):"";
+  var time=ctx(storm?(["calm","clouds","storm","deep storm"][wx]+": swing weather, the trend book waits"):(["calm","clouds","storm","deep storm"][wx]+": trend weather, no swing buys"))+ctx('stretch Z '+zs_(r?r.z:null))+ok(above200,(above200?'above':'below')+' 200-day average')+ok(cl!=null&&h120!=null&&cl>=h120,'6-month high '+px(h120))+ok(mlOk,'ranker '+(ml!=null?ml+'%':'n/a'))+(rs!=null?ctx('vs market '+pct(rs,0)+', 60 sessions'):'');
+  return '<div class="block"><div class="eyebrow">Decision card · '+esc(CH.sym)+' at the '+esc(dshort(mdate(n)))+' close</div><div class="dcard" style="border-left:5px solid '+col+'"><h3 style="color:'+col+'">'+esc(v)+'</h3><p class="lead" style="margin:4px 0 0">'+why+'</p>'+(next?'<p class="note" style="margin-top:6px">'+next+'</p>':'')
+    +'<div class="drow"><b>Business</b><div class="chips">'+biz+'</div></div>'+(price?'<div class="drow"><b>Price</b><div class="chips">'+price+'</div></div>':'')+'<div class="drow"><b>Timing</b><div class="chips">'+time+'</div></div></div>'
+    +'<p class="note">✓ / ✕ are conditions your research tested (profit, dividends, the trend lines, the ranker); the plain chips are context to compare (P/E, yield, return on equity, growth). A reading for research, not an order: your live list is the record of what you trade.'+(SADOC?'':' Loading your plan\'s book…')+'</p></div>';
+}
+function fmtN(v){ return v==null?"n/a":Number(v).toFixed(1); }
 function companyBlock(){
   if(MKT=="us") return ""; if(!FIN){ loadFin(); return '<div class="block"><div class="eyebrow">Company</div><p class="note">'+esc(FINST&&FINST!="loading"?FINST:"Loading the latest accounts…")+'</p></div>'; }
   var f=FIN.by[CH.sym]; if(!f) return '<div class="block"><div class="eyebrow">Company</div><p class="note">No accounts for '+esc(CH.sym)+' on Yahoo.</p></div>'+trendStatus(null);
