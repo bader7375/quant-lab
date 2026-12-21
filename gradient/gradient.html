@@ -840,7 +840,8 @@ async function lessonFromBacklog(kind, P, pu){
   for(const date of arr(P.queue && P.queue[qk])){
     if(used[date] || recent.has(date) || (pu.used && pu.used[qk] && pu.used[qk][date])) continue;
     pu.used = pu.used || {}; pu.used[qk] = Object.assign({}, pu.used[qk], {[date]:today()});
-    const snap = await S.db.doc("mornings/"+date).get(), src = snap.exists ? snap.data() : null;
+    /* Queue entries are old research mornings (by date) or freshly researched ones ("fresh-…" in research/). */
+    const snap = await S.db.doc((String(date).startsWith("fresh-") ? "research/" : "mornings/")+date).get(), src = snap.exists ? snap.data() : null;
     const part = src && (kind==="quant" ? src.quant : src.career && src.career.chapter);
     if(!part || !(kind==="quant" ? part.title : part.sectionTitle)) continue;
     return {fields: kind==="quant" ? {quant:part} : {career:{chapter:part}}, from:{[qk]:date}, src};
@@ -1177,7 +1178,7 @@ function vCareer(m){
   if(P){
     const list = arr(P.mcqs).map(q=>({qid:qkey(m.date,"paper",q.id), m:q, src:"Paper: "+P.title}));
     h += `<div class="block">
-      <div class="spread"><span class="label">${m.source==="backlog"?"From your saved research":"Paper of the day"} · ${esc(P.kind||"")}</span><span class="row"><span class="tag ${esc(P.strength||"")}">${esc(P.strength||"")} evidence</span></span></div>
+      <div class="spread"><span class="label">${m.source==="backlog"&&!Object.values((m.core&&m.core.from)||{}).some(x=>String(x).startsWith("fresh-"))?"From your saved research":"Paper of the day"} · ${esc(P.kind||"")}</span><span class="row"><span class="tag ${esc(P.strength||"")}">${esc(P.strength||"")} evidence</span></span></div>
       <h3>${esc(P.title)}</h3>
       <p class="muted mono" style="font-size:12.5px">${esc(P.journal)} · ${esc(P.published)}${safeUrl(P.url)?` · <a href="${esc(safeUrl(P.url))}" target="_blank" rel="noopener">open ↗</a>`:""}</p>
       <p class="lede"><b>Bottom line:</b> ${esc(P.bottom_line)}</p>

@@ -186,6 +186,19 @@ const ADHKAR = { 'ayat-al-kursi': 1, 'al-ikhlas': 3, 'al-falaq': 3, 'an-nas': 3,
   ok(await bd.locator('#core-drill ol.steps li').count() <= 2 && /two-minute version/i.test(drillText) && /full .*-minute drill is in Extras/.test(drillText), 'body drill shows a two-minute version', drillText.slice(0, 120));
   await bd.close();
 
+  // ---- Freshly researched mornings live in research/ and are queued by id ----
+  const fz = await open(b, '2026-12-21T04:30:00Z', { init: () => { window.__extraSeed = () => {
+    const m = JSON.parse(JSON.stringify(window.__fake.store.get('mornings/2026-11-02')));
+    window.__fake.seed('research/fresh-p01-ch01-5', { id: 'fresh-p01-ch01-5', date: 'fresh-p01-ch01-5', kind: 'pharmacy', source: 'fresh', career: { chapter: Object.assign(m.career.chapter, { sectionTitle: 'Fresh Ramadan section' }), paper: Object.assign(m.career.paper, { title: 'Fresh paper' }), ideas: m.career.ideas }, mind: m.mind });
+    window.__fake.seed('me/progress', { queue: { chapter: ['fresh-p01-ch01-5'], quant: [] }, used: {}, lessons: 0, body: 3, eye: 2, tech: 12, nextDrill: 'body', ayat: [] }); }; } });
+  const mz = await get(fz, 'mornings/2026-12-21');
+  ok(mz && mz.core.from.chapter === 'fresh-p01-ch01-5' && mz.career.chapter.sectionTitle === 'Fresh Ramadan section' && mz.career.paper.title === 'Fresh paper' && mz.mind && mz.mind.case, 'fresh research doc becomes today\'s lesson with its paper and case', mz && mz.core);
+  const pz = await get(fz, 'me/progress'); ok(pz.used.chapter['fresh-p01-ch01-5'] === '2026-12-21' && pz.used.extras['fresh-p01-ch01-5'] === '2026-12-21', 'fresh doc recorded as used');
+  await fz.locator('#st-career [data-act="toggleSt"]').click(); await fz.clock.runFor(200);
+  ok(/Paper of the day/i.test(await fz.locator('#st-career').innerText()), 'fresh paper is labelled as the paper of the day');
+  ok(fz.errs.length === 0, 'no errors with fresh research', fz.errs);
+  await fz.close();
+
   // ---- Example mode (no store) ----
   const dm = await open(b, '2026-12-06T04:30:00Z', { init: () => { window.__noClaude = true; } });
   ok(await dm.locator('.banner').count() === 1 && await dm.locator('#core .step').count() === 5, 'example mode shows the core');
