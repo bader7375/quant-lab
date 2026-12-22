@@ -1,0 +1,195 @@
+{
+ "id": "fresh-p08-ch04-1",
+ "date": "fresh-p08-ch04-1",
+ "kind": "pharmacy",
+ "source": "fresh",
+ "createdAt": "2026-12-21T20:45:00Z",
+ "career": {
+  "chapter": {
+   "chapterId": "ch04",
+   "chapterTitle": "Hypertension and hypertensive emergencies",
+   "section": 1,
+   "sectionTitle": "BP measurement, diagnostic thresholds, risk estimation and treatment targets under the 2025 AHA/ACC guideline",
+   "minutes": 7,
+   "pearls": [
+    "AHA/ACC 2025: hypertension at 130/80 or more; goal below 130/80 for most adults, with systolic below 120 encouraged if tolerated.",
+    "Stage 1: start drugs with lifestyle if there is cardiovascular disease, diabetes, CKD or a PREVENT-CVD 10-year risk of 7.5% or more; otherwise 3-6 months of lifestyle first.",
+    "Stage 2 (140/90 or more): start two first-line classes, preferably in one pill, and check UACR in every patient with hypertension.",
+    "ESC 2024: hypertension at 140/90, elevated BP 120-139/70-89, treated systolic target 120-129, home threshold 135/85.",
+    "Diagnose on 2 or more readings on 2 or more occasions with a validated upper-arm cuff; do not rely on cuffless wearables or smartwatches."
+   ],
+   "body": "The 2025 AHA/ACC/multisociety guideline, still the current US edition in December 2026, kept the 2017 categories: hypertension begins at 130/80 mmHg, and the goal for most adults is below 130/80, with a systolic below 120 encouraged when tolerated. The big change is how you decide on drugs in stage 1: the race-free PREVENT equations replace the Pooled Cohort Equations, with a 10-year cardiovascular risk of 7.5% as the cut-off. The 2024 ESC guideline still defines hypertension at 140/90 but treats to a systolic of 120-129. All of it assumes a correctly measured BP.\n\n## Measure it right\n- Rested and seated for 5 minutes, back supported, feet flat, legs uncrossed, bare arm supported at heart level, correct cuff size, nobody talking, and no caffeine, smoking or exercise in the previous 30 minutes. Average two or more readings on two or more occasions.\n- Out-of-office readings separate white-coat from masked hypertension. For home monitoring, take two readings a minute apart in the morning and again in the evening on a validated upper-arm device. The guideline advises against relying on cuffless devices, including smartwatches.\n- ESC out-of-office thresholds for hypertension: home or daytime ambulatory 135/85, 24-hour 130/80, night-time 120/70.\n- Ward readings are noisier still: no guideline defines an inpatient technique, and studies that observe nurses measuring BP find steps routinely missed.\n\n## Categories\n- AHA/ACC: normal below 120/80; elevated 120-129 and below 80; stage 1 130-139 or 80-89; stage 2 140 or more, or 90 or more.\n- ESC: non-elevated below 120/70; elevated 120-139/70-89; hypertension 140/90 or more.\n\n## Risk estimation\nPREVENT-CVD covers adults aged 30-79 without cardiovascular disease. The calculator asks for age, sex, systolic BP, BP treatment, total and HDL cholesterol, statin use, diabetes, smoking, eGFR and BMI (BMI feeds the heart-failure equation); UACR, HbA1c and a US ZIP-code deprivation index are optional add-ons. It was built on US data, so its calibration in Saudi patients is unknown.\n- Stage 1: drugs plus lifestyle if the patient has cardiovascular disease, diabetes, CKD or a PREVENT risk of 7.5% or more; otherwise 3-6 months of lifestyle, then drugs if BP stays at 130/80 or above.\n- Stage 2 (140/90 or more on two occasions): start drugs now, preferably two first-line classes in one pill.\n- Check the urine albumin-to-creatinine ratio in everyone with hypertension; it was optional in 2017.\n\nESC uses SCORE2 or SCORE2-OP. Confirmed hypertension (140/90 or more) gets drugs promptly, whatever the risk. With elevated BP, drugs follow 3 months of lifestyle if BP is still 130/80 or above and 10-year risk is 10% or more, or with cardiovascular disease, diabetes, moderate or severe CKD or organ damage.\n\n## Targets, and what November 2026 added\nAHA/ACC: below 130/80 for all, systolic below 120 encouraged. ESC: systolic 120-129 if tolerated, including non-frail adults under 85, and \"as low as reasonably achievable\" in frail or very old patients.\n\nAt AHA 2026, OPTIMAL-STROKE (NEJM) found that a systolic target below 120 after ischaemic stroke or TIA cut major cardiovascular events, at the cost of more renal events and hyponatraemia. Its sister trial, OPTIMAL-DIABETES (9,476 Brazilian adults with type 2 diabetes), found no significant reduction with the same targets, whereas China's BPROAD trial had found benefit. The case for below 120 is therefore strong after stroke and mixed in diabetes. The ADA Standards of Care 2027, released this month, now use PREVENT for cardiovascular risk assessment, and the International Society of Hypertension published a 2026 global guideline aimed at non-specialists; for hospital practice, the AHA/ACC and ESC documents remain the detailed references.\n\n## Your checks\nIs the number real? Are NSAIDs, decongestants, corticosteroids or missed doses driving it? Has risk been estimated? When pushing to tighter targets, check creatinine, potassium and sodium, and ask about dizziness on standing.",
+   "sources": [
+    {
+     "name": "AHA newsroom: 2025 AHA/ACC high blood pressure guideline highlights",
+     "url": "https://newsroom.heart.org/news/new-high-blood-pressure-guideline-emphasizes-prevention-early-treatment-to-reduce-cvd-risk"
+    },
+    {
+     "name": "AHA: PREVENT equations FAQs",
+     "url": "https://professional.heart.org/en/-/media/PHD-Files/Guidelines-and-Statements/PREVENT/PREVENT-FAQs-FINAL.pdf?sc_lang=en"
+    },
+    {
+     "name": "2024 ESC Guidelines for the management of elevated blood pressure and hypertension",
+     "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Elevated-Blood-Pressure-and-Hypertension"
+    },
+    {
+     "name": "Revista Espanola de Cardiologia: comments on the 2024 ESC hypertension guidelines (office and out-of-office thresholds)",
+     "url": "https://www.revespcardiol.org/en-comments-on-2024-esc-guidelines-articulo-S1885585725000477"
+    }
+   ],
+   "mcqs": [
+    {
+     "id": "f08-prevent-81",
+     "q": "A 52-year-old woman has a confirmed average BP of 136/84 mmHg from home and clinic readings. She has no diabetes, CKD or cardiovascular disease; eGFR is 88 mL/min/1.73 m2 and UACR is normal. Her PREVENT-CVD 10-year risk is 8.1%. What does the 2025 AHA/ACC guideline recommend?",
+     "options": [
+      "Lifestyle change for 3-6 months, then medication only if BP stays at 130/80 or above",
+      "Antihypertensive medication together with lifestyle change now",
+      "No medication until BP reaches 140/90",
+      "Recalculate her risk with the Pooled Cohort Equations and treat only if it is 10% or more"
+     ],
+     "answer": 1,
+     "explanation": "Stage 1 hypertension (130-139/80-89) with a PREVENT-CVD risk of 7.5% or more is an indication for drugs plus lifestyle. The lifestyle-first trial is for stage 1 patients below 7.5% without cardiovascular disease, diabetes or CKD, and the Pooled Cohort Equations with a 10% cut-off belong to the 2017 guideline.",
+     "topic": "PREVENT risk"
+    },
+    {
+     "id": "f08-esc-vs-aha",
+     "q": "A 60-year-old man has a confirmed office BP of 134/82 mmHg, no diabetes, CKD, organ damage or cardiovascular disease, and no risk modifiers. His PREVENT-CVD risk is 5% and his SCORE2 risk is 6%. A cardiologist trained in Europe says he 'does not have hypertension'. Which statement is correct?",
+     "options": [
+      "The cardiologist is wrong: 134/82 is hypertension under every current guideline",
+      "Under ESC 2024 he needs a drug now, because the systolic target is 120-129",
+      "Each label is correct for its own guideline: ESC 2024 calls this elevated BP and AHA/ACC 2025 calls it stage 1 hypertension, and neither starts a drug immediately at his risk",
+      "Under AHA/ACC 2025 he needs two drugs in a single pill now"
+     ],
+     "answer": 2,
+     "explanation": "ESC defines hypertension at 140/90 and calls 120-139/70-89 elevated BP, while AHA/ACC calls 130-139/80-89 stage 1. Both use risk to decide on drugs (ESC 10% or more or a high-risk condition; AHA/ACC PREVENT 7.5% or more), so lifestyle comes first under either. The ESC 120-129 target applies to people already on treatment, which makes it the tempting distractor.",
+     "topic": "ESC vs AHA/ACC"
+    },
+    {
+     "id": "f08-masked",
+     "q": "A 48-year-old has clinic readings averaging 126/78 mmHg, but a correctly taken 7-day home log on a validated upper-arm device averages 141/88 mmHg. Which description fits best?",
+     "options": [
+      "Masked hypertension",
+      "White-coat hypertension",
+      "Normal BP",
+      "Elevated BP that needs no further action"
+     ],
+     "answer": 0,
+     "explanation": "Near-normal clinic readings with raised out-of-office readings is masked hypertension; 141/88 is above the home threshold of either guideline (ESC uses 135/85). White-coat hypertension is the reverse pattern and is the tempting mix-up.",
+     "topic": "BP measurement"
+    },
+    {
+     "id": "f08-ward-reading",
+     "q": "On a surgical ward a 68-year-old is recorded at 172/98 mmHg on an automated monitor while sitting on the edge of the bed talking, legs crossed, arm hanging by the side, 20 minutes after a painful dressing change. There are no symptoms or signs of acute target-organ damage. The team asks for IV labetalol. What is the best first step?",
+     "options": [
+      "Give IV labetalol 20 mg now",
+      "Call the rapid response team for a hypertensive emergency",
+      "Start oral amlodipine 10 mg and recheck tomorrow",
+      "Repeat the reading correctly (rested, back and arm supported at heart level, right cuff, no talking) and review pain control and missed home antihypertensives before treating"
+     ],
+     "answer": 3,
+     "explanation": "Talking, crossed legs, an unsupported arm below heart level and recent pain all raise the reading. Without acute target-organ damage this is not an emergency, and IV antihypertensives for asymptomatic ward readings risk overshoot hypotension, so fix the measurement and the causes first.",
+     "topic": "BP measurement"
+    },
+    {
+     "id": "f08-stage2-spc",
+     "q": "A 55-year-old with newly confirmed BP of 152/96 mmHg (average of home and clinic readings) has no other conditions. Which plan best matches the 2025 AHA/ACC guideline?",
+     "options": [
+      "Lifestyle change alone for 3-6 months",
+      "A single-pill combination of two first-line classes (for example an ACE inhibitor or ARB with a calcium channel blocker or thiazide-like diuretic) plus lifestyle, with baseline tests that include UACR",
+      "An ACE inhibitor plus an ARB to maximise RAS blockade",
+      "Beta-blocker monotherapy, adding a second drug after 3 months"
+     ],
+     "answer": 1,
+     "explanation": "Stage 2 hypertension calls for drugs now, preferably two first-line agents in one pill, and the guideline adds UACR to the initial work-up for everyone with hypertension. An ACE inhibitor plus an ARB is harmful dual RAS blockade, and beta-blockers are not first line without a compelling indication.",
+     "topic": "treatment thresholds"
+    }
+   ]
+  },
+  "paper": {
+   "title": "Intensive Blood-Pressure Control in Patients with Previous Ischemic Stroke (OPTIMAL-STROKE)",
+   "journal": "New England Journal of Medicine",
+   "published": "Nov 2026",
+   "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2612924",
+   "kind": "trial",
+   "population": "4,368 adults with previous ischaemic stroke or TIA at 30 sites in Brazil (enrolled 2019-2022); open-label; systolic target below 120 versus below 140 mmHg; median follow-up 3.9 years",
+   "finding": "Mean systolic BP during follow-up (excluding the first 3 months) was 122.0 vs 135.2 mmHg. Major cardiovascular events (primary outcome: cardiovascular death, non-fatal MI, non-fatal stroke, or hospitalisation for unstable angina or heart failure): 10.9% vs 13.5% (HR 0.79, 95% CI 0.67-0.94). Cardiovascular death did not differ (4.6% vs 4.7%, HR 0.96), so formal hierarchical testing stopped; the composite of cardiovascular death, MI or stroke (9.8% vs 11.8%, HR 0.81) is therefore exploratory. Serious adverse events were similar (15.1% vs 15.3%), but a composite renal outcome (3.9% vs 2.2%) and hyponatraemia (3.3% vs 2.2%) were more frequent with intensive treatment. The companion OPTIMAL-DIABETES trial (9,476 adults aged 50 or older with type 2 diabetes, same targets, achieved systolic about 122 vs 135 mmHg) found no significant reduction in major cardiovascular events. Figures come from AHA materials and meeting coverage seen in search results, not the NEJM full text.",
+   "bottom_line": "After ischaemic stroke or TIA, aiming for a systolic below 120 mmHg prevents more cardiovascular events than aiming below 140, at the price of more renal events and hyponatraemia.",
+   "ward_change": "For patients past the acute phase of an ischaemic stroke or TIA, plan titration toward a systolic below 130 and, where tolerated, below 120 (in line with the 2025 AHA/ACC encouragement), checking creatinine, potassium and sodium after each step (especially with thiazide-like diuretics) and orthostatic BP in older patients. Do not extend the below-120 target automatically to diabetes, where trials disagree.",
+   "strength": "moderate",
+   "mcqs": [
+    {
+     "id": "f08-p-interpret",
+     "q": "In OPTIMAL-STROKE (4,368 patients after ischaemic stroke or TIA, open-label, Brazil), a systolic target below 120 versus below 140 mmHg gave a hazard ratio of 0.79 for major cardiovascular events; mean achieved systolic BP was 122 versus 135 mmHg. Which statement is most accurate?",
+     "options": [
+      "It supports aiming below 120 mmHg after ischaemic stroke or TIA in patients who tolerate it, with monitoring for the renal events and hyponatraemia that were more common",
+      "It proves that a target below 120 mmHg benefits all adults, including those with type 2 diabetes",
+      "It showed lower cardiovascular death with intensive treatment",
+      "The intensive group reached a mean systolic BP below 120 mmHg"
+     ],
+     "answer": 0,
+     "explanation": "The benefit was in the composite of major cardiovascular events, not cardiovascular death (4.6% vs 4.7%), and the intensive arm averaged 122 mmHg rather than below 120. The sister trial in type 2 diabetes was neutral, so extending the result to everyone is the tempting overreach.",
+     "topic": "evidence appraisal"
+    },
+    {
+     "id": "f08-p-hyponat",
+     "q": "A 63-year-old, 3 months after an ischaemic stroke, takes perindopril 10 mg, amlodipine 10 mg and indapamide 2.5 mg, titrated toward a systolic below 120 mmHg. Clinic BP is 121/72 mmHg, but sodium has fallen from 138 to 128 mmol/L and the patient reports dizziness on standing. What should you recommend?",
+     "options": [
+      "Continue unchanged, because the target has been reached",
+      "Stop all three antihypertensives",
+      "Add tolvaptan and continue the indapamide",
+      "Review the thiazide-like diuretic as the likely cause of the hyponatraemia, check orthostatic BP, recheck sodium and creatinine, and accept a somewhat higher target if needed"
+     ],
+     "answer": 3,
+     "explanation": "Hyponatraemia and orthostatic symptoms are known costs of intensive targets, and thiazide-like diuretics are the usual cause of the sodium fall. In OPTIMAL-STROKE the benefit came with more hyponatraemia and renal events, so tolerability decides the individual target.",
+     "topic": "intensive BP targets"
+    }
+   ]
+  },
+  "ideas": [
+   {
+    "title": "PREVENT in the discharge medication review",
+    "body": "For patients with stage 1 BP and no diabetes, CKD or cardiovascular disease, build a discharge template that lists the PREVENT inputs (age, sex, systolic BP, BP treatment, total and HDL cholesterol, statin use, diabetes, smoking, eGFR, BMI), records the 10-year risk and states 'drug now' (7.5% or more) or 'lifestyle for 3-6 months, recheck'. Audit 30 discharges before and after introducing it."
+   },
+   {
+    "title": "Post-stroke BP titration pathway",
+    "body": "Propose a pharmacist-led pathway to the stroke team: once past the acute phase, titrate toward a systolic below 130 and, if tolerated, below 120, using single-pill combinations; check creatinine, potassium and sodium 1-2 weeks after each step; and flag thiazide-related hyponatraemia. Present it with the OPTIMAL-STROKE figures at the next stroke meeting."
+   },
+   {
+    "title": "Research question: PREVENT versus SCORE2 in Saudi patients",
+    "body": "In 100 consecutive clinic patients with stage 1 or elevated BP, calculate both PREVENT-CVD and SCORE2 (or SCORE2-OP) and record how often the two guidelines disagree on starting a drug. Neither score was derived in Gulf populations, so this simple study is locally publishable and tells your team which tool to trust."
+   }
+  ]
+ },
+ "mind": {
+  "case": {
+   "stem": "A 74-year-old woman with hypertension takes lisinopril 20 mg and hydrochlorothiazide 25 mg daily. She was admitted 3 days ago with a knee osteoarthritis flare and has received ibuprofen 600 mg three times daily since admission. Her BP has risen from 128/76 to 158/88 mmHg, creatinine from 0.9 to 1.5 mg/dL, and potassium is 5.3 mmol/L. The team plans to add amlodipine 10 mg. What should you recommend?",
+   "options": [
+    "Add amlodipine 10 mg as planned",
+    "Increase lisinopril to 40 mg for better BP control",
+    "Stop the ibuprofen (use paracetamol or a topical NSAID instead), hold lisinopril and hydrochlorothiazide while kidney function recovers, recheck creatinine and potassium, and reassess BP before adding a new drug",
+    "Switch hydrochlorothiazide to spironolactone"
+   ],
+   "answer": 2,
+   "explanation": "An NSAID with an ACE inhibitor and a diuretic (the 'triple whammy') raises BP and causes acute kidney injury and hyperkalaemia. The rise in BP is drug-induced, so removing the cause comes before adding amlodipine. Increasing lisinopril or adding spironolactone would worsen the potassium and kidney function.",
+   "seconds": 90
+  },
+  "puzzle": {
+   "prompt": "Ten pharmacists stand in a single line, all facing forward, each wearing a cap that is red or blue at random. Each can see the caps of everyone in front of them, but not their own or anyone's behind. Starting from the back, each person in turn says one word aloud, 'red' or 'blue', and everyone hears it. Everyone who names the colour of their own cap wins a prize. They may agree a strategy beforehand but cannot signal in any other way. How many prizes can they guarantee, and how?",
+   "answer": "Nine. The person at the back says 'red' if they see an odd number of red caps ahead and 'blue' if the number is even. Everyone else then works out their own colour from that parity, the red caps they can see, and the colours already called by the people behind them.",
+   "explanation": "The person at the back has no information about their own cap, so no strategy can guarantee more than 9; their own guess is right only half the time. Their word encodes the parity of red caps among the other nine. The next person counts the red caps ahead: if that parity differs from the announced one, their own cap is red, otherwise blue. Each later person does the same, adding the red caps correctly named by the people behind them (but not the back person's signal) to the red caps they can see. All nine are right every time."
+  },
+  "article": null,
+  "exercise": {
+   "title": "Pretest before you read",
+   "minutes": 5,
+   "steps": [
+    "Before opening today's lesson, set a 5-minute timer.",
+    "Without looking anything up, write your best answer to three questions: What PREVENT risk starts drugs in stage 1? What systolic target does ESC 2024 set for treated patients? What home BP defines hypertension in Europe?",
+    "Rate your confidence in each answer from 1 to 5.",
+    "Read the pearls and check your answers; circle any that were wrong or rated 3 or lower.",
+    "Write one sentence, in your own words, about the biggest gap you found."
+   ],
+   "why": "Trying to answer before studying, even when the attempt is wrong, improves later recall of the correct answer; this is the pretesting effect (for example Richland, Kornell and Kao, 2009, Journal of Experimental Psychology: Applied). It also points your attention at what you do not yet know. Most of the evidence comes from studies of students rather than working clinicians, so treat it as a cheap boost, not a guarantee."
+  }
+ }
+}

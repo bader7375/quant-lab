@@ -1,0 +1,196 @@
+{
+ "id": "fresh-p07-ch03-4",
+ "date": "fresh-p07-ch03-4",
+ "kind": "pharmacy",
+ "source": "fresh",
+ "createdAt": "2026-12-21T20:30:00Z",
+ "career": {
+  "chapter": {
+   "chapterId": "ch03",
+   "chapterTitle": "Diabetic emergencies: DKA and HHS",
+   "section": 4,
+   "sectionTitle": "HHS vs DKA, complications (hypokalaemia, hypophosphataemia, cerebral oedema) and the bicarbonate debate",
+   "minutes": 7,
+   "pearls": [
+    "DKA: glucose 200 mg/dL or more (or known diabetes), ketones 3.0 mmol/L or more, and pH below 7.3 and/or bicarbonate below 18; HHS: glucose 600 mg/dL or more with effective osmolality (2 x Na + glucose, mmol/L) above 300.",
+    "Potassium below 3.5 mmol/L: replace it and delay insulin; keep it at 4-5 mmol/L throughout.",
+    "Consider bicarbonate only below pH 7.0 (2024 consensus); a 2026 meta-analysis found no benefit from routine use.",
+    "No routine phosphate: replace it when low with muscle weakness or cardiac or respiratory compromise, and count the potassium in potassium phosphate.",
+    "Euglycaemic DKA on an SGLT2 inhibitor: run dextrose with insulin from the start; hold the drug 3 days before surgery (4 for ertugliflozin)."
+   ],
+   "body": "DKA and HHS sit on one spectrum of insulin deficiency: DKA is defined by ketones and acid, HHS by extreme glucose, high osmolality and profound dehydration, and HHS carries the higher mortality. The 2024 ADA/EASD/JBDS/AACE/DTS consensus is still the current reference in December 2026. Most harm during treatment is avoidable: hypokalaemia as insulin drives potassium into cells, symptomatic hypophosphataemia, osmolality falling too fast, and hypoglycaemia. Bicarbonate is reserved for pH below 7.0, and phosphate is considered only when it is clearly low, especially with muscle weakness or cardiac or respiratory compromise.\n\n## Telling them apart\n- DKA: glucose 200 mg/dL (11.1 mmol/L) or more, or known diabetes at any glucose; beta-hydroxybutyrate 3.0 mmol/L or more; venous pH below 7.3 and/or bicarbonate below 18 mmol/L. Severe DKA (any of pH below 7.0, bicarbonate below 10, ketones above 6, or stupor) belongs in ICU.\n- HHS: glucose 600 mg/dL (33.3 mmol/L) or more and effective osmolality above 300 mOsm/kg (2 x Na + glucose, both in mmol/L), without significant ketoacidosis. HHS is also managed in ICU. Mixed DKA-HHS is common: treat the acid and control the osmolality.\n- Euglycaemic DKA: because known diabetes satisfies the glucose criterion, a patient on an SGLT2 inhibitor with glucose 160 mg/dL, ketones of 3.0 or more and acidosis has DKA. Stop the SGLT2 inhibitor and run dextrose with the insulin from the start; before planned surgery, hold it for 3 days (4 for ertugliflozin).\n\n## Hypokalaemia\nTotal body potassium is depleted even when the first value is normal or high. Insulin, fluids and correction of acidosis all lower it. If potassium is below 3.5 mmol/L, replace it and delay insulin; keep it at 4-5 mmol/L and check magnesium.\n\n## Hypophosphataemia\nPhosphate also falls once insulin starts. Randomised trials found no benefit from routine replacement, and fast replacement can cause hypocalcaemia. Summaries of the 2024 consensus suggest considering it below 1.0 mmol/L, particularly with muscle weakness or cardiac or respiratory compromise; older ADA text used 1.0 mg/dL (about 0.32 mmol/L), so check which unit your protocol uses. When it is needed, a common approach is 20-30 mmol of phosphate as potassium phosphate added to the fluids over several hours, counting the potassium it carries.\n\n## Cerebral oedema and the speed of correction\nCerebral oedema mainly affects children and young adults, especially with severe acidosis, high urea or new-onset diabetes. Headache, vomiting, a falling heart rate, rising BP or drowsiness during treatment means mannitol 0.5-1 g/kg or hypertonic saline now, not after a CT. In adults with HHS, UK JBDS guidance aims for osmolality to fall by 3-8 mOsm/kg per hour and sodium by no more than 10 mmol/L in 24 hours. A rising sodium as glucose falls is expected and is not, on its own, a reason for hypotonic fluid. HHS is also prothrombotic, so prescribe VTE prophylaxis unless contraindicated.\n\n## The bicarbonate debate\nInsulin switches off ketone production; bicarbonate only changes the number. The consensus allows it only below pH 7.0. A 2026 meta-analysis (646 patients) found no improvement in pH, time to resolution or potassium, with a marginal signal of longer hospital stay. Observational studies are confounded, because the sickest patients receive bicarbonate, so they cannot settle benefit or harm. Challenge bicarbonate above pH 7.0, and if it is given below 7.0, step up potassium monitoring. The 2026 DKAT trial found that another adjunct, IV thiamine, did not raise bicarbonate either.\n\n## What changed this month\nThe ADA Standards of Care 2027 were released on 14 December 2026. Coverage so far highlights wider CGM use, PREVENT-based cardiovascular risk and hospital hypoglycaemia; no change to crisis treatment has been reported, so the 2024 consensus algorithm still applies. In Saudi practice, ask about Ramadan fasting and SGLT2 inhibitor use at every crisis admission.",
+   "sources": [
+    {
+     "name": "Hyperglycaemic crises in adults with diabetes: a consensus report (ADA/EASD/JBDS/AACE/DTS), Diabetologia 2024",
+     "url": "https://link.springer.com/article/10.1007/s00125-024-06183-8"
+    },
+    {
+     "name": "Cleveland Clinic Journal of Medicine 2025: Hyperglycemic crises in adults, a look at the 2024 consensus report",
+     "url": "https://www.ccjm.org/content/92/3/152"
+    },
+    {
+     "name": "The role of bicarbonate therapy in DKA: systematic review and meta-analysis (Endocrinology, Diabetes & Metabolism, 2026)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12968726/"
+    },
+    {
+     "name": "Summary of Revisions: Standards of Care in Diabetes-2027 (Diabetes Care, December 2026)",
+     "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S6/173035/Summary-of-Revisions-Standards-of-Care-in-Diabetes"
+    }
+   ],
+   "mcqs": [
+    {
+     "id": "f07-hhs-sodium",
+     "q": "A 74-year-old with HHS had sodium 140 mmol/L and glucose 54 mmol/L on admission. Four hours into isotonic fluids, sodium is 146 mmol/L and glucose 30 mmol/L; urine output is 0.8 mL/kg/h. The resident wants to switch to 0.45% saline because 'the sodium is climbing'. What is the best response?",
+     "options": [
+      "Agree: switch to 0.45% saline, because any rise in sodium during HHS treatment is harmful",
+      "Effective osmolality has fallen from 334 to 322 mOsm/kg (3 per hour, within the 3-8 target); the rising sodium is expected as glucose falls, so continue isotonic fluid and recheck",
+      "Give an insulin bolus of 0.1 units/kg so that glucose falls faster and sodium stops rising",
+      "Give 3% saline, because osmolality is falling too fast"
+     ],
+     "answer": 1,
+     "explanation": "Effective osmolality = 2 x Na + glucose: 2 x 140 + 54 = 334, then 2 x 146 + 30 = 322, a fall of 12 in 4 hours. As glucose leaves the plasma, water follows it into cells and sodium rises; that is expected while osmolality falls steadily. Hypotonic fluid is considered only if osmolality stops falling despite an adequate positive fluid balance, so switching now is the tempting error.",
+     "topic": "HHS osmolality"
+    },
+    {
+     "id": "f07-bicarb-688",
+     "q": "A 41-year-old with type 1 diabetes and severe DKA has venous pH 6.88, bicarbonate 4 mmol/L and potassium 3.8 mmol/L. Fluids and an insulin infusion are running and potassium replacement has started. The ICU team asks whether bicarbonate is appropriate. What is the best answer?",
+     "options": [
+      "Bicarbonate is never indicated in adult DKA",
+      "Give bicarbonate and pause the insulin until pH is above 7.2",
+      "Bicarbonate can be considered at this pH under the 2024 consensus; if it is given, intensify potassium monitoring and replacement, because alkalinisation drives potassium into cells",
+      "Give enough bicarbonate to bring serum bicarbonate to 18 mmol/L within 2 hours"
+     ],
+     "answer": 2,
+     "explanation": "The 2024 consensus reserves bicarbonate for pH below 7.0, so at 6.88 it may be considered, although evidence of benefit is weak. It lowers potassium, so the plan must protect potassium. Insulin is never paused for bicarbonate, and 'never indicated' is the tempting over-correction.",
+     "topic": "bicarbonate in DKA"
+    },
+    {
+     "id": "f07-phos-weak",
+     "q": "On day 1 of DKA treatment a 30-year-old develops new proximal muscle weakness and a weak cough. Phosphate is 0.30 mmol/L (0.9 mg/dL), potassium 3.9 mmol/L, calcium normal and eGFR 95. What is the most appropriate step?",
+     "options": [
+      "Give 20-30 mmol of phosphate as potassium phosphate in the IV fluids over several hours, count its potassium in the total, and monitor calcium and phosphate",
+      "No phosphate: routine replacement is not recommended in DKA",
+      "Stop the insulin infusion until phosphate normalises",
+      "Give IV calcium gluconate to correct the weakness"
+     ],
+     "answer": 0,
+     "explanation": "This is severe, symptomatic hypophosphataemia with respiratory muscle involvement, which meets the replacement criteria in both the 2024 consensus and older guidance. 'Routine replacement is not recommended' applies to asymptomatic patients and is the tempting distractor; phosphate can lower calcium, so monitor it.",
+     "topic": "phosphate replacement"
+    },
+    {
+     "id": "f07-cerebral",
+     "q": "An 18-year-old with newly diagnosed type 1 diabetes presented with pH 6.95 and urea 14 mmol/L. Five hours into treatment the patient has a headache, vomits twice, becomes drowsy, the heart rate falls from 112 to 58 and BP rises to 150/90. What should happen first?",
+     "options": [
+      "Arrange an urgent CT of the head and treat if oedema is confirmed",
+      "Give sodium bicarbonate to correct the persisting acidosis",
+      "Give 1 L of 0.45% saline to correct a possible falling sodium",
+      "Give mannitol 0.5-1 g/kg (or hypertonic saline) now, raise the head of the bed and reduce the fluid rate"
+     ],
+     "answer": 3,
+     "explanation": "Headache, vomiting, bradycardia with rising BP and falling consciousness signal cerebral oedema, a clinical diagnosis; hyperosmolar therapy should not wait for imaging. Hypotonic fluid would worsen it, and bicarbonate has been linked with cerebral oedema in children.",
+     "topic": "cerebral oedema"
+    },
+    {
+     "id": "f07-mixed",
+     "q": "A 59-year-old has glucose 650 mg/dL (36 mmol/L), sodium 140 mmol/L, venous pH 7.22, bicarbonate 14 mmol/L and beta-hydroxybutyrate 4.1 mmol/L. Which statement is correct?",
+     "options": [
+      "This is HHS only, so insulin should wait until glucose stops falling with fluids alone",
+      "This is euglycaemic DKA",
+      "This is DKA only, so osmolality can be ignored",
+      "This is mixed DKA-HHS: effective osmolality is 316 mOsm/kg, so treat the ketoacidosis with an insulin infusion while limiting the rate of fall in osmolality"
+     ],
+     "answer": 3,
+     "explanation": "Ketones of 3.0 or more with pH below 7.3 meet DKA, and glucose of 600 or more with effective osmolality above 300 (2 x 140 + 36 = 316) meets HHS. Overlap needs both insulin for the ketosis and a controlled fall in osmolality; delaying insulin, as some protocols do in pure HHS, would leave the ketoacidosis untreated.",
+     "topic": "HHS vs DKA"
+    }
+   ]
+  },
+  "paper": {
+   "title": "Thiamine as adjunct therapy in diabetic ketoacidosis (DKAT): a double-blind, randomized, placebo-controlled trial",
+   "journal": "Critical Care",
+   "published": "Dec 2026",
+   "url": "https://link.springer.com/article/10.1186/s13054-026-05952-8",
+   "kind": "trial",
+   "population": "100 adults with DKA at one tertiary hospital in Boston (52 thiamine, 48 placebo); IV thiamine 200 mg or saline placebo every 12 hours for 48 hours. Patients already taking thiamine 6 mg/day or more, or whose team saw a competing reason for thiamine such as significant alcohol use, were excluded.",
+   "finding": "No significant difference in serial bicarbonate over 24 hours, the primary outcome (p = 0.343; adjusted difference at 24 hours -0.34 mEq/L, 95% CI -1.74 to 1.05). Among the 95 patients admitted to ICU, median ICU stay was shorter with thiamine (1.2 vs 1.5 days, p = 0.008), but the 24-hour SOFA score posted on the trial registry was higher with thiamine (median 1 vs 0). These secondary results point in different directions and were not adjusted for multiple comparisons; hospital stay and time on insulin did not differ significantly. Figures come from the abstract, the trial registry and commentary seen in search results, not the full text.",
+   "bottom_line": "In this single-centre trial, IV thiamine did not speed the correction of acidosis in DKA, so it is not a routine adjunct, although it remains indicated for the usual deficiency risks.",
+   "ward_change": "Do not add routine thiamine to DKA order sets to speed bicarbonate recovery, just as you would not add routine bicarbonate; the levers remain fluids, insulin and potassium. Keep screening every DKA admission for thiamine risk (alcohol use, malnutrition, prolonged vomiting, previous bariatric surgery) and give it to those patients, a group the trial excluded.",
+   "strength": "moderate",
+   "mcqs": [
+    {
+     "id": "f07-p-interpret",
+     "q": "In the DKAT trial (100 adults with DKA), IV thiamine 200 mg every 12 hours for 48 hours did not change serial bicarbonate over 24 hours compared with placebo. ICU stay was shorter but 24-hour SOFA scores were higher with thiamine, both secondary and unadjusted. What should your DKA order set do?",
+     "options": [
+      "Not add routine thiamine to speed acidosis resolution; treat the ICU-stay signal as hypothesis-generating and keep giving thiamine for its usual indications",
+      "Add routine IV thiamine to every DKA order set to shorten ICU stay",
+      "Use thiamine instead of bicarbonate when pH is below 7.0",
+      "Stop giving thiamine to patients with alcohol use disorder who have DKA"
+     ],
+     "answer": 0,
+     "explanation": "The primary outcome was negative, and the secondary results pointed in different directions without adjustment for multiple comparisons, so they cannot justify routine use. The trial excluded patients with a competing reason for thiamine, so it says nothing against giving it for malnutrition, alcohol use or Wernicke risk.",
+     "topic": "evidence appraisal"
+    },
+    {
+     "id": "f07-p-alcohol",
+     "q": "A 46-year-old with type 2 diabetes, heavy alcohol use and a week of vomiting is admitted with DKA. A resident cites the DKAT trial and suggests leaving thiamine out. What is the best response?",
+     "options": [
+      "Agree: DKAT showed that thiamine has no benefit in DKA",
+      "Give IV thiamine: DKAT excluded patients with a clinical reason for thiamine such as alcohol use or malnutrition, and this patient's Wernicke risk is high",
+      "Give thiamine only if lactate is above 4 mmol/L",
+      "Delay thiamine until the DKA has resolved"
+     ],
+     "answer": 1,
+     "explanation": "DKAT tested thiamine as a routine adjunct for acidosis, not as treatment of deficiency, and it excluded people with a competing indication. Alcohol use and prolonged vomiting put this patient at risk of Wernicke encephalopathy, so thiamine should not be delayed.",
+     "topic": "thiamine in DKA"
+    }
+   ]
+  },
+  "ideas": [
+   {
+    "title": "Euglycaemic DKA alert",
+    "body": "Propose an electronic rule: an active SGLT2 inhibitor order plus beta-hydroxybutyrate of 3.0 mmol/L or more fires a prompt whatever the glucose: 'Possible DKA: stop the SGLT2 inhibitor and use the DKA protocol with dextrose from the start.' Pair it with a pre-operative clinic check that the drug was stopped 3 days (4 for ertugliflozin) before surgery. Bring 3 recent local cases to P&T."
+   },
+   {
+    "title": "Mini audit: bicarbonate, phosphate, potassium and VTE",
+    "body": "Review the last 30 DKA and HHS admissions. Record (1) bicarbonate given at pH 7.0 or above, (2) phosphate given without documented weakness or cardiorespiratory compromise, (3) potassium below 3.5 mmol/L at any point in the first 24 hours, and (4) whether HHS patients received VTE prophylaxis. Present four percentages and one proposed order-set change."
+   },
+   {
+    "title": "Journal club: two adjuncts that do not fix the acid",
+    "body": "Run a 20-minute session for residents and ICU nurses pairing the 2026 bicarbonate meta-analysis with the DKAT thiamine trial. Ask three questions: what was the primary outcome, was it met, and why are unadjusted secondary results not practice-changing? Finish with the HHS sodium-and-osmolality calculation from today's first MCQ."
+   }
+  ]
+ },
+ "mind": {
+  "case": {
+   "stem": "A 57-year-old man with type 2 diabetes on empagliflozin 25 mg daily and sitagliptin is on day 2 after an emergency laparoscopic cholecystectomy. He is nauseated and has eaten little. Glucose 172 mg/dL (9.5 mmol/L), venous pH 7.21, bicarbonate 13 mmol/L, beta-hydroxybutyrate 4.9 mmol/L, potassium 4.4 mmol/L, lactate 1.1 mmol/L. The surgical team writes 'starvation ketosis, not DKA because glucose is under 200' and orders ondansetron, 0.9% saline at 100 mL/h, correctional insulin and continuation of all home medicines. What should you recommend?",
+   "options": [
+    "Agree with the plan, because glucose below 200 mg/dL excludes DKA",
+    "Give sodium bicarbonate because bicarbonate is 13 mmol/L",
+    "Treat as euglycaemic DKA: stop empagliflozin, start the DKA protocol with an IV insulin infusion and dextrose-containing fluid from the start, and monitor potassium and ketones",
+    "Stop all insulin because glucose is nearly normal"
+   ],
+   "answer": 2,
+   "explanation": "Under the 2024 consensus, known diabetes satisfies the glucose criterion, so ketones of 4.9 mmol/L with pH 7.21 are DKA. Surgery, poor intake and the SGLT2 inhibitor are the classic triggers. Insulin is needed to switch off ketogenesis, and dextrose lets you give it without hypoglycaemia; bicarbonate is not indicated above pH 7.0. Empagliflozin should restart only when the patient is eating and drinking normally.",
+   "seconds": 90
+  },
+  "puzzle": {
+   "prompt": "You have two identical 100 mL bags: bag A holds a heparin solution and bag B holds plain saline. You draw 10 mL from A and inject it into B, mix well, then draw 10 mL from B and inject it back into A, so both bags again hold 100 mL. Is there now more saline in bag A, or more heparin solution in bag B? Bonus: would the answer change if you had not mixed B before drawing back?",
+   "answer": "They are exactly equal: about 9.1 mL (100/11 mL) of saline in bag A and about 9.1 mL of heparin solution in bag B. The equality holds whether or not you mix.",
+   "explanation": "Each bag ends with 100 mL, so whatever heparin solution is missing from A must be sitting in B, and the space it left in A has been filled by exactly that volume of saline. With mixing: B holds 100 mL saline + 10 mL heparin solution, so the 10 mL drawn back contains 100/11 = 9.09 mL saline and 0.91 mL heparin solution. A ends with 90.91 mL heparin solution + 9.09 mL saline; B ends with 90.91 mL saline + 9.09 mL heparin solution. Without mixing, suppose the 10 mL drawn back holds x mL heparin solution: A then has 10 - x mL saline and B has 10 - x mL heparin solution, still equal."
+  },
+  "article": null,
+  "exercise": {
+   "title": "Box breathing, 5 minutes",
+   "minutes": 5,
+   "steps": [
+    "Sit upright with both feet on the floor and set a 5-minute timer.",
+    "Breathe in through the nose for a count of 4.",
+    "Hold gently for a count of 4.",
+    "Breathe out slowly through the mouth for a count of 4.",
+    "Hold with the lungs empty for a count of 4, then repeat; if any hold feels strained, shorten all four sides to 3.",
+    "When the timer ends, write down the one task you will start first, and start it."
+   ],
+   "why": "Slow, paced breathing reliably slows the breathing rate and, in small studies, eases anxiety. In Balban and colleagues' 2023 randomised study (Cell Reports Medicine), box breathing was one of three daily breathing practices compared with mindfulness meditation, and cyclic sighing improved mood the most, so the evidence for box breathing itself is modest. Use it as a cheap, structured reset before focused study, not as a performance enhancer."
+  }
+ }
+}

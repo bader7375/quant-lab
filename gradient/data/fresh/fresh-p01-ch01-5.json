@@ -1,0 +1,198 @@
+{
+ "id": "fresh-p01-ch01-5",
+ "date": "fresh-p01-ch01-5",
+ "kind": "pharmacy",
+ "source": "fresh",
+ "createdAt": "2026-12-21T20:30:00Z",
+ "career": {
+  "chapter": {
+   "chapterId": "ch01",
+   "chapterTitle": "Type 2 diabetes pharmacotherapy",
+   "section": 5,
+   "sectionTitle": "Ramadan fasting and diabetes: IDF-DAR risk stratification and practical medication adjustments",
+   "minutes": 7,
+   "pearls": [
+    "Ramadan 2027 is expected around 8 February: the 6-8-week pre-Ramadan review window is open now.",
+    "2026 IDF-DAR calculator: three tiers, score above 6 = high risk (advise not to fast); CGM use now lowers the score (-0.5) and hypoglycaemia scoring is refined. A guide, not a verdict.",
+    "Insulin and sulfonylureas need real cuts: once-daily basal to iftar at 15-30% less; twice-daily premix: morning dose at iftar, evening dose cut 25-50% at suhoor; reduce the suhoor SU dose; avoid glibenclamide.",
+    "Metformin, DPP-4 inhibitors and pioglitazone: retime only. SGLT2i, GLP-1 RA and tirzepatide: continue if established, add fluids and sick-day rules, avoid late starts.",
+    "Break the fast for glucose below 70 or above 300 mg/dL (3.9 / 16.7 mmol/L) or acute illness; glucose checks, CGM and injections do not break it."
+   ],
+   "body": "Ramadan 2027 is expected to begin around 8 February (moon sighting decides), so the 6-8-week pre-Ramadan review that IDF-DAR recommends falls in the second half of December: the window is open now, and a late review in January still beats none. For each patient who plans to fast, do three things: score the risk, rewrite the regimen around iftar and suhoor (insulin and sulfonylureas need real dose cuts; most other drugs only change timing), and teach clear rules for breaking the fast. Almost all of this rests on expert consensus, so individualise and write the plan down.\n\n## What is current in December 2026\nThe detailed drug advice still comes from the IDF-DAR Practical Guidelines 2021. A revised DaR-ADA-IDF guideline was presented in Dubai in December 2025 and announced for early 2026, but its full text could not be found when this lesson was written, so check for it before you update a local protocol. Published and usable now is the 2026 update of the IDF-DAR risk calculator (Journal of Diabetes and Endocrine Practice). It keeps three tiers (low 0-3; above 6 is high risk, with advice not to fast). It refines hypoglycaemia scoring, reweights other vulnerability factors and, for the first time, gives CGM use a favourable -0.5. The 2026 Arab Diabetes Forum consensus adds a caution: the score is built on expert opinion and its predictive accuracy is mixed, so treat it as a guide, not a verdict. The ADA Standards of Care 2027 (released 14 December 2026) add that insulin doses should be reassessed when GLP-1 RA-based therapy starts, with a dose reduction considered when glucose is near goal or there are lows (check Section 9 for the exact thresholds), which matters if you start one before Ramadan.\n\n## Rewriting the regimen\n- Metformin: same total dose; once daily at iftar, twice daily at iftar and suhoor; three times daily becomes the morning dose at suhoor and the other two combined at iftar.\n- Sulfonylureas: prefer gliclazide or glimepiride and avoid glibenclamide. Once daily moves to iftar, at a lower dose if control is already good; twice daily keeps the iftar dose and reduces the suhoor dose.\n- DPP-4 inhibitors and pioglitazone: no dose change.\n- SGLT2 inhibitors: usual dose at iftar, with generous fluids overnight. Avoid starting one in the last few weeks before Ramadan, so volume effects settle before the fast. Take extra care in older, low-eGFR or loop-diuretic patients, but do not stop one by reflex when it is there for cardiovascular disease or heart failure (Diabetes Canada). With vomiting, diarrhoea or dizziness: break the fast and hold it.\n- GLP-1 RAs and tirzepatide: continue if established. IDF-DAR 2021 advises finishing dose escalation at least 2-4 weeks before Ramadan (some UK guidance says 4-6); today's paper shows supervised escalation through Ramadan was feasible in a single-arm study of patients not on insulin.\n- Basal insulin: once daily moves to iftar with a 15-30% reduction; if twice daily, the morning dose goes to iftar and about half the evening dose to suhoor.\n- Premixed insulin twice daily: usual morning dose at iftar; the evening dose is cut by 25-50% and given at suhoor.\n\n## Breaking the fast\nBreak the fast at once for glucose below 70 mg/dL (3.9 mmol/L) or above 300 mg/dL (16.7 mmol/L), for symptoms of hypo- or hyperglycaemia, or for acute illness; recheck within an hour if 70-90 mg/dL. Finger-stick checks, CGM and insulin injections do not break the fast. Pregnant patients with diabetes are advised not to fast.\n\nThe decision to fast belongs to the patient. Explain the risk respectfully, then hand over a printed bilingual plan with times, doses, the break-fast rules and a number to call, and copy it into the discharge summary.",
+   "sources": [
+    {
+     "name": "Afandi et al. The 2026 Update of the IDF-DAR Risk Calculator for Fasting in People with Diabetes. J Diabetes Endocr Pract 2026",
+     "url": "https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0045-1813010"
+    },
+    {
+     "name": "IDF and DaR International Alliance: Diabetes and Ramadan Practical Guidelines 2021",
+     "url": "https://idf.org/news-and-resources/resources/diabetes-and-ramadan-practical-guidelines-2021/"
+    },
+    {
+     "name": "IDF news (Dec 2025): 14th DaR Conference presents updated DaR-ADA-IDF Ramadan guidelines and risk calculator",
+     "url": "https://idf.org/news-and-resources/news/updated-dar-guidelines-and-risk-calculator/"
+    },
+    {
+     "name": "Arab Diabetes Forum (FSR-ADF): Fasting safely during Ramadan with diabetes, clinical practice recommendations for Arab populations, 2026",
+     "url": "https://link.springer.com/article/10.1007/s42000-026-00783-2"
+    },
+    {
+     "name": "Diabetes Canada: Ramadan and diabetes (health-care provider tool)",
+     "url": "https://guidelines.diabetes.ca/health-care-provider-tools/ramadan-and-diabetes"
+    }
+   ],
+   "mcqs": [
+    {
+     "id": "ram27-basal-su",
+     "q": "A 58-year-old man with type 2 diabetes (A1C 7.3%, eGFR 70, no hypoglycaemia in the past year) plans to fast Ramadan 2027. He injects insulin glargine U-100 30 units at 22:00 and takes gliclazide MR 60 mg every morning and metformin 1 g twice daily. Which plan best fits IDF-DAR advice?",
+     "options": [
+      "Glargine 30 units, gliclazide MR 60 mg and metformin 2 g, all taken at suhoor",
+      "Glargine 30 units at iftar, switch gliclazide to glibenclamide, stop metformin",
+      "Stop glargine for the month, double gliclazide at iftar, metformin unchanged",
+      "Glargine about 21-25 units at iftar; gliclazide MR at iftar, considering a lower dose; metformin 1 g at iftar and 1 g at suhoor"
+     ],
+     "answer": 3,
+     "explanation": "Once-daily basal insulin moves to iftar with a 15-30% cut (30 x 0.70-0.85 = 21-25.5 units), a once-daily sulfonylurea moves to iftar and may be reduced, and metformin keeps its dose with new timing. Putting the sulfonylurea and full basal dose at suhoor exposes the whole fasting day to hypoglycaemia.",
+     "topic": "Ramadan insulin and sulfonylurea adjustment"
+    },
+    {
+     "id": "ram27-premix",
+     "q": "A 66-year-old woman injects biphasic insulin aspart 70/30, 28 units before breakfast and 20 units before dinner (A1C 7.6%, eGFR 62). She has decided to fast after counselling. Which Ramadan regimen matches IDF-DAR guidance?",
+     "options": [
+      "20 units at iftar and 28 units at suhoor",
+      "28 units at iftar and about 10-15 units at suhoor",
+      "48 units once daily at iftar",
+      "28 units at suhoor and 20 units at iftar"
+     ],
+     "answer": 1,
+     "explanation": "For twice-daily premix, the usual morning dose is given with the large meal at iftar and the evening dose is reduced by 25-50% (20 to 10-15 units) at suhoor, because it covers the fasting day. Giving the larger dose at suhoor invites afternoon hypoglycaemia.",
+     "topic": "Ramadan premixed insulin"
+    },
+    {
+     "id": "ram27-break",
+     "q": "On day 12 of Ramadan, a 49-year-old on insulin glargine and gliclazide checks a finger-stick at 15:30, about 2.5 hours before iftar: 68 mg/dL (3.8 mmol/L). He feels well. What is the correct advice?",
+     "options": [
+      "Break the fast now, treat the low, and have the sulfonylurea and basal doses reviewed",
+      "Recheck in 1 hour and break the fast only if it is still low",
+      "Continue fasting, because only 2.5 hours remain and he has no symptoms",
+      "Break the fast only if glucose falls below 54 mg/dL (3.0 mmol/L)"
+     ],
+     "answer": 0,
+     "explanation": "Any glucose below 70 mg/dL (3.9 mmol/L) means breaking the fast, whatever the time left or symptoms, and the regimen that caused it needs review. Rechecking within an hour applies to readings of 70-90 mg/dL, which is why that distractor is tempting.",
+     "topic": "Ramadan break-the-fast rules"
+    },
+    {
+     "id": "ram27-sglt2-hf",
+     "q": "A 71-year-old woman with stable HFrEF (EF 35%) takes dapagliflozin 10 mg, furosemide 40 mg, sacubitril/valsartan and metformin; eGFR 55. After counselling she decides to fast. Which plan for the SGLT2 inhibitor is best?",
+     "options": [
+      "Stop dapagliflozin for the whole month to avoid dehydration",
+      "Replace dapagliflozin with glibenclamide for Ramadan",
+      "Continue dapagliflozin at iftar, plan fluids between iftar and suhoor, review diuretic timing with cardiology, and teach her to break the fast and hold it if she vomits or feels dizzy",
+      "Take dapagliflozin at suhoor and double the furosemide dose"
+     ],
+     "answer": 2,
+     "explanation": "In clinical cardiovascular disease, including heart failure, SGLT2 inhibitors should not be held by reflex (Diabetes Canada); the volume risk is managed with fluids, diuretic review and sick-day rules. Stopping it removes heart-failure benefit, and glibenclamide adds hypoglycaemia risk.",
+     "topic": "SGLT2 inhibitors during fasting"
+    },
+    {
+     "id": "ram27-calc-2026",
+     "q": "A colleague is still using the 2021 IDF-DAR risk sheet. Which change did the 2026 update of the IDF-DAR risk calculator introduce?",
+     "options": [
+      "The high-risk tier was abolished, so every patient may fast",
+      "Use of continuous glucose monitoring earns a favourable, risk-lowering score",
+      "CGM use now places a patient in the high-risk tier automatically",
+      "The score now replaces clinical judgement and the patient's own decision"
+     ],
+     "answer": 1,
+     "explanation": "The 2026 update gives CGM use a favourable score (-0.5) for the first time and refines hypoglycaemia scoring. It keeps the high-risk tier (score above 6); its authors call for prospective validation and the Arab Diabetes Forum notes its expert-opinion basis, so it supports, not replaces, judgement and the patient's decision.",
+     "topic": "IDF-DAR 2026 risk calculator"
+    }
+   ]
+  },
+  "paper": {
+   "title": "Effectiveness and Safety of Tirzepatide in Adults With Type 2 Diabetes Initiated Before Ramadan Fasting: A Phase 4 Study",
+   "journal": "Diabetes, Obesity and Metabolism (Hassanein et al.; T-RAM, NCT06635057)",
+   "published": "Dec 2026",
+   "url": "https://dom-pubs.onlinelibrary.wiley.com/doi/10.1111/dom.71629",
+   "kind": "trial",
+   "population": "GLP-1 RA-naive adults with type 2 diabetes, HbA1c 7% or more and BMI 25 kg/m2 or more who intended to fast Ramadan; anyone treated with insulin in the 2 weeks before screening was excluded. Multicentre in the UAE and Saudi Arabia across the 2025 and 2026 Ramadans. The registry lists 166 enrolled; 138 received tirzepatide, started 8 to 20 weeks before Ramadan, and fasting data were available for 103. Baseline HbA1c 9.0%. Single-arm, open-label, sponsored by Lilly.",
+   "finding": "HbA1c fell by 2.7 percentage points (9.0% to 6.3%) and 77.9% reached HbA1c below 7% after a mean of 16.9 weeks on tirzepatide; body weight fell by 9.3%. During Ramadan the dose was escalated in 60 instances (43.5%) and reduced in 8 (5.8%). Hypoglycaemia was infrequent: during Ramadan only Level 1 events were reported (6, 4.3%, in Lilly's summary), and gastrointestinal events were mostly mild to moderate and less frequent during Ramadan than before it. Discontinuation data were not in the sources available here, and the full paper was not read. With no comparator group, the HbA1c fall cannot be attributed to tirzepatide alone, and the results do not apply to patients on insulin.",
+   "bottom_line": "In selected GLP-1 RA-naive patients not on insulin, starting tirzepatide 8-20 weeks before Ramadan and escalating under supervision through the month looked feasible with little hypoglycaemia, but a single-arm study cannot show it beats other pre-Ramadan strategies.",
+   "ward_change": "Do not treat tirzepatide as a reason to advise against fasting. If it is started before Ramadan, start it early (at least 8 weeks ahead, as in the trial), reassess any sulfonylurea as glucose falls, book a review before each escalation, and teach fluid intake and when to break the fast for vomiting or dizziness. T-RAM excluded insulin users: if your patient takes insulin, reassess the dose at initiation (ADA 2027: consider a reduction when glucose is near goal or there are lows) and monitor more closely.",
+   "strength": "low",
+   "mcqs": [
+    {
+     "id": "tram-appraisal",
+     "q": "In T-RAM, 138 adults not on insulin started tirzepatide 8-20 weeks before Ramadan; HbA1c fell 2.7 points from 9.0%, 77.9% reached below 7%, and hypoglycaemia during Ramadan was Level 1 only. The study was single-arm and open-label. Which conclusion is best supported?",
+     "options": [
+      "Starting tirzepatide before Ramadan with supervised escalation appears feasible with little hypoglycaemia, but without a comparator the size of its effect is uncertain",
+      "Tirzepatide is superior to basal insulin for patients who fast",
+      "Tirzepatide can safely be started in the final week before Ramadan",
+      "Patients on tirzepatide no longer need pre-Ramadan counselling"
+     ],
+     "answer": 0,
+     "explanation": "A single-arm study shows feasibility and a safety signal; regression to the mean, counselling and background drug changes may explain part of the HbA1c fall. Superiority needs a randomised comparison, and the trial started treatment at least 8 weeks before Ramadan, not in the last week.",
+     "topic": "evidence appraisal"
+    },
+    {
+     "id": "tram-start-plan",
+     "q": "A 54-year-old with type 2 diabetes (A1C 9.1%, eGFR 85, BMI 31, GLP-1 RA-naive, never on insulin) takes metformin 1 g twice daily and gliclazide MR 90 mg every morning. Ramadan starts in 9 weeks and he wants to fast. The team wants to start tirzepatide today. What is the best pharmacist plan?",
+     "options": [
+      "Start tirzepatide 7.5 mg weekly so he reaches a high dose before Ramadan",
+      "Refuse any new therapy until after Eid",
+      "Start tirzepatide and switch gliclazide to glibenclamide taken at suhoor",
+      "Start tirzepatide 2.5 mg weekly, step up no faster than every 4 weeks with a review before each step, reassess gliclazide as glucose falls and move it to iftar for Ramadan, and teach fluids and break-fast rules"
+     ],
+     "answer": 3,
+     "explanation": "Tirzepatide starts at 2.5 mg with 2.5 mg steps at least 4 weeks apart, and T-RAM, which enrolled GLP-1 RA-naive patients not on insulin, supports an early start with supervised escalation. Starting at 7.5 mg skips titration and raises GI and dehydration risk, glibenclamide at suhoor maximises daytime hypoglycaemia, and refusing all change leaves an A1C of 9.1% untreated.",
+     "topic": "tirzepatide before Ramadan"
+    }
+   ]
+  },
+  "ideas": [
+   {
+    "title": "Open a Ramadan-readiness clinic this week",
+    "body": "Pull a dispensing list of outpatients on insulin or a sulfonylurea and book 15-minute pharmacist slots before mid-January. Score each patient with the 2026 IDF-DAR calculator, then hand over a one-page bilingual plan: risk tier, new doses and times, break-fast thresholds and a phone number. Measure plans delivered, and compare Ramadan admissions for hypoglycaemia between patients with and without a plan."
+   },
+   {
+    "title": "Propose a 'tirzepatide before Ramadan' protocol to P&T",
+    "body": "Model it on T-RAM: start only if at least 8 weeks remain before Ramadan, reassess the sulfonylurea at initiation and as glucose falls (insulin users were outside T-RAM: reassess their insulin as ADA 2027 advises), schedule a phone or clinic review before each escalation, and give written advice on fluids, nausea and when to break the fast. Attach a plan to audit the first 20 patients for hypoglycaemia, GI intolerance and dehydration visits."
+   },
+   {
+    "title": "Run a prospective Ramadan 2027 admissions audit",
+    "body": "From the first day of Ramadan, log every admission with hypoglycaemia, DKA or HHS, AKI or dehydration in a patient with diabetes: drugs (especially glibenclamide, a sulfonylurea dose left at suhoor, or an SGLT2 inhibitor with a loop diuretic), whether a pre-Ramadan plan existed, and the IDF-DAR tier if recorded. Thirty to fifty cases make a poster and answer a research question: did a documented plan reduce events?"
+   }
+  ]
+ },
+ "mind": {
+  "case": {
+   "stem": "A 63-year-old man with type 2 diabetes is ready for discharge after treatment of oesophageal candidiasis. Discharge list: fluconazole 200 mg daily for 14 more days, glimepiride 4 mg every morning, metformin 1 g twice daily, rosuvastatin 10 mg. A1C 6.8%, eGFR 78. He mentions that he will fast Ramadan in February. The resident asks you to sign off the list. What is the most important change?",
+   "options": [
+    "Move glimepiride to iftar now so he is used to the Ramadan timing",
+    "Switch fluconazole to nystatin suspension to avoid interactions",
+    "Reduce or hold glimepiride during the fluconazole course, with home glucose checks and hypoglycaemia teaching, then plan his Ramadan regimen at a pre-Ramadan visit",
+    "Stop metformin because fluconazole raises its levels"
+   ],
+   "answer": 2,
+   "explanation": "Fluconazole inhibits CYP2C9 and has precipitated serious hypoglycaemia with sulfonylureas; with an A1C of 6.8% the glimepiride dose is already generous. Nystatin is not adequate for oesophageal candidiasis, and Ramadan timing is a separate conversation for later, not today's hidden problem.",
+   "seconds": 90
+  },
+  "puzzle": {
+   "prompt": "On a desert trip your phone batteries have died, and you want to start preparing iftar exactly 45 minutes from now. You have a lighter and two bakhoor incense sticks. Each stick burns completely in exactly 60 minutes, but unevenly: half a stick does not necessarily take 30 minutes. With no other timer, how do you know when exactly 45 minutes have passed?",
+   "answer": "Light stick A at both ends and stick B at one end, at the same moment. When A burns out (30 minutes), light the other end of B. When B burns out, exactly 45 minutes have passed.",
+   "explanation": "Two flames on one stick together consume its 60 minutes of burn in 30 minutes, wherever they meet, so unevenness does not matter. At that moment B has exactly 30 minutes of burn left; lighting its second end halves that to 15 minutes. 30 + 15 = 45. Measuring a length of stick would not work, because the burn rate is uneven."
+  },
+  "article": null,
+  "exercise": {
+   "title": "Blank-page recall: the Ramadan regimen",
+   "minutes": 5,
+   "steps": [
+    "Set a 5-minute timer and open a blank page or notes app.",
+    "Without looking, write the Ramadan change for metformin, a once-daily and a twice-daily sulfonylurea, an SGLT2 inhibitor, a GLP-1 RA or tirzepatide, once-daily basal insulin and twice-daily premix, plus the two break-fast thresholds.",
+    "Open today's pearls and mark each line right, partly right or wrong.",
+    "Rewrite only the wrong lines once, close the page, and repeat the blank-page test tomorrow before you look."
+   ],
+   "why": "Pulling information out of memory strengthens it more than re-reading it (Roediger and Karpicke, 2006, Psychological Science). This testing effect is one of the most replicated findings in learning research, although most studies were done in students rather than working clinicians."
+  }
+ }
+}

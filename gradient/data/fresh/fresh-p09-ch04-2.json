@@ -1,0 +1,208 @@
+{
+ "id": "fresh-p09-ch04-2",
+ "date": "fresh-p09-ch04-2",
+ "kind": "pharmacy",
+ "source": "fresh",
+ "createdAt": "2026-12-21T19:27:31+00:00",
+ "career": {
+  "chapter": {
+   "chapterId": "ch04",
+   "chapterTitle": "Hypertension and hypertensive emergencies",
+   "section": 2,
+   "sectionTitle": "First-line drug classes, single-pill combinations and how to build a regimen",
+   "minutes": 7,
+   "pearls": [
+    "Stage 2 (140/90 or higher): start two first-line classes in one pill, usually a RAS blocker plus amlodipine or a thiazide.",
+    "Not at target on two? Add the missing third class (RAS blocker + DHP CCB + thiazide-type or thiazide-like diuretic) rather than pushing one drug to its ceiling or reaching for new drugs.",
+    "Never ACE inhibitor plus ARB; beta-blockers need their own indication; expand every brand-name single pill into its components at reconciliation.",
+    "Low-dose triple and quadruple pills lower BP well with few dose-related side effects, but have BP data only; a two-drug single pill is still the usual start.",
+    "Baxdrostat (FDA May 2026, SFDA-registered) and lorundrostat (FDA 21 December 2026) are add-ons without outcome data that can raise potassium and lower sodium; zilebesiran is still investigational."
+   ],
+   "body": "Four drug classes carry first-line treatment: thiazide-type diuretics, long-acting dihydropyridine calcium channel blockers (DHP CCBs), ACE inhibitors and ARBs. Under the 2025 AHA/ACC guideline, still the current US edition in December 2026, stage 2 hypertension (140/90 mmHg or higher) starts with two of them from different classes, preferably in one pill; stage 1 usually starts with one. The 2024 ESC guideline starts most confirmed hypertension on a low-dose two-drug single-pill combination (SPC). The next step is all three classes, ideally still in one pill. Beta-blockers need their own indication, and the new aldosterone synthase inhibitors are add-ons, not first-line.\n\n## Building the regimen\n\n- Pick the pair: a RAS blocker (ACE inhibitor or ARB) with amlodipine, or a RAS blocker with a thiazide-type diuretic. The AHA's December 2025 scientific statement on SPCs names a RAS blocker plus a CCB as the preferred first pair, and the 2026 ISH global guideline (October 2026) also starts most people at 140/90 or above on a two-drug SPC. Never pair an ACE inhibitor with an ARB.\n- Check potassium and creatinine 1-2 weeks after starting or raising a RAS blocker or diuretic, and BP in about a month.\n- Not at target (below 130/80 mmHg for most adults)? Add the missing class before pushing one drug to its ceiling: side effects such as amlodipine oedema rise with dose faster than BP falls.\n- Three classes at good doses and still uncontrolled: confirm adherence and measurement, then manage as resistant hypertension (section 4).\n- Single-drug starts still fit stage 1; the ESC also keeps them for age 85 or older, moderate to severe frailty and symptomatic orthostatic hypotension.\n\n## Low-dose triple and quadruple pills\n\nMost BP lowering comes from the low end of each dose range and many side effects from the top, so three or four drugs at quarter to half dose can beat one at full dose. Widaplik (telmisartan/amlodipine/indapamide, formerly GMRx2) was FDA-approved in June 2025 for adults with hypertension, including as initial treatment. The evidence is promising but mixed: the Australian QUARTET quadpill controlled 76% vs 58% with standard-dose irbesartan at 12 weeks, the small QUARTET USA trial (62 patients) found similar systolic lowering to candesartan 8 mg, and the Korean HM-APOLLO trials (2026) of a one-third-dose amlodipine/losartan/chlorthalidone pill lasted only 8 weeks. All measured BP, not events. Both guidelines still start with two drugs and add the third next; the AHA statement calls triple and quadruple SPCs a future direction.\n\n## New agents: status in December 2026\n\n- Baxdrostat (Baxfendy), an aldosterone synthase inhibitor: FDA-approved on 18 May 2026 as add-on therapy for uncontrolled hypertension; 2 mg once daily, or 1 mg for people at higher risk of hyperkalaemia or hyponatraemia; safety when started below eGFR 45 is not established. The SFDA has registered it, and the EU's CHMP gave a positive opinion on 12 November 2026.\n- Lorundrostat (Lohypto): the second aldosterone synthase inhibitor, FDA-approved on 21 December 2026 as add-on therapy; 50 mg once daily, or 25 mg to start for people at higher risk of hyperkalaemia or hyponatraemia or with eGFR below 60. US launch is expected in early January 2027; approval reports say the label warns it can raise levels of P-glycoprotein substrates such as digoxin.\n- Zilebesiran, a twice-yearly siRNA injection against angiotensinogen, remains investigational; its outcome trial, ZENITH (about 11,000 patients), is running.\n\nBoth were licensed on BP lowering, without outcome data. Hyperkalaemia and hyponatraemia are the main risks: check potassium and sodium before starting and periodically, more often at 65 or over, in diabetes or CKD, and with other potassium-raising drugs, ACE inhibitors and ARBs included. Their place is after an optimised three-class regimen.\n\n## Where you add value\n\nAt discharge, turn separate tablets into an SPC your formulary stocks and write the next titration step into the plan. At reconciliation, expand every brand-name SPC into its components: duplication with formulary substitutes is common.",
+   "sources": [
+    {
+     "name": "2025 AHA/ACC High Blood Pressure Guideline (Hypertension, 2025)",
+     "url": "https://www.ahajournals.org/doi/10.1161/HYP.0000000000000249"
+    },
+    {
+     "name": "2024 ESC Guidelines for the management of elevated blood pressure and hypertension",
+     "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/All-ESC-Practice-Guidelines/Elevated-Blood-Pressure-and-Hypertension"
+    },
+    {
+     "name": "AHA scientific statement: single-pill combination therapy for hypertension (December 2025)",
+     "url": "https://professional.heart.org/en/science-news/single-pill-combination-therapy-for-the-management-of-hypertension"
+    },
+    {
+     "name": "Baxfendy (baxdrostat) US prescribing information, FDA, May 2026",
+     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/219878Orig1s000lbl.pdf"
+    },
+    {
+     "name": "Mineralys press release: FDA approves Lohypto (lorundrostat), 21 December 2026",
+     "url": "https://www.globenewswire.com/news-release/2026/12/21/3425021/0/en/fda-approves-mineralys-therapeutics-lohypto-lorundrostat-for-adults-with-hypertension-not-adequately-controlled-on-other-antihypertensive-medications.html"
+    }
+   ],
+   "mcqs": [
+    {
+     "id": "p09-ch04-2-c1",
+     "q": "A 56-year-old man is ready for discharge after an appendicectomy. Before admission his home readings averaged 152/96 mmHg over 3 weeks, matching his clinic readings, and he has never been treated. He is eating and drinking normally, eGFR is 92 mL/min/1.73 m2, potassium 4.2 mmol/L, and he has no diabetes or CKD. Which discharge plan best follows the 2025 AHA/ACC guideline?",
+     "options": [
+      "Lifestyle advice only, with a BP recheck in 3-6 months",
+      "Amlodipine 5 mg alone, adding a second drug at 3 months if needed",
+      "A single pill of an ARB plus amlodipine, with potassium and creatinine in 1-2 weeks and a BP review in about a month",
+      "Bisoprolol 5 mg, because postoperative pain may be driving the BP"
+     ],
+     "answer": 2,
+     "explanation": "An average of 140/90 mmHg or higher is stage 2, where two first-line agents from different classes, preferably in one pill, are recommended from the start. A lifestyle-only trial applies to lower-risk stage 1, monotherapy undertreats stage 2, and a beta-blocker is not first-line without a separate indication.",
+     "topic": "regimen building"
+    },
+    {
+     "id": "p09-ch04-2-c2",
+     "q": "A 67-year-old woman takes a single pill of perindopril 10 mg/amlodipine 10 mg. Her home average is 144/88 mmHg; refill records and a pill count confirm adherence, and her cuff technique is correct. Potassium is 4.6 mmol/L and eGFR 62 mL/min/1.73 m2. What is the best next step?",
+     "options": [
+      "Add losartan 50 mg",
+      "Add indapamide, ideally as a perindopril/indapamide/amlodipine single pill, and recheck sodium, potassium and creatinine in 1-2 weeks",
+      "Add baxdrostat 2 mg, the newest option for uncontrolled BP",
+      "Add atenolol 50 mg"
+     ],
+     "answer": 1,
+     "explanation": "The missing third first-line class, a thiazide-like diuretic, completes the standard three-class regimen and still fits in one pill. Baxdrostat's label allows add-on use, but it has no outcome data, adds hyperkalaemia risk on top of an ACE inhibitor and belongs after an optimised three-class regimen; losartan would be dual RAS blockade.",
+     "topic": "regimen building"
+    },
+    {
+     "id": "p09-ch04-2-c3",
+     "q": "Under the 2024 ESC guideline, which newly diagnosed patient is the best candidate to start with a single drug rather than a two-drug combination?",
+     "options": [
+      "A 47-year-old man with BP 158/98 mmHg and no other conditions",
+      "An 87-year-old woman with moderate frailty, BP 154/84 mmHg and dizziness on standing with a documented orthostatic BP drop",
+      "A 61-year-old woman with type 2 diabetes and BP 146/92 mmHg",
+      "A 55-year-old man with CKD (eGFR 50) and BP 150/94 mmHg"
+     ],
+     "answer": 1,
+     "explanation": "The ESC keeps monotherapy for people aged 85 or older, those with moderate to severe frailty or symptomatic orthostatic hypotension, and high-risk patients at 130-139/80-89 mmHg; she meets the first three. The others are at 140/90 or higher and should start a low-dose two-drug combination, preferably as one pill.",
+     "topic": "ESC 2024 initial therapy"
+    },
+    {
+     "id": "p09-ch04-2-c4",
+     "q": "A 63-year-old man on amlodipine 10 mg daily has new bilateral ankle oedema. He has no breathlessness, his weight is stable, BP is 128/78 mmHg and heart rate 58/min. Which change is most likely to relieve the oedema while keeping BP controlled?",
+     "options": [
+      "Add furosemide 40 mg daily",
+      "Stop amlodipine without a replacement",
+      "Switch amlodipine to verapamil SR 240 mg",
+      "Switch to an ARB/amlodipine single pill containing amlodipine 5 mg"
+     ],
+     "answer": 3,
+     "explanation": "Amlodipine oedema is dose-related and comes from pre-capillary arteriolar dilation; a lower dose plus an ARB, which dilates the post-capillary side, reduces it while adding a second class of BP effect. Loop diuretics barely help this oedema, and verapamil would slow his already low heart rate and adds CYP3A4 interactions.",
+     "topic": "DHP CCB adverse effects"
+    },
+    {
+     "id": "p09-ch04-2-c5",
+     "q": "A consultant asks which new BP-lowering drugs are actually available. Which statement is accurate as of December 2026?",
+     "options": [
+      "Baxdrostat and lorundrostat are FDA-approved add-on therapies for uncontrolled hypertension, approved on BP lowering without cardiovascular outcome data",
+      "Zilebesiran is FDA-approved as a twice-yearly injection for uncontrolled hypertension",
+      "Lorundrostat is listed as a first-line class in the 2025 AHA/ACC guideline",
+      "Aldosterone synthase inhibitors lower serum potassium, so they are a good fit for thiazide-induced hypokalaemia"
+     ],
+     "answer": 0,
+     "explanation": "Baxdrostat (May 2026) and lorundrostat (21 December 2026) were approved as add-ons on BP data, with outcome trials still needed. Zilebesiran remains investigational in the ZENITH outcome trial, the 2025 guideline predates both approvals, and these drugs raise potassium.",
+     "topic": "new agents"
+    }
+   ]
+  },
+  "paper": {
+   "title": "Implementation of Single-Pill Combination Therapy Through Team-Based Care for Hypertension Control in Resource-Constrained Settings: A Cluster Randomized Clinical Trial",
+   "journal": "JAMA",
+   "published": "Nov 2026",
+   "url": "https://jamanetwork.com/journals/jama/fullarticle/2856399",
+   "kind": "trial",
+   "population": "The CATCH trial: 1,706 adults with uncontrolled hypertension at 40 primary care clinics, 20 in Jamaica and 20 in Colombia, randomised by clinic (869 in intervention clinics); 1,574 were in the primary analysis. Pragmatic and unblinded; NHLBI-funded (NCT05405920). Published online on 8 November 2026, alongside its presentation at AHA Scientific Sessions.",
+   "finding": "Intervention clinics gave study-funded single-pill combinations within team-based care (physician and nurse training, health coaching, home BP monitoring, BP audit and feedback); control clinics used usual stepped care, starting one drug and adding or titrating. At 18 months systolic BP fell by 19.1 vs 9.0 mmHg (about 10 mmHg more), and BP below 130/80 mmHg was reached by 69.5% vs 29.2%. Six months after the intervention ended, control had narrowed to 55.8% vs 34.2%. Serious adverse events (deaths and hospitalisations) were 7.9% vs 9.9%. Commentators flagged possible selection bias and limited generalisability. I could not confirm from the sources which exact drugs the pills contained.",
+   "bottom_line": "Single-pill combinations delivered through a simple team protocol more than doubled control to below 130/80 mmHg over 18 months, but the trial measured BP, not events, and cannot separate the pill from the care model.",
+   "ward_change": "At discharge, convert eligible patients' separate antihypertensives into an equivalent single pill your formulary stocks, write the next titration step and target into the discharge plan, book potassium and creatinine when a RAS blocker or diuretic is new, and hand the plan to the clinic pharmacist or nurse who will titrate it.",
+   "strength": "moderate",
+   "mcqs": [
+    {
+     "id": "p09-ch04-2-p1",
+     "q": "Your P&T committee is reviewing the CATCH trial (JAMA, November 2026). Which statement correctly describes it?",
+     "options": [
+      "An individually randomised, double-blind trial showing fewer strokes with single-pill combinations",
+      "A hospital-discharge trial showing more serious adverse events with single-pill combinations",
+      "A pragmatic cluster-randomised trial in 40 primary care clinics where single-pill-based team care raised control below 130/80 mmHg to 69.5% vs 29.2% at 18 months",
+      "A 12-week trial of a low-dose quadruple pill versus standard-dose monotherapy"
+     ],
+     "answer": 2,
+     "explanation": "CATCH randomised 40 clinics in Colombia and Jamaica and measured BP control, not events; serious adverse events were 7.9% vs 9.9%. It tested an implementation package of single pills plus team care, not a specific quadpill.",
+     "topic": "evidence appraisal"
+    },
+    {
+     "id": "p09-ch04-2-p2",
+     "q": "A colleague says CATCH proves that switching discharge patients to single pills will prevent heart attacks and strokes. What is the most accurate reply?",
+     "options": [
+      "Not proven: the outcome was BP, the trial was unblinded, and the pills came free and bundled with team care, coaching and home monitoring, so neither the pill's own effect nor an event benefit is isolated",
+      "Correct: cardiovascular events were the primary outcome",
+      "Wrong: the trial found no difference in BP",
+      "Correct, because serious adverse events were lower with the intervention"
+     ],
+     "answer": 0,
+     "explanation": "A 10 mmHg systolic difference is large and BP is a strong surrogate, but CATCH did not measure events and cannot separate the pill from the care model. A lower serious adverse event rate speaks to safety, not efficacy.",
+     "topic": "evidence appraisal"
+    }
+   ]
+  },
+  "ideas": [
+   {
+    "title": "Propose a discharge single-pill conversion table",
+    "body": "List the two- and three-drug single pills your hospital actually stocks, with the exact free-pill doses each one replaces. Take it to P&T with a proposal that the pharmacist may convert at discharge when doses match exactly, plus a standard discharge-letter line: next titration step, home BP target, and the date of the potassium and creatinine check."
+   },
+   {
+    "title": "Mini audit: single-pill opportunity at discharge",
+    "body": "Review 40 consecutive discharges on two or more antihypertensives. Count how many were on a single pill, how many could have been, how many had a duplicated class after formulary substitution, and how many with a new RAS blocker or diuretic had potassium and creatinine booked within 2 weeks. Report the four numbers to your clinical lead, then repeat after the conversion table is in use."
+   },
+   {
+    "title": "Draft restriction criteria for aldosterone synthase inhibitors",
+    "body": "Baxdrostat is SFDA-registered, so a formulary request may reach you. Draft a one-page criteria sheet: uncontrolled BP confirmed on an optimised three-class regimen including a diuretic, adherence and measurement checked, secondary causes considered, baseline potassium and sodium, label dosing (2 mg daily, 1 mg if higher risk of hyperkalaemia or hyponatraemia; initiation below eGFR 45 not established), and a potassium recheck schedule. Add a line to revisit when lorundrostat reaches the region."
+   }
+  ]
+ },
+ "mind": {
+  "case": {
+   "stem": "A 74-year-old woman is admitted with community-acquired pneumonia and started on ceftriaxone and azithromycin. Her medicine bag holds Triplixam 10/2.5/10 mg, one tablet each morning, and atorvastatin 20 mg. Because Triplixam is non-formulary, the admitting team ordered perindopril 10 mg and amlodipine 10 mg daily. That night a covering doctor also approved 'patient's own medicines, continue as at home'. On day 3 she is dizzy on standing, BP 92/54 mmHg, sodium 130 mmol/L, creatinine 133 umol/L (1.5 mg/dL), up from 80 umol/L (0.9 mg/dL) on admission. What is the best recommendation?",
+   "options": [
+    "Hypotension from sepsis alone: continue all antihypertensives and give IV fluids",
+    "Azithromycin is the likely cause: switch to doxycycline",
+    "She is getting perindopril and amlodipine twice, since Triplixam already contains both plus indapamide: stop the duplicates, hold BP-lowering drugs while she is hypotensive with rising creatinine, recheck electrolytes and creatinine, and restart one regimen once stable",
+    "Switch perindopril to valsartan to protect the kidneys and continue the rest"
+   ],
+   "answer": 2,
+   "explanation": "Triplixam is perindopril arginine 10 mg, indapamide 2.5 mg and amlodipine 10 mg in one tablet, so she is receiving double doses of perindopril and amlodipine plus a diuretic during an acute illness, which fits the hypotension, low sodium and creatinine rise. Sepsis may contribute, but continuing everything ignores the duplication, and an ARB swap has the same effect on glomerular pressure. Expand every brand-name single pill into its components at reconciliation.",
+   "seconds": 90
+  },
+  "puzzle": {
+   "prompt": "Quality control wants the highest safe drop height for a new glass vial. The test rig has 100 heights, numbered 1 (lowest) to 100. All vials share the same breaking threshold: if a vial breaks from a height, it breaks from any higher one, and a vial that survives is unharmed and can be dropped again. Vials might survive all 100 heights, or break even at height 1. You have exactly two vials. What is the smallest number of drops that guarantees you find the highest safe height, however unlucky you are, and what strategy achieves it?",
+   "answer": "14 drops. Drop the first vial from heights 14, 27, 39, 50, 60, 69, 77, 84, 90, 95, 99 and 100, each jump one height shorter than the last. When it breaks, use the second vial on the heights between the last safe drop and the break, one at a time from the bottom up.",
+   "explanation": "Once one vial is broken, the other must climb one height at a time. So if the first vial breaks on its k-th drop, the gap below it can hold at most n - k heights for a worst case of n drops. With n drops you can therefore cover n + (n - 1) + ... + 1 = n(n + 1)/2 heights: 91 for n = 13, too few for 100, and 105 for n = 14, enough. Check: a break at 14 leaves heights 1-13 (13 more drops, 14 in all); a break at 27 leaves 15-26 (12 more, 14 in all); and if the vial never breaks you have used only 12 drops."
+  },
+  "article": {
+   "title": "Effect of intensive blood pressure control on cognitive outcomes and brain structures in adults with type 2 diabetes: prespecified analysis of secondary outcomes of BPROAD randomised controlled trial",
+   "source": "The BMJ",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43020520/",
+   "published": "Nov 2026",
+   "summary": "In 12,434 Chinese adults aged 50+ with type 2 diabetes and raised systolic BP, a target below 120 mmHg instead of below 140 mmHg did not significantly reduce the combined rate of dementia or mild cognitive impairment over a median of about 3.8 years (12.0% vs 12.6%; 3.69 vs 3.89 events per 100 person-years, hazard ratio 0.96). In an MRI substudy, intensive treatment slowed the growth of white-matter lesions. Caveats: these are secondary outcomes, four years may be too short to show a dementia effect, and I saw the abstract and summaries, not the full paper. The result matches ACCORD MIND (no cognitive benefit in diabetes) and contrasts with SPRINT MIND, which reduced mild cognitive impairment in people without diabetes.",
+   "takeaway": "Tight BP control slowed white-matter lesion growth on MRI, but within four years it did not prevent dementia or mild cognitive impairment in diabetes; control BP for heart, kidney and stroke reasons and count any memory benefit as a possible bonus.",
+   "strength": "moderate"
+  },
+  "exercise": {
+   "title": "Blank-card retrieval: rebuild the regimen ladder",
+   "minutes": 5,
+   "steps": [
+    "Put your phone face down, take a blank card or sheet and set a 5-minute timer.",
+    "Without looking, write the four first-line classes and the two preferred starting pairs.",
+    "Underneath, draw today's ladder from memory: stage 1, stage 2, the three-class step, and where the new add-on drugs sit.",
+    "Write the two lab checks you would book after starting a RAS blocker with a diuretic, and when.",
+    "Now open the pearls and mark each gap in a different colour. Rewrite only the missed items once.",
+    "Keep the card in your pocket and glance at it once before your first patient."
+   ],
+   "why": "Pulling information out of memory strengthens it more than re-reading it (the testing effect; Roediger and Karpicke, Psychological Science, 2006), and a blank page keeps you on one task for five minutes. The evidence is strongest for remembering studied material; whether it improves decisions on the ward has been tested less directly."
+  }
+ }
+}

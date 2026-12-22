@@ -1,0 +1,207 @@
+{
+ "id": "fresh-p06-ch03-3",
+ "date": "fresh-p06-ch03-3",
+ "kind": "pharmacy",
+ "source": "fresh",
+ "createdAt": "2026-12-22T06:30:00Z",
+ "career": {
+  "chapter": {
+   "chapterId": "ch03",
+   "chapterTitle": "Diabetic emergencies: DKA and HHS",
+   "section": 3,
+   "sectionTitle": "IV insulin infusion protocols, adding dextrose, and the transition to subcutaneous basal-bolus insulin",
+   "minutes": 10,
+   "pearls": [
+    "Potassium below 3.5 mmol/L: replace it first and hold insulin; then regular insulin 0.1 units/kg/h (bolus optional).",
+    "Glucose below 250 mg/dL (13.9 mmol/L): add 5-10% dextrose and halve the rate to 0.05 units/kg/h; never stop insulin while ketones persist.",
+    "SGLT2 inhibitor euglycaemic DKA: dextrose starts together with the insulin.",
+    "Resolved = BHB below 0.6 mmol/L plus pH 7.3 or higher or bicarbonate 18 or higher; once ketones have cleared, a low bicarbonate with a normal anion gap is chloride, not DKA.",
+    "Start SC basal-bolus insulin 1-2 hours before the drip stops; in type 1 diabetes, basal insulin is never simply held."
+   ],
+   "body": "For DKA, the 2024 ADA/EASD/JBDS/AACE/DTS consensus is still the current reference, and the ADA Standards of Care 2027 (released 14 December 2026) add prevention steps rather than new drip rules. Start IV regular insulin at 0.1 units/kg/h (bolus optional) only once potassium is at least 3.5 mmol/L. When glucose falls below 250 mg/dL (13.9 mmol/L), add 5-10% dextrose and cut to 0.05 units/kg/h instead of stopping insulin. Stop the drip only after DKA has resolved and subcutaneous insulin has overlapped for 1-2 hours.\n\n## Two ways to run the drip\n- Fixed rate: 0.1 units/kg/h of regular insulin (commonly 1 unit/mL), with or without a 0.1 units/kg bolus.\n- Variable rate: nurse-driven or computer-guided protocols titrate to hourly glucose and are an accepted alternative. Today's paper shows that protocol design changes hypoglycaemia rates, and that a protocol that looks faster is not automatically safer.\n- The consensus also accepts subcutaneous rapid-acting insulin for mild to moderate uncomplicated DKA where monitoring allows.\n\n## Potassium gates the insulin\nInsulin drives potassium into cells. Below 3.5 mmol/L, replace potassium and hold insulin until the level is above 3.5. Between 3.5 and 5.0, add potassium to the fluids to keep it at 4-5. Above 5.0, give none and recheck in 2 hours.\n\n## Dextrose keeps insulin running\nGlucose falls faster than ketones clear. Below 250 mg/dL, add dextrose and halve the rate; many protocols then aim for about 150-200 mg/dL until resolution. If glucose keeps falling, raise the dextrose to 10% before cutting insulin further. In SGLT2 inhibitor-associated euglycaemic DKA, glucose is already below 250, so dextrose starts with the insulin. A two-bag system (two bags with identical electrolytes, one containing 10% dextrose, with rates titrated at the bedside) lets nurses adjust without waiting for a new bag.\n\n## Knowing it is over\nDKA has resolved when beta-hydroxybutyrate is below 0.6 mmol/L and venous pH is 7.3 or higher or bicarbonate is 18 mmol/L or higher. Saline-heavy resuscitation can leave a hyperchloraemic, normal-anion-gap acidosis after the ketones have cleared; recognise it so the transition is not delayed. If bedside ketone testing is not available on your unit, follow the anion gap with pH.\n\n## The transition\nBasal-bolus subcutaneous insulin is the preferred regimen. Give it 1-2 hours before the infusion stops, once DKA has resolved and the patient can eat. Use the pre-admission dose if it was working, or a weight-based estimate if not. Basal insulin given early, alongside the drip, shortened time to resolution by about 4 hours in pooled small trials: an option, not yet a standard. In type 1 diabetes, never simply hold basal insulin for fasting or a procedure, or ketoacidosis returns within hours.\n\n## Pharmacist checkpoints\n- Rate check: 0.1 units/kg/h x 84 kg = 8.4 units/h, not 84.\n- Potassium resulted before the first insulin verification.\n- A dextrose trigger and reduced-rate step written into the order.\n- Hourly glucose and potassium every 2-4 hours.\n- A documented first SC dose and overlap time before the drip stops.\n- Before discharge, check insulin supply, ketone testing and sick-day rules. The 2027 Standards ask clinicians to review any history of hyperglycaemic crises at every encounter and to give structured prevention education, which matters for patients admitted after insulin omission or Ramadan fasting.",
+   "sources": [
+    {
+     "name": "Umpierrez et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report (ADA/EASD/JBDS/AACE/DTS, Diabetes Care 2024)",
+     "url": "https://diabetesjournals.org/care/article/47/8/1257/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
+    },
+    {
+     "name": "Same consensus, Diabetologia 2024 open-access version (transition and overlap)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/"
+    },
+    {
+     "name": "ADA. 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2027",
+     "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S144/173032/6-Glycemic-Goals-Hypoglycemia-and-Hyperglycemic"
+    },
+    {
+     "name": "Cleveland Clinic Journal of Medicine 2025;92(3):152: hyperglycemic crises in adults, a look at the 2024 consensus",
+     "url": "https://www.ccjm.org/content/92/3/152"
+    },
+    {
+     "name": "Thammakosol et al. Early subcutaneous basal insulin with IV insulin infusion for DKA: meta-analysis of RCTs (Diabetes Obes Metab)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41208563/"
+    }
+   ],
+   "mcqs": [
+    {
+     "id": "fp06-dextrose-step",
+     "q": "An 80-kg man with DKA has received regular insulin at 8 units/h for 6 hours. Now: glucose 13.1 mmol/L (236 mg/dL), venous pH 7.19, beta-hydroxybutyrate 3.8 mmol/L, potassium 4.4 mmol/L. The resident wants to stop the insulin because the glucose is 'nearly normal'. What should you recommend?",
+     "options": [
+      "Stop the insulin and restart it if glucose rises above 13.9 mmol/L (250 mg/dL)",
+      "Continue 8 units/h with saline only",
+      "Add 5-10% dextrose to the fluids and reduce the infusion to 4 units/h (0.05 units/kg/h)",
+      "Stop the infusion and give subcutaneous glargine now"
+     ],
+     "answer": 2,
+     "explanation": "Below 250 mg/dL the consensus adds dextrose and reduces insulin to 0.05 units/kg/h (0.05 x 80 = 4 units/h), so insulin keeps clearing ketones. Stopping insulin is the tempting error: the acidosis and ketones are unresolved, and saline alone at the full rate invites hypoglycaemia.",
+     "topic": "DKA dextrose and insulin rate"
+    },
+    {
+     "id": "fp06-resolution-chloride",
+     "q": "After 16 hours of DKA treatment with 0.9% saline: glucose 9.4 mmol/L (170 mg/dL), venous pH 7.31, bicarbonate 16 mmol/L, chloride 116 mmol/L, anion gap 10, beta-hydroxybutyrate 0.4 mmol/L. The patient is hungry. The team wants to keep the drip running until bicarbonate reaches 18. What is the best assessment?",
+     "options": [
+      "DKA has resolved (BHB below 0.6 with pH 7.3 or higher); the low bicarbonate reflects hyperchloraemic acidosis, so start SC basal-bolus insulin and stop the drip 1-2 hours later",
+      "DKA has not resolved; continue the drip until bicarbonate is at least 18 mmol/L",
+      "Give IV sodium bicarbonate, then reassess",
+      "Increase the insulin back to 0.1 units/kg/h to clear the remaining acid"
+     ],
+     "answer": 0,
+     "explanation": "Resolution needs BHB below 0.6 mmol/L plus pH of 7.3 or higher or bicarbonate of 18 or higher; this patient meets it. A normal anion gap with high chloride points to saline-induced hyperchloraemia, which more insulin will not fix, so waiting for the bicarbonate only delays the transition.",
+     "topic": "DKA resolution criteria"
+    },
+    {
+     "id": "fp06-transition",
+     "q": "A 74-kg man with newly diagnosed type 2 diabetes meets DKA resolution criteria at 15:00 and is eating. The resident writes: 'Stop insulin infusion now; start basal-bolus insulin tomorrow morning.' What is the best recommendation?",
+     "options": [
+      "Agree, because the infusion should stop as soon as DKA resolves",
+      "Stop all insulin and start metformin only",
+      "Continue the infusion for another 24 hours regardless of SC insulin",
+      "Start SC basal-bolus insulin now (weight-based dose, with prandial insulin at meals) and stop the infusion 1-2 hours after the first SC basal dose"
+     ],
+     "answer": 3,
+     "explanation": "IV regular insulin wears off within minutes, so a gap until tomorrow invites rebound hyperglycaemia and recurrent ketosis. The consensus prefers basal-bolus insulin started 1-2 hours before the drip stops; prolonging the drip without SC insulin just postpones the same problem.",
+     "topic": "DKA transition to subcutaneous insulin"
+    },
+    {
+     "id": "fp06-eudka-dextrose",
+     "q": "A 55-kg woman with type 2 diabetes on empagliflozin presents with vomiting: glucose 9.0 mmol/L (162 mg/dL), venous pH 7.15, beta-hydroxybutyrate 5.2 mmol/L, potassium 4.2 mmol/L. Which plan is most appropriate?",
+     "options": [
+      "Withhold insulin until glucose rises above 13.9 mmol/L (250 mg/dL)",
+      "Stop empagliflozin and start IV insulin per protocol together with 5-10% dextrose from the outset, with hourly glucose checks",
+      "Start IV insulin with 0.9% saline only and add dextrose once hypoglycaemia occurs",
+      "Give correction-scale subcutaneous insulin only, because glucose is near normal"
+     ],
+     "answer": 1,
+     "explanation": "This is SGLT2 inhibitor-associated euglycaemic DKA: glucose is already below 250 mg/dL, so dextrose is needed from the start to let insulin run at a dose that clears ketones. Waiting for hyperglycaemia or for hypoglycaemia are the two classic errors.",
+     "topic": "euglycaemic DKA"
+    },
+    {
+     "id": "fp06-potassium-gate",
+     "q": "A 92-kg man with DKA has potassium 3.2 mmol/L and pH 7.10. The admission order reads 'regular insulin infusion 9.2 units/h, start now'. What should you do before verifying it?",
+     "options": [
+      "Verify it; potassium will be replaced later",
+      "Change the rate to 0.92 units/h to reduce the potassium shift",
+      "Hold the insulin, replace potassium IV, and start insulin at 9.2 units/h once potassium is above 3.5 mmol/L",
+      "Give sodium bicarbonate first to raise the pH"
+     ],
+     "answer": 2,
+     "explanation": "Below 3.5 mmol/L, insulin would push potassium lower and risk arrhythmia, so potassium comes first; the 9.2 units/h (0.1 units/kg/h) rate itself is correct. A tenfold lower rate is the decimal error, not a safety measure.",
+     "topic": "DKA potassium management"
+    }
+   ]
+  },
+  "paper": {
+   "title": "Evaluation of Diabetic Ketoacidosis Outcomes Following the Adoption of a Computer-Based Variable-Rate Insulin Infusion Algorithm",
+   "journal": "Journal of Diabetes Science and Technology (Wei, Gianchandani and colleagues, Cedars-Sinai)",
+   "published": "Nov 2026",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13735760/",
+   "kind": "cohort",
+   "population": "Adults in intensive care with a primary diagnosis of DKA treated with an insulin infusion between January 2023 and December 2024 at Cedars-Sinai's tertiary academic centre and its community hospital, before and after a computer-guided variable-rate IV insulin system (Glucommander) went live in January 2024 as part of an updated DKA management process; January-March 2024 transition data were excluded.",
+   "finding": "From the abstract and summaries (I did not read the full text): hypoglycaemia (below 70 mg/dL) fell after the change; at the community hospital it fell from 14.3% to 3.6% (P = .002), and hospital length of stay fell at the academic centre. At the community hospital, the 2025 conference abstract of the same work reported that time to DKA resolution and length of stay rose, which the authors linked to the aggressive titration of the previous paper protocol. Academic-centre hypoglycaemia figures were not visible in the sources I could check.",
+   "bottom_line": "A standardised computer-guided drip reduced hypoglycaemia, but at the community hospital DKA took longer to resolve than under the old, more aggressive protocol, so speed of resolution alone is not a measure of safety.",
+   "ward_change": "When you review a DKA protocol or its audit, track hypoglycaemia, hypokalaemia and whether drips stopped before resolution criteria were met, alongside time to resolution; a protocol that looks fast is not necessarily safer.",
+   "strength": "low",
+   "mcqs": [
+    {
+     "id": "fp06-p-paradox",
+     "q": "At the community hospital in this before-after study, switching from the previous paper protocol to a computer-guided variable-rate drip cut hypoglycaemia but lengthened time to DKA resolution; the authors linked this to how aggressively the old paper protocol titrated insulin. What is the best lesson when you audit your own DKA protocol?",
+     "options": [
+      "A longer time to resolution proves the computer algorithm treats DKA less effectively",
+      "Community hospitals should return to fixed-rate paper protocols",
+      "Hypoglycaemia during the drip does not matter if DKA resolves faster",
+      "Time to resolution alone can mislead: an aggressive protocol can look faster while causing more hypoglycaemia, so audit hypoglycaemia, hypokalaemia and whether drips stopped before resolution criteria were met alongside speed"
+     ],
+     "answer": 3,
+     "explanation": "The community-hospital result shows a speed-safety trade-off: the old protocol's aggressive titration came with more hypoglycaemia, so a faster time to resolution is not proof of a better protocol. A single before-after study cannot prove the algorithm is less effective, and it gives no basis for abandoning variable-rate protocols.",
+     "topic": "evidence appraisal"
+    },
+    {
+     "id": "fp06-p-design",
+     "q": "Which feature most limits how confidently you can credit the computer algorithm itself for these results?",
+     "options": [
+      "It was a retrospective before-after comparison within one health system, introduced together with an updated DKA care process, so co-interventions, secular trends and case-mix changes cannot be separated from the algorithm",
+      "The study was randomised and double-blind",
+      "Follow-up was too long to measure hypoglycaemia",
+      "It included both an academic and a community hospital"
+     ],
+     "answer": 0,
+     "explanation": "Before-after designs cannot separate the tool from everything else that changed at the same time, here an updated DKA management process. Two sites with different results is a strength for generalisability, not the main threat to causal inference.",
+     "topic": "evidence appraisal"
+    }
+   ]
+  },
+  "ideas": [
+   {
+    "title": "Propose a two-bag DKA fluid protocol",
+    "body": "Draft a one-page proposal for your ICU and ED: two bags with identical electrolytes (one without dextrose, one with 10% dextrose), a fixed total rate, and a table that sets the ratio of the two bags by glucose band, plus the insulin step to 0.05 units/kg/h below 250 mg/dL. Add the pharmacy side: which premixed bags you stock, labelling, and who adjusts the ratio. Take it to the diabetes or critical care committee."
+   },
+   {
+    "title": "Mini audit: early stops and missed overlaps",
+    "body": "Pull your last 20 DKA episodes. For each, record whether the drip stopped before BHB was below 0.6 mmol/L with pH 7.3 or higher or bicarbonate 18 or higher, minutes between the first SC basal dose and stopping the drip, any glucose below 3.9 mmol/L or potassium below 3.5 mmol/L on the drip, and any rebound ketosis within 12 hours. Three numbers (early stops, missed overlaps, hypoglycaemia) make a strong case for protocol changes."
+   },
+   {
+    "title": "Teach a 10-minute 'add dextrose, don't stop insulin' huddle",
+    "body": "Run a short session for ICU and ward nurses and residents using MCQs 1 and 2 from today: the dextrose-and-rate step at 250 mg/dL and the hyperchloraemic acidosis trap at resolution. Finish with the type 1 rule that basal insulin is never simply held for fasting. Re-ask the same two questions a month later to measure retention."
+   }
+  ]
+ },
+ "mind": {
+  "case": {
+   "stem": "A 24-year-old man with type 1 diabetes was admitted with DKA, which resolved yesterday; he moved to glargine 16 units at 21:00 plus lispro with meals. Last night he was made nil by mouth for an endoscopy this morning, and the night team wrote 'hold all insulin while NPO', so the glargine was not given. At 07:00: glucose 15.8 mmol/L (285 mg/dL), beta-hydroxybutyrate 1.9 mmol/L, bicarbonate 17 mmol/L, potassium 4.6 mmol/L, eGFR above 90; he feels nauseated. The team plans ondansetron and to restart insulin after the procedure. What is the most appropriate recommendation?",
+   "options": [
+    "Keep holding insulin until after the endoscopy, then restart the usual regimen",
+    "Give ondansetron and IV saline only",
+    "Give IV sodium bicarbonate for the low bicarbonate",
+    "Give basal insulin now plus correction insulin, recheck ketones in 2 hours, restart the IV insulin protocol if ketoacidosis recurs, and change the order so basal insulin is never held in type 1 diabetes"
+   ],
+   "answer": 3,
+   "explanation": "In type 1 diabetes there is no endogenous insulin, so omitting the basal dose after a DKA admission lets ketosis return within hours, which is what the raised ketones and low bicarbonate show. Fasting means holding prandial insulin, not basal; antiemetics and fluids alone treat the symptom and miss the cause.",
+   "seconds": 90
+  },
+  "puzzle": {
+   "prompt": "A batch of 1,000 vials arrives and exactly one is contaminated. You have test strips: a strip turns positive if any drop placed on it came from the contaminated vial (one drop is enough, and drops from many vials can share a strip). Each strip can be used once, and results take 24 hours, so every strip must be set up at the same moment. What is the smallest number of strips that guarantees you identify the contaminated vial, and how?",
+   "answer": "10 strips. Number the vials 0 to 999 and write each number in binary using 10 digits. Put a drop of vial n on strip k whenever digit k of n is 1. After 24 hours, the pattern of positive strips spells out the contaminated vial's number in binary.",
+   "explanation": "Each strip gives one yes/no answer, so k strips read once can show at most 2^k different patterns, and every vial must produce a different pattern. 2^9 = 512 is fewer than 1,000, so 9 strips cannot work; 2^10 = 1,024 is enough. Vial 0 goes on no strip and is identified by an all-negative result, which is still a distinct pattern. Example: vial 37 is 0000100101 in binary, so it goes on strips 1, 3 and 6 (counting from the right); if exactly those turn positive, vial 37 is the culprit."
+  },
+  "article": {
+   "title": "Sleep regularity associates with brain health in older adults",
+   "source": "Alzheimer's & Dementia (Rocha and colleagues, UCSF)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43046883/",
+   "published": "Nov 2026",
+   "summary": "UCSF researchers tracked 30 days of sleep with a Fitbit in 149 older adults without dementia (39 had mild cognitive impairment), 74 of whom also had brain MRI. More regular sleep timing was linked to better global cognition, executive function and memory, larger brain volumes and fewer white matter lesions, and regularity predicted every outcome better than average sleep duration did. Caveats: the study is small and cross-sectional, so it cannot show that irregular sleep causes brain changes; early brain changes might instead disrupt sleep. Participants were older than you, and the Fitbit was checked against a research-grade device in only nine people.",
+   "takeaway": "Choose one wake-up time and keep it for the next 7 days, weekends included; on rotating shifts, keep the same anchor time for each shift type.",
+   "strength": "low"
+  },
+  "exercise": {
+   "title": "Two-minute blank-page recall",
+   "minutes": 5,
+   "steps": [
+    "Put your phone face down and take a blank sheet or open a blank note.",
+    "Set a 2-minute timer and write, from memory, the DKA drip sequence: potassium gate, starting rate, dextrose trigger, reduced rate, resolution criteria and overlap time.",
+    "Stop at 2 minutes even if you are not finished. Open today's pearls and mark each item right, wrong or missing in a different colour.",
+    "Spend 2 minutes rewriting only what you missed or got wrong.",
+    "Tomorrow, repeat the 2-minute recall before looking at anything, and count the items you get right."
+   ],
+   "why": "Trying to recall information strengthens memory more than rereading it. In Roediger and Karpicke's 2006 experiments, students who practised recall remembered more a week later than those who restudied, even though restudying felt more effective. A short, timed recall burst also keeps your attention on a single task."
+  }
+ }
+}

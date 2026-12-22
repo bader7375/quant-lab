@@ -1,0 +1,96 @@
+{
+ "id": "fresh-q05-hit-rate-payoff",
+ "date": "fresh-q05-hit-rate-payoff",
+ "kind": "quant",
+ "source": "fresh",
+ "createdAt": "2026-12-22T18:24:25Z",
+ "quant": {
+  "conceptId": "q05",
+  "title": "Hit rate versus payoff ratio",
+  "minutes": 7,
+  "body": "Hit rate is how often a trade wins; payoff ratio is the average win divided by the average loss. Neither means anything alone. A rule makes money only if p x W > (1 - p) x L, so the hit rate it needs falls as the payoff ratio rises: before costs, break-even is p* = 1 / (1 + R). A rule can win 80% of the time and still lose money if its average loss is 5 times its average win. Mean-reversion rules often sit at a high hit rate and a low payoff ratio, trend rules at the reverse. Judge both by profit factor and EV, never by hit rate.\n\n## Three numbers\n- Hit rate p = winning trades / all trades.\n- Payoff ratio R = average win / average loss.\n- Profit factor PF = total gains / total losses = (p / (1 - p)) x R. Above 1, the rule made money over the sample.\n\n## A worked example (100 trades each, before costs)\nRule A buys sharp dips: 80 wins of +1.0% and 20 losses of -5.0%. Gains total 80 and losses 100, so PF = 0.80 and EV = 0.8 x 1.0 - 0.2 x 5.0 = -0.20% per trade. With R = 0.2 it needed p* = 1 / 1.2 = 83.3%, so 80% was not enough.\n\nRule B follows trends: 35 wins of +3.0% and 65 losses of -1.0%. Gains total 105 and losses 65, so PF = 1.62 and EV = 1.05 - 0.65 = +0.40%. With R = 3 it needed only p* = 25%. After a 0.10% round-trip cost, A falls to -0.30% and B keeps +0.30%. A feels better to trade; B pays.\n\n## Why the profiles differ\nPotters and Bouchaud solved a simple trend-following model in which the average gain per trade is exactly zero, yet the share of winning trades falls from 1/2 toward 0 as volatility rises. The win rate shows the trading style, not the reliability. Practitioner write-ups put typical trend-following win rates well below 50% (QuantifiedStrategies quotes about 20-40%), paid for by a high payoff ratio. Dip-buying rules collect many small rebounds and occasionally ride a falling stock a long way, so their losses are rarer but bigger.\n\n## When it fails\n- Few trades: one large loss moves L, so payoff ratios are noisier than hit rates. Quote the counts and the largest loss.\n- Stops and targets move p and R in opposite directions. A tighter profit target raises the hit rate and can still lower EV.\n- Units: in quant-lab, performance_summary's hit_rate is the share of days on which the whole long-short book made money, and timing_summary's counts flat days as non-wins. Neither is a per-trade hit rate.\n\n## The probability framing\nThe hit rate is a conditional probability, P(win | trade). Its benchmark is the break-even p* = (L + c) / (W + L), not 50% and not the base rate alone, and costs raise p*. EV = p x W - (1 - p) x L - c gives the verdict.",
+  "rules": [
+   "Never report a hit rate without the payoff ratio R = W / L and the number of trades behind it.",
+   "Compare the hit rate with its break-even p* = (L + c) / (W + L), not with 50%.",
+   "Let profit factor (total gains / total losses, net of costs) or EV per trade give the verdict: PF at or below 1 means the rule made no money over the sample.",
+   "Compute p, R and PF on one unit (per round trip or per day), on the same out-of-sample period, and net of costs.",
+   "When you change a stop or a profit target, re-check EV, because the change moves p and R in opposite directions."
+  ],
+  "math": "Hit rate p = wins / trades. Payoff ratio R = W / L, where W and L are the average win and the average loss (both positive). Profit factor PF = sum of gains / sum of losses = (p / (1 - p)) x R. EV per trade = p x W - (1 - p) x L, which also equals p x W x (1 - 1/PF) when all three are measured on the same (net) returns. Break-even before costs: p* = 1 / (1 + R), exactly where PF = 1. With a round-trip cost c and gross W and L: p* = (L + c) / (W + L).",
+  "quantlab": {
+   "file": "src/quantlab/backtest/engine.py",
+   "how": "run_backtest builds a daily long-short book from cross-sectional ranks of p_raw (top and bottom 10%, only on days with 20 or more names) and charges turnover x cost_bps / 1e4. performance_summary then reports hit_rate = (net_return > 0).mean(): the share of days on which the whole book made money, not a per-trade or per-stock rate. Next to hit_rate, add: gains = r[r > 0]; losses = -r[r < 0]; avg_gain = gains.mean(); avg_loss = losses.mean(); payoff_ratio = avg_gain / avg_loss; profit_factor = gains.sum() / losses.sum(); win_days and loss_days = their counts (guard against an empty losses series). Because the book is rebalanced every day, the unit here is a day. Add profit_factor to each row that cost_sensitivity appends, and a line for it in section 3 of report._markdown, so you can see where PF falls below 1 as costs rise. tests/test_backtest.py checks only existing keys, so adding keys is safe. In single-name mode, timing_summary's hit_rate is also per day and counts flat days as non-wins, so compute per-trade p, R and PF from a round-trip table (the trade_table helper from the expected-value lesson, in timing.py).",
+   "experiment": "Cross-sectional (20 or more names), costs included, purged walk-forward: b = run_everything('yahoo', universe='sp100', predict=False) runs LightGBM and the logistic control on the same 4 folds at cost_bps = 5. After adding the keys, put b['results']['backtest'] next to b['baseline']['backtest'] and compare hit_rate, payoff_ratio, profit_factor, net_ann_return and t_stat. Add a one-feature baseline on the same days: preds = b['predictions'].join(cached_features(b['cfg'], b['panel'])[['rev_1d']]), then performance_summary(run_backtest(preds, b['cfg'].backtest, score_col='rev_1d'), b['cfg'].backtest), which ranks stocks by 1-day reversal. Repeat all three at cost_bps = 10 without retraining: read the 10 bps rows of b['results']['cost_sensitivity'] and b['baseline']['cost_sensitivity'] (they carry profit_factor once you add it), and rerun the rev_1d baseline with c10 = dataclasses.replace(b['cfg'].backtest, cost_bps=10) in both calls. Read profit factor and net return first: a model whose hit rate rises while its profit factor falls has bought small wins with bigger losses. If you only run single-name files, do the same with p, R and PF per round trip and compare with buy-and-hold."
+  },
+  "pitfalls": [
+   "Celebrating a high hit rate: 80% wins with losses 5 times the size of the wins is a losing rule (EV = 0.8 x 1 - 0.2 x 5 = -0.2 per unit).",
+   "Mixing units: performance_summary's hit_rate is per day of the long-short book, and timing_summary's counts flat days as non-wins. Neither is the share of winning trades.",
+   "Payoff ratios from few trades: one large loss moves the average loss a lot, so quote the number of wins and losses and the largest loss.",
+   "Gross versus net: a profit factor of 1.1 before costs can fall below 1 after them, so compute it on net returns.",
+   "Tuning stops and targets to raise the hit rate: a tighter target raises p but cuts R. Judge the change by EV out of sample."
+  ],
+  "sources": [
+   {
+    "name": "Potters and Bouchaud: Trend followers lose more often than they gain (arXiv physics/0508104)",
+    "url": "https://arxiv.org/abs/physics/0508104"
+   },
+   {
+    "name": "Bitsgap Academy: Profit factor and win rate, formulas and examples",
+    "url": "https://bitsgap.com/academy/tools/win-rate-and-profit-factor"
+   },
+   {
+    "name": "QuantifiedStrategies: Success rate of trend-following strategies (practitioner article; typical win rates about 20-40%)",
+    "url": "https://www.quantifiedstrategies.com/?p=1175294"
+   }
+  ],
+  "mcqs": [
+   {
+    "id": "fq05-ev-compare",
+    "q": "Before costs, rule A wins 75% of its trades with an average win of +0.8% and an average loss of -2.8%. Rule B wins 40% with an average win of +2.0% and an average loss of -1.0%. Which statement is correct?",
+    "options": [
+     "A is the better rule, because it wins far more often",
+     "A loses about 0.1% per trade and B makes about 0.2% per trade",
+     "A makes +0.6% per trade and B makes +0.8% per trade",
+     "Both make money, because each has either a hit rate above 50% or a payoff ratio above 1"
+    ],
+    "answer": 1,
+    "explanation": "EV(A) = 0.75 x 0.8 - 0.25 x 2.8 = 0.60 - 0.70 = -0.10%, and EV(B) = 0.40 x 2.0 - 0.60 x 1.0 = 0.80 - 0.60 = +0.20%. +0.6% and +0.8% count only the wins. A high hit rate does not rescue a payoff ratio of 0.29, whose break-even hit rate is 78%.",
+    "topic": "hit rate versus payoff"
+   },
+   {
+    "id": "fq05-profit-factor",
+    "q": "Before costs, a rule wins 42% of its trades and its payoff ratio (average win / average loss) is 1.5. What is its profit factor?",
+    "options": [
+     "0.63",
+     "1.50",
+     "1.09",
+     "0.72"
+    ],
+    "answer": 2,
+    "explanation": "PF = (p / (1 - p)) x R = (0.42 / 0.58) x 1.5 = 1.09: barely profitable, which matches a hit rate only 2 points above its break-even of 1 / (1 + 1.5) = 40%. 0.63 is p x R, which ignores the 58% of trades that lose, and 0.72 is p / (1 - p) alone.",
+    "topic": "profit factor"
+   },
+   {
+    "id": "fq05-engine-hitrate",
+    "q": "quant-lab's cross-sectional report shows hit_rate = 0.52 from performance_summary. What does that number count?",
+    "options": [
+     "The share of stocks in the long leg that rose the next day",
+     "The share of round-trip trades that made money",
+     "The model's accuracy against the labels",
+     "The share of out-of-sample days on which the whole long-short book's net return was positive"
+    ],
+    "answer": 3,
+    "explanation": "performance_summary computes (net_return > 0).mean() over the daily returns of the whole book, after costs. It is not a per-stock or per-trade rate; accuracy against labels is reported separately by classification_metrics.",
+    "topic": "quant-lab metrics"
+   }
+  ]
+ },
+ "mind": {
+  "puzzle": {
+   "prompt": "A colleague tells you only three facts about a trading rule's past trades, all net of costs: it won 70% of them, the average win was +1.0%, and the profit factor (total gains / total losses) was 1.4. With no other data, find (a) the average loss, (b) the expected value per trade, and (c) the hit rate at which the rule would just break even if the win and loss sizes stayed the same.",
+   "answer": "(a) About 1.67% (exactly 5/3%). (b) +0.20% per trade. (c) 62.5%.",
+   "explanation": "Per trade, gains average 0.7 x 1.0 = 0.70%. A profit factor of 1.4 means losses average 0.70 / 1.4 = 0.50% per trade, and losses occur on 30% of trades, so the average loss is 0.50 / 0.3 = 1.67%. EV = 0.70 - 0.50 = +0.20% per trade (in general EV = p x W x (1 - 1/PF)). The payoff ratio is 1.0 / 1.67 = 0.6, so break-even is p* = 1 / (1 + 0.6) = 62.5%, the same as L / (W + L) = 1.67 / 2.67. The 70% hit rate is only 7.5 points above break-even."
+  },
+  "exercise": null
+ }
+}

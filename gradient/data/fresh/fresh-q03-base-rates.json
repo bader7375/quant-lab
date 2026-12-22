@@ -1,0 +1,97 @@
+{
+ "id": "fresh-q03-base-rates",
+ "date": "fresh-q03-base-rates",
+ "kind": "quant",
+ "source": "fresh",
+ "createdAt": "2026-12-21T19:27:41Z",
+ "quant": {
+  "conceptId": "q03",
+  "title": "Base rates: the number every signal must beat",
+  "minutes": 7,
+  "body": "A base rate is how often the outcome happens with no signal at all, and it is the score every signal must beat. It is rarely 50%. Crestmont Research counts the S&P 500 up on 53.7% of trading days from 1951 to 2024, so a rule that always said \"up\" was right about 54% of the time while knowing nothing. Judge a signal by its lift over the base rate on the same days and the same population, then ask whether that lift is bigger than its noise and survives costs.\n\n## Why people skip it\nIn Kahneman and Tversky's cab problem, 85% of a city's cabs are green, and a witness who is right 80% of the time says the cab in an accident was blue. Most people answer about 80%. The correct answer is 41%: correct blue calls are 0.15 x 0.80 = 0.12 of all cases and wrong ones 0.85 x 0.20 = 0.17, so 12/29. Trading has the same trap. \"RSI(2) was below 10 before 20% of big up days\" is P(signal | up). Only P(up | signal) can be traded, and it depends on how often the signal fires on ordinary days.\n\n## A worked example\nOver 2,000 out-of-sample days a stock closed up on 1,080 (54%). Your signal fired on 300 of them and 168 were up (56%). Any 300 days picked at random would hold about 0.54 x 300 = 162 up days, so the signal added about 6 wins, a lift of 2 points. The standard error of a 300-day hit rate is sqrt(0.54 x 0.46 / 300) = 0.029, so the lift is about 0.7 standard errors: indistinguishable from luck. To show a 2-point lift at 2 standard errors you would need about 4 x 0.54 x 0.46 / 0.02^2 = 2,484 signal days.\n\n## Which base rate\nUse the population the signal chooses from. A setup that only fires above the 200-day average must beat the up-rate of days above the 200-day average, or it gets credit for the trend filter's work. The base rate also moves: Crestmont's decade figures run from about 51% up days to 54.9% (the 2010s), and 2022 had only 43.0%. Measure it in every test fold, not once.\n\n## When it fails\n- A long-biased model in a rising sample matches the base rate and looks skilled.\n- Mixed definitions: quant-lab's reported base_rate is the share of up moves among moves larger than 0.30 sigma either way (the labelled rows), not P(next-day return > 0) on all days, which is what the timing backtest earns.\n- Signal days that cluster in one stretch of the market are not independent draws, so the real noise can be larger than the formula says.\n\n## The probability framing\nLift = P(up | signal) - P(up | same population). For probabilities, the reference is a constant forecast of the base rate b. It scores a Brier of b(1 - b), and Brier skill = 1 - Brier / (b(1 - b)), so zero means no better than the base rate. Money comes last: EV = p x average win - (1 - p) x average loss - costs.",
+  "rules": [
+   "Before you look at any signal, write down the base rate on the same out-of-sample days: P(fwd_ret > 0) on all days, and on the population your rule picks from (for example, closes above the 200-day SMA).",
+   "Judge a signal by its lift, P(up | signal) minus that base rate, never by its distance from 50%.",
+   "Size the lift against its noise: standard error = sqrt(b(1 - b) / n) for n signal days. Treat it as real only above about 2 standard errors, in most folds, and after costs.",
+   "Compare like with like: the labelled-row base_rate goes with model accuracy; P(fwd_ret > 0) on all days goes with the timing backtest.",
+   "Re-measure the base rate in every test fold, because it drifts with the market regime.",
+   "For probabilities, report Brier skill against a constant forecast of the base rate; zero or below means no skill."
+  ],
+  "math": "Base rate b = days with the outcome / all days. Lift = P(outcome | signal) - b. Standard error of a hit rate over n signal days (if there is no edge) = sqrt(b(1 - b) / n); z = lift / SE. Signal days needed to see a lift d at 2 standard errors: n = 4 b(1 - b) / d^2. Bayes: P(up | signal) = P(signal | up) x b / P(signal). Brier of always forecasting b = b(1 - b); Brier skill = 1 - Brier / (b(1 - b)).",
+  "quantlab": {
+   "file": "src/quantlab/evaluation/metrics.py",
+   "how": "classification_metrics(y, p) drops rows where y is NaN, so its base_rate is the share of y = 1 among labelled rows: next-day log returns above +0.30 sigma out of all moves beyond 0.30 sigma either way (label.threshold_sigma = 0.30; the noise band in between is removed). Its accuracy counts p > 0.5 as a call of 1, so compare accuracy with that base_rate, and its brier_skill measures the model against a constant forecast equal to the base rate of the rows you pass in (in fold_metrics, each test fold's own realised base rate). run_walk_forward stores base_rate and accuracy per fold in fold_metrics, and labels.label_summary(df) gives positive_rate and dropped_neutral_frac for a whole feature frame (pipeline.prepare logs it on CLI runs; run_everything does not call it). None of these is the base rate the timing backtest trades, which is P(fwd_ret > 0) on every out-of-sample day, noise band included. Add a small helper to metrics.py, base_rate_lift(fwd_ret, signal=None). It drops rows where fwd_ret is NaN (the last test day has no next-day return), then returns n_days, base_rate_up = (fwd_ret > 0).mean() and its standard error sqrt(b(1 - b) / n), and, for the days where signal is True, n_signal, hit_rate_signal, lift = hit_rate_signal - base_rate_up and lift_z = lift / sqrt(b(1 - b) / n_signal). Feed it the predictions joined to dist_sma_200 from the feature frame. dist_sma_200 > 0 means a close above a 200-day SMA that needs only 100 days of history (min_periods = 100). If you add a stricter full-200-day trend flag as a new feature, delete data/cache/features_*.parquet (run_everything has no force option; on CLI runs --force also works), because the cache key ignores feature code.",
+   "experiment": "Single-name, costs included, purged walk-forward. b = run_everything('upload', predict=False) fits LightGBM and the logistic control on the same folds. Build oos = b['predictions'].join(cached_features(b['cfg'], b['panel'])[['dist_sma_200']]) (cached_features is in quantlab.features.build). Overall and per fold (oos['fold']), use the helper to compute: (1) the base rate P(fwd_ret > 0) on all out-of-sample days and on days with dist_sma_200 > 0; (2) the model's hit rate P(fwd_ret > 0 | p > 0.5), with its lift and z against (1); (3) the same for the logistic control, from bl = run_everything('upload', model_kind='logistic', compare_baseline=False, predict=False, output_dir='artifacts/run_logistic'). Also read b['fold_metrics'][['fold', 'base_rate', 'accuracy', 'brier_skill']]. Then check the money at cost_bps = 5, which is charged on each entry and each exit: in b['results']['timing'], read excess_ann_return and excess_sharpe, which compare the strategy with buy-and-hold (the base rate turned into a strategy), and breakeven_cost_bps, the per-side cost at which the strategy's own net return reaches zero. Call the lift real only if z > 2 overall, the lift has the same sign in most folds, and the strategy beats buy-and-hold after costs. Otherwise record 'no lift over the base rate' for this ticker."
+  },
+  "pitfalls": [
+   "Comparing with 50%: a rule that is right 54% of the time adds nothing if the stock rose on 54% of those days anyway.",
+   "Wrong population: comparing a setup that only fires above the 200-day SMA with all days credits it with the trend filter's lift.",
+   "Mismatched definitions: classification_metrics' base_rate is P(y = 1) among labelled rows (noise band removed), while the timing backtest earns fwd_ret on every day. Compare each number with its own base rate.",
+   "The inverse fallacy: P(signal | big up day) is not P(big up day | signal). Only the second can be traded, and it depends on how often the signal fires on ordinary days.",
+   "A stale feature cache: after adding a feature, delete data/cache/features_*.parquet or use --force, because the cache key ignores feature code and will silently return the old columns."
+  ],
+  "sources": [
+   {
+    "name": "Crestmont Research: Stock market yo-yo (share of S&P 500 up and down days, 1951-2024)",
+    "url": "https://www.crestmontresearch.com/docs/Stock-Yo-Yo.pdf"
+   },
+   {
+    "name": "Simply Psychology: Base rate fallacy",
+    "url": "https://www.simplypsychology.org/base-rate-fallacy.html"
+   },
+   {
+    "name": "Wikipedia: Brier score (Brier skill score against a reference forecast)",
+    "url": "https://en.wikipedia.org/wiki/Brier_score"
+   }
+  ],
+  "mcqs": [
+   {
+    "id": "fq03-lift-noise",
+    "q": "On 1,000 out-of-sample days a stock rose on 53% of days. Your model said 'up' on 400 of those days and was right on 55% of them. What is the best conclusion?",
+    "options": [
+     "A 5-point edge, because 55% beats a coin flip",
+     "A 2-point lift over the base rate, which is under 1 standard error (about 2.5 points), so not yet evidence of an edge",
+     "A 2-point lift that is significant, because 400 days is a large sample",
+     "No conclusion is possible without the model's AUC"
+    ],
+    "answer": 1,
+    "explanation": "The benchmark is the 53% base rate, not 50%, so the lift is 2 points. Its standard error is sqrt(0.53 x 0.47 / 400) = 0.025, so the lift is only 0.8 standard errors. 400 days sounds large, but it is far too few to detect a 2-point lift (that needs about 2,500).",
+    "topic": "base rate"
+   },
+   {
+    "id": "fq03-which-base",
+    "q": "Your single-name report shows base_rate 0.52 and accuracy 0.53. timing_backtest goes long when the calibrated p is above 0.5 and earns fwd_ret on every day it holds, noise-band days included. What should you compare the share of held days with fwd_ret > 0 against?",
+    "options": [
+     "0.52, the report's base_rate",
+     "0.50, because up and down days are equally likely",
+     "The average calibrated p on the held days",
+     "P(fwd_ret > 0) over all the out-of-sample days, noise band included"
+    ],
+    "answer": 3,
+    "explanation": "The report's base_rate is P(y = 1) among labelled rows only (moves beyond 0.30 sigma), so it fits accuracy, not the backtest. The backtest earns fwd_ret on every held day, so its benchmark is the up-rate over all the same out-of-sample days.",
+    "topic": "base rate definition"
+   },
+   {
+    "id": "fq03-bayes-inverse",
+    "q": "A stock's biggest up days (the top 5% of days) were preceded by RSI(2) < 10 on 20% of occasions. RSI(2) < 10 happens on 8% of all days. If you buy every time RSI(2) < 10, on what share of those days will the next day be a big up day?",
+    "options": [
+     "20%",
+     "5%",
+     "12.5%",
+     "1%"
+    ],
+    "answer": 2,
+    "explanation": "By Bayes, P(big up | signal) = P(signal | big up) x P(big up) / P(signal) = 0.20 x 0.05 / 0.08 = 12.5%, a lift of 2.5 times the 5% base rate. 20% is the inverse probability, P(signal | big up), which cannot be traded.",
+    "topic": "Bayes and base rates"
+   }
+  ]
+ },
+ "mind": {
+  "puzzle": {
+   "prompt": "You backtest 1,000 strategy ideas. Suppose 2% of ideas have a real edge. Your test passes a real edge 80% of the time and wrongly passes a no-edge idea 5% of the time. (a) An idea passes. What is the chance it is real? (b) You re-test that idea on new, independent data with the same test, and it passes again. What is the chance now? (Assume the two tests are independent once you know whether the edge is real.)",
+   "answer": "(a) About 25% (16/65 = 24.6%). (b) About 84% (12.8/15.25 = 83.9%).",
+   "explanation": "Of 1,000 ideas, 20 are real and 980 are not. First test: 0.80 x 20 = 16 real passes and 0.05 x 980 = 49 false passes, so 16/65 = 24.6%. Second test on those 65: 0.80 x 16 = 12.8 real and 0.05 x 49 = 2.45 false, so 12.8/15.25 = 83.9%. Check with odds: the prior odds are 20:980 and each pass multiplies them by 0.80/0.05 = 16, so after two passes the odds are 5,120:980 = 5.22, which is 5.22/6.22 = 83.9%. The low base rate of real edges, not the 5% error rate, is why a single pass means so little."
+  },
+  "exercise": null
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "id": "fresh-p04-ch02-3",
+ "date": "fresh-p04-ch02-3",
+ "kind": "pharmacy",
+ "source": "fresh",
+ "createdAt": "2026-12-22T18:50:00Z",
+ "career": {
+  "chapter": {
+   "chapterId": "ch02",
+   "chapterTitle": "Insulin therapy and inpatient glycaemic control",
+   "section": 3,
+   "sectionTitle": "Inpatient hyperglycaemia: glucose targets, basal-bolus-correction vs sliding-scale-only regimens, and IV insulin in the ICU",
+   "minutes": 7,
+   "pearls": [
+    "Start insulin for glucose persistently 180 mg/dL (10 mmol/L) or more; aim for 140-180 mg/dL in the ICU and 100-180 mg/dL on the ward, without significant lows.",
+    "Eating: basal + prandial + correction. Poor or no intake: basal + correction. Correction-only (sliding scale) is discouraged.",
+    "No meal, no prandial dose, but keep the basal.",
+    "ICU: continuous IV insulin on a validated protocol with frequent (usually hourly) checks; give subcutaneous basal about 2-4 hours before stopping the drip.",
+    "ADA 2027: consider changing the regimen once a glucose below 100 mg/dL (5.6 mmol/L) is documented, before it becomes hypoglycaemia."
+   ],
+   "body": "For most hospitalised adults, treat glucose that stays at 180 mg/dL (10 mmol/L) or above. Aim for 140-180 mg/dL (7.8-10 mmol/L) in the ICU and 100-180 mg/dL (5.6-10 mmol/L) on the ward, if this is possible without significant hypoglycaemia. On the ward, give scheduled insulin that follows what the patient actually eats: basal plus correction when intake is poor, and basal-bolus-correction when eating. Correction-only (\"sliding scale\") insulin is discouraged for most patients. In the ICU, use an IV insulin infusion on a validated protocol with frequent checks. New in the ADA Standards of Care 2027 (released 14 December 2026): consider changing the regimen as soon as a value below 100 mg/dL (5.6 mmol/L) is recorded, rather than waiting for hypoglycaemia.\n\n## Targets and when to start\n- Check glucose on admission in everyone with diabetes or hyperglycaemia, plus an A1C if none is available from the past 3 months.\n- Start insulin for persistent values of 180 mg/dL or more, confirmed on two occasions within 24 hours.\n- Tighter goals suit only selected patients, and only without significant hypoglycaemia. In NICE-SUGAR, intensive ICU control raised mortality; in TGC-Fast (2023), tight control did not shorten ICU stay. SCCM 2024 suggests against an infusion target of 80-139 mg/dL.\n\n## Ward regimens\n- Eating: basal + prandial + correction. The Umpierrez trials started basal-bolus at 0.4-0.5 units/kg a day, half basal and half split across meals, and cut it to 0.3 units/kg for age 70 or over or serum creatinine of 2.0 mg/dL or more.\n- Poor or no intake: basal + correction, which the ADA prefers here. The Basal Plus trial started glargine at 0.25 units/kg (0.15 in the same higher-risk groups).\n- Prandial insulin follows the tray: no meal, no prandial dose, but the basal continues.\n- Correction-only is discouraged. RABBIT 2 and RABBIT 2 Surgery showed better glucose with basal-bolus, and fewer postoperative complications in the surgical trial, but a Cochrane review rated the overall evidence uncertain and found more severe hypoglycaemia with basal-bolus (about 24 vs 5 per 1,000). So schedule insulin, but dose it carefully.\n- The 2027 edition edits its nutrition text because hospital meals can carry too much carbohydrate. In Gulf hospitals, dates, juice and sweet tea from trays or visitors are common; ask the dietitian for consistent-carbohydrate meals before raising prandial doses.\n- Personal CGM can continue when clinically appropriate, with point-of-care checks to confirm values used for dosing and for hypoglycaemia. Pumps and automated insulin delivery can continue when the patient can manage them and a hospital protocol exists.\n\n## ICU\n- Use a continuous IV infusion rather than intermittent subcutaneous insulin, with glucose checks every 1-2 hours per protocol (hourly while titrating), potassium monitoring and a dextrose plan for when feeds stop.\n- Do not let moderate hyperglycaemia drift. A 2026 target-trial emulation from four Karolinska ICUs (acutely admitted adults with glucose 10-13.9 mmol/L, about 180-250 mg/dL) linked insulin within 6 hours to lower adjusted 30-day mortality (22.1% vs 24.4%), with bigger differences when insulin started within 1-2 hours. It is observational, so read it as support for prompt protocol starts, not proof.\n- Moving to subcutaneous insulin: give long-acting basal insulin about 2-4 hours before the infusion stops (local protocols vary). A common starting total is 60-80% of the stable 24-hour infusion dose; some ICU data support lower fractions.\n\n## Hypoglycaemia triggers\nLevel 1 is below 70 mg/dL, level 2 below 54 mg/dL, and level 3 is a severe event needing help from another person. Every hospital needs a hypoglycaemia protocol, and from 2027 a value below 100 mg/dL should already prompt a look at the regimen.\n\n## Where you add value\nMake basal-containing orders the default and correction-only the exception, hold prandial doses for missed meals, reconcile weekly insulins and fixed-ratio pens at admission, and double-check infusion concentration and units: insulin is a high-alert medicine.",
+   "sources": [
+    {
+     "name": "ADA. 16. Diabetes Care in the Hospital: Standards of Care in Diabetes-2027 (Diabetes Care 2027;50 Suppl 1:S383-S399)",
+     "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+    },
+    {
+     "name": "ADA. Summary of Revisions: Standards of Care in Diabetes-2027",
+     "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S6/173035/Summary-of-Revisions-Standards-of-Care-in-Diabetes"
+    },
+    {
+     "name": "SCCM. Guidelines on Glycemic Control for Critically Ill Children and Adults 2024",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/guidelines-on-glycemic-control-for-critically-ill"
+    },
+    {
+     "name": "Effect of Early vs Delayed or No Insulin Therapy for Moderate Hyperglycemia in Patients in the ICU: A Target Trial Emulation (2026, PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42604667/"
+    },
+    {
+     "name": "Basal Plus trial (Umpierrez et al.): basal-bolus vs basal plus vs sliding scale in hospitalised type 2 diabetes",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3714500"
+    }
+   ],
+   "mcqs": [
+    {
+     "id": "fp04-ch-sso-to-bbc",
+     "q": "A 74-year-old man (80 kg, eGFR 52) on a medical ward is eating full meals. Point-of-care glucose has been 230-290 mg/dL for 36 hours on lispro correction scale only; his home therapy was metformin. Which order is most appropriate?",
+     "options": [
+      "Move to the high-dose (resistant) correction scale and keep correction-only insulin",
+      "Glargine 40 units at bedtime with no prandial or correction insulin",
+      "About 48 units/day in total (0.6 units/kg) as basal-bolus",
+      "About 24 units/day in total (0.3 units/kg): glargine 12 units plus lispro 4 units with each meal, with correction doses"
+     ],
+     "answer": 3,
+     "explanation": "An eating patient with persistent hyperglycaemia needs basal-bolus-correction, and age 70 or over supports the lower 0.3 units/kg/day start used in the Umpierrez trials. Escalating the correction scale is the tempting choice but still treats highs after they happen; 0.6 units/kg/day, or 40 units of basal alone, is too much for an older adult.",
+     "topic": "basal-bolus vs sliding scale"
+    },
+    {
+     "id": "fp04-ch-icu-target",
+     "q": "A 58-year-old man in the ICU with septic shock on norepinephrine and full enteral feeds has glucose readings of 212 and 236 mg/dL 4 hours apart. A resident suggests 'tight control to cut infections'. What is the best recommendation?",
+     "options": [
+      "IV insulin infusion titrated to 80-110 mg/dL",
+      "Subcutaneous lispro correction every 6 hours, aiming for below 200 mg/dL",
+      "IV insulin infusion on a validated protocol targeting 140-180 mg/dL, with at least hourly glucose checks and potassium monitoring",
+      "No insulin until glucose exceeds 250 mg/dL, to avoid hypoglycaemia"
+     ],
+     "answer": 2,
+     "explanation": "Persistent glucose at or above 180 mg/dL in a critically ill patient calls for a protocolised IV infusion aiming for 140-180 mg/dL. Tight 80-110 mg/dL control raised mortality in NICE-SUGAR and SCCM 2024 suggests against an 80-139 mg/dL target; subcutaneous correction is unreliable in shock, and waiting for 250 mg/dL leaves hyperglycaemia untreated.",
+     "topic": "ICU insulin infusion"
+    },
+    {
+     "id": "fp04-ch-poor-intake",
+     "q": "A 61-year-old woman with type 2 diabetes (home metformin and glimepiride) is admitted with acute pancreatitis and allowed sips only. Glucose readings are 205, 218 and 196 mg/dL. Which plan fits the ADA approach?",
+     "options": [
+      "Basal insulin at a modest weight-based dose plus correction insulin, reviewed daily",
+      "Correction-scale lispro only until eating resumes",
+      "Full basal-bolus with fixed lispro doses at each meal time",
+      "Continue glimepiride and metformin and add correction insulin"
+     ],
+     "answer": 0,
+     "explanation": "With poor or no oral intake the ADA prefers basal or basal plus correction insulin. Correction-only remains discouraged even when intake is poor, scheduled prandial doses without meals cause hypoglycaemia, and a sulfonylurea is unpredictable when the patient is barely eating.",
+     "topic": "inpatient insulin with poor intake"
+    },
+    {
+     "id": "fp04-ch-feeds-stop",
+     "q": "A ventilated ICU patient is on an insulin infusion at 6 units/h with continuous enteral feeding. At 02:00 the feed is stopped because of a blocked tube that will not be replaced until morning. Glucose is 150 mg/dL. What should you advise?",
+     "options": [
+      "Continue the infusion at 6 units/h and recheck in 4 hours",
+      "Start a dextrose infusion and reduce the insulin rate per protocol, with glucose checks at least hourly",
+      "Stop all insulin and recheck glucose at 08:00",
+      "Switch to subcutaneous correction-scale insulin overnight"
+     ],
+     "answer": 1,
+     "explanation": "The insulin rate was set against a continuous carbohydrate supply; when the feed stops, dextrose plus a protocol-guided rate reduction prevents hypoglycaemia while keeping insulin on board. Continuing the same rate with 4-hourly checks invites a severe low, and stopping insulin for six hours without checks risks rebound hyperglycaemia.",
+     "topic": "ICU insulin and nutrition"
+    },
+    {
+     "id": "fp04-ch-aid-pump",
+     "q": "A 29-year-old with type 1 diabetes who uses an automated insulin delivery (AID) system with CGM is admitted with forearm cellulitis. The patient is alert, eating and managing the device well, and the hospital has a pump policy. A nurse asks to remove the pump and start correction-scale insulin only. What do you advise?",
+     "options": [
+      "Remove the pump and use correction-scale insulin only",
+      "Continue the pump and stop all point-of-care testing, because the CGM is accurate",
+      "Continue the AID system under the hospital protocol, confirm CGM values with point-of-care glucose for dosing and hypoglycaemia, and document a back-up subcutaneous basal-bolus plan",
+      "Remove the pump and give no insulin until glucose exceeds 250 mg/dL"
+     ],
+     "answer": 2,
+     "explanation": "ADA guidance supports continuing a pump or AID in hospital when it is clinically appropriate and the patient can manage it under a protocol, with point-of-care confirmation for dosing and hypoglycaemia. Removing the device for correction-only insulin leaves a person with type 1 diabetes without basal insulin; dropping all confirmation checks is the opposite trap.",
+     "topic": "diabetes technology in hospital"
+    }
+   ]
+  },
+  "paper": {
+   "title": "16. Diabetes Care in the Hospital: Standards of Care in Diabetes—2027",
+   "journal": "Diabetes Care (Standards of Care in Diabetes-2027, vol 50, Supplement 1, S383-S399; doi 10.2337/dc27-S016)",
+   "published": "Dec 2026",
+   "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care",
+   "kind": "guideline",
+   "population": "Hospitalised adults with diabetes or hyperglycaemia, non-critically ill and critically ill. Released online 14 December 2026 as the supplement to the January 2027 issue.",
+   "finding": "The official Summary of Revisions lists these changes: Recommendation 16.13 now says to consider treatment changes when a blood glucose value below 100 mg/dL (5.6 mmol/L) is documented, which the ADA press release describes as earlier consideration of treatment changes for low glucose; the narrative was reorganised for clarity; and the text was edited on long-acting insulins, validation of diabetes technology, and dietary carbohydrate content, to address concerns about excessive carbohydrate in hospital-provided meals. The core framework carries over: A1C on admission if none in 3 months, insulin for persistent glucose of 180 mg/dL or more, goals of 140-180 mg/dL for most ICU patients and 100-180 mg/dL for most ward patients, basal or basal plus correction for poor intake, and correction-only insulin discouraged. I saw the summary of revisions and secondary reports, not the full chapter text, so check the exact wording in the supplement or the ADA app.",
+   "bottom_line": "The 2027 hospital chapter keeps the 140-180 mg/dL framework but moves the low-glucose trigger earlier: a documented value below 100 mg/dL should prompt a regimen review, not only a value below 70.",
+   "ward_change": "Add a pharmacist review for any glucose below 100 mg/dL in a patient on insulin or a sulfonylurea: check what was given, actual intake, renal function and any steroid taper, and trim the next dose before a value below 70 mg/dL happens. Ask the dietitian for consistent-carbohydrate meals instead of chasing tray-driven highs with more prandial insulin.",
+   "strength": "moderate",
+   "mcqs": [
+    {
+     "id": "fp04-p-below100",
+     "q": "A 67-year-old on glargine 22 units and lispro 6 units with meals plus correction is eating about half of each meal. Fasting glucose was 96 mg/dL today and 92 mg/dL yesterday, pre-dinner values are 150-170 mg/dL, and no value has been below 70 mg/dL. Which action best reflects the ADA 2027 hospital chapter?",
+     "options": [
+      "No change, because the regimen only needs review once a value below 70 mg/dL is recorded",
+      "Review today: the documented values below 100 mg/dL, with halved intake, justify trimming the basal dose and matching prandial doses to what is eaten",
+      "Increase glargine, because pre-dinner values are above 140 mg/dL",
+      "Stop all scheduled insulin and use correction-only insulin"
+     ],
+     "answer": 1,
+     "explanation": "Recommendation 16.13 in the 2027 edition asks you to consider changing treatment once a value below 100 mg/dL is documented, which is also below the 100-180 mg/dL ward goal, and here it coincides with halved intake. Waiting for a value below 70 mg/dL is the old reflex, pre-dinner values of 150-170 mg/dL are within goal, and switching to correction-only insulin is discouraged.",
+     "topic": "ADA 2027 hypoglycaemia trigger"
+    },
+    {
+     "id": "fp04-p-whatchanged",
+     "q": "At a ward meeting a colleague summarises the changes in the ADA Standards of Care 2027 hospital chapter. Which statement is accurate?",
+     "options": [
+      "The glucose target for most inpatients was lowered to 80-130 mg/dL",
+      "Correction-only insulin is now preferred for patients with poor oral intake",
+      "Continuous glucose monitoring has replaced point-of-care testing for insulin dosing decisions",
+      "Treatment changes should now be considered when a glucose value below 100 mg/dL is documented, and the nutrition text was edited over concerns about excess carbohydrate in hospital meals"
+     ],
+     "answer": 3,
+     "explanation": "The official summary of revisions lists the below-100 mg/dL trigger in Recommendation 16.13 and edits on dietary carbohydrate, long-acting insulins and technology validation. Goals are unchanged (140-180 mg/dL for most ICU patients, 100-180 mg/dL for most ward patients), correction-only stays discouraged, and CGM values still need point-of-care confirmation for dosing.",
+     "topic": "ADA 2027 changes"
+    }
+   ]
+  },
+  "ideas": [
+   {
+    "title": "Add a 'below 100' review to the hypoglycaemia protocol",
+    "body": "Propose that any glucose below 100 mg/dL (5.6 mmol/L) in a patient on insulin or a sulfonylurea creates a pharmacist task: check intake, renal function, steroid taper and the last 24 hours of insulin, and recommend a dose change before the next dose. Cite ADA 2027 Recommendation 16.13 and compare level 1 and level 2 events in the 3 months before and after the change."
+   },
+   {
+    "title": "Audit time-to-insulin in your ICU",
+    "body": "Pull 30 ICU admissions with two glucose values of 180 mg/dL or more and record the hours to the first insulin dose, whether a protocol infusion was used and how often glucose was checked. The 2026 Karolinska target-trial emulation linked insulin within 6 hours to lower mortality; your local median time to insulin is a clear quality measure to take to the ICU committee."
+   },
+   {
+    "title": "Write an IV-to-subcutaneous transition order set",
+    "body": "Draft orders that calculate 60-80% of the stable 24-hour infusion dose, split it into basal and prandial according to intake, schedule the first basal dose 2-4 hours before the infusion stops, and require a nurse sign-off that it was given. Pilot it in one ICU and count glucose values above 250 mg/dL in the first 24 hours after transition."
+   }
+  ]
+ },
+ "mind": {
+  "case": {
+   "stem": "A 34-year-old woman with type 1 diabetes (60 kg, eGFR 100) is in the cardiac surgical ICU after a mitral valve repair. An insulin infusion has run for 48 hours; over the last 12 hours the rate has been steady at about 1 unit/h with glucose 140-170 mg/dL. She is now eating breakfast and moving to the ward. At 08:00 the team writes: 'Stop insulin infusion now. Glargine 10 units at 21:00, lispro 2 units with meals, plus correction scale.' What is the best recommendation?",
+   "options": [
+    "Give the first glargine dose now and stop the infusion 2-4 hours later, keeping the mealtime and correction plan",
+    "Approve as written; the mealtime lispro will cover the gap until tonight",
+    "Keep the plan but double tonight's glargine dose to make up for the gap",
+    "Stop the infusion and use correction-scale lispro only until the 21:00 glargine"
+   ],
+   "answer": 0,
+   "explanation": "IV insulin acts for minutes, so stopping it at 08:00 with no basal until 21:00 leaves a person with type 1 diabetes without basal insulin for 13 hours, enough for rebound hyperglycaemia and ketoacidosis. Long-acting basal should be given about 2-4 hours before the infusion stops. The planned total (about 16 units a day, two-thirds of the 24 units a day the infusion delivered) is a reasonable start to adjust from the next readings; the timing is the dangerous error.",
+   "seconds": 90,
+   "topic": "IV to subcutaneous insulin transition"
+  },
+  "puzzle": {
+   "prompt": "You are called in at night and drive the 15 km to the hospital at an average of 30 km/h because of road works. On the way home along the same road, how fast must you drive so that your average speed for the whole round trip is 60 km/h?",
+   "answer": "It cannot be done. No finite speed on the way home gives a 60 km/h average for the round trip.",
+   "explanation": "Average speed is total distance divided by total time, not the mean of the two speeds. The round trip is 30 km, and averaging 60 km/h over 30 km allows exactly 30 minutes in total. The drive in already took 15 km / 30 km/h = 30 minutes, so the whole time budget is gone before you start home. Check the tempting answer of 90 km/h: home would take 10 minutes, total 40 minutes for 30 km, which is 45 km/h. Even at 150 km/h (6 minutes) the average is only 50 km/h. As the return speed grows the average creeps towards 60 km/h but never reaches it. The same logic warns against averaging rates over unequal times, such as averaging two infusion rates that ran for different durations."
+  },
+  "article": {
+   "title": "Subtle Cognitive Decline Phenotypes and Associations With Biomarkers and Dementia Risk in the Atherosclerosis Risk in Communities Study",
+   "source": "Neurology (ARIC cohort)",
+   "url": "https://www.neurology.org/doi/10.1212/WNL.0000000000218762",
+   "published": "Dec 2026",
+   "summary": "Researchers grouped 4,737 cognitively unimpaired older adults from the US ARIC study into six phenotypes by their pattern of neuropsychological test scores, then compared brain imaging, plasma biomarkers and later dementia. Two subtle patterns, low overall scores with very low memory (hazard ratio 2.16) and subtly low overall scores with low executive function (2.08), carried the highest risk of progressing to dementia; the first had the smallest hippocampal volumes and the second the most white-matter hyperintensities. Caveats: it is observational; the cohort size comes from a secondary summary; the phenotypes need a detailed test battery that clinics rarely use; and it identifies risk markers, not a way to lower risk.",
+   "takeaway": "Scores in the normal range are not all equal: in yourself, compare with your own baseline, and in older relatives or patients, take a consistent small change in memory or planning seriously enough to recheck rather than dismiss.",
+   "strength": "moderate"
+  },
+  "exercise": {
+   "title": "Breath counting to ten",
+   "minutes": 5,
+   "steps": [
+    "Sit upright, set a 5-minute timer and let your gaze rest on the floor.",
+    "Breathe normally and silently count each out-breath: one, two, and so on up to ten, then start again at one.",
+    "If you lose count or pass ten, notice it without comment and restart at one.",
+    "Keep a rough tally of restarts on your fingers; it is information, not a score.",
+    "Finish with one slow breath and name the first high-alert medicine you will double-check today."
+   ],
+   "why": "Breath counting is used in attention research as a simple behavioural measure of sustained focus, because losing count shows when the mind has wandered. Practising it trains the moment of noticing and returning, the same skill you need to recheck an insulin order after an interruption. Benefits from brief practice are modest and the studies are small."
+  }
+ }
+}

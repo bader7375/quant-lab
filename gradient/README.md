@@ -39,6 +39,12 @@ The page prepares the morning when you open it; nothing runs on a schedule.
 The drills and presence techniques advance only when you finish one, so a skipped day never skips
 content.
 
+**Refreshed 22 December 2026.** The October-November backlog was replaced by 14 freshly researched
+mornings in `research/` (copies in `data/fresh/`): nine pharmacy sections from Ramadan fasting
+through hypertension, each with a paper from September-December 2026 and current guideline editions
+(including the ADA Standards of Care 2027), and five quant lessons. Each was written by one agent
+and checked by an independent reviewer; `test/validate_fresh.py` checks the format.
+
 The old scheduled routine ("Gradient morning brief", `daily-agent.md`) is switched off: it stopped
 on 18 November when a run needed usage credits. Its instructions are kept for reference.
 

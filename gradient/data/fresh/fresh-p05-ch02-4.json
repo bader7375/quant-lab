@@ -1,0 +1,208 @@
+{
+ "id": "fresh-p05-ch02-4",
+ "date": "fresh-p05-ch02-4",
+ "kind": "pharmacy",
+ "source": "fresh",
+ "createdAt": "2026-12-22T06:40:00Z",
+ "career": {
+  "chapter": {
+   "chapterId": "ch02",
+   "chapterTitle": "Insulin therapy and inpatient glycaemic control",
+   "section": 4,
+   "sectionTitle": "Special inpatient situations: glucocorticoid-induced hyperglycaemia, enteral/parenteral nutrition, perioperative care and discharge transition",
+   "minutes": 10,
+   "pearls": [
+    "New in ADA 2027 (released 14 Dec 2026): consider changing the insulin plan when glucose is below 100 mg/dL (5.6 mmol/L), not only below 70.",
+    "Morning prednisolone raises glucose in the afternoon and evening: give NPH with the steroid and cut it as the steroid tapers.",
+    "Feeds or PN stop, nutritional insulin stops; cover insulin still acting with IV dextrose.",
+    "SGLT2 inhibitors: stop 3 days before elective surgery (ertugliflozin 4); if a hold was missed, tell anaesthesia and check ketones; restart once eating and drinking.",
+    "GLP-1 RAs and tirzepatide: individualise; escalation phase or GI symptoms mean higher aspiration risk (24-hour liquid diet, hold or defer)."
+   ],
+   "body": "Four situations break routine basal-bolus rules: glucocorticoids, tube feeds or parenteral nutrition, surgery and the trip home. The ADA Standards of Care 2027, released on 14 December 2026, add one new habit: consider changing the insulin plan once glucose falls below 100 mg/dL (5.6 mmol/L), not only below 70. Your core moves: match insulin to the steroid's time course, stop nutritional insulin whenever feeds stop, hold SGLT2 inhibitors 3 days before elective surgery (4 for ertugliflozin), and agree GLP-1 RA plans with anaesthesia.\n\n## What changed in 2027\nThe hospital section was reorganised, and its text on long-acting insulins, validating diabetes technology and the carbohydrate content of hospital meals was edited. The new below-100 prompt (a grade C suggestion) reflects data that a fasting value under 100 mg/dL predicts hypoglycaemia within the next 24 hours, so trim basal insulin before the low arrives. Below 100 mg/dL, act on point-of-care meter values, not CGM.\n\n## Glucocorticoids\nMore than 1 in 10 inpatients receive glucocorticoids, and over a third of them develop hyperglycaemia (more than half at high doses). A morning dose of prednisone or prednisolone leaves fasting glucose near normal and pushes afternoon and evening readings up, so look at pre-lunch and pre-dinner values.\n- Morning prednisolone: give NPH with the steroid. A widely quoted start is 0.1 units/kg per 10 mg prednisone-equivalent, up to 0.4 units/kg (a review-based rule, not an ADA dose; start lower in older or frail patients and follow your protocol).\n- Dexamethasone or divided doses: long-acting basal insulin plus prandial cover. A 2026 single-centre cohort (Annals of Pharmacotherapy) found glargine was usually started too low for dexamethasone, and reactive correction doses did not close the gap.\n- Taper: cut insulin as the steroid falls. Steroid-dose insulin continued after the last tablet is a classic cause of hypoglycaemia.\n\n## Enteral and parenteral nutrition\nContinuous feeds are one long meal: give basal plus nutritional insulin (about 1 unit per 10-15 g of carbohydrate is a common start) plus correction, aiming for the usual 140-180 mg/dL. If a feed stops, stop the nutritional insulin and, as the ADA Standards note, give IV dextrose for as long as insulin already given is still acting. With parenteral nutrition, regular insulin can go into the bag, so it stops when the bag stops.\n\n## Perioperative care\n- Elective surgery: A1C below 8% within 3 months (or a 14-day GMI below 8% and/or time in range above 50%), and glucose 100-180 mg/dL within 4 hours of surgery.\n- SGLT2 inhibitors: the ADA and the FDA labels advise stopping 3 days before (ertugliflozin 4), combination tablets included. Practice is moving towards risk-based decisions: the 2026 SPAQI consensus supports continuing in selected patients, such as those having minor or short procedures, with close monitoring, and UK guidance omits only the day before and the day of surgery. Evidence is mixed: a 2026 Basel cohort linked each extra day off the drug to more heart failure admissions and cardiovascular deaths within 90 days, while today's paper links continuation to ketoacidosis. If a dose was not held, tell anaesthesia and check blood ketones. Restart once eating and drinking normally.\n- GLP-1 RAs and tirzepatide: the ADA asks for a personalised plan. The 2024 multisociety guidance lets most patients continue but flags the escalation phase, higher doses and GI symptoms; options include a 24-hour liquid diet or holding (daily agents on the day, weekly agents a week before). Many patients in Riyadh take semaglutide or tirzepatide for weight and may not list it, so ask directly.\n\n## Discharge\nOrder an A1C at admission if none exists from the past 3 months, and use it with pre-admission drugs and inpatient insulin needs to choose the discharge plan. Restart held drugs deliberately, never send someone home on steroid-dose insulin without a taper plan, and book follow-up within 1 month for anyone who had hyper- or hypoglycaemia in hospital.",
+   "sources": [
+    {
+     "name": "ADA. 16. Diabetes Care in the Hospital: Standards of Care in Diabetes-2027 (Diabetes Care 2027;50 Suppl 1:S383)",
+     "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+    },
+    {
+     "name": "ADA. Summary of Revisions: Standards of Care in Diabetes-2027",
+     "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S6/173035/Summary-of-Revisions-Standards-of-Care-in-Diabetes"
+    },
+    {
+     "name": "Oprea et al. Perioperative management of patients taking SGLT2 inhibitors: SPAQI consensus (Br J Anaesth 2026;136:1776-99)",
+     "url": "https://doi.org/10.1016/j.bja.2026.02.031"
+    },
+    {
+     "name": "Kindel et al. Multisociety clinical practice guidance for the safe use of GLP-1 receptor agonists in the perioperative period (Clin Gastroenterol Hepatol 2024)",
+     "url": "https://doi.org/10.1016/j.cgh.2024.10.003"
+    },
+    {
+     "name": "Haziri et al. Perioperative discontinuation of SGLT2 inhibitors and cardiac complications after noncardiac surgery (Br J Anaesth 2026;137:440-9)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42270529/"
+    }
+   ],
+   "mcqs": [
+    {
+     "id": "fp05-steroid-nph",
+     "q": "A 66-year-old woman (70 kg) with type 2 diabetes on metformin alone is admitted with a COPD exacerbation and starts prednisolone 30 mg every morning. Fasting glucose is 7.0 mmol/L (126 mg/dL), but pre-dinner values are 15-17 mmol/L (270-306 mg/dL). eGFR is 70. Which insulin plan best fits this pattern?",
+     "options": [
+      "Glargine 21 units at bedtime",
+      "NPH about 21 units given with the morning prednisolone, plus correction insulin, reduced as the steroid is tapered",
+      "Correction-scale rapid-acting insulin before meals only",
+      "NPH 21 units at bedtime"
+     ],
+     "answer": 1,
+     "explanation": "Morning prednisolone drives an afternoon-evening rise that NPH given with the steroid matches (0.1 units/kg per 10 mg: 0.3 x 70 kg = 21 units; many protocols start lower in frail or older patients). Bedtime basal insulin puts most of its effect overnight, when steroid-driven glucose is lowest, risking fasting hypoglycaemia; correction-only insulin just chases the rise.",
+     "topic": "glucocorticoid hyperglycaemia"
+    },
+    {
+     "id": "fp05-sglt2-missed-hold",
+     "q": "A 59-year-old man with type 2 diabetes and HFrEF is admitted this morning for an elective knee replacement under general anaesthesia. At your medication history he says he took his dapagliflozin/metformin tablet yesterday and today; nobody told him to stop. Glucose is 8.4 mmol/L (151 mg/dL). What is the best recommendation?",
+     "options": [
+      "No action is needed because his glucose is normal",
+      "Stop dapagliflozin permanently because of the ketoacidosis risk",
+      "Tell the anaesthetist; postponing is a team decision, but if surgery goes ahead, check blood beta-hydroxybutyrate and a blood gas before and after surgery, keep fasting short, and restart only once he is eating and drinking normally",
+      "Give prophylactic IV sodium bicarbonate during surgery"
+     ],
+     "answer": 2,
+     "explanation": "The FDA labels and the ADA Standards advise stopping SGLT2 inhibitors 3 days before elective surgery (4 for ertugliflozin), so a missed hold must be raised with anaesthesia and covered by ketone monitoring. Euglycaemic DKA can occur with a normal glucose, which makes 'glucose is fine' the trap; his heart failure is a reason to restart promptly, not to stop for good.",
+     "topic": "SGLT2 inhibitor perioperative"
+    },
+    {
+     "id": "fp05-below-100",
+     "q": "A 72-year-old man on a medical ward receives glargine 24 units nightly plus lispro with meals. Fasting point-of-care glucose was 5.3 mmol/L (95 mg/dL) yesterday and 5.0 mmol/L (90 mg/dL) today. He has had no value below 3.9 mmol/L (70 mg/dL), and his oral intake is falling. He also wears his own CGM. Under the ADA Standards of Care 2027, what is the most appropriate step?",
+     "options": [
+      "Consider reducing the glargine dose now, because fasting values below 5.6 mmol/L (100 mg/dL) predict hypoglycaemia within the next 24 hours",
+      "Make no change until a glucose below 3.9 mmol/L (70 mg/dL) is documented",
+      "Stop all insulin until glucose exceeds 10.0 mmol/L (180 mg/dL)",
+      "Base decisions on his CGM readings, which are most accurate in this range"
+     ],
+     "answer": 0,
+     "explanation": "The 2027 hospital section adds a prompt to consider treatment changes when glucose is below 100 mg/dL, because fasting values in this range predict hypoglycaemia within the next 24 hours; waiting for a value below 70 is the older, later trigger. Below 100 mg/dL, use point-of-care meter readings, because CGM is less accurate there, and stopping all insulin overshoots.",
+     "topic": "inpatient hypoglycaemia prevention"
+    },
+    {
+     "id": "fp05-enteral-stop",
+     "q": "A 68-year-old man (72 kg) with type 2 diabetes is on continuous nasogastric feeds (about 60 g of carbohydrate every 6 hours) with glargine 14 units daily and regular insulin 5 units every 6 hours. Regular insulin was given at 00:00. At 02:30 he pulls out the tube and feeds stop until morning. Glucose is 8.6 mmol/L (155 mg/dL). What should you recommend?",
+     "options": [
+      "Give the 06:00 regular insulin dose as scheduled",
+      "Stop glargine and all glucose monitoring until feeds restart",
+      "Give extra correction insulin now to prevent rebound hyperglycaemia",
+      "Hold further regular insulin, start IV 10% dextrose while the 00:00 dose is still acting, check glucose every 1-2 hours, and review the basal dose"
+     ],
+     "answer": 3,
+     "explanation": "With feeds stopped, the regular insulin already given has no carbohydrate to cover; the ADA Standards note that IV dextrose can be given for the duration of active insulin, and nutritional insulin stops with the feed. Basal insulin usually continues, sometimes reduced; the scheduled dose or extra correction insulin deepens the mismatch.",
+     "topic": "enteral nutrition"
+    },
+    {
+     "id": "fp05-glp1-escalation",
+     "q": "A 45-year-old woman (BMI 41) started tirzepatide 5 weeks ago and moved up to 7.5 mg weekly 6 days ago. She has daily nausea and early fullness. She is booked for elective laparoscopic cholecystectomy under general anaesthesia in 3 days. Following the 2024 multisociety guidance, what is the best pharmacist recommendation?",
+     "options": [
+      "Continue as usual, because GLP-1-based therapies do not affect anaesthesia",
+      "Stop tirzepatide permanently",
+      "Flag her as higher risk for retained gastric contents and discuss with anaesthesia and surgery: options include deferring until the escalation and GI symptoms settle, or holding the next weekly dose with a 24-hour liquid diet before surgery",
+      "Hold it only on the morning of surgery, as for a daily agent"
+     ],
+     "answer": 2,
+     "explanation": "The multisociety guidance lets most patients continue but flags the escalation phase, higher doses and GI symptoms as raising the risk of delayed gastric emptying; for these patients, a 24-hour liquid diet, holding (a week before for weekly agents) or deferring elective surgery are the options. A morning-of hold fits daily agents, not a weekly injection.",
+     "topic": "GLP-1 RA perioperative"
+    }
+   ]
+  },
+  "paper": {
+   "title": "Association Between Sodium Glucose Cotransporter 2 Inhibitors and Postoperative Ketoacidosis: A Retrospective Cohort and Case-Control Study",
+   "journal": "Anesthesia & Analgesia (Seto, Hartman, Schmittdiel and Cohn)",
+   "published": "Dec 2026",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43198076",
+   "kind": "cohort",
+   "population": "Adults having scheduled surgery at 21 Kaiser Permanente Northern California medical centres, 2020 to mid-2024 (1,653,266 surgeries), with a case-control comparison of patients who developed postoperative ketoacidosis (anion gap above 12 mEq/L with detectable serum or urine ketones).",
+   "finding": "Postoperative ketoacidosis followed 1,528 of 1,653,266 scheduled surgeries (0.092%, 95% CI 0.088-0.097%). Patients with ketoacidosis were more likely to have an SGLT2 inhibitor prescription (adjusted OR 2.50, 95% CI 1.98-3.16) and more likely to have continued it before surgery (OR 3.06, 95% CI 1.69-5.57). Kaiser Permanente's news release gives an incidence of 0.30% among patients prescribed SGLT2 inhibitors. These numbers come from the abstract and the release; I did not read the full text. The release adds that risk varied by procedure, with no cases among users in some eye operations. The evidence is mixed: a 2026 Basel cohort (Br J Anaesth, 451 patients having major noncardiac surgery) found the opposite trade-off, with heart failure admission or cardiovascular death within 90 days rising for each day the drug was stopped (1.7% if continued vs 11.5% after 3 or more days off; adjusted OR 1.58 per day).",
+   "bottom_line": "Continuing an SGLT2 inhibitor up to surgery is linked to about three-fold higher odds of postoperative ketoacidosis, but the absolute risk stays at roughly 3 per 1,000 users.",
+   "ward_change": "Keep the pre-operative hold (3 days; 4 for ertugliflozin) for scheduled major surgery, especially in people with diabetes. Treat a missed hold as a reason to alert anaesthesia, check ketones and keep fasting short, not as an automatic cancellation, and restart promptly in heart failure or CKD.",
+   "strength": "moderate",
+   "mcqs": [
+    {
+     "id": "fp05-p-absolute",
+     "q": "In Seto and colleagues' study of about 1.65 million scheduled surgeries, postoperative ketoacidosis followed 0.092% of surgeries, and patients with ketoacidosis had about three-fold higher odds of having continued an SGLT2 inhibitor before surgery (OR 3.06). Which interpretation is best?",
+     "options": [
+      "The relative association is strong but the absolute risk is very low (about 3 per 1,000 SGLT2 inhibitor users), so keep the hold policy and use ketone monitoring when a hold is missed",
+      "Continuing an SGLT2 inhibitor makes ketoacidosis likely, so surgery should be cancelled whenever a dose was taken",
+      "The study proves that holding SGLT2 inhibitors prevents ketoacidosis",
+      "SGLT2 inhibitors are not associated with postoperative ketoacidosis"
+     ],
+     "answer": 0,
+     "explanation": "An odds ratio describes relative risk; with ketoacidosis in about 0.3% of SGLT2 inhibitor users, most patients who miss a hold will not develop it. The design is observational, so it supports, but cannot prove, the benefit of holding.",
+     "topic": "evidence appraisal"
+    },
+    {
+     "id": "fp05-p-apply",
+     "q": "Patient A (HFrEF, no diabetes) takes empagliflozin and is having cataract surgery under local anaesthesia with a light breakfast allowed. Patient B (type 2 diabetes) takes dapagliflozin and is booked for an open colectomy with an expected 2-day fast. Combining this paper with the 2026 Basel cohort (heart failure admissions and cardiovascular deaths rose with each day off the drug) and the SPAQI consensus, which plan is most defensible?",
+     "options": [
+      "Hold both drugs for 7 days",
+      "Hold for patient A and continue for patient B",
+      "Continue for both, because the drugs are cardioprotective",
+      "Continue for patient A; hold for patient B (3 days, per labels and ADA), monitor ketones after surgery, and restart as soon as patient B is eating and drinking normally"
+     ],
+     "answer": 3,
+     "explanation": "Ketoacidosis risk concentrates in people with diabetes having major surgery with long fasting, while SPAQI supports continuing in selected patients having minor procedures with short fasting, and Seto found no cases among users in some eye operations. Because stopping carries its own cardiac signal, keep holds no longer than guidance requires and restart promptly.",
+     "topic": "SGLT2 inhibitor perioperative"
+    }
+   ]
+  },
+  "ideas": [
+   {
+    "title": "Propose a pre-operative SGLT2i and GLP-1 RA check",
+    "body": "Draft a one-page pre-admission pharmacy step for your surgical pathway: search the medication list (including combination tablets such as dapagliflozin/metformin and empagliflozin/linagliptin) for SGLT2 inhibitors and GLP-1-based drugs, write the hold date (3 days; 4 for ertugliflozin), flag GLP-1 RA users in the escalation phase or with GI symptoms to anaesthesia, and add an automatic ketone check plus a restart reminder for anyone who did not stop. Take it to your perioperative or P&T committee."
+   },
+   {
+    "title": "Mini audit: dexamethasone and basal insulin",
+    "body": "Pull 20 recent non-ICU patients on dexamethasone with insulin. Record the starting basal dose in units per mg of dexamethasone, mean glucose on days 1-3, total correction insulin and any value below 3.9 mmol/L. Compare your pattern with the 2026 Annals of Pharmacotherapy cohort, which found glargine was started too low; if yours matches, propose a dexamethasone row for your steroid insulin order set."
+   },
+   {
+    "title": "Journal club: two 2026 SGLT2i cohorts that pull in opposite directions",
+    "body": "In 15 minutes for anaesthesia and surgery, present Seto (Anesth Analg, Dec 2026: continuation linked to ketoacidosis, absolute risk about 0.3%) beside Haziri (Br J Anaesth 2026: each day off the drug linked to more heart failure admissions and cardiovascular deaths within 90 days). End with one local research question: how many SGLT2i users in your hospital have a ketone level checked after major surgery? That number is the start of a quality project."
+   }
+  ]
+ },
+ "mind": {
+  "case": {
+   "stem": "A 61-year-old woman (78 kg) with type 2 diabetes and HFrEF had an elective laparoscopic colectomy yesterday. Her pre-admission review was missed: she took empagliflozin 10 mg until the morning before surgery, and it was re-ordered after the operation. She is nil by mouth with nausea, on 0.9% saline. Glucose 10.2 mmol/L (184 mg/dL), venous pH 7.24, bicarbonate 13 mmol/L, anion gap 21, lactate 1.1 mmol/L, eGFR 68. The surgical resident blames the bowel preparation and plans to continue current orders plus an antiemetic. What is the most important recommendation?",
+   "options": [
+    "Continue empagliflozin for its heart failure benefit and give IV sodium bicarbonate",
+    "Hold insulin because glucose is below 11.1 mmol/L (200 mg/dL), and recheck tomorrow",
+    "Stop empagliflozin, check blood beta-hydroxybutyrate, and if ketones are raised treat as euglycaemic DKA with IV insulin plus dextrose-containing fluid and close potassium monitoring",
+    "Start correction-scale rapid-acting insulin only"
+   ],
+   "answer": 2,
+   "explanation": "A high anion gap acidosis with normal lactate in a fasting, nauseated patient on an SGLT2 inhibitor is euglycaemic DKA until proven otherwise; under the 2024 consensus a known history of diabetes satisfies the glucose criterion at any value. The drug was re-ordered while she was nil by mouth, so stop it, confirm ketones, and give insulin with dextrose so insulin can run. Holding insulin because glucose 'looks fine' is the dangerous distractor.",
+   "seconds": 90
+  },
+  "puzzle": {
+   "prompt": "On a ward with no clock you have two sand timers: one runs exactly 4 minutes, the other exactly 7 minutes. Turning a timer over takes no time. A drug must be pushed slowly over exactly 9 minutes, starting the moment you start the timers. How can you time exactly 9 minutes?",
+   "answer": "Start both timers together. When the 4-minute timer empties (minute 4), turn it over. When the 7-minute timer empties (minute 7), turn it over. When the 4-minute timer empties again (minute 8), turn the 7-minute timer over once more: the 1 minute of sand that had fallen runs back, and it empties at exactly minute 9.",
+   "explanation": "The trick is building a 1-minute interval: two runs of the 4-minute timer (8 minutes) minus one run of the 7-minute timer leaves exactly 1 minute of sand in the lower bulb of the 7-minute timer at minute 8. Turning it then gives 8 + 1 = 9. Check by tracking the bulbs: at minute 7 the big timer restarts full; by minute 8 one minute has fallen; turned over, that minute runs out at 9. Tempting shortcuts fail: turning the 4-minute timer at minute 7 (when 3 minutes have fallen) ends at minute 10, and letting it run ends at minute 8 or 12."
+  },
+  "article": {
+   "title": "Associations between sleep, cognitive function, and work performance among rotating shift and night-shift healthcare workers: a systematic review",
+   "source": "Sleep Health (Nuako and colleagues)",
+   "url": "https://www.sciencedirect.com/science/article/pii/S2352721826001786",
+   "published": "Aug 2026",
+   "summary": "This systematic review gathered studies of healthcare workers on rotating or night shifts. Poor sleep quality affected 52% to 90% of them, and it was associated with impaired attention (reported as about 50% higher at night than by day), weaker memory (odds ratio 1.86) and more medical errors (odds ratios about 1.8 to 2.1). The authors conclude that rotating and night work substantially impair sleep, cognition and job performance. Caveats: the included studies are mostly observational, so these are associations rather than proof of cause, figures come from a summary of the review rather than its full text, and tolerance for night work varies; some earlier studies found no effect on sustained attention.",
+   "takeaway": "After a night or rotating shift, treat insulin, heparin and potassium checks as mandatory double-checks, and hand over complex dose calculations rather than starting them in the last hour.",
+   "strength": "moderate"
+  },
+  "exercise": {
+   "title": "Five minutes of cyclic sighing",
+   "minutes": 5,
+   "steps": [
+    "Sit or stand comfortably and set a 5-minute timer.",
+    "Inhale through your nose until your lungs feel nearly full.",
+    "Without breathing out, take a second short inhale through your nose to top up.",
+    "Exhale slowly and fully through your mouth, making the exhale longer than both inhales together.",
+    "Repeat at a relaxed pace until the timer ends; if you feel light-headed, return to normal breathing.",
+    "Afterwards, rate how calm and how focused you feel, each from 1 to 5."
+   ],
+   "why": "In a 2023 randomised study (Balban and colleagues, Cell Reports Medicine), 5 minutes a day of cyclic sighing for a month improved mood and lowered resting breathing rate more than mindfulness meditation. The study was small and remote and measured mood rather than attention directly, so treat it as a low-cost way to settle before a demanding task, and track your own ratings."
+  }
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "id": "fresh-p03-ch02-2",
+ "date": "fresh-p03-ch02-2",
+ "kind": "pharmacy",
+ "source": "fresh",
+ "createdAt": "2026-12-22T18:40:00Z",
+ "career": {
+  "chapter": {
+   "chapterId": "ch02",
+   "chapterTitle": "Insulin therapy and inpatient glycaemic control",
+   "section": 2,
+   "sectionTitle": "Starting and intensifying insulin in type 2 diabetes: basal titration, basal-plus, and fixed-ratio GLP-1 RA combinations",
+   "minutes": 7,
+   "pearls": [
+    "Start basal at 10 units/day or 0.1-0.2 units/kg/day; titrate to the fasting goal with a written step (for example +2 units every 3 days); cut 10-20% for unexplained lows.",
+    "Basal above about 0.5 units/kg/day, a big bedtime-to-morning drop or night-time lows: stop raising basal and add meal coverage or a GLP-1 RA-based drug.",
+    "ADA 2027 adds guidance on cutting insulin when GLP-1 RA-based therapy starts: reassess the dose and consider an up-front cut, especially if A1C is near goal or there are lows.",
+    "Fixed-ratio pens are dosed in insulin units: glargine/lixisenatide 15-60 units; degludec/liraglutide 10-50 units (start 16 if already on basal insulin or a GLP-1 RA). Stop the separate basal and GLP-1 RA first; never add another GLP-1 RA.",
+    "ADA 2027 adds guidance on once-weekly basal insulin (the icodec label starts insulin-naive adults at 70 units weekly): ask about weekly insulin before writing any inpatient basal dose."
+   ],
+   "body": "In type 2 diabetes, insulin is added when glucose stays above goal despite other agents, and it can be started straight away when hyperglycaemia is marked or symptomatic. The ADA Standards of Care 2027 (released 14 December 2026) now say plainly that insulin started this way may be temporary. The core path is unchanged: start basal insulin low, titrate it to the fasting goal with a written plan, and when basal alone stops helping, add a GLP-1 RA-based drug, a fixed-ratio combination or prandial insulin rather than pushing basal higher. Two things are new for 2027: guidance on once-weekly basal insulins, and guidance on cutting the insulin dose when GLP-1 RA-based therapy starts.\n\n## Start and titrate basal\nNumbers are from the ADA intensification algorithm:\n- Start 10 units a day, or 0.1-0.2 units/kg a day, of a basal analogue (or bedtime NPH).\n- Agree a fasting target (often 80-130 mg/dL, 4.4-7.2 mmol/L, individualised) and a written step, for example +2 units every 3 days.\n- For unexplained hypoglycaemia, find the cause and cut the dose by 10-20%.\n- Keep metformin, and keep an SGLT2 inhibitor or GLP-1 RA used for heart or kidney protection. Review any sulfonylurea: with insulin it adds hypoglycaemia, especially in older adults and at low eGFR.\n\n## Know when basal has done its job\nThe ADA algorithm lists signals of overbasalisation: basal above about 0.5 units/kg a day, a large bedtime-to-morning or post-meal-to-pre-meal glucose gap, hypoglycaemia and high variability. There is no single agreed definition, so treat these signals as a stop sign for further basal increases, not as a fixed dose ceiling.\n\n## Intensify\n- A GLP-1 RA or GIP/GLP-1 RA added to basal insulin matched or beat prandial insulin (one to three injections a day) for A1C in trials, with less hypoglycaemia and less weight gain.\n- New in 2027: guidance on reducing insulin when a GLP-1 RA-based drug starts. A cut is sensible when A1C is near goal or there are lows, impaired awareness or high variability; check Section 9 for the exact thresholds.\n- Basal-plus: one rapid-acting dose with the largest meal, 4 units or 10% of the basal dose, titrated by 1-2 units or 10-15% twice weekly, stepping up to more meals (basal-bolus) if needed.\n\n## Fixed-ratio combinations (FRCs)\n- Insulin glargine/lixisenatide (100/33): start 15 units if insulin-naive, on a GLP-1 RA or on under 30 units of basal; 30 units if on 30-60 units of basal; maximum 60 units a day.\n- Insulin degludec/liraglutide (100/3.6): start 10 units if naive to both, 16 units if on basal insulin or a GLP-1 RA; maximum 50 units (1.8 mg liraglutide).\n- Doses are written in insulin units and the GLP-1 RA comes in a fixed ratio. Stop the separate basal insulin and GLP-1 RA first, never add another GLP-1 RA, and change strategy rather than exceed the maximum.\n- The GLP-1 RA dose in an FRC is modest, so moving someone from full-dose semaglutide or tirzepatide to an FRC can lose effect; adding a separate basal insulin keeps it.\n\n## Once-weekly basal insulin (new in 2027)\nThe 2027 Standards now cover once-weekly basal insulin as an alternative to daily basal; the main gain is fewer injections. Icodec (Awiqli) starts at 70 units once weekly in insulin-naive adults; the SFDA lists it and hosts a patient guide on mix-ups and switching. Efsitora (Onswik, FDA-approved September 2026) uses fixed dose steps; its Saudi status is unconfirmed. A weekly dose cannot be switched off quickly, so ask about it at every admission.\n\n## Pharmacist checks\nBefore changing a dose, look at the glucose record, renal function, meal pattern, who injects and the pen strength. Write the target, the titration step and who adjusts the dose on the discharge plan, in Arabic and English if that helps the patient.",
+   "sources": [
+    {
+     "name": "ADA. 9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes-2027 (Diabetes Care 2027;50 Suppl 1:S209)",
+     "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S209/173038/9-Pharmacologic-Approaches-to-Glycemic-Treatment"
+    },
+    {
+     "name": "ADA. Summary of Revisions: Standards of Care in Diabetes-2027",
+     "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S6/173035/Summary-of-Revisions-Standards-of-Care-in-Diabetes"
+    },
+    {
+     "name": "FDA prescribing information: Soliqua 100/33 (insulin glargine and lixisenatide), revised 2026",
+     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/208673s023lbl.pdf"
+    },
+    {
+     "name": "FDA prescribing information: Xultophy 100/3.6 (insulin degludec and liraglutide), 2025",
+     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/208583s025lbl.pdf"
+    },
+    {
+     "name": "ADA intensifying to injectable therapies algorithm (2023 figure, reproduced by diabetesed.net)",
+     "url": "https://diabetesed.net/dev/wp-content/uploads/2022/12/Intensifying-Injectable-Therapy-Type-2-2023.pdf"
+    }
+   ],
+   "mcqs": [
+    {
+     "id": "fp03-ch-glp1-insulin-reassess",
+     "q": "A 64-year-old man (88 kg) with type 2 diabetes and a previous myocardial infarction takes insulin glargine 36 units nightly and metformin. A1C is 7.4%, fasting glucose 95-120 mg/dL, and two pre-lunch readings this month were 64 and 68 mg/dL. The cardiologist starts weekly semaglutide. What should you recommend about the insulin?",
+     "options": [
+      "Keep glargine at 36 units and review the dose in 3 months",
+      "Start semaglutide and lower the glargine dose at the same time, with closer glucose checks while semaglutide is titrated",
+      "Stop glargine completely on the day semaglutide starts",
+      "Increase glargine to 40 units, because the pre-lunch lows are followed by rebound highs"
+     ],
+     "answer": 1,
+     "explanation": "ADA 2027 asks you to reassess insulin when GLP-1 RA-based therapy starts and supports an up-front reduction when A1C is near goal or there is hypoglycaemia; both apply here. Leaving the dose unchanged is the tempting default but stacks two glucose-lowering effects on top of existing lows; stopping basal entirely risks losing control.",
+     "topic": "insulin dose at GLP-1 RA start"
+    },
+    {
+     "id": "fp03-ch-frc-convert",
+     "q": "A 59-year-old woman takes insulin glargine 44 units daily plus metformin. A1C is 8.6%, fasting glucose is at goal and post-meal values are high. She has never used a GLP-1 RA. The team chooses insulin glargine/lixisenatide 100/33. Which order is correct?",
+     "options": [
+      "Stop glargine; start glargine/lixisenatide 15 units and add liraglutide 0.6 mg daily",
+      "Stop glargine; start glargine/lixisenatide 44 units once daily to match the current basal dose",
+      "Continue glargine 44 units and add glargine/lixisenatide 15 units for the lixisenatide",
+      "Stop glargine; start glargine/lixisenatide 30 units once daily within the hour before the first meal, titrate to fasting glucose, maximum 60 units"
+     ],
+     "answer": 3,
+     "explanation": "The label starts glargine/lixisenatide at 30 units for patients on 30-60 units of basal insulin, after stopping the separate basal, with a 60-unit maximum. Matching 44 units at once skips the gradual lixisenatide start and invites GI intolerance, and adding any second insulin or GLP-1 RA duplicates therapy.",
+     "topic": "fixed-ratio combinations"
+    },
+    {
+     "id": "fp03-ch-weekly-start",
+     "q": "A 55-year-old with type 2 diabetes, insulin-naive, has an A1C of 9.0% on metformin and empagliflozin and wants as few injections as possible. Your formulary now has once-weekly insulin icodec. Which starting dose matches the icodec labelling?",
+     "options": [
+      "70 units once weekly",
+      "10 units once weekly",
+      "70 units once daily",
+      "0.2 units/kg once weekly"
+     ],
+     "answer": 0,
+     "explanation": "For insulin-naive adults icodec starts at 70 units once weekly, about seven times the usual 10-unit daily start given as one injection. Writing 10 units weekly copies the daily number and underdoses; 70 units daily would be a sevenfold overdose, the mix-up weekly insulins make possible.",
+     "topic": "once-weekly basal insulin"
+    },
+    {
+     "id": "fp03-ch-prandial-titrate",
+     "q": "A 70-year-old man on glargine 30 units (fasting glucose 100-125 mg/dL) started insulin aspart 4 units before dinner, his largest meal, a week ago because a GLP-1 RA caused intolerable nausea. Bedtime glucose is still 220-240 mg/dL with no hypoglycaemia. What is the best next step?",
+     "options": [
+      "Increase glargine by 6 units to bring the bedtime values down",
+      "Double the dinner aspart to 8 units today",
+      "Increase the dinner aspart by 1-2 units (or 10-15%) twice a week until bedtime values reach target",
+      "Add aspart 4 units before every meal starting today"
+     ],
+     "answer": 2,
+     "explanation": "The ADA algorithm titrates prandial insulin by 1-2 units or 10-15% twice weekly against the post-meal or next pre-meal reading. Raising basal treats a meal-related rise with the wrong insulin when fasting is already at goal, and doubling the dose or covering every meal at once overshoots in an older adult.",
+     "topic": "basal-plus titration"
+    },
+    {
+     "id": "fp03-ch-temp-insulin",
+     "q": "A 46-year-old man with newly found type 2 diabetes has polyuria, 6 kg weight loss, A1C 12.1% and a random glucose of 372 mg/dL. Ketones are negative and there is no acidosis. What is the most appropriate approach?",
+     "options": [
+      "Metformin alone and recheck A1C in 3 months",
+      "Start insulin now alongside other agents, with a plan to reassess and possibly reduce or stop it once glucose toxicity settles",
+      "Avoid insulin, because once started it must be continued for life",
+      "High-dose glimepiride as monotherapy"
+     ],
+     "answer": 1,
+     "explanation": "Symptomatic, catabolic hyperglycaemia with A1C above 10% or glucose of 300 mg/dL or more is an indication to start insulin, and the 2027 wording makes clear such insulin may be temporary, so 'insulin is for life' is not a reason to avoid it. Metformin alone is too slow here and a sulfonylurea will not reverse catabolism reliably.",
+     "topic": "insulin initiation"
+    }
+   ]
+  },
+  "paper": {
+   "title": "Once-weekly IcoSema versus once-daily insulin glargine U100 in type 2 diabetes management (COMBINE 4): an open-label, multicentre, treat-to-target, randomised, phase 3b trial",
+   "journal": "The Lancet Diabetes & Endocrinology (Ji L et al.; vol 14, issue 10, pp 831-840)",
+   "published": "Oct 2026",
+   "url": "https://www.thelancet.com/journals/landia/article/PIIS2213-8587(26)00136-1/abstract",
+   "kind": "trial",
+   "population": "485 insulin-naive adults with type 2 diabetes and A1C 8% or higher on oral glucose-lowering drugs only (mean baseline A1C about 9.5%), at 97 sites in nine countries; 40 weeks, open-label, treat-to-target, industry-funded. Published online 13 August 2026 in the October 2026 issue.",
+   "finding": "A1C fell 3.32 points with once-weekly IcoSema (insulin icodec plus semaglutide) and 2.44 points with once-daily glargine U100: difference -0.88 points (95% CI -1.12 to -0.63), superiority P<0.001. Weight fell 0.79 kg with IcoSema and rose 3.81 kg with glargine (difference -4.61 kg). Clinically significant or severe hypoglycaemia occurred at 0.29 vs 0.59 episodes per person-year (rate ratio 0.56, P=0.04). CGM time in range (70-180 mg/dL) was 79.8% vs 64.5%. Gastrointestinal disorders were the most frequent adverse events with IcoSema. These figures come from the abstract and news summaries; the full text was not read.",
+   "bottom_line": "For an insulin-naive patient with a high A1C, starting basal insulin together with a GLP-1 RA (here as one weekly injection) beat basal insulin alone on A1C, weight and hypoglycaemia, at the cost of more GI side effects.",
+   "ward_change": "When a patient with a high A1C leaves hospital on new basal insulin, ask whether a GLP-1 RA-based drug should start with it, separately or as a fixed-ratio pen, and counsel on GI effects. If a team asks about IcoSema itself: in the EU (as Kyinsu, authorised November 2025) it is licensed only for adults already on basal insulin or a GLP-1 RA, so COMBINE 4's insulin-naive use is outside that label, and US and Saudi approval could not be confirmed. Any weekly insulin product needs the last dose date recorded at admission.",
+   "strength": "moderate",
+   "mcqs": [
+    {
+     "id": "fp03-p-combine4-main",
+     "q": "In COMBINE 4, 485 insulin-naive adults with type 2 diabetes on oral agents (mean A1C about 9.6%) received once-weekly IcoSema or once-daily insulin glargine U100 for 40 weeks. Which summary is correct?",
+     "options": [
+      "IcoSema was only non-inferior for A1C and caused more hypoglycaemia",
+      "The two regimens gave the same A1C reduction; the only difference was injection frequency",
+      "IcoSema reduced major cardiovascular events compared with glargine",
+      "IcoSema lowered A1C about 0.9 points more than glargine, with slight weight loss instead of weight gain and fewer clinically significant or severe hypoglycaemia episodes, but more gastrointestinal adverse events"
+     ],
+     "answer": 3,
+     "explanation": "The estimated A1C difference was -0.88 points (superiority), weight changed -0.79 vs +3.81 kg, and clinically significant or severe hypoglycaemia was roughly halved (rate ratio 0.56), while GI events were the most frequent adverse events with IcoSema. The trial was not designed to assess cardiovascular outcomes.",
+     "topic": "COMBINE 4"
+    },
+    {
+     "id": "fp03-p-combine4-limits",
+     "q": "Your diabetes committee wants to use COMBINE 4 to argue that weekly IcoSema is the best way to start insulin in type 2 diabetes. Which limitation matters most for that argument?",
+     "options": [
+      "The comparator was basal insulin alone, with no GLP-1 RA, so it cannot show that IcoSema beats basal insulin plus a separately titrated GLP-1 RA; it was also open-label and lasted only 40 weeks",
+      "The trial was too small to show any difference in A1C",
+      "Hypoglycaemia was not measured",
+      "Only people with type 1 diabetes were enrolled"
+     ],
+     "answer": 0,
+     "explanation": "Part of the advantage comes from adding semaglutide, which the glargine group never received; the realistic alternative is basal insulin plus a GLP-1 RA-based drug. The A1C difference was clearly significant, hypoglycaemia was a key outcome, and participants had type 2 diabetes.",
+     "topic": "evidence appraisal"
+    }
+   ]
+  },
+  "ideas": [
+   {
+    "title": "Propose safer order sentences for fixed-ratio pens",
+    "body": "Draft order sentences for insulin glargine/lixisenatide (start 15 or 30 units, maximum 60) and insulin degludec/liraglutide (start 10 or 16 units, maximum 50) that say 'units of insulin', state the maximum, and stop the separate basal insulin. Ask IT for a duplicate-therapy alert whenever a separate GLP-1 RA or GIP/GLP-1 RA is active, and take two local near-miss examples to P&T."
+   },
+   {
+    "title": "Mini audit: insulin doses when a GLP-1 RA starts",
+    "body": "From pharmacy records, list 20 patients on insulin who started a GLP-1 RA-based drug in the last 6 months. Record the A1C at the start, whether the insulin dose was reassessed or cut, and any glucose below 70 mg/dL in the next 8 weeks. Compare the results with the new ADA 2027 guidance and present them at a department meeting with one proposed default order."
+   },
+   {
+    "title": "Weekly-insulin readiness checklist for your hospital",
+    "body": "Before icodec (Awiqli) or any weekly insulin is widely used, write a one-page checklist: an admission question ('Do you take a weekly insulin? Which day, what dose?'), a pharmacist note template, a dose check against 70 units weekly for insulin-naive starts, and counselling points from the SFDA-hosted mix-up and switching guide. Teach it in a 15-minute pharmacy and nursing huddle."
+   }
+  ]
+ },
+ "mind": {
+  "case": {
+   "stem": "A 76-year-old woman (62 kg, eGFR 38 mL/min/1.73 m2) is admitted with oesophageal candidiasis and started on fluconazole 400 mg on day 1, then 200 mg daily (already adjusted for her kidney function). Home medicines: glimepiride 4 mg every morning, insulin glargine 18 units at bedtime (started 2 months ago), metformin 500 mg twice daily and amlodipine. By day 3, intake is about half of each meal; glucose was 54 mg/dL at 05:00 and 61 mg/dL at 11:00 after the first low was treated. The team plans to cut glargine by 20% and change nothing else. What is the best recommendation?",
+   "options": [
+    "Agree: reduce glargine by 20% and continue glimepiride",
+    "Switch fluconazole to voriconazole to avoid the interaction",
+    "Stop glimepiride, because fluconazole inhibits CYP2C9 and raises glimepiride exposure; monitor glucose closely for prolonged or recurrent lows and adjust glargine to intake",
+    "Move glimepiride to the evening so it does not peak at lunch"
+   ],
+   "answer": 2,
+   "explanation": "Glimepiride is cleared by CYP2C9, which fluconazole inhibits, and older age, low eGFR and poor intake add to the risk; sulfonylurea lows can be prolonged and recur. Cutting only the glargine is the tempting step, but it leaves the drug driving the daytime lows. Voriconazole also inhibits CYP2C9, and changing the dose time does not remove the interaction.",
+   "seconds": 90,
+   "topic": "drug interaction: sulfonylurea and azole"
+  },
+  "puzzle": {
+   "prompt": "Three pharmacists order a shared lunch. The bill says SAR 30, so each pays SAR 10. The restaurant then realises the correct price is SAR 25 and gives the delivery driver SAR 5 to return. Five riyals do not split evenly three ways, so the driver keeps SAR 2 as a tip and gives each pharmacist SAR 1 back. Now each pharmacist has paid SAR 9, which makes 27, and the driver has 2, which makes 29. Where did the missing riyal go?",
+   "answer": "No riyal is missing: the SAR 27 already includes the driver's SAR 2, so adding the 2 again is double-counting. The correct check is 25 (restaurant) + 2 (driver) = 27 paid, and 27 + 3 returned = 30.",
+   "explanation": "Follow the money from the pharmacists' side. They paid out 30 and got 3 back, so they are 27 down. That 27 is now split between the restaurant (25) and the driver (2). The puzzle's sum 27 + 2 adds the driver's tip to an amount that already contains it, and compares the result with 30 as if it should match. Payments and refunds must be on opposite sides of the ledger: 27 paid = 25 + 2, or 30 handed over = 25 + 2 + 3. The same trap appears when audits add a subtotal to one of its own parts, such as adding wasted vials to doses dispensed when the dispensed count already includes them."
+  },
+  "article": {
+   "title": "Sleep-Wake Cycle Profiles and Incident Dementia and Cognitive Decline in Older Adults",
+   "source": "JAMA Network Open (Whitehall II cohort)",
+   "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2856771",
+   "published": "Nov 2026",
+   "summary": "Researchers used wrist accelerometers to profile rest-activity rhythm, physical activity and sleep in 3,973 older adults from the UK Whitehall II cohort and followed them for about 12 years. Three profiles that paired a weak rest-activity rhythm with low activity and poor sleep, restless sleep, or high sedentary time were linked to higher dementia risk, faster 10-year cognitive decline, or both; one summary puts the risk at about double that of a steady rhythm. Caveats: it is observational, so it cannot show that changing routines changes risk; the cohort is relatively healthy; and one report notes that after excluding people with mild cognitive impairment at baseline, only the restless-sleep profile stayed linked to dementia.",
+   "takeaway": "A regular daily rhythm is worth protecting even on shift weeks: keep a fixed wake time where you can, get daylight and movement early in the day, and treat fragmented sleep as a signal to look at, not a badge of a busy job.",
+   "strength": "moderate"
+  },
+  "exercise": {
+   "title": "Five-minute single-task sprint with a parking list",
+   "minutes": 5,
+   "steps": [
+    "Pick one small task you can move forward in 5 minutes: one paragraph of a monograph, one patient note or one MCQ explanation.",
+    "Put your phone face down out of reach and close every other tab or window.",
+    "Set a 5-minute timer and put a blank 'parking list' beside you.",
+    "Whenever another task or worry pops up, write three or four words on the parking list and go straight back to the task.",
+    "When the timer ends, read the parking list and choose one time today to deal with those items."
+   ],
+   "why": "Switching between tasks costs time and accuracy, and an unfinished task tends to keep pulling at attention. Writing it down with a plan to return lets you set it aside for a few minutes. Small studies support the idea that planning for an unfinished task reduces intrusive thoughts, but replications are mixed, so treat this as a practical habit rather than a proven cognitive treatment."
+  }
+ }
+}

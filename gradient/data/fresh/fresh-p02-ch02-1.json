@@ -1,0 +1,198 @@
+{
+ "id": "fresh-p02-ch02-1",
+ "date": "fresh-p02-ch02-1",
+ "kind": "pharmacy",
+ "source": "fresh",
+ "createdAt": "2026-12-21T20:45:00Z",
+ "career": {
+  "chapter": {
+   "chapterId": "ch02",
+   "chapterTitle": "Insulin therapy and inpatient glycaemic control",
+   "section": 1,
+   "sectionTitle": "Insulin products and pharmacokinetics: basal, rapid-acting, premixed and concentrated insulins (U-200, U-300, U-500)",
+   "minutes": 7,
+   "pearls": [
+    "Concentrated pens (U-200, U-300, U-500) dial in units: never convert the dose and never draw from a pen with a syringe.",
+    "IV infusions use regular U-100 (a few rapid analogues are also labelled for IV use); U-500 is never IV and is always ordered in units, never mL.",
+    "NPH and premix peaks arrive whether or not the patient eats; glargine U-300 needs 3-4 days between titrations.",
+    "Switching: U-300 back to U-100 glargine at about 80%; twice-daily NPH to once-daily glargine at about 80% of the total.",
+    "Weekly basal insulins (icodec, half-life about 1 week; efsitora, about 17 days) are type 2 only in the US: record product, dose and last injection day, and treat any error as a multi-day problem."
+   ],
+   "body": "Most insulin harm comes from product errors: the wrong insulin, the wrong concentration or the wrong device. Know each product's time-action profile so you can predict when hypoglycaemia will come. Concentrated pens (U-200, U-300, U-500) dial in units, so the prescribed dose is never converted, and insulin is never drawn out of a pen with a syringe. Regular U-100 is the standard IV insulin; U-500 never goes IV. New in 2026: two once-weekly basal insulins, icodec and efsitora, are FDA-approved for type 2 diabetes, and with half-lives of about 1 and 2.5 weeks, any error with them lasts for days to weeks.\n\n## Time-action profiles\n- Rapid-acting analogues (lispro, aspart, glulisine): onset about 15 minutes, peak 1-2 hours, duration 3-5 hours; give at the start of the meal. Faster aspart and ultra-rapid lispro start slightly earlier.\n- Regular human insulin: onset 30-60 minutes, peak 2-4 hours, duration 5-8 hours; give about 30 minutes before eating. Regular U-100 is the standard IV insulin.\n- NPH: peaks around 4-10 hours, so a bedtime dose can cause early-morning lows. It is cloudy and must be resuspended.\n- Glargine U-100 lasts about 24 hours. Glargine U-300 is flatter and longer (up to about 36 hours) and takes days to reach steady state, so titrate no more often than every 3-4 days. Degludec (half-life about 25 hours, action beyond 42 hours) allows flexible timing if doses are at least 8 hours apart.\n- Premixes (NPH/regular 70/30, aspart or lispro protamine mixes) carry an intermediate peak that arrives whether or not the patient eats.\n\n## Concentrated insulins and devices\nDegludec U-200, lispro U-200, glargine U-300 and regular U-500 pens all display units. The danger is the workaround: drawing insulin out of a pen with a U-100 syringe, which the FDA linked to 138 adverse event reports between 2012 and 2017 and which can overdose several-fold. U-500 is the highest-risk product. It acts longer than U-100 regular and is reserved for severe insulin resistance. ISMP prefers the U-500 pen, or a dedicated U-500 syringe with the vial, and errors run both ways: 0.75 mL of U-500 drawn up for a '75-unit' dose is 375 units, and ISMP has reported a patient who dialled 15 on the pen for a 75-unit dose, a five-fold under-dose. Write every order in units, never in mL, and never give U-500 IV. Pens are single-patient devices, even with a new needle.\n\n## Switching\nGlargine U-100 to U-300: start unit-for-unit (more is often needed later). U-300 back to U-100: about 80% of the dose. Twice-daily NPH to once-daily glargine U-100: about 80% of the total NPH dose.\n\n## Once-weekly basal insulins (December 2026)\nIcodec (Awiqli; 700 units/mL; 10-unit steps; half-life about one week) has been authorised in the EU since 2024 and by the FDA since March 2026 for adults with type 2 diabetes, extended in October 2026 to ages 10 and over. The SFDA lists it for adults with diabetes and has published approved patient material on mix-ups and switching. Efsitora (Onswik; half-life about 17 days) was FDA-approved on 24 September 2026 for adults with type 2 diabetes (US pens at 500 and 1,000 units/mL), after regulatory decisions in the EU, Mexico and Japan; its Saudi status could not be confirmed. Neither is approved in the US for type 1 diabetes. The ADA Standards of Care 2027 now include once-weekly basal insulin as an option for insulin-naive adults with type 2 diabetes or as an alternative to daily basal insulin. The icodec label reports serious hypoglycaemia from mix-ups with other insulins or weekly injectable diabetes drugs, so at admission record the product, dose and day of the last injection, and write 'once WEEKLY' in full.",
+   "sources": [
+    {
+     "name": "ADA. Summary of Revisions: Standards of Care in Diabetes-2027 (Diabetes Care 2027;50 Suppl 1)",
+     "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S6/173035/Summary-of-Revisions-Standards-of-Care-in-Diabetes"
+    },
+    {
+     "name": "FDA prescribing information: Awiqli (insulin icodec-abae), 2026",
+     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761326Orig2s000lbl.pdf"
+    },
+    {
+     "name": "Eli Lilly press release: FDA approves Onswik (insulin efsitora alfa-gobe), September 2026",
+     "url": "https://investor.lilly.com/news-releases/news-release-details/us-food-and-drug-administration-fda-approves-lillys-onswiktm"
+    },
+    {
+     "name": "SFDA-approved Awiqli patient guide: avoiding mix-ups and switching",
+     "url": "https://sfda.gov.sa/sites/default/files/2026-10/Awiqli_PatientGuide_mix-up%20and%20switching.pdf"
+    },
+    {
+     "name": "ISMP: U-500 Insulin Safety: It's Time to Rethink Safe Use Practices (PSQH)",
+     "url": "https://psqh.com/analysis/ismp-u-500-insulin-safety-it-s-time-to-rethink-safe-use-practices"
+    }
+   ],
+   "mcqs": [
+    {
+     "id": "ins27-u500-dial",
+     "q": "A 59-year-old with type 2 diabetes and severe insulin resistance is admitted. Home regimen: regular insulin U-500 KwikPen, 75 units before breakfast and 75 units before the evening meal. A nurse who has only used U-500 vials with U-100 syringes asks what number to dial on the pen for the breakfast dose. What do you answer?",
+     "options": [
+      "75, because the pen window shows actual units of U-500, so you dial the prescribed dose",
+      "15, because U-500 is five times more concentrated, so the dose is divided by 5",
+      "Draw 0.75 mL from the pen with a U-100 syringe",
+      "375, because the dose must be multiplied by 5"
+     ],
+     "answer": 0,
+     "explanation": "U-500 pens dial in actual units, so the prescribed 75 units is dialled as 75 with no conversion. Dialling 15 is the five-fold under-dose ISMP has reported, and 0.75 mL of U-500 would deliver 375 units.",
+     "topic": "concentrated insulin safety"
+    },
+    {
+     "id": "ins27-weekly-mixup",
+     "q": "A 67-year-old injects once-weekly insulin icodec on Sundays and once-weekly semaglutide on Wednesdays. He is admitted on Thursday with glucose 48 mg/dL, treated and now alert. His daughter says that on Wednesday he injected 'the weekly pen', which turns out to be the icodec pen. What is the most important pharmacist recommendation?",
+     "options": [
+      "Discharge after one normal reading, because the extra insulin wears off within 24 hours",
+      "Switch to correction-scale insulin only and double the Sunday dose",
+      "Give the usual icodec dose on Sunday as scheduled",
+      "Expect a prolonged insulin effect: extended glucose monitoring with carbohydrate support for days, a team decision on adjusting or delaying the next icodec dose, and fixing the mix-up with separate storage, labelled days and teach-back"
+     ],
+     "answer": 3,
+     "explanation": "With a half-life of about one week, an extra icodec dose keeps acting for days, and the label warns that mix-ups with other weekly injectables have caused serious hypoglycaemia. A single normal reading or an unchanged Sunday dose ignores that tail.",
+     "topic": "weekly basal insulin safety"
+    },
+    {
+     "id": "ins27-u300-u100",
+     "q": "A patient takes insulin glargine U-300 50 units every morning at home. The hospital formulary stocks only glargine U-100. What is a reasonable starting dose of glargine U-100?",
+     "options": [
+      "50 units",
+      "150 units",
+      "40 units",
+      "17 units"
+     ],
+     "answer": 2,
+     "explanation": "Moving from U-300 back to U-100 glargine, start at about 80% of the dose (50 x 0.8 = 40 units), because U-300 delivers less effect per unit. Multiplying or dividing by 3 confuses concentration with dose: units are units.",
+     "topic": "insulin switching"
+    },
+    {
+     "id": "ins27-degludec-missed",
+     "q": "A patient on insulin degludec 30 units every morning realises at 20:00 that she forgot today's dose. What do you advise?",
+     "options": [
+      "Skip today's dose, because degludec lasts more than 42 hours",
+      "Inject 30 units now and take tomorrow's dose at the usual morning time, since doses only need to be at least 8 hours apart",
+      "Take 60 units tomorrow morning",
+      "Inject now and never return to morning dosing"
+     ],
+     "answer": 1,
+     "explanation": "Degludec's long, flat action allows a missed dose to be taken when remembered, provided at least 8 hours separate doses, and the usual schedule then resumes. Skipping is tempting because of its long duration, but it lets glucose drift upward.",
+     "topic": "insulin pharmacokinetics"
+    },
+    {
+     "id": "ins27-iv-product",
+     "q": "A patient with DKA brings his own regular insulin U-500 vial. A resident orders 'insulin infusion 0.1 units/kg/h using the patient's own insulin to save stock'. What is the best response?",
+     "options": [
+      "Accept it, since U-500 is regular insulin",
+      "Prepare the infusion with regular U-100 insulin and keep the U-500 vial out of the infusion process",
+      "Accept it but dilute five times more",
+      "Use insulin glargine for the infusion because it lasts longer"
+     ],
+     "answer": 1,
+     "explanation": "Standard IV insulin infusions are prepared from regular U-100; U-500 is never given IV, and improvised dilution adds a five-fold error risk. Glargine is a subcutaneous basal insulin and is not used for infusions.",
+     "topic": "IV insulin"
+    }
+   ]
+  },
+  "paper": {
+   "title": "Efficacy and Safety of Once-Weekly Basal Insulin Analogues Compared with Once-Daily Basal Insulin in Adults with Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+   "journal": "Diabetology (MDPI), vol. 7, issue 12, article 252",
+   "published": "Dec 2026",
+   "url": "https://www.mdpi.com/2673-4540/7/12/252",
+   "kind": "meta-analysis",
+   "population": "Adults with type 2 diabetes in randomised controlled trials comparing once-weekly basal insulin (insulin icodec or insulin efsitora alfa) with once-daily basal insulin; the main HbA1c analysis pooled 13 RCTs with 8,540 participants. Published 17 December 2026.",
+   "finding": "Weekly basal insulin lowered HbA1c slightly more than daily basal insulin: mean difference -0.105 percentage points (95% CI -0.175 to -0.036; moderate certainty). That is statistically significant but about 0.1%, below what is usually considered clinically meaningful. Recurrent level 2 or 3 hypoglycaemia did not differ clearly (rate ratio 1.11, 95% CI 0.88 to 1.41; 11 RCTs; low certainty, so a modest increase cannot be excluded). Time in range favoured weekly insulin and body weight was slightly higher. The full paper was not read; most included trials were open-label.",
+   "bottom_line": "Weekly basal insulin controls HbA1c at least as well as daily basal insulin in type 2 diabetes, but the advantage is tiny, so the choice should rest on adherence, injection burden, hypoglycaemia, cost and error risk.",
+   "ward_change": "When weekly insulin comes to formulary or arrives with a patient, do not sell it as better glucose control; put the effort into safe handling: order sets that require 'once weekly' with a day of the week and last-dose date, separate storage from weekly GLP-1 RA pens, and extended monitoring after any hypoglycaemia.",
+   "strength": "moderate",
+   "mcqs": [
+    {
+     "id": "wk-ma-interpret",
+     "q": "At P&T, a member cites a December 2026 meta-analysis: weekly basal insulin versus daily basal insulin, HbA1c mean difference -0.105 percentage points (95% CI -0.175 to -0.036). He says weekly insulin gives 'substantially better control'. What is the best response?",
+     "options": [
+      "The difference is statistically significant but about 0.1%, which is clinically small; the decision should rest on adherence, injection burden, hypoglycaemia, cost and error risk",
+      "Agree, because the confidence interval excludes zero",
+      "There is no difference, because the confidence interval is narrow",
+      "It proves weekly insulin reduces diabetes complications"
+     ],
+     "answer": 0,
+     "explanation": "A confidence interval that excludes zero shows a real but small effect; 0.1% HbA1c is not a meaningful clinical gain. HbA1c trials of this kind do not measure complications.",
+     "topic": "evidence appraisal"
+    },
+    {
+     "id": "wk-formulary-safeguard",
+     "q": "Your hospital is adding insulin icodec to the formulary. Which safeguard best addresses the risk highlighted in its US label, serious hypoglycaemia from product mix-ups?",
+     "options": [
+      "Store icodec pens next to the weekly GLP-1 RA pens so all weekly products are in one place",
+      "Allow nurses to draw icodec doses from the pen with U-100 syringes when pen needles run out",
+      "Order sets that require 'once WEEKLY' with the day of the week and last-dose date, separate storage from other insulins and weekly injectables, and teach-back on pen identity at discharge",
+      "Automatically convert every weekly dose to one-seventh as a daily glargine dose on admission"
+     ],
+     "answer": 2,
+     "explanation": "Mix-up risk is reduced by forcing frequency and timing into the order, separating look-alike weekly products and confirming the patient knows which pen is which. Drawing from pens is unsafe, and automatic conversion without clinical review creates a new dosing error.",
+     "topic": "weekly basal insulin safety"
+    }
+   ]
+  },
+  "ideas": [
+   {
+    "title": "Draft a weekly-insulin handling protocol for P&T",
+    "body": "With icodec listed by the SFDA, write a one-page protocol before the first patient arrives: who may start it, what happens at admission (record product, dose and day of the last injection; continue or hold by intake and glucose with the diabetes team), extended glucose monitoring after any hypoglycaemia, separate storage from weekly GLP-1 RA pens, and an EHR order that forces 'once weekly' plus a day of the week. Add a research question: how often do weekly-insulin patients have inpatient hypoglycaemia compared with daily-basal patients?"
+   },
+   {
+    "title": "Mini-audit: concentrated insulin on two wards",
+    "body": "For one week, check every active U-200, U-300 and U-500 order against three standards: dose written in units, a pen (not a syringe) supplied, and the pen labelled for that one patient. Report 'x of y orders met all three' to the medication safety committee and propose that U-500 be dispensed only as a pen unless a dedicated U-500 syringe is supplied with the vial."
+   },
+   {
+    "title": "Teach a 10-minute 'Units, not mL' huddle",
+    "body": "Use today's first two MCQs as a before-and-after quiz for nurses. Show the five-fold arithmetic (0.75 mL of U-500 is 375 units), tell the ISMP-reported story of a patient who dialled 15 on a U-500 pen for a 75-unit dose, and show the weekly-insulin pen next to a weekly GLP-1 RA pen. Record the pre/post scores: it is a small teaching dataset you can present."
+   }
+  ]
+ },
+ "mind": {
+  "case": {
+   "stem": "A 70-year-old man with type 2 diabetes and HFrEF (EF 30%) is admitted with decompensated heart failure: orthopnoea, bilateral crackles, ankle oedema and a 4 kg weight gain. BP 132/80, eGFR 62, potassium 4.4 mmol/L. Home medicines: insulin icodec 210 units once weekly (last dose 2 days ago), pioglitazone 30 mg daily, empagliflozin 10 mg daily, furosemide 40 mg daily and bisoprolol 5 mg daily. IV furosemide has been started. Which medication change matters most?",
+   "options": [
+    "Stop empagliflozin because he is admitted with heart failure",
+    "Double the bisoprolol dose to control his heart failure",
+    "Stop insulin icodec and use correction-scale insulin only",
+    "Stop pioglitazone: a thiazolidinedione with insulin worsens fluid retention and it is contraindicated in symptomatic heart failure; continue the weekly insulin with glucose monitoring"
+   ],
+   "answer": 3,
+   "explanation": "Pioglitazone causes fluid retention, especially with insulin (the icodec label warns about this combination), and is contraindicated in NYHA class III-IV heart failure. Empagliflozin has heart-failure benefit and should not be stopped by reflex, and beta-blocker doses are not doubled during acute decompensation.",
+   "seconds": 90
+  },
+  "puzzle": {
+   "prompt": "Three bins in a ward fridge are labelled 'Rapid', 'Basal' and 'Mixed'. One bin holds only rapid-acting pens, one only basal pens, and one a mixture of both. The technician warns you that every label is wrong. You may take out one pen from one bin, without looking inside, and read its label. Which bin do you choose, and how do you then relabel all three correctly?",
+   "answer": "Take a pen from the bin labelled 'Mixed'. Whatever it is (say rapid) is that bin's whole content. The bin labelled 'Basal' then holds the mixture, and the bin labelled 'Rapid' holds the basal pens. If you draw a basal pen instead, the 'Rapid' bin holds the mixture and the 'Basal' bin holds rapid pens.",
+   "explanation": "The 'Mixed' bin's label is wrong, so it holds a pure type, and one pen reveals which. Say it is rapid. The bin labelled 'Basal' cannot hold basal (its label is wrong) and cannot hold rapid (already placed), so it holds the mixture; the bin labelled 'Rapid' gets what is left, basal. A pen from 'Rapid' or 'Basal' would not settle it: a rapid pen from the 'Basal' bin could mean a rapid-only or a mixed bin. The lesson for the ward: labels can lie, so read the pen."
+  },
+  "article": null,
+  "exercise": {
+   "title": "Read-aloud insulin label check",
+   "minutes": 5,
+   "steps": [
+    "Go to an insulin fridge or open the formulary product images and pick five different insulin products.",
+    "For each one, say aloud: name, concentration (U-100, U-200, U-300, U-500 or 700 units/mL), device (pen or vial) and frequency (daily or weekly).",
+    "Add one specific danger for each product, for example 'never draw from this pen' or 'once weekly only'.",
+    "Finish by naming the two products you would most easily confuse and one way to keep them apart."
+   ],
+   "why": "Saying concentration and frequency aloud turns an automatic glance into a deliberate check of the two features behind the most harmful insulin errors. It is a practice habit taken from medication-safety culture, not a tested cognitive intervention."
+  }
+ }
+}

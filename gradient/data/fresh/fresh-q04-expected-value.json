@@ -1,0 +1,92 @@
+{
+ "id": "fresh-q04-expected-value",
+ "date": "fresh-q04-expected-value",
+ "kind": "quant",
+ "source": "fresh",
+ "createdAt": "2026-12-21T19:27:41Z",
+ "quant": {
+  "conceptId": "q04",
+  "title": "Expected value per trade",
+  "minutes": 7,
+  "body": "Expected value (EV) per trade is the average result of one complete trade, entry to exit, after costs: EV = p x average win - (1 - p) x average loss - round-trip cost. It is the number that decides whether a rule makes money; the win rate alone never does. A rule that wins 55% of the time can lose money, and one that wins 40% can make it. Measure EV on out-of-sample round trips, charge both sides of the cost, compare it with what simply holding the stock earned, and treat it as an estimate with an error bar.\n\n## Why it is the right yardstick\nEV weights every outcome by its probability. Over many independent trades your average result per trade settles near it, so a real positive EV adds up to profit and a negative one to loss, whatever the win rate. Setting EV to zero gives the break-even win rate p* = (L + c) / (W + L), where W and L are the average win and loss (both positive) and c is the round-trip cost.\n\n## A worked example\nA rule wins 55% of its trades, with an average win of +1.0% and an average loss of -0.8%. quant-lab charges cost_bps = 5 on the entry and again on the exit, so c = 0.10%.\n- Gross EV = 0.55 x 1.0 - 0.45 x 0.8 = 0.55 - 0.36 = +0.19%.\n- Net EV = 0.19 - 0.10 = +0.09% per round trip. Charging the cost once would report +0.14% and overstate the net edge by more than half.\n- Break-even p* = (0.8 + 0.1) / (1.0 + 0.8) = 50%, a 5-point cushion.\n- With 100 trades, the standard error of a 55% hit rate is sqrt(0.55 x 0.45 / 100) = 5 points, so the whole cushion is one standard error.\n\n## The hidden baseline: drift\nA long-only trade earns the stock's average daily return just by being in the market. If the stock gained 0.05% a day on average and your trades last 4 days, random 4-day holds would have earned about 0.20%, more than this rule's +0.19% gross, let alone its +0.09% net. The rule's EV looks positive, but its timing adds nothing. EV must beat the drift baseline, not zero.\n\n## When it fails\n- The inputs are estimates. With a few dozen trades, one big winner can carry the average, so recompute EV without the best trade.\n- Costs are not fixed. Check that EV survives at double your cost assumption.\n- Trades that overlap, or that all fall in the same selloff, are not independent, so the true error bar is wider than s / sqrt(N).\n- W and L measured in-sample flatter the rule. Use test-fold trades only.\n\n## The probability framing\nEV joins the four numbers of this course: the base rate (how often the stock rises anyway), the hit rate p (how often your trades win), the payoff (W against L) and the cost. A hit rate above the base rate is only a probability gap. EV after costs, above the drift baseline and beyond its error bar, is the edge.",
+  "rules": [
+   "Count round trips, not days with turnover: one trade runs from the day you enter to the day you exit.",
+   "Compute EV = p x W - (1 - p) x L - c from out-of-sample trades only, with c = 2 x cost_bps, because quant-lab charges cost_bps on each entry and each exit.",
+   "Compare net EV with the drift baseline, average days held x the stock's average daily return (holding pays no round trip, so timing must beat drift by more than its cost), and with its standard error, s / sqrt(N).",
+   "Work out the break-even hit rate p* = (L + c) / (W + L) and note the cushion p - p*.",
+   "Report EV again with the single best trade removed and at double the cost before you believe it."
+  ],
+  "math": "EV = p x W - (1 - p) x L - c, where p is the share of winning trades, W and L the average win and loss (both positive) and c the round-trip cost. With p, W and L measured on gross trade returns, this equals the mean of the net trade returns. Break-even hit rate p* = (L + c) / (W + L); with c = 0, p* = 1 / (1 + R), where R = W / L. In quant-lab, c = 2 x cost_bps / 10,000. Standard error of EV = s / sqrt(N), where s is the standard deviation of the net trade returns and N the number of round trips. Drift baseline = average days held x mean daily buy-and-hold return (no cost, because simply holding pays no round trip); timing adds value only if net EV beats it. Break-even cost per side = gross EV / 2.",
+  "quantlab": {
+   "file": "src/quantlab/timing.py",
+   "how": "timing_backtest sets position = 1 when the calibrated p is above threshold (0.5), earns the next day's simple return while long, and charges turnover x cost_bps / 1e4, where turnover = |change in position| (the first row counts its own position). A flat-to-long day pays cost_bps, and a long-to-flat day pays it again with zero gross return, so one round trip costs 2 x cost_bps even though config.py's comment calls cost_bps a round-trip cost. timing_summary then reports trades = days with turnover > 0 (entries and exits counted separately, so about 2 x round trips), hit_rate = share of all days with net_return > 0 (flat days count as non-wins and exit days as small losses) and breakeven_cost_bps = mean gross / mean turnover x 1e4, which is a per-side figure. Nothing reports EV per round trip. Add trade_table(bt, cfg) to timing.py: pos = bt['position']; start = (pos > 0) & (pos.shift(fill_value=0) == 0); tid = start.cumsum().where(pos > 0); gross = (1 + bt['gross_return']).groupby(tid).prod() - 1; net = gross - 2 * cfg.cost_bps / 1e4; days = pos.groupby(tid).size(). Then add these to timing_summary, keeping the existing keys that tests/test_timing_mode.py checks: round_trips, trade_hit_rate = (gross > 0).mean(), avg_win and avg_loss (a positive number) from the gross trade returns, so that p x W - (1 - p) x L - c equals the next key, ev_per_round_trip = net.mean(), ev_se = net.std(ddof=1) / sqrt(round_trips), avg_days_held, and drift_baseline = avg_days_held x bt['buy_hold_return'].mean(), with no cost subtracted, because simply holding pays no round trip. A trade still open on the last test day is charged its exit cost anyway, which is slightly conservative. This grouping is for the default long-only mode; with allow_short=True, group runs of the same sign instead.",
+   "experiment": "On your single-name file: b = run_everything('upload', predict=False); bt = b['results']['timing_bt']; cfg = b['cfg'].backtest. Every row is an out-of-sample day from the purged walk-forward folds. Build the trade table at cost_bps = 5, and again at 10: cfg10 = dataclasses.replace(cfg, cost_bps=10); trade_table(timing_backtest(b['predictions'], cfg10), cfg10). Report the number of round trips N, the trade hit rate p, W, L, net EV with its standard error, the break-even p* = (L + c) / (W + L), and EV with the single best trade removed. Compare with two baselines on the same days: the drift baseline (average days held x mean daily buy-and-hold return, no cost), and the logistic control's trade table, built from bl['results']['timing_bt'] with bl = run_everything('upload', model_kind='logistic', compare_baseline=False, predict=False, output_dir='artifacts/run_logistic'). Accept an edge only if net EV minus the drift baseline is more than 2 standard errors at both cost levels and survives removing the best trade. Otherwise write down that the timing adds nothing over holding."
+  },
+  "pitfalls": [
+   "Reading timing_summary's trades as round trips: it counts entries and exits separately, so round trips are about trades / 2.",
+   "Charging the cost once: cost_bps is charged on each entry and each exit, so a round trip costs 2 x cost_bps, even though config.py's comment calls it a round-trip cost.",
+   "Using timing_summary's hit_rate as p: it is the share of all days with a positive net return, so flat days count as non-wins. It is not the share of winning trades.",
+   "Forgetting the drift: a long-only trade earns the stock's average daily return just by being in the market, so EV must beat days held x average daily return, not zero.",
+   "Trusting EV from a few dozen trades: one large winner can carry the average. Re-check without it, and look at the worst trade too."
+  ],
+  "sources": [
+   {
+    "name": "Ryan O'Connell Finance: Trade expectancy, trading costs and the break-even win rate",
+    "url": "https://ryanoconnellfinance.com/trade-expectancy/"
+   },
+   {
+    "name": "Liberated Stock Trader: Break-even win rate calculator",
+    "url": "https://www.liberatedstocktrader.com/break-even-win-rate-calculator/"
+   }
+  ],
+  "mcqs": [
+   {
+    "id": "fq04-net-ev",
+    "q": "A rule's out-of-sample trades win 45% of the time, with an average win of +2.0% and an average loss of -1.2%. You run it in quant-lab's timing backtest with cost_bps = 5. What is the net EV per round trip?",
+    "options": [
+     "+0.24%",
+     "+0.19%",
+     "+0.14%",
+     "Negative, because it loses on more than half of its trades"
+    ],
+    "answer": 2,
+    "explanation": "Gross EV = 0.45 x 2.0 - 0.55 x 1.2 = 0.90 - 0.66 = +0.24%. cost_bps is charged on the entry and again on the exit, so the round trip costs 0.10% and net EV is +0.14%. +0.19% charges the cost only once, and a sub-50% win rate is fine when wins are larger than losses.",
+    "topic": "expected value"
+   },
+   {
+    "id": "fq04-breakeven",
+    "q": "A rule's average win is +1.5% and its average loss is -1.0%, and each round trip costs 0.1%. What is the lowest hit rate at which it breaks even?",
+    "options": [
+     "40%",
+     "44%",
+     "50%",
+     "60%"
+    ],
+    "answer": 1,
+    "explanation": "p* = (L + c) / (W + L) = (1.0 + 0.1) / (1.5 + 1.0) = 44%. 40% is the break-even without costs, 1 / (1 + 1.5), so it ignores the 0.1% that every round trip pays.",
+    "topic": "break-even hit rate"
+   },
+   {
+    "id": "fq04-summary-read",
+    "q": "Over 1,000 out-of-sample days, timing_summary shows trades = 120, time_in_market = 0.55 and hit_rate = 0.30. Which reading is correct?",
+    "options": [
+     "About 60 round trips; hit_rate is the share of all 1,000 days with a positive net return, so it is not the share of winning trades",
+     "120 round trips, 30% of which made money",
+     "240 round trips, because each trade has two sides",
+     "EV is negative, because the hit rate is below 50%"
+    ],
+    "answer": 0,
+    "explanation": "trades counts every day with turnover, so an entry and its exit count as 2, giving about 60 round trips. hit_rate counts the 45% of flat days as non-wins, so 0.30 means about 300 positive days out of roughly 550 held days. It tells you neither the share of winning trades nor EV.",
+    "topic": "quant-lab timing summary"
+   }
+  ]
+ },
+ "mind": {
+  "puzzle": {
+   "prompt": "A game pays the face of a fair die in riyals. You roll, and you may either stop and take the face or roll again. You may roll at most three times in total, and you must accept the third roll. What is the best stopping rule, and what is the game worth on average when you play it well?",
+   "answer": "14/3, about 4.67 riyals. Keep the first roll only on a 5 or 6, keep the second roll on a 4, 5 or 6, and take whatever the third roll gives.",
+   "explanation": "Work backwards. The third roll is worth 3.5 on average. On the second roll, keep a face only if it beats 3.5: you keep 4, 5 or 6 (average 5) half the time, and otherwise roll again for 3.5, so the second roll is worth 0.5 x 5 + 0.5 x 3.5 = 4.25. On the first roll, keep only faces above 4.25, so 5 or 6 (average 5.5) a third of the time, and otherwise continue for 4.25: (1/3) x 5.5 + (2/3) x 4.25 = 1.83 + 2.83 = 4.67. No face ties a threshold, so the rule is unique. It is the logic of an exit rule: compare what you hold now with the expected value of carrying on, not with what you hoped for."
+  },
+  "exercise": null
+ }
+}
