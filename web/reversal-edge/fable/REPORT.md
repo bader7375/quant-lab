@@ -208,6 +208,27 @@ What the strategy book now shows instead, on days with two or more signals (the 
 The most volatile one beat a random pick in every strategy and period checked (+0.3 to +5.2 points a trade). Details:
 research/r95/RESULTS.md, research/r96/RESULTS.md.
 
+## Round 106: a second engine for calm weather, and a new terminal (2026-12-23)
+Your request: "I mean Upgrade it. like everything inside. from the chart and visuals until the strategy by itself. I want it better 1000x"
+- **The gap:** Strategy A buys only in storms, so about 96% of the account waits. A second engine could work in calm weather with that money.
+- **The Leaders:** in calm weather, once a week, hold the ten liquid stocks the stock ranker likes most. Sell one when its rank falls below
+  50%. Sell everything when the weather turns.
+- **It passed all 7 tests** written down before 2020-26 was opened. Growth a year / worst fall, whole account, idle money earning nothing:
+
+| | 2013-19 | 2020-26 | 2023-26 |
+|---|---|---|---|
+| Strategy A alone (your live plan) | +2.6% / 5.9% | +1.1% / 3.8% | +0.9% / 3.4% |
+| Strategy A + the Leaders, 25% of the account | +5.5% / 7.9% | +4.6% / 4.5% | +2.4% / 3.7% |
+| Strategy A + the Leaders, 75% | +11.2% / 12.9% | +11.4% / 9.3% | +5.1% / 9.3% |
+| Strategy A + trend book with ranker, 75% | +9.8% / 12.8% | +12.5% / 18.1% | +8.9% / 12.5% |
+
+- **What did not hold:** by the rule written before the test, the Leaders do not go before the trend book (less growth for each point of fall in
+  2023-26). In other countries they missed the line by one market (16 of 24; 17 needed). The day of the week they decide on changes 2020-26 from
+  +7.7% to +14.2% a year, so part of the result is luck. 2020-26 was not new for this family of rules.
+- **They stay on paper.** Nothing you trade has changed. Details: research/r106/RESULTS.md. The decision is item 27 in research/PENDING.md.
+- **The terminal is new:** Today (one answer in large type, your real positions), Stocks (map, list, company figures), Chart (candles, buy price, sale
+  day, the usual range after a signal), Strategies (a page and a replay for each rule, a mixer), Proof (tests, storms, the Leaders' exam, choices).
+
 ## The chart and the company figures (2026-12-17)
 Your request: "i want the ranker as indicator in chart. also, I want things to add to the chart down help me. create things useful.
 I want to extract data financialy for all the stocks latest data. and tell the most importent thing in i should know"
@@ -359,7 +380,8 @@ changes nothing in your live list. Built by `strategies.py`, refreshed with the 
 ## What is ready
 | item | state | needs |
 |---|---|---|
-| Fable terminal: Today, Scanner, Chart, Books, Research | published, filled by hand to the 2026-11-11 close. The chart did not load prices in the first version (my error: the page tried to change read-only data); fixed and retested with read-only data | a daily feed (below) |
+| Fable terminal, second design (2026-12-23): Today, Stocks, Chart, Strategies, Proof | in place at the same address; reads the same daily documents | nothing |
+| Fable terminal, first design: Today, Scanner, Chart, Books, Research | replaced on 2026-12-23 (kept in the version history). Published, filled by hand to the 2026-11-11 close. The chart did not load prices in the first version (my error: the page tried to change read-only data); fixed and retested with read-only data | a daily feed (below) |
 | Daily export and brief (`fable/run.sh`) | working, about 10 seconds after the live run | |
 | Daily feed: one new scheduled task at 16:55 Riyadh, both markets (`fable/SCHEDULE.md`) | **created 2026-12-04** after your yes (you said no to the first version on 2026-11-13); the three live tasks are unchanged | nothing |
 | Rebound Edge: terminal (chart pane, cone, card, scanner), brief, `pine/rebound_edge.pine` | built and tested; verdict descriptive | paste the Pine script into TradingView and send me any error |

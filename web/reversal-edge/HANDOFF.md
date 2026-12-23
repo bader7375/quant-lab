@@ -1,10 +1,10 @@
-# Handoff: Reversal Edge, the Fable edition (written 2026-12-23)
+# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated the same evening after round 106 and the new terminal)
 
 For a new conversation. It holds what is needed to carry on the work, not the story of how we got here. Every fact comes from
-the repo files or from the 2026-12-23 run. Repo `bader7375/quant-lab`, branch `claude/bold-hamilton-txnvqu` (not merged to
-main), folder `web/reversal-edge/`.
+the repo files or from the two 2026-12-23 sessions. Repo `bader7375/quant-lab`, branch **`claude/cool-franklin-k81mby`** (not merged
+to main; it holds everything of the older `claude/bold-hamilton-txnvqu`), folder `web/reversal-edge/`.
 
-To start: "Read web/reversal-edge/HANDOFF.md on branch claude/bold-hamilton-txnvqu of bader7375/quant-lab, then carry on from
+To start: "Read web/reversal-edge/HANDOFF.md on branch claude/cool-franklin-k81mby of bader7375/quant-lab, then carry on from
 section 4."
 
 ---
@@ -31,7 +31,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 | 9 | The **strategy book**: every strategy, every buy signal since 2013, bought or skipped and why; the user picks one | 2026-12-14 | The user's request. "Work with this one" saves `prefs/choice`; it changes nothing live |
 | 10 | **Defaults** for any risk work | 2026-12-16, "Defaults" | Worst fall no bigger than each strategy's own; positions of at least 1% of the account; at most 3 buys a day and 36 positions |
 | 11 | The two 10-session **relief day** rules are watch-only from the 2026-12-17 close | "Yes add it as watch only + try to improve it" | They made money in both confirm periods, but that is known only from those periods. Review at 30 closed watch trades or on 2027-12-31, whichever is later |
-| 12 | **Trend in profitable companies** (round 104) and its **+ stock ranker** version (round 105) are in the book as research, not traded | 2026-12-17 | Both passed every registered test; trading them needs the user's yes (decision 5 in section 4) |
+| 12 | **Trend in profitable companies** (round 104) and its **+ stock ranker** version (round 105) are in the book as research, not traded | 2026-12-17 | Both passed every registered test; trading them needs the user's yes (decision 1 in section 4) |
 | 13 | **Rebound Edge** and **Hold Edge** (and their 40-session versions) are descriptive indicators only, never filters or exits | rounds 80-83; "Add it as indicator only" (2026-11-14, a Rebound Edge column in the live list) | They tell good setups from bad ones, but no rule using them beat the plain rule, and selling on Hold Edge made the account worse |
 | 14 | **No stop losses** | rounds 39, 63, 69, 82 | Every stop tested made results worse; trades down 10% or more after 5-10 sessions still made +6% to +16% from there |
 | 15 | Buy at the **10:00 open** | round 74 | Buying at the close or with limit orders did not beat it |
@@ -39,6 +39,8 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 | 17 | **Yahoo only** for data | the brief | "The exchange's own site and MarketScreener block automated access. Don't try to get around that." |
 | 18 | The old years **2004-12** come from the user's uploaded Tadawul file (`research/tadawul/library`) | 2026-12-13, "yes. yes" | A second era for design checks, never looked at before |
 | 19 | Round numbers **92 and up** on this branch | 2026-12-13 | The live branch used 85-91, and it has its own, different `r71` and `r72` |
+| 20 | **A new Fable terminal** at the same address: Today, Stocks, Chart, Strategies, Proof | 2026-12-23, "I mean Upgrade it. like everything inside. from the chart and visuals until the strategy by itself. I want it better 1000x" | The old page cut its tables off on a phone, used small print, and did not say in one sentence what to do tomorrow |
+| 21 | **One engine for each weather** (round 106): Strategy A in storms, unchanged; **the Leaders** in calm weather, on paper only | the same request | All 7 registered tests held, but 2020-26 was not new for this family, and by the registered order the trend book with the ranker stays first |
 
 ---
 
@@ -54,9 +56,10 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 - GP rule search, a CNN chart reader and an online meta-allocator (46).
 - Calendar effects (45), more but smaller positions (69), and a US direction model for options (44).
 - Second engines for the idle money, such as trend breakouts or ML leaders (67): they brought 17-25% falls and losing years.
+  (Round 106's version works only in calm weather, once a week, with a brake: worst fall 9.3% in 2020-26 at 75% of the account.)
 - The market-turn window, which failed in the US.
 
-**Fable rounds (71-105):**
+**Fable rounds (71-106):**
 
 | Tried | Round | What happened |
 |---|---|---|
@@ -80,6 +83,11 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 | The storm exit in the trend book | 104 | It lowered the fall in 2013-19, but not in 2020-26 |
 | The market model steering how much money the trend book uses | 105 | Rank link +0.016 with the next 20 sessions; growth halved on the design years. A volatility dial without a model did not help either |
 | Other ranker lines (30%, 60%, 70%) on the trend book | 105 | Worse than no filter on the design years: do not tune the line |
+| The trend book without the ranker: 41 entries, exits, stops, sizes and market filters | 106 | None beat round 104's rule in all four design periods (2004-08, 2009-12, 2013-16, 2017-19) |
+| A ranker trained on the long history (since 2002) | 106 | Rank link 0.123 against 0.113 in 2013-19, nearly all of it from 2013. The live ranker stays |
+| Choosing the Leaders' settings again every January | 106 | Worse than the fixed rule each time (2013-19 +5.9% / 25.2%; 2023-26 +2.5% / 15.7%). Do not tune it |
+| The Leaders with monthly or two-weekly decisions, or a faster score every day | 106 | Worse; the fast one needs 240 trades a year and loses most of its gain at 0.8% costs |
+| The Leaders before the trend book with the ranker | 106 | More growth for each point of fall in 2020-26 (1.23 against 0.69), less in 2023-26 (0.55 against 0.71): not first |
 
 **Running mistakes not to repeat:**
 - **Yahoo can drop a stock's past.** A refresh overwrote PSNL's history on 2026-12-03, and there was no other copy. `fetch_us.py`
@@ -94,6 +102,12 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 - **When the chart count shrinks, delete the extra chart part only after `fable/latest` is written.** The terminal must never
   point at a part that is gone.
 - **The `ArtifactData` tool no longer exists** (gone 2026-12-23). Use the claude-artifacts database tools (section 4).
+- **Retraining the ranker moves a rule's yearly number by up to 0.7 points** (163 of round 105's 598 trades changed after a full
+  retrain; the result did not). A difference smaller than that between two rules means nothing.
+- **Do not scale a full-size book to guess a mix.** Round 105 did: +11.5% / 17.8% for Strategy A + trend with ranker at 75% in
+  2020-26. In one real account it is +12.5% / 18.1%, because the full-size book runs out of cash and skips signals. Use
+  `research/r106/mix106.py`.
+- **A rule that decides once a week carries luck from its weekday.** Always report all five weekdays and their average.
 
 ---
 
@@ -113,51 +127,44 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 ### The Fable product (this branch)
 - **Code and records:**
   - `fable/README.md` lists every file.
-  - Rounds `research/r71` to `r105` each have a PREREG.md and a RESULTS.md.
-  - The open decisions are in `research/PENDING.md` (items 22-26 are the newest).
-  - The report is `fable/REPORT.md`.
-- **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`).
-  - Its page is version `1797880293-f4e5`, published from `fable/terminal/reversal-edge-fable.html` as of commit 21a096a
-    (2026-12-21). Republish it with the claude-artifacts publish tools and that version as the base.
-  - Views: Today; Scanner (Signals | Company figures); Chart (decision card, ranker and strength panes, trend lines, company card);
-    Books; Strategies (Saudi | US 200 | Saudi short); Research.
-- **Its database, refreshed 2026-12-23:**
-  - Saudi to the Wed 23 Dec close; US 200 to the Mon 21 Dec New York close.
-  - Saudi versions after that upload:
-    - `fable/latest` 27, `fable/s_<strategy>` 11, `fable/s_index` 13, `fable/s_trend` 7, `fable/s_trendR` 6;
-    - `fable/s_short_*` 8, `fable/fin` 6;
-    - `chart/c0`-`c11` 19 (the charts fit in 12 parts now, and `c12` was deleted), `chart/market` 18;
-    - `days/2026-12-23` 1.
-  - US versions: `us/latest` 15, `us/s_*` 5, `uschart/c0`-`c19` 14, `uschart/market` 14.
-  - Always re-read the versions from a listing before writing.
+  - Rounds `research/r71` to `r106` each have a PREREG.md and a RESULTS.md.
+  - The open decisions are in `research/PENDING.md` (items 22-27 are the newest).
+  - The report is `fable/REPORT.md`; round 106's own report is `research/r106/RESULTS.md`.
+- **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
+  - Its page is version `1798052467-3336`, built from `fable/terminal/src/` by `python3 build.py` (never edit
+    `fable/terminal/reversal-edge-fable.html` by hand). Update it with the claude-artifacts publish tools and that version as the base.
+  - Screens: **Today**, **Stocks** (Map | List | Companies), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
+    rule, the mixer), **Proof** (Tests | Storms | Leaders | Choices | Record). The page before it is in git at commit `5e0b868`.
+- **Its database:** Saudi to the Wed 23 Dec close; US 200 to the Mon 21 Dec New York close (nothing of these was rewritten by the second
+  session). Two documents are new:
+  - `plan/now` (version 1): the user's real positions, copied from the live decision log (read only).
+  - `lab/leaders` (version 1): the Leaders' paper book, the mixer's numbers and the words of the exam screen.
+  - Always re-read the versions from a listing before writing. `prefs/*` are the user's own bookmarks: leave them.
 - **The 23 Dec close:**
-  - Weather: deep storm (market momentum -2.75). The market model is positive (+0.57%), and the market is 24.6% below its high.
+  - Weather: deep storm (market momentum -2.75), the 62nd session after it began on 27 September; the last calm close was 10 September.
+    The market model is positive, and the market is 24.6% below its high.
   - No buy or sale in any book.
   - Paper holdings:
     - Fable swing: 4001.
     - Ladder: 4001, 6004, 4031.
-    - The Fable view's copy of the live plan: 4001, 6004, 4031. It still runs the Bader settings (decision 2 below).
+    - The Fable view's copy of the live plan: 4001, 6004, 4031. It still runs the Bader settings (decision 4 below).
     - US 200 swing: NVDA, VALE, UNH, IREN, BIDU, ASST, USAR, IBRX.
-    - The trend books hold nothing (storm).
-- **The checks at the 23 Dec close:**
-  - **Round 84 (US):** reproduces: yes.
-  - **Trend book against round 104:** NO, 28 of 704 trades differ.
-    - All of them are in June 2019: today's replay finds one extra storm day, at the 16 June 2019 close.
-    - 2020-26 is untouched; 2013-26 reads +10.0% a year against +9.9%, worst fall 22.4%.
-  - **Trend + ranker against round 105:** NO, 11 of 598 trades differ (the same June 2019 change, plus April 2013 and July 2014,
-    which come from the ranker being retrained every day).
-  - **Short book, calm rule, 2013-19:** +2.38% a year / 3.47% worst fall now, against +2.46% / 3.47% when tested.
-  - **Live list check:** DIFFERENT (live list 4001, 6010; Fable view 4001, 4031, 6004).
+    - The trend books and the Leaders hold nothing (storm).
+- **The checks at the 23 Dec close** (the first session's daily run): US round 84 reproduces; the trend book differs from round 104 in 28 of
+  704 trades (all June 2019, one extra storm day); trend + ranker differs from round 105 in 11 of 598; the live list check says DIFFERENT
+  (live 4001, 6010; Fable view 4001, 4031, 6004).
 
 ### The daily refresh
 - **The task:** "Fable terminal daily refresh", `trig_0185ZmQTugceaDDzcWC8kdoH`, `CRON_TZ=Asia/Riyadh 55 16 * * *`, enabled.
-  - It fires into **this old session** (`session_011MmfTempytdeRhvZDjssPo`); the next run is 2026-12-24 13:55 UTC.
+  - It fires into **the older Fable session** (`session_011MmfTempytdeRhvZDjssPo`); the next run is 2026-12-24 13:55 UTC.
   - Its text is in `fable/schedule_prompt.txt` and `fable/SCHEDULE.md`.
-- **Its stored text is out of date in two ways:**
+- **Its stored text is out of date in three ways:**
   - It names a scratch folder that no longer exists (`/tmp/claude-0/-home-user-quant-lab/f0f8c79e-26db-59ba-95a3-dfe439cc86ad/scratchpad`).
     The runs use `/tmp/claude-0/s/196168043375/scratchpad` instead.
   - It names the `ArtifactData` tool, which is gone.
-  - Changing the text needs the user's yes.
+  - It takes its code from the older branch, so it does not refresh the Leaders' paper book or the copy of the real positions.
+  - Changing the text needs the user's yes. The proposed text is ready: `fable/schedule_prompt_new.txt`, explained at the end of
+    `fable/SCHEDULE.md`.
 - **How a run works with the new tools** (as done on 2026-12-23; `$S` is the scratch folder):
   1. Get the code: a `git archive` of the branch into `$S/code`.
   2. Run `sh $S/work/daily/run.sh`, then `sh fable/run.sh $S/work`, then `sh fable/run_us.sh $S/work`.
@@ -178,59 +185,52 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 - **The reply:** "Fable terminal refreshed." + what was uploaded or skipped + the `daily_note.py` table unchanged + the live list
   check line unchanged + each problem in one sentence. During a run: no commits, no research, no change to the live system or any
   scheduled task.
-- **Do not run a second refresh from a new session while the task still fires here.** Both would write the same documents.
+- **Do not run a second refresh from a new session while the task still fires in the older one.** Both would write the same documents.
   Moving the task (its session, folder and tool text) needs the user's yes.
 
 ### Data and the work folder
-- **The work folder (`$S/work`, 1.1 GB: daily/, edge26/, ml26/, tadawul/, r27/ ...) exists only in this session's scratch folder.**
-  - A new session rebuilds it with `sh web/reversal-edge/research/daily/bootstrap.sh <scratch folder>/work`. That takes about
-    35 minutes and downloads the Yahoo history.
-  - Reproduce the numbers before changing anything.
-- **The frozen research data exist only in that folder:**
-  - `r100_snapshot.pkl`: 72 MB, the live panel at the 2026-12-16 close, sha256 starting `b1bb275521cf0a8b`.
-  - `r104/r104_div.pkl`: the dividend record of 2026-12-17 (last ex-date 2026-12-10), sha256 starting `8ff6b32ccb5f8f95`.
-  - `r99_snapshot.pkl`.
-- **A new session cannot get those files.**
-  - `research/r100/r100data.py` `snapshot()` makes a new frozen panel. It will differ a little, because Yahoo revises the past.
-  - The committed trade lists stay the yardstick: `research/r104/r104_trades.json` (704 trades) and
-    `research/r105/r105_trades.json` (598).
-- **Terminal tests used Playwright harnesses** that fill the page's database with the work folder's JSON. They are scratch only,
-  not in the repo.
+- **A work folder (`$S/work`, about 1.7 GB) exists only in the scratch folder of the session that built it.** The second session rebuilt
+  everything from zero on 2026-12-23 (prices, accounts, all 224 ranker models, the market model).
+  - A new session rebuilds it with `sh web/reversal-edge/research/daily/bootstrap.sh <scratch folder>/work` (about 35 minutes; it needs a
+    network setting that allows Yahoo's hosts, as this repo's own environment does).
+  - Then, in `research/r100`: `RE_WORK=<work> python3 -c "import r100data; r100data.snapshot()"` makes the frozen research panel
+    (`<work>/r100_snapshot.pkl`). Reproduce the numbers before changing anything.
+- **Yardsticks in the repo:** `research/r104/r104_trades.json` (704 trades), `research/r105/r105_trades.json` (598),
+  `research/r106/r106_trades.json` (the Leaders with Strategy A) and `research/r106/r106_equity.csv`.
+- **Round 106's scripts, in order:** `prep106.py`, `rank106.py` (library, design years), `r106.py design | d2 | confirm`, `mix106.py`,
+  `both106.py`, `years106.py`, `world106.py data | fit | report`, `tables106.py`, `labtext106.py`, then `fable/leadersbook.py`.
 
 ### Open decisions (each needs the user's yes; nothing changes without it)
-1. **The ledger:** show a past signal that appears late in the replay as a note, not as a holding. This removes the extra 6004
+1. **A calm-weather engine next to Strategy A** (PENDING 25-27): none, the trend book with the ranker, the Leaders, or half of each; and which
+   share of the account (0, 25, 50 or 75%). No calm engine can buy before the storm ends, so there is time.
+2. **The scheduled task's new text** (`fable/schedule_prompt_new.txt`): new branch, new tools, no dead folder; it adds the Leaders' paper book
+   and the read-only copy of the real positions. Same time, same session.
+3. **The ledger:** show a past signal that appears late in the replay as a note, not as a holding. This removes the extra 6004
    and 4031 from the Fable view's copy.
-2. **The Fable view's copy of the live plan:** switch it from the Bader settings to Strategy A. The work folder's
+4. **The Fable view's copy of the live plan:** switch it from the Bader settings to Strategy A. The work folder's
    `daily/settings.json` is a copy set to plan Z at 5%; it is not the live file.
-3. **The scheduled task:** update its text (folder and tools), or move it to a new session.
-4. **Freeze past gate readings in the replays,** so the daily refit cannot change past signals.
-5. **The trend book** (PENDING 25-26): trade it next to Strategy A with 10% or 25% of the account, with or without the stock
-   ranker, or keep it on paper.
+5. **Freeze past gate readings in the replays,** so the daily refit cannot change past signals.
 6. **Older, still open:**
    - a narrow round on A and Bader with 36 positions of 1%, judged on 2020-26 (PENDING 22);
    - spacing buys 3 sessions apart (the advice is to close it with a no);
    - options 1, 7 and 8, saved on 2026-11-07.
 
 ### The next step
-**For the user:** answer decision 5, then decisions 1-4, with a plain yes or no.
+**For the user:** answer decisions 1 and 2, then 3-5, with a plain yes or no.
 
 **For a new session, in this order:**
-1. **Read** this file, then:
-   - `FABLE_PROMPT.md` (the brief);
-   - `fable/README.md`;
-   - `research/PENDING.md`;
-   - `fable/REPORT.md`;
-   - `research/r104/RESULTS.md` and `research/r105/RESULTS.md`.
-2. **Work on branch `claude/bold-hamilton-txnvqu`**, because the daily task takes its code from it. New research goes in
-   `research/r106` onward.
-3. **Rebuild a work folder and reproduce first:** `planbook.py`'s live numbers, and the trend book's 704 trades (expect the June
-   2019 difference above). Do this before any new idea.
+1. **Read** this file, then `FABLE_PROMPT.md` (the brief), `fable/README.md`, `research/PENDING.md` and `research/r106/RESULTS.md`.
+2. **Work on branch `claude/cool-franklin-k81mby`.** The daily task still takes its code from `claude/bold-hamilton-txnvqu` until decision 2.
+   New research goes in `research/r107` onward.
+3. **Rebuild a work folder and reproduce first:** `planbook.py`'s live numbers, round 104's 704 trades (expect the June 2019 difference),
+   and `fable/leadersbook.py check` (following the daily orders must give exactly the tested trades).
 4. **Write PREREG.md before any new rule.**
-   - The 2020-26 years have already been opened for the trend family (rounds 104-105), the short and relief-day family (rounds
-     100-103), and the swing's exit.
-   - So new versions of those can be judged only on 2004-19 and on the forward record: the `days/` documents since 2026-11-09.
+   - 2020-26 has been opened for the trend family (104-105), the stock-model leaders (27, 45, 106), the short and relief-day family (100-103),
+     and the swing's exit. New versions of those can be judged only on 2004-19 and on the forward record: the `days/` documents and the paper books.
 5. **Leads in the records** (notes, not orders):
-   - lower the trend book's 22% fall without the market model;
+   - interest on idle money: in 2020-26 all the money at the T-bill rate with no trades made +2.8% a year, Strategy A alone +1.1%, and Strategy A
+     with its waiting money at that rate +3.8%, with no bigger fall (2023-26: +4.4%, +0.9%, +5.1%);
+   - half trend book, half Leaders (round 106, seen only after the exam): follow it on paper;
    - rotate into a deeper stock when the book is full (round 79's one lead);
    - A and Bader with 36 positions of 1% (decision 6).
 
@@ -272,6 +272,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   - Swing, price only + calm dips = `swingPc`
   - Bader strategy, price only = `baderP`
   - Strategy A, price only = `AP`
+  - The Leaders = `leaders` (round 106; its document is `lab/leaders`, never `fable/s_leaders`)
 - **Saudi short book:** Calm-day shock bounce (`calm`), Relief day (`relief`), Relief day, 10 sessions (`relief10`), Relief day,
   10 sessions, shallow market (`relief10s`).
 - **US rules (round 98):** the US swing (`us/s_swing`), Bollinger reversion (`us/s_bb`), the 2-day RSI dip (`us/s_rsi`), the swing
@@ -291,6 +292,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
     `chart/market`, `days/<close date>`.
   - US: `us/latest`, `us/s_*`, `uschart/c<n>`, `uschart/market`.
   - Choices: `prefs/choice`, `prefs/choice_us`, `prefs/choice_short`.
+  - New on 2026-12-23: `plan/now` (the real positions), `lab/leaders` (the Leaders).
 
 ### Numbers and formulas
 - **Stretch Z** = the average of z10, z20 and z60, where z_k = the sum of the stock's last k daily log returns ÷ (its 60-day
@@ -327,6 +329,11 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   - After a close in storm or deep weather (market momentum -1.18 or lower), sell everything at the next open and buy nothing
     until the weather clears.
   - **+ stock ranker:** only signals with an ML rank of 50% or higher at the signal close.
+- **The Leaders (round 106, on paper):**
+  - In only when market momentum is above -0.59 and the market's last 20 sessions are not worse than -1.5 units of its normal swing.
+  - At the close of the week's fifth session: sell a holding ranked below 50%; fill free places with the highest-ranked liquid stocks at
+    90% or more. 10 places of 7.5% (or a smaller share). Orders for the next open.
+  - After any close with the weather out: sell everything at the next open.
 - **Rebound Edge (Saudi):** edge % = -4.96 - 1.21 x Z - 2.14 x M - 0.075 x Z x M, + 3.21 when the stock passes the gates
   (Z = stretch Z, M = market momentum). Weak below +0.2%, strong from +4.7%.
 - **Hold Edge (Saudi):** hold edge % = -4.23 - 0.59 x Z - 1.22 x M + 0.109 x Z x M + 1.67 x L - 0.55 x Z x L, + 2.58 when the
@@ -359,6 +366,17 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   | Strategy A + trend with ranker, 25% | +4.9% / 8.1% | +4.6% / 7.6% | +3.6% / 3.6% |
   | Strategy A + trend, 75% | +9.6% / 12.5% | +9.2% / 17.7% | +6.8% / 15.6% |
 
+  Round 106, one real account, after a full retrain of the ranker (so A alone reads a little different from the table above):
+
+  | | 2013-19 | 2020-26 | 2023-26 |
+  |---|---|---|---|
+  | Strategy A alone | +2.6% / 5.9% | +1.1% / 3.8% | +0.9% / 3.4% |
+  | + the Leaders, 25% | +5.5% / 7.9% | +4.6% / 4.5% | +2.4% / 3.7% |
+  | + the Leaders, 75% (the exam) | +11.2% / 12.9% | +11.4% / 9.3% | +5.1% / 9.3% |
+  | + trend with ranker, 25% | +5.1% / 8.4% | +5.2% / 7.8% | +3.8% / 3.7% |
+  | + trend with ranker, 75% | +9.8% / 12.8% | +12.5% / 18.1% | +8.9% / 12.5% |
+  | + half of each, 75% (seen after the exam) | +10.7% / 12.2% | +12.1% / 12.6% | +7.1% / 9.5% |
+
 - **The trend book's weak spots:**
   - only 4 trades in 10 win;
   - losing years 2015, 2017, 2022, 2025 and 2026;
@@ -371,4 +389,5 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   - Fable terminal slug `d9064f55-4724-483e-98d4-ee4f318271b0`.
   - Live terminal slug `84d4e8b3-12ab-45a9-a9b3-ef5972011099`.
   - Task `trig_0185ZmQTugceaDDzcWC8kdoH`.
-  - Fable session `session_011MmfTempytdeRhvZDjssPo`.
+  - Fable session `session_011MmfTempytdeRhvZDjssPo` (the daily task fires there); round 106 and the new terminal were made in
+    `session_011MmfTfNoAtZ9W3gk6fNgaw`.
