@@ -10,6 +10,7 @@ Usage: python3 upload_plan.py <work folder> <store folder> [collection=version .
   when the US close did not move (for example after a change to the book itself). The Saudi short book (fable/s_short_*;
   strategies_short.py) goes with the Saudi book and keeps its own version: "fable/s_short_*=<v>" (the longest matching * wins).
   The company figures (fable/fin; fundamentals.py) go with the Saudi upload when they are for the same close: pass "fable/fin=<v>".
+  The Leaders' paper book (lab/leaders; leadersbook.py) goes with it too, but only when "lab=<v>" is given (0 = the document does not exist yet).
 A market is uploaded only when its new close is later than the stored one (or with --force-<market>). Chart documents go first and
 the "latest" documents last, so the terminal never points at chart data that is not there yet. A day's record (days/<close>) is
 written once and never rewritten. Each batch stays under the 1 MiB request limit and 50 writes."""
@@ -97,6 +98,15 @@ else:
     fin = os.path.join(FD, "fin_table.json")                                   # the company figures (fundamentals.py), when built today
     if os.path.exists(fin) and read_asof(fin) == new_sa: charts.append(write("fable", "fin", fin)); notes.append("Saudi: the company figures go with it (fable/fin)")
     elif os.path.exists(fin): notes.append(f"Saudi: the company figures are for {read_asof(fin)}, not {new_sa}: not uploaded, the terminal keeps its own")
+    lab = os.path.join(FD, "lab_leaders.json")                                 # the Leaders' paper book (leadersbook.py): only when its version was given
+    if os.path.exists(lab):
+        v_ = VER.get("lab/leaders", VER.get("lab"))
+        if read_asof(lab) != new_sa: notes.append(f"Saudi: the Leaders' paper book is for {read_asof(lab)}, not {new_sa}: not uploaded, the terminal keeps its own")
+        elif v_ is None: notes.append("Saudi: the Leaders' paper book was built but not uploaded (list the collection lab and pass lab=<version>)")
+        else:
+            w_, n_ = write("lab", "leaders", lab)
+            if v_ > 0: w_["if_version"] = v_
+            charts.append((w_, n_)); notes.append("Saudi: the Leaders' paper book goes with it (lab/leaders)")
     day = os.path.join(FD, f"day_{new_sa}.json")
     if new_sa in stored("days"): notes.append(f"Saudi: days/{new_sa} already exists: kept as it is")
     elif os.path.exists(day): last.append(write("days", new_sa, day))

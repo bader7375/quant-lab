@@ -54,6 +54,7 @@ const MEAN = {
   rebound: ["Rebound Edge", "For a stretched stock: what a buy at the next open made on average in past cases that looked like this one. It describes the past; it is not a forecast."],
   hold: ["Hold Edge", "For a stock already bought: what the rest of the trade made on average in past trades that stood where this one stands."],
   design: ["Practice years and exam years", "A rule is chosen on the practice years (up to 2019). Then the exam years (2020 to 2026) are opened once to check it. A rule that only looks good in practice fails the exam."],
+  interest: ["Interest on idle money", "What the waiting cash would add if it earned the short US government rate, which riyal deposits usually follow. The other numbers here let it earn nothing."],
   costs: ["Costs", "Every test takes 0.4% off each trade for the broker and for the gap between buying and selling prices."],
   leaders: ["The Leaders", "The new calm-weather idea of round 106: once a week, hold up to ten of the stocks the stock model ranks highest, and sell them all when the weather turns."],
   shares: ["Share of the account", "How much of your whole account goes into one position."]

@@ -69,3 +69,18 @@ better growth / worst fall in both 2020-26 and 2023-26 at the same 75% share. Ot
 
 Everything is reported, failures included. For information, not judged: 25% and 50% shares, daily decisions, results by year.
 **Even on a PASS nothing you trade changes.** It would start on paper, and the share (0, 25, 50 or 75%) is your decision.
+
+## Addendum, for information only: other markets (written 2026-12-23, before any of it was run)
+Your rule: "a second market where possible". Question: does the same recipe (learn a ranking from prices, hold the top names, decide once a
+week, only in calm weather) work where no Saudi data played a part? It is **not one of the seven tests**: it can neither rescue nor sink the exam.
+- **Data:** the 24 markets of round 72 (23 lists of today's large caps from Yahoo, plus the US large caps), with round 72's cleaning
+  (r72/wpanel.py). Only today's large caps: levels are flattered, so only comparisons inside a market count.
+- **Ranker:** ranker C's recipe (42 price features as daily percentile ranks inside each market, 5/10/20/60-session rank targets, the same model
+  settings), trained on all 24 markets together, on every 10th session, refit once a year on everything before that year (purged by the
+  horizon + 2 sessions). Readings from 2007.
+- **Rule:** the Leaders alone with the frozen settings, except the number of places: a tenth of the market's usual number of liquid stocks, at
+  least 3 (the lists are much shorter than Tadawul), together 100% of the account. 0.4% a round trip.
+- **Measures:** (a) the average daily rank correlation between the reading and the next 20 sessions, all weather and calm only, per market;
+  (b) the Leaders against 100 random-pick books of the same rule, per market and era (2007-12, 2013-19, 2020-26).
+- **In words:** "it works abroad" only if, in 2020-26, the correlation is above 0 in at least 18 of 24 markets **and** the Leaders beat the middle
+  random book in at least 17 of 24. Otherwise the report says it does not carry over. (world106.py)
