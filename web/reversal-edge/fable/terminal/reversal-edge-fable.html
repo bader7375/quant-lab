@@ -172,7 +172,7 @@ button.hrow{width:100%;text-align:left}
 .hb{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px}.hb>div{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;padding:8px 0;font-variant-numeric:tabular-nums}.hb>div>b{text-align:right}.hb i{height:12px;border-radius:4px;background:var(--surf2);display:block}.hb u{display:block;height:12px;border-radius:4px;background:var(--pet)}
 tr.dim td{color:var(--mut)}
 #main[data-v=proof] .cols{align-items:start}
-@media(max-width:899px){#main[data-v=proof] .cols{gap:14px}#main[data-v=proof] .cols.side{gap:36px}}
+@media(max-width:899px){#main[data-v=proof] .cols{gap:14px}#main[data-v=proof] .cols.side{gap:36px}#main[data-v=proof] .cols.join{gap:0}.cols.join>div+div>.list:first-child{margin-top:-1px}}
 /* ---- the sheet: meanings and pickers ---- */
 dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(560px,100vw);max-width:100vw;max-height:88dvh;border-radius:20px 20px 0 0;margin:auto auto 0;box-shadow:0 -8px 40px rgb(0 0 0/.3)}
 dialog::backdrop{background:rgb(6 18 25/.5)}#sheetin{padding:22px max(20px,env(safe-area-inset-left,0px)) calc(22px + env(safe-area-inset-bottom,0px));max-height:88dvh;overflow:auto}
@@ -1368,7 +1368,8 @@ function sizeOut() {
 
 /* ---- the new idea, written by the research as a list of blocks ---- */
 const pfLeaders = () => { const L = G.lab, B = b => b.t === "text" ? `<p class="sub">${prose(b.x)}</p>` : b.t === "list" ? `<ul class="list limits">${b.x.map(i => `<li>${Array.isArray(i) ? `<b>${prose(i[0])}</b> ${prose(i[1])}` : prose(i)}</li>`).join("")}</ul>` : b.t === "table" ? `<div class="scroll" style="margin-top:12px"><table><thead><tr>${b.head.map(h => `<th>${prose(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r => `<tr${r.dim ? ' class="dim"' : ""}>${(r.c || r).map((c, i) => `<td>${i ? cell(c) : prose(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : b.t === "bars" ? `<div class="hb">${b.rows.map(r => `<div><span>${prose(r[0])}</span><i><u style="width:${clamp(r[1], 0, 100)}%"></u></i><b>${prose(r[2] || r[1])}</b></div>`).join("")}</div>` : b.t === "gates" ? `<ul class="gates exam">${b.rows.map(r => `<li>${mark(r[0])}<span><b>${prose(r[1])}</b><small>${prose(r[2])}</small></span></li>`).join("")}</ul>` : b.t === "note" ? `<p class="note">${prose(b.x)}</p>` : "", cell = c => Array.isArray(c) ? `<b class="${tone(c[0])}">${pct(c[0])}</b><br><small class="mut">fell ${pct(c[1], 1, false)}</small>` : prose(c);
-  return L.blocks.map(s => `<section class="wrap sec"><div class="cols two"><div><h2>${prose(s.h)}</h2>${(s.left || []).map(B).join("")}${s.link ? `<p style="margin-top:14px"><a class="btn quiet" style="text-decoration:none" href="${esc(s.link[1])}">${esc(s.link[0])}</a></p>` : ""}</div><div>${(s.right || []).map(B).join("")}</div></div></section>`).join(""); };
+  const join = s => { const a = (s.left || []).slice(-1)[0], b = (s.right || [])[0]; return a && b && !s.link && a.t === "list" && b.t === "list" ? " join" : ""; };      /* one list cut in two for a wide screen: on a phone it reads as one */
+  return L.blocks.map(s => `<section class="wrap sec"><div class="cols two${join(s)}"><div><h2>${prose(s.h)}</h2>${(s.left || []).map(B).join("")}${s.link ? `<p style="margin-top:14px"><a class="btn quiet" style="text-decoration:none" href="${esc(s.link[1])}">${esc(s.link[0])}</a></p>` : ""}</div><div>${(s.right || []).map(B).join("")}</div></div></section>`).join(""); };
 
 /* ---- the record ---- */
 const KNOWN = { calm: 0, clouds: 1, clearing: 1, storm: 2, "deep storm": 3 };

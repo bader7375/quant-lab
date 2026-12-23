@@ -21,7 +21,7 @@
      "x": [
       [
        "Once a week.",
-       "At the week's last close, look at the stock model's scores."
+       "After Thursday's close, look at the stock model's scores. A week cut short by a holiday is skipped."
       ],
       [
        "Hold the best.",

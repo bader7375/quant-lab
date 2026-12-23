@@ -131,14 +131,14 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   - The open decisions are in `research/PENDING.md` (items 22-27 are the newest).
   - The report is `fable/REPORT.md`; round 106's own report is `research/r106/RESULTS.md`.
 - **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
-  - Its page is version `1798052467-3336`, built from `fable/terminal/src/` by `python3 build.py` (never edit
+  - Its page is version `1798052632-1145`, built from `fable/terminal/src/` by `python3 build.py` (never edit
     `fable/terminal/reversal-edge-fable.html` by hand). Update it with the claude-artifacts publish tools and that version as the base.
   - Screens: **Today**, **Stocks** (Map | List | Companies), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
     rule, the mixer), **Proof** (Tests | Storms | Leaders | Choices | Record). The page before it is in git at commit `5e0b868`.
 - **Its database:** Saudi to the Wed 23 Dec close; US 200 to the Mon 21 Dec New York close (nothing of these was rewritten by the second
   session). Two documents are new:
   - `plan/now` (version 1): the user's real positions, copied from the live decision log (read only).
-  - `lab/leaders` (version 1): the Leaders' paper book, the mixer's numbers and the words of the exam screen.
+  - `lab/leaders` (version 2): the Leaders' paper book, the mixer's numbers and the words of the exam screen.
   - Always re-read the versions from a listing before writing. `prefs/*` are the user's own bookmarks: leave them.
 - **The 23 Dec close:**
   - Weather: deep storm (market momentum -2.75), the 62nd session after it began on 27 September; the last calm close was 10 September.
