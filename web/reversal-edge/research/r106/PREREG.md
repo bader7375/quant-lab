@@ -84,3 +84,14 @@ week, only in calm weather) work where no Saudi data played a part? It is **not 
   (b) the Leaders against 100 random-pick books of the same rule, per market and era (2007-12, 2013-19, 2020-26).
 - **In words:** "it works abroad" only if, in 2020-26, the correlation is above 0 in at least 18 of 24 markets **and** the Leaders beat the middle
   random book in at least 17 of 24. Otherwise the report says it does not carry over. (world106.py)
+
+## Addendum 2, for information only: both calm engines at half size (written 2026-12-23 after the exam, before it was run)
+The exam is over (r106_confirm.out: all seven tests held) and the comparison with the trend book is known (r106_mix.out): at 75% the
+Leaders have the better growth / worst fall in 2020-26 (1.23 against 0.69), the trend book with the ranker in 2023-26 (0.71 against 0.55).
+So by the rule above the Leaders are **not** offered first. The natural next question is "why not half of each?".
+- **What will be run:** one account, Strategy A first, then the Leaders at half the share, then the trend book with the ranker at half the
+  share; shares 25%, 50%, 75% in total; both serving orders of the two halves. Nothing is tuned: half and half has no setting to choose.
+- **What it can show:** only whether the two are different enough to soften each other's falls. Both have already been seen on 2020-26, so
+  the result is **not evidence for a rule**, it is a lead for the paper record. No other split will be tried.
+- **What will be reported:** growth and worst fall by period next to each engine alone at the same share, the link between their weekly
+  results, and the same with idle money earning interest. (both106.py)

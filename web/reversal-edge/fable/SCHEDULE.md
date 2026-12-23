@@ -81,3 +81,15 @@ instead, with the same steps and the same checks:
 - Live list check: `db_get` `ml/latest` on the live terminal with `asLevel: view` and `as_file: true`, then `store_from_list.py`
   into `<livedb>` (collection `ml`) and `check_live.py` as before.
 The stored task text still names the old tool and an old scratch folder; changing it is the user's decision.
+
+## A new task text, waiting for the user's yes (2026-12-23)
+The stored text (`schedule_prompt.txt`) still works around three things that changed: it names a scratch folder that no longer exists, a
+tool that is gone (`ArtifactData`), and the older branch. `schedule_prompt_new.txt` is the proposed replacement. Same time (16:55 Riyadh),
+same session, same rules. What would change:
+- the code comes from `claude/cool-franklin-k81mby`, which holds everything of `claude/bold-hamilton-txnvqu` plus round 106 and the new terminal;
+- the folder is "the session's own scratchpad", so a machine reset cannot leave a dead path in the text;
+- the database is read and written with the claude-artifacts tools, as the 2026-12-23 run did by hand;
+- the Leaders' paper book (`lab/leaders`) is refreshed with the Saudi part (`leadersbook.py`, about 10 seconds);
+- your real positions are copied from your live list, read only, into `plan/now` for the Today screen (`plan_now.py`).
+Until the yes: the old text goes on as it is. The new terminal reads the same documents, so it stays correct; the Leaders' book and the
+copy of your positions keep the date they were made, and the terminal says so.

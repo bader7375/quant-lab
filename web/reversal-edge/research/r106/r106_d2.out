@@ -1,0 +1,9 @@
+== the live panel, 2013-19 only
+A + Leaders 75%, all liquid stocks                   | 2013-16 +12.6% / 12.9% (0.98) | 2017-19  +9.3% /  6.6% (1.42) | 2013-19 +11.2% / 12.9% (0.87) |   51 buys/yr, 51% won, avg +2.2%
+A + Leaders 75%, loss-makers left out                | 2013-16 +12.6% / 12.9% (0.98) | 2017-19  +9.3% /  6.6% (1.42) | 2013-19 +11.2% / 12.9% (0.87) |   51 buys/yr, 51% won, avg +2.2%
+Strategy A alone                                     | 2013-16  +3.6% /  5.9% (0.61) | 2017-19  +1.2% /  1.6% (0.79) | 2013-19  +2.6% /  5.9% (0.44)
+leave loss-makers out: False | data check: passed
+
+real	0m2.054s
+user	0m2.201s
+sys	0m0.124s
