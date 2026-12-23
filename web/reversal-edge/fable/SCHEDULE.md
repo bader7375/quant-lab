@@ -68,3 +68,16 @@ older than 6 days (about 3 minutes once a week, nothing on the other days), then
 `<work>/fable/financials.xlsx`. `upload_plan.py` uploads the table as `fable/fin` with the Saudi part when it is for the same close.
 If the step fails, `run.sh` prints "FAILED at the company figures" and goes on; the terminal keeps the figures it has.
 The chart documents now also carry the stock ranker's reading each session (`ml`, 0-100), for the chart's ranker pane.
+
+## The database tools changed (2026-12-23)
+The `ArtifactData` tool that the stored task text names no longer exists. The 2026-12-23 run used the claude-artifacts tools
+instead, with the same steps and the same checks:
+- Save the documents: `db_list` (fable, chart, us, uschart; follow `nextCursor`) and `db_query` (days), each with `as_file: true`
+  and `limit: 1000`, then `python3 store_from_list.py <saved file> <store> <collection>` once per saved file. It writes the
+  `<store>/<collection>/<id>.json` layout `upload_plan.py` reads, and prints each document's version.
+- Upload: each BATCH line becomes one `db_write_files` call (`path` = collection/doc_id, `file_path` as given, `ifVersion` =
+  `if_version`; no `ifVersion` for a new document). `db_write_files` cannot delete: send a "delete" entry as a `db_write` delete
+  after the batch that writes `fable/latest`, so the terminal never points at a chart part that is gone.
+- Live list check: `db_get` `ml/latest` on the live terminal with `asLevel: view` and `as_file: true`, then `store_from_list.py`
+  into `<livedb>` (collection `ml`) and `check_live.py` as before.
+The stored task text still names the old tool and an old scratch folder; changing it is the user's decision.

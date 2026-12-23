@@ -29,6 +29,7 @@ scheduled tasks are untouched.
 | `run_us.sh` | the US 200: Yahoo prices, the US documents and the US strategy book |
 | `pick.py` | research only (rounds 95-97): the learned pick score's events, the features known at the close (with Bollinger and range measures from round 97), swing-trade and reversal outcomes, yearly walk-forward models. Nothing beat "most volatile first" or volatility alone, so nothing daily uses it |
 | `upload_plan.py`, `check_live.py`, `daily_note.py` | the daily refresh: which documents to write (and which to skip), the check against your live list, the reply's table |
+| `store_from_list.py` | the daily refresh (2026-12-23): turns a saved `db_list` / `db_query` file into the store folder `upload_plan.py` reads |
 | `terminal/reversal-edge-fable.html` | the phone terminal (a Claude artifact): https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 |
 | `../pine/fable_swing.pine`, `../pine/fable_ladder.pine` | TradingView: market weather behind the price, the buys and sales of each rule, the buy-line and sell-level prices |
 | `../pine/rebound_edge.pine` | TradingView: the Rebound Edge pane, its table and its cone. Written by `pine/make_rebound_edge.py` from the model file |
