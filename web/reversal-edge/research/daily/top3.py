@@ -251,6 +251,10 @@ def live():
         _used = ST.get("used", len(keep)); _old = [r for r in keep.itertuples() if abs(getattr(r, "w", psz) - psz) > 1e-9]
         L += ["", f"Plan book: **{_used:g} of {NSL} slots in use**, {ST['free']} free" + (f" (your plan started on {fdt(SET['plan_start'])})" if SET["plan_start"] else "") + "."
               + ("".join(f" {cols[r.j]} was bought at {100 * r.w:g}% ({SNAMES.get(r.strat, r.strat)}), so it counts as {r.w / psz:g} slots." for r in _old) if _old else "")]
+        if ST.get("log"):   # 2026-12-23: the decision log (planbook.apply_log)
+            L += ["", "Held positions come from the **decision log** (daily/decisions.json): once the list shows a buy it stays fixed until its sale, so data revisions can no longer add or drop a position."]
+            if ST.get("log_check"): L += ["", f"**Check against your account:** {', '.join(ST['log_check'])} (re-derived from the data after a machine reset; the log did not have them)."]
+            if ST.get("log_miss"): L += ["", f"Not in today's data (still in the log): {', '.join(ST['log_miss'])}."]
         if len(keep):
             try: import rebound_edge as _HE                                         # round 83, the user's yes on 2026-11-23: a Hold Edge column; it changes no signal or exit
             except Exception: _HE = None

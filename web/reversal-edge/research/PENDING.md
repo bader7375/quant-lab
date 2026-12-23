@@ -40,6 +40,8 @@ Improvement loop 2, on Strategy A (the user, 2026-12-04: "Do another loop to imp
    signals first, 4 buys on a sell-off's first day, skipped signals wait 5 sessions, skipped stocks not blocked) - none passes; late
    buys were good in 2013-19 and poor in 2020-26. Round 91 (r91/RESULTS.md): bigger positions in narrow sell-offs - fails; which
    sell-offs gave the better trades flips between eras. Loop conclusion: keep Strategy A unchanged.
+   DONE 2026-12-23 (the user: "Build decision log"; the round-77 offer): daily/decisions.json fixes every buy the list showed until
+   its sale; the plan book takes held positions and free slots from it (declog/README.md). Seeded with 4001 and 6010.
 Round 76 (r76/RESULTS.md, the user: "a model that do a million rounds to understand the market and features ... with out overfitting"):
    2.9 million price-and-volume rules per search on Saudi 2013-19, judged against 20 searches on time-scrambled data (60.7 million rule
    tests). No rule beats luck (one by a hair, then it failed the honest check); nothing reached confirmation. Description only: the best

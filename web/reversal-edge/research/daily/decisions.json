@@ -1,0 +1,23 @@
+{
+ "about": "Decision log (2026-12-23, the user: \"Build decision log\"). One entry per buy the daily list showed: bought at the open after the signal close, sold at the open `hold` sessions later. The last list before the open counts (the 06:42 morning list replaces the 16:41 one); after that open the entry is fixed, so data revisions no longer add or drop positions. Edit with daily/decisions.py.",
+ "through": "2026-12-22",
+ "positions": [
+  {
+   "sym": "4001",
+   "signal": "2026-11-24",
+   "w": 0.05,
+   "strat": "bader",
+   "hold": 40,
+   "src": "seed: held in every list since 25 Nov; the user kept it at 5% when switching to Strategy A on 4 Dec"
+  },
+  {
+   "sym": "6010",
+   "signal": "2026-12-17",
+   "w": 0.025,
+   "strat": "A",
+   "hold": 40,
+   "src": "seed: BUY in the 17 Dec list, confirmed by the 20 Dec 06:42 list"
+  }
+ ],
+ "removed": []
+}

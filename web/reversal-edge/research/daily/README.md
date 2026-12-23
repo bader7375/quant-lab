@@ -97,3 +97,13 @@ The Z score plan runs as a named strategy (settings.json "strategies", "strategy
 lines -2.62 / -2.08 (live 2026-11-10 to the 2026-12-03 close). Strategy A = 10 positions of 2.5%, at most 2 new buys a day, lines -2.22 /
 -1.87 (round 88, live from the 2026-12-03 close). Positions keep the size they were bought with. Switch with `python3 switch.py bader` (or A),
 then rebuild the export and the list (see switch.py).
+
+## Decision log (2026-12-23, the user: "Build decision log")
+`decisions.json` holds one entry per buy the list showed: code, signal close, size, strategy, hold (40). The buy is at the open after the
+signal close and the sale at the open 40 sessions later. The plan book (`planbook.state_live` -> `apply_log`) takes the held positions,
+free slots and the daily cap from the log, allocates the new close's signals against them, and writes that close's buys back (the last
+list before the open counts: the 06:42 morning list replaces the 16:41 one). Past signals that data revisions flip on or off (6004,
+4321; 6010 dropped out on 22 Dec after it was bought) no longer add or drop positions. Replays with `at=` still use the data only.
+Fix the log to match the account with `python3 decisions.py` (show / add / remove), then rebuild the list (see the script).
+After a machine reset `bootstrap.sh` restores the repo copy of the log and the live list (`top3_live.py`); buys after the copy's last
+close are re-derived from the data and the list asks to check them against the account. Details and tests: `../declog/README.md`.
