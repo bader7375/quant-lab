@@ -14,7 +14,7 @@ function paint(keep) {
 }
 function route() { if (CT.full) fullChart(false); const p = location.hash.replace("#", "").split("-"), h = ALIAS[p[0]] || p[0]; if (FM.play) filmStop(); G.view = VIEW[h] ? h : "today"; G.arg = p.slice(1).join("-");
   if (G.view === "chart" && G.arg && G.D) { if (G.D.chart.index[G.arg] != null) pick(G.arg, "sa"); else if (((G.U || {}).chart || {}).index && G.U.chart.index[G.arg] != null) pick(G.arg, "us"); }
-  if (G.view === "proof" && PTABS().some(t => t[0] === G.arg)) { PF.tab = G.arg; store.set("prooftab", G.arg); }
+  if (G.view === "proof" && ["works", "storms", "leaders", "choices", "record"].includes(G.arg)) { PF.tab = G.arg; store.set("prooftab", G.arg); }
   closeSheet(); paint(); }                                                     /* #chart-2222 opens one stock, #proof-storms one part, #strategies-trendR one rule */
 const go = v => { if (location.hash === "#" + v) route(); else location.hash = v; };
 function pick(sym, mk = G.mkt) { G.mkt = mk; G.sym[mk] = sym; store.set("mkt", mk); store.set(mk === "us" ? "usym" : "sym", sym); }
@@ -99,7 +99,7 @@ const say = t => { const w = $("#wait"); if (w) w.textContent = t; };
       else paint(true);
     }, e => say("The data could not be read (" + why(e) + "). Reload the page to try again."));
     G.db.doc("us/latest").onSnapshot(s => { if (!s.exists) return; const first = !G.U; G.U = s.data(); if (!first) { G.M.us = null; G.C.us = {}; } if (G.D && (G.view === "today" || G.mkt === "us")) paint(true); }, e => { G.err.us = why(e); });
-    readDoc("lab/leaders").then(d => { G.lab = d; if (d && G.D && (G.view === "proof" || G.view === "strategies")) paint(true); }).catch(e => { G.err.lab = why(e); });
+    readDoc("lab/leaders").then(d => { G.lab = d; }).catch(e => { G.err.lab = why(e); }).then(() => { G.labDone = true; if (G.D && (G.view === "proof" || G.view === "strategies")) paint(true); });
     G.db.collection("days").orderBy("asof", "desc").limit(30).get().then(q => { G.log = q.docs.map(d => d.data()); }).catch(e => { G.err.log = why(e); });
     for (const [k, p] of [["sa", "prefs/choice"], ["us", "prefs/choice_us"], ["short", "prefs/choice_short"]]) readDoc(p).then(d => { G.choice[k] = d; }).catch(e => { G.err[p] = why(e); });
   } catch (e) { console.error("start", e); say("The terminal could not open (" + why(e) + "). Reload the page to try again."); }
