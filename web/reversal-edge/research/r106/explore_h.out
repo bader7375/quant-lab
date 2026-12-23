@@ -1,0 +1,19 @@
+-- A 25% + leaders 75% (15 x 5%)
+calm only                                    | 04-08 +28.6% /36.8% r0.78 12m -30 | 09-12 +14.3% /13.8% r1.04 12m  -6 | 13-16  +9.5% /21.4% r0.44 12m -13 | 17-19  +7.4% / 9.4% r0.79 12m  -3 |  111/yr inv  55% missed 2
+calm only + fast brake                       | 04-08 +29.6% /28.9% r1.02 12m -24 | 09-12 +17.6% /13.3% r1.33 12m  -6 | 13-16 +10.3% /18.7% r0.55 12m -13 | 17-19  +6.5% / 6.8% r0.96 12m  -5 |  117/yr inv  51% missed 2
+same, 10 x 7.5%                              | 04-08 +35.8% /30.2% r1.18 12m -25 | 09-12 +20.9% /12.5% r1.67 12m  -4 | 13-16  +9.7% /19.2% r0.50 12m -13 | 17-19  +7.7% / 7.0% r1.10 12m  -5 |   84/yr inv  53% missed 7
+leaders 50% (10 x 5%)                        | 04-08 +25.0% /23.1% r1.08 12m -20 | 09-12 +15.1% /10.3% r1.47 12m  -3 | 13-16  +6.4% /15.9% r0.40 12m -11 | 17-19  +4.7% / 5.5% r0.86 12m  -3 |   84/yr inv  37% missed 0
+leaders 25% (5 x 5%)                         | 04-08 +14.6% /19.2% r0.76 12m -16 | 09-12  +8.2% / 7.6% r1.09 12m  -3 | 13-16  +3.0% /12.6% r0.24 12m  -9 | 17-19  +3.8% / 4.3% r0.89 12m  +0 |   48/yr inv  21% missed 0
+leaders 100% (20 x 5%), A first              | 04-08 +31.2% /30.6% r1.02 12m -26 | 09-12 +18.4% /16.7% r1.10 12m  -9 | 13-16 +14.0% /19.5% r0.72 12m -12 | 17-19  +4.8% /10.2% r0.47 12m  -9 |  138/yr inv  60% missed 100
+leaders alone 75%                            | 04-08 +26.9% /28.8% r0.94 12m -19 | 09-12 +14.7% /12.7% r1.16 12m  -6 | 13-16 +10.4% /11.4% r0.91 12m  -7 | 17-19  +4.7% / 8.5% r0.55 12m  -6 |  105/yr inv  46% missed 0
+-- at most n new buys a week
+3 a week                                     | 04-08 +24.2% /32.5% r0.74 12m -23 | 09-12 +14.7% /11.5% r1.27 12m  -9 | 13-16  +5.7% /16.5% r0.35 12m -10 | 17-19  +4.7% / 8.1% r0.58 12m  -6 |   91/yr inv  43% missed 0
+5 a week                                     | 04-08 +30.6% /29.1% r1.05 12m -24 | 09-12 +14.9% /13.0% r1.15 12m  -9 | 13-16  +7.4% /16.4% r0.45 12m -11 | 17-19  +5.7% / 7.4% r0.77 12m  -6 |  104/yr inv  48% missed 0
+8 a week                                     | 04-08 +29.4% /29.4% r1.00 12m -25 | 09-12 +15.5% /13.1% r1.19 12m  -6 | 13-16  +9.3% /18.3% r0.51 12m -12 | 17-19  +5.3% / 7.7% r0.69 12m  -6 |  111/yr inv  50% missed 2
+-- the book is told to go to cash 4.8 times a year; in the market 69% of days
+   leaders: 105 buys a year; weeks with any buy 30 a year; buys in such a week: median 2, 90th percentile 8, most 15; won 51%, average +3.1%, held 15 sessions (median)
+   by year (account): {2004: np.float64(24.6), 2005: np.float64(120.5), 2006: np.float64(31.0), 2007: np.float64(27.5), 2008: np.float64(-20.2), 2009: np.float64(36.2), 2010: np.float64(5.1), 2011: np.float64(13.6), 2012: np.float64(19.1), 2013: np.float64(11.4), 2014: np.float64(15.8), 2015: np.float64(-6.3), 2016: np.float64(23.0), 2017: np.float64(-4.4), 2018: np.float64(12.5), 2019: np.float64(12.7)}
+-- yearly walk-forward re-choice among 72 settings, judged on growth / worst fall of all earlier years (from 2007)
+   picks: {2007: (10, 0.9, 0.3, 'calm+fast'), 2008: (10, 0.9, 0.3, 'storm+fast'), 2009: (10, 0.9, 0.3, 'storm+fast'), 2010: (10, 0.9, 0.3, 'storm+fast'), 2011: (10, 0.9, 0.3, 'storm+fast'), 2012: (10, 0.9, 0.3, 'storm+fast'), 2013: (10, 0.9, 0.3, 'storm+fast'), 2014: (10, 0.9, 0.3, 'storm+fast'), 2015: (10, 0.9, 0.3, 'storm+fast'), 2016: (10, 0.9, 0.3, 'storm+fast'), 2017: (10, 0.9, 0.3, 'storm+fast'), 2018: (10, 0.9, 0.3, 'storm+fast'), 2019: (10, 0.9, 0.3, 'storm+fast')}
+   2007-12: walk-forward +17.4% / 27.3% | fixed candidate +11.7% / 29.1% | all 72 settings: median +15.2%, worst +7.2%
+   2013-19: walk-forward +6.8% / 22.6% | fixed candidate +8.7% / 18.7% | all 72 settings: median +7.8%, worst +4.8%

@@ -1,0 +1,11 @@
+yearly return if every day were like this (before costs) / yearly volatility / share of days
+calm                     | 04-08 lead    +68% v 44 mkt    +46%  75% | 09-12 lead    +33% v 23 mkt    +11%  75% | 13-16 lead    +34% v 15 mkt    +17%  71% | 17-19 lead    +17% v 12 mkt     -6%  66%
+clouds                   | 04-08 lead    +39% v 42 mkt    +35%   5% | 09-12 lead    +90% v 22 mkt    +66%  11% | 13-16 lead    -12% v 23 mkt    -52%   8% | 17-19 lead     +6% v 14 mkt    -16%  17%
+storm                    | 04-08 lead    -22% v 73 mkt    -23%   9% | 09-12 lead    -11% v 37 mkt    -27%   5% | 13-16 lead    -76% v 50 mkt   -125%   9% | 17-19 lead    +43% v 17 mkt    +39%  16%
+deep                     | 04-08 lead    -42% v 97 mkt    -71%  11% | 09-12 lead   +103% v 30 mkt    +70%   8% | 13-16 lead    +93% v 40 mkt    +53%  12% | 17-19 lead   +286% v 53 mkt    +99%   1%
+calm, index above 200    | 04-08 lead    +72% v 39 mkt    +54%  55% | 09-12 lead    +28% v 20 mkt     +9%  55% | 13-16 lead    +31% v 13 mkt    +13%  48% | 17-19 lead     +5% v 11 mkt    -10%  46%
+calm, index below 200    | 04-08 lead    +57% v 55 mkt    +23%  20% | 09-12 lead    +48% v 30 mkt    +16%  21% | 13-16 lead    +39% v 19 mkt    +27%  23% | 17-19 lead    +45% v 14 mkt     +3%  19%
+clouds, above            | 04-08 lead    -21% v 23 mkt    +25%   1% | 09-12 lead   +100% v 17 mkt    +77%   4% | 13-16 lead    +39% v 11 mkt    +44%   1% | 17-19 lead    -16% v 10 mkt    -18%   7%
+clouds, below            | 04-08 lead    +63% v 48 mkt    +39%   4% | 09-12 lead    +83% v 24 mkt    +60%   7% | 13-16 lead    -16% v 24 mkt    -60%   8% | 17-19 lead    +21% v 17 mkt    -15%  10%
+storm+, above            | 04-08 lead   -510% v 53 mkt   -350%   1% | 09-12 lead   -216% v 33 mkt   -270%   1% | 13-16 lead   -361% vnan mkt   -375%   0% | 17-19 lead    -83% v  9 mkt    -68%   1%
+storm+, below            | 04-08 lead     -0% v 88 mkt    -29%  18% | 09-12 lead    +78% v 32 mkt    +52%  12% | 13-16 lead    +23% v 45 mkt    -21%  20% | 17-19 lead    +69% v 22 mkt    +48%  17%

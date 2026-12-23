@@ -1,0 +1,35 @@
+[
+ {
+  "cut": "2008-02-20",
+  "quarter": "2008-01-01",
+  "readings": 3439,
+  "same_rows": true,
+  "largest_rank_difference": 0.0,
+  "trades": 417,
+  "different": 0,
+  "account_difference": 0.0,
+  "identical": true
+ },
+ {
+  "cut": "2012-08-29",
+  "quarter": "2012-07-01",
+  "readings": 5609,
+  "same_rows": true,
+  "largest_rank_difference": 0.0,
+  "trades": 795,
+  "different": 0,
+  "account_difference": 0.0,
+  "identical": true
+ },
+ {
+  "cut": "2017-05-16",
+  "quarter": "2017-04-01",
+  "readings": 5449,
+  "same_rows": true,
+  "largest_rank_difference": 0.0,
+  "trades": 1125,
+  "different": 0,
+  "account_difference": 0.0,
+  "identical": true
+ }
+]
