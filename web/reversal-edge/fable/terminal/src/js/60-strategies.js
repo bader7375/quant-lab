@@ -45,13 +45,13 @@ const GROUPS = { sa: ["Yours", "Tested and ready to watch", "Research", "Did not
 const stratList = (m = SB.m) => { const L = G.SI[m] ? (G.SI[m].strategies || []).slice() : []; if (m === "sa" && G.lab && G.lab.strat && L.length) L.splice(L.findIndex(s => s.key === "trendR") + 1, 0, G.lab.strat); return L; };
 const stratAt = (m, k) => stratList(m).find(s => s.key === k) || null;
 const perNow = () => SB.per[SB.m], pOf = (s, p) => (s.periods || {})[p] || null;
-const stratLink = s => "#strategies/" + (SB.m === "sa" ? "" : SB.m + ".") + s.key;
+const stratLink = s => "#strategies-" + (SB.m === "sa" ? "" : SB.m + "-") + s.key;
 const stName = (sym, m = SB.m) => { const s = String(sym).split("~")[0], n = nameOf(s, m === "us" ? "us" : "sa"); return n !== s ? n : tidy((G.SI[m] && G.SI[m].names && G.SI[m].names[s]) || s); };
 
 function vStrategies() {
-  const a = String(G.arg || "").split("."), m = a.length > 1 ? a[0] : a[0] ? "sa" : SB.m, k = a[a.length - 1];
+  const a = String(G.arg || "").split("-"), m = a.length > 1 ? a[0] : a[0] ? "sa" : SB.m, k = a[a.length - 1];
   SB.open = ""; if (k && BOOKS[m]) { SB.m = m; SB.open = k; }
-  if (!G.SI[SB.m]) return `<section class="wrap sec"><h2>Strategies</h2><p class="sub">${G.err["si" + SB.m] ? "The strategy book could not be read (" + esc(G.err["si" + SB.m]) + "). Reload the page to try again." : "Opening the strategy book…"}</p></section>`;
+  if (!G.SI[SB.m]) return `<section class="wrap sec"><h1>Strategies</h1><p class="sub">${G.err["si" + SB.m] ? "The strategy book could not be read (" + esc(G.err["si" + SB.m]) + "). Reload the page to try again." : "Opening the strategy book…"}</p></section>`;
   const s = SB.open && stratAt(SB.m, SB.open); if (s) return vStrat(s); SB.open = ""; return vMapOf(G.SI[SB.m]);
 }
 function mStrategies() {
@@ -68,7 +68,7 @@ function vMapOf(I) {
   const lead = SB.m === "us" ? "Four rules on 200 US stocks, on paper. Every number here is flattered: the list was picked in 2026 from stocks that had gone up a lot." : SB.m === "short" ? "Trades held for days, not weeks. None has passed its exam. They are here to be watched, and nothing here is traded." : b && pl ? `In ${yrs(P)}, <b>${esc(nm(best))}</b> grew the most: ${pct(b.g)} a year, but it once fell ${pct(b.dd, 1, false)}. Your plan grew ${pct(pl.g)} a year and never fell more than ${pct(pl.dd, 1, false)}.` : "";
   const groups = GROUPS[SB.m].map((t, k) => [t, L.filter(s => standing(s)[2] === k)]).filter(g => g[1].length);
   const fams = [...new Set(L.map(s => s.fam))];
-  return `<section class="wrap sec"><h2>Strategies</h2><p class="sub">${lead}</p>
+  return `<section class="wrap sec"><h1>Strategies</h1><p class="sub">${lead}</p>
 <div class="tools">${seg("smkt", [["sa", "Saudi"], ["short", "Saudi short"], ["us", "US 200"]], SB.m, "Which rules")}</div>
 <div class="cols side" style="margin-top:18px"><div>
 <h3>Growth against the worst fall</h3><p class="note" style="margin-top:4px">${PSAY[P] || ""}</p>
@@ -148,7 +148,7 @@ function vStrat(s) {
   const line = (t, f) => `<tr><td>${t}</td>${cols.map(k => `<td>${f(pOf(s, k))}</td>`).join("")}</tr>`, watch = Object.keys(s.periods || {}).find(k => /^watch/.test(k)), wp = watch && s.periods[watch];
   const pk = Object.keys(s.pick || {}).filter(k => s.pick[k].days && !/2013-26|2001-26/.test(k)).sort();
   return `<section class="wrap sec" style="padding-top:8px"><a class="link" href="#strategies">${BACK}All strategies</a>
-<div class="row wrapx" style="gap:8px 12px;margin-top:4px"><h2>${esc(nm(s))}</h2><span class="chip ${st[0]}">${st[1]}</span></div><p class="sub">${esc(sayOf(s))}</p>
+<div class="row wrapx" style="gap:8px 12px;margin-top:4px"><h1>${esc(nm(s))}</h1><span class="chip ${st[0]}">${st[1]}</span></div><p class="sub">${esc(sayOf(s))}</p>
 <div class="stats four">${stat(`<span class="${tone(p.g)}">${pct(p.g)}</span>`, term("growth", "growth a year"), "2020 to 2026")}${stat(pct(p.dd, 1, false), term("fall", "worst fall"), "2020 to 2026")}${stat(pct(p.win, 0, false), "of its trades won")}${stat(`<span class="${tone(p.avg)}">${pct(p.avg)}</span>`, "average trade", "after costs")}</div>
 ${watch ? `<p class="note">Since the watch began on 17 December: ${ways(wp.trades, "trade")}, account ${pct(wp.g)}.</p>` : ""}${chooseBox(s)}</section>
 <section class="wrap sec"><h2>Watch it trade</h2><p class="sub">The whole account at the top, one bar for each trade below. Press play, or drag to any day since ${String((s.curve.d || [])[0]).slice(0, 4)}.</p><div id="film">${filmBox()}</div></section>

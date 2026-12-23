@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap">
 <style>
-:root{color-scheme:light dark;
+:root{--notch:env(safe-area-inset-top,0px);color-scheme:light dark;
 --bg:light-dark(#ffffff,#10181c);--surf:light-dark(#f1f5f7,#18242a);--surf2:light-dark(#e2eaee,#22323a);--ink:light-dark(#0e1e26,#edf3f5);--ink2:light-dark(#3d4f58,#bccace);--mut:light-dark(#5a6b74,#93a5ad);--line:light-dark(#dbe4e8,#26363e);--line2:light-dark(#bccad1,#3a4e58);
 --pet:light-dark(#1577a3,#3595c4);--petink:light-dark(#0c6289,#79c3e4);--petbg:light-dark(#e3f0f6,#173646);
 --up:light-dark(#0a8a5e,#19b98a);--upink:light-dark(#07704b,#43cfa1);--upbg:light-dark(#e2f3ec,#12342b);
@@ -23,7 +23,7 @@
 html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Readex Pro",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--bar) + 14px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
-h2{font-size:clamp(23px,5.6vw,30px);line-height:1.15;font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+h1,h2{font-size:clamp(23px,5.6vw,30px);line-height:1.15;font-weight:600;letter-spacing:-.012em;text-wrap:balance}
 h3{font-size:18px;line-height:1.3;font-weight:600}
 small{font-size:14px}b,strong{font-weight:600}
 a{color:var(--petink)}
@@ -53,7 +53,7 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;-web
 .fld{min-height:46px;border:1px solid var(--line2);border-radius:12px;background:var(--bg);padding:0 14px;font-size:16px;width:100%}
 select.fld{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:right 18px center,right 13px center;background-size:5px 5px;background-repeat:no-repeat}
 /* ---- header and tabs ---- */
-#top{position:relative;z-index:20;color:var(--ink)}
+#top{position:relative;z-index:20;color:var(--ink);padding-top:var(--notch)}
 .topin{display:flex;align-items:center;gap:14px;min-height:50px}
 .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:600;font-size:16px;min-height:44px}
 #dayline{font-size:14px;color:var(--mut);margin-left:auto;text-align:right}
@@ -65,7 +65,7 @@ body.onsky #top{position:absolute;left:0;right:0;top:0;color:#fff}body.onsky #da
 /* ---- the sky ---- */
 .sky{color:#fff;position:relative;overflow:hidden;background:linear-gradient(var(--s1),var(--s2) 62%,var(--s3))}
 .sky[data-wx="0"]{--s1:#0f6794;--s2:#2b87b0;--s3:#8cc7d6}.sky[data-wx="1"]{--s1:#2f5d74;--s2:#4c7d93;--s3:#a5bfc6}.sky[data-wx="2"]{--s1:#173c50;--s2:#2d5c73;--s3:#7d9da8}.sky[data-wx="3"]{--s1:#0b2330;--s2:#1a4154;--s3:#5b7f8c}
-.skytext{padding-top:72px;position:relative;z-index:2}
+.skytext{padding-top:calc(72px + var(--notch));position:relative;z-index:2}
 .skytext .cond{font-size:16px;color:rgb(255 255 255/.9)}
 .skytext h1{font-size:clamp(34px,9.6vw,58px);line-height:1.06;font-weight:600;letter-spacing:-.022em;margin-top:8px;max-width:15ch;text-wrap:balance}
 .skytext .because{margin-top:12px;font-size:16px;line-height:1.48;color:rgb(255 255 255/.92);max-width:46ch}
@@ -140,13 +140,13 @@ td{padding:11px 0 11px 12px;text-align:right;border-bottom:1px solid var(--line)
 .div{position:relative;height:10px;border-left:0}.div::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--line2)}.div i{position:absolute;top:0;bottom:0;border-radius:2px}
 .lay{display:grid;grid-template-columns:16px minmax(0,1fr) 46px;gap:12px;width:100%;padding:11px 0;align-items:center;text-align:left}.lays li{border-top:1px solid var(--line)}.lays{margin-top:6px}.lay>i{width:14px;height:4px;border-radius:2px;background:var(--c)}.lay b{display:block;font-weight:500}.lay small{display:block;color:var(--mut);font-size:14px;line-height:1.4}
 .lay u{width:46px;height:28px;border-radius:14px;background:var(--line2);position:relative;transition:background .15s}.lay u::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}.lay[aria-checked=true] u{background:var(--pet)}.lay[aria-checked=true] u::after{transform:translateX(18px)}
-#full{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;overflow:hidden}#fullin{height:100%;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+#full{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;overflow:hidden}#fullin{height:100%;padding:calc(10px + var(--notch)) max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 #full #ctbox{height:100%;display:flex;flex-direction:column}#full #cvbox{flex:1;height:auto!important;min-height:0}#full #cv{touch-action:none}#full .turn{display:grid}#full #ro{margin-top:4px}
 @media(max-width:559px){#ctbox .seg button{padding:0 11px}}
 /* full screen on a low, wide window or a phone turned sideways: one row of controls, one line of numbers, the rest is chart */
 #full.rot #ctbox{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:10px}#full.rot .ctbar{grid-area:1/2;margin:0}#full.rot .ctfoot{grid-area:1/1;margin:0}#full.rot #ro{grid-area:2/1/3/3;display:flex;gap:18px;align-items:baseline;margin:4px 0 0}#full.rot #cvbox{grid-area:3/1/4/3}
 #full.rot .roday{gap:12px}#full.rot .ohlc{display:flex;gap:14px;margin:0}#full.rot .ohlc span{display:flex;gap:5px;align-items:baseline}#full.rot .roev{flex:1;margin:0}#full.rot .roev .mut{display:none}
-#full.rot #fullin{position:absolute;left:100dvw;top:0;width:100dvh;height:100dvw;transform:rotate(90deg);transform-origin:0 0}
+#full.rot #fullin{padding:10px max(12px,env(safe-area-inset-bottom,0px)) 10px max(12px,var(--notch));position:absolute;left:100dvw;top:0;width:100dvh;height:100dvw;transform:rotate(90deg);transform-origin:0 0}
 @media(min-width:900px){.cthead{margin-inline:-12px;max-width:640px}.who{flex:0 1 auto}.who .nm{font-size:22px}.cthead .pr{padding:0 10px 0 22px}.cthead .pr b{font-size:24px}.try{max-width:640px}#full .turn{display:none}}
 /* ---- the strategies ---- */
 a.srow{color:inherit;text-decoration:none}.srow .t.wrapok{white-space:normal}.srow .mid svg{display:block}.fig text.good{fill:var(--upink)}
@@ -182,7 +182,7 @@ dialog::backdrop{background:rgb(6 18 25/.5)}#sheetin{padding:22px max(20px,env(s
 @media(min-width:900px){:root{--bar:0px}body{padding-bottom:40px}#tabs{position:static;display:flex;gap:4px;border:0;background:none;padding:0;margin-left:22px}
 .topin{min-height:68px}#tabs a{flex-direction:row;min-height:44px;padding:0 14px;border-radius:10px;font-size:15px;color:var(--ink2)}#tabs svg{display:none}#tabs a[aria-current=page]{background:var(--petbg)}
 body.onsky #tabs a{color:rgb(255 255 255/.86)}body.onsky #tabs a[aria-current=page]{background:rgb(255 255 255/.18);color:#fff}#dayline{order:3}
-.cols.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}.cols.side{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px}#scene{height:310px}.skytext{padding-top:96px}
+.cols.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}.cols.side{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px}#scene{height:310px}.skytext{padding-top:calc(96px + var(--notch))}
 .hold{grid-template-columns:1fr 1fr;gap:28px 48px}}
 </style>
 </head>
@@ -489,7 +489,7 @@ function vToday() {
   if (d.storm && W.pm_ok) h += `<p class="sub">If one of these closes on ${day(D.day)} at its price or lower, your plan buys it at the next open, ${day(nextDay)}. At most two in one day.</p><ul class="list">${T.ready.slice(0, 5).map(trigRow).join("") || `<li class="item"><span class="s">No stock can reach its buy price in one day.</span></li>`}</ul>${T.blocked.length ? `<details><summary>${ways(T.blocked.length, "more is", "more are")} close but would not be bought</summary><ul class="list" style="margin-top:0">${T.blocked.slice(0, 12).map(t => `<li><button type="button" class="item" data-open="${esc(t.r.sym)}"><span><span class="t">${esc(tidy(t.r.name))}</span><br><span class="s">${esc(missing(t))}</span></span><span class="v">${px(tickDown(t.p))}<br><span class="s">${pct(t.need)}</span></span></button></li>`).join("")}</ul></details>` : ""}<p class="note">The bar is the gap between the last close and the buy price; a full bar is 10%, the most a stock may fall in one day. A second, weekly test at the week's last close can also give a buy; it is in your 16:41 list.${T.under.length ? " Already below its price from an earlier day, so not a new signal: " + T.under.map(t => esc(tidy(t.r.name))).join(", ") + "." : ""}</p>`;
   else h += `<p class="sub">${d.storm ? "The market model is negative, so nothing would be bought tomorrow." : `Nothing, in this weather. Your plan starts buying when ${term("momentum", "market momentum")} falls to −1.18; it is ${num(W.ms, 2)} now.`}</p>`;
   h += `</div><div><h2>Who works in this weather</h2><p class="sub">Every rule earns its money in one kind of weather and waits in the others.</p>${fig("shifts", "Which rule works in which weather")}<p class="note">The yellow mark is today. Only Strategy A trades your money. The other two are followed on paper.</p>`;
-  if (E.open) h += `<h3 style="margin-top:26px">This storm so far</h3><div class="stats">${stat(E.day, "sessions since it began, " + dshort(E.start))}${stat(`<span class="${tone(E.since)}">${pct(E.since)}</span>`, "market since then")}${stat(E.deeper_than + " of " + E.of, "earlier storms were milder")}</div><a class="link" href="#proof">Compare it with the others</a>`;
+  if (E.open) h += `<h3 style="margin-top:26px">This storm so far</h3><div class="stats">${stat(E.day, "sessions since it began, " + dshort(E.start))}${stat(`<span class="${tone(E.since)}">${pct(E.since)}</span>`, "market since then")}${stat(E.deeper_than + " of " + E.of, "earlier storms were milder")}</div><a class="link" href="#proof-storms">Compare it with the others</a>`;
   h += `</div></div></section>`;
   /* the US and the account */
   h += `<section class="sec"><div class="wrap cols two"><div><h2>US market</h2><p class="sub">For watching only. Nothing US is traded.</p>${u && !u.error ? `<ul class="list">${Object.keys(u.etf || {}).map(k => { const e = u.etf[k]; return `<li class="item"><span><span class="t">${k === "SPY" ? "The 500 biggest companies" : k === "QQQ" ? "The big technology companies" : esc(k)}</span><br><span class="s">${esc(k)} · ${e.above ? "above" : "below"} its ${term("avg200", "200-day average")}: the dip rule is ${e.above ? "ready" : "off"}</span></span><span class="v">${px(e.close)}<br><span class="s">avg ${px(e.s200)}</span></span></li>`; }).join("")}${G.U && G.U.weather ? `<li><button type="button" class="item" data-mk="us" data-goto="stocks"><span><span class="t">200 busiest US stocks</span><br><span class="s">${WX[wxOf(G.U.weather.ms)]}, momentum ${num(G.U.weather.ms, 2)}</span></span><span class="v">${(G.U.swing.book.held || []).length}<br><span class="s">held on paper</span></span></button></li>` : ""}</ul><p class="note">New York prices to ${day(u.date)}.</p>` : `<p class="note">No US figures in today's file.</p>`}</div>
@@ -580,7 +580,7 @@ const secSelect = list => `<label class="mut" for="st-sec" style="display:none">
 
 function vStocks() {
   const us = G.mkt === "us", d = X(); if (us && ST.mode === "co") ST.mode = "map";
-  let h = `<section class="sec"><div class="wrap"><div class="row wrapx" style="justify-content:space-between"><h2>${ST.mode === "co" ? "Companies" : ST.mode === "list" ? "Every stock" : "The map"}</h2>${mktSeg()}</div><div style="margin-top:14px">${seg("stmode", us ? [["map", "Map"], ["list", "List"]] : [["map", "Map"], ["list", "List"], ["co", "Companies"]], ST.mode, "Show as")}</div>`;
+  let h = `<section class="sec"><div class="wrap"><div class="row wrapx" style="justify-content:space-between"><h1>${ST.mode === "co" ? "Companies" : ST.mode === "list" ? "Every stock" : "The map"}</h1>${mktSeg()}</div><div style="margin-top:14px">${seg("stmode", us ? [["map", "Map"], ["list", "List"]] : [["map", "Map"], ["list", "List"], ["co", "Companies"]], ST.mode, "Show as")}</div>`;
   if (!d) return h + `<p class="sub">${G.err.us ? "The US figures could not be loaded." : "Loading the US figures…"}</p></div></section>`;
   if (ST.mode === "co") {
     if (!G.fin) return h + `<p class="sub">${esc(G.finErr || G.err.fin || "Loading the accounts…")}</p></div></section>`;
@@ -1033,13 +1033,13 @@ const GROUPS = { sa: ["Yours", "Tested and ready to watch", "Research", "Did not
 const stratList = (m = SB.m) => { const L = G.SI[m] ? (G.SI[m].strategies || []).slice() : []; if (m === "sa" && G.lab && G.lab.strat && L.length) L.splice(L.findIndex(s => s.key === "trendR") + 1, 0, G.lab.strat); return L; };
 const stratAt = (m, k) => stratList(m).find(s => s.key === k) || null;
 const perNow = () => SB.per[SB.m], pOf = (s, p) => (s.periods || {})[p] || null;
-const stratLink = s => "#strategies/" + (SB.m === "sa" ? "" : SB.m + ".") + s.key;
+const stratLink = s => "#strategies-" + (SB.m === "sa" ? "" : SB.m + "-") + s.key;
 const stName = (sym, m = SB.m) => { const s = String(sym).split("~")[0], n = nameOf(s, m === "us" ? "us" : "sa"); return n !== s ? n : tidy((G.SI[m] && G.SI[m].names && G.SI[m].names[s]) || s); };
 
 function vStrategies() {
-  const a = String(G.arg || "").split("."), m = a.length > 1 ? a[0] : a[0] ? "sa" : SB.m, k = a[a.length - 1];
+  const a = String(G.arg || "").split("-"), m = a.length > 1 ? a[0] : a[0] ? "sa" : SB.m, k = a[a.length - 1];
   SB.open = ""; if (k && BOOKS[m]) { SB.m = m; SB.open = k; }
-  if (!G.SI[SB.m]) return `<section class="wrap sec"><h2>Strategies</h2><p class="sub">${G.err["si" + SB.m] ? "The strategy book could not be read (" + esc(G.err["si" + SB.m]) + "). Reload the page to try again." : "Opening the strategy book…"}</p></section>`;
+  if (!G.SI[SB.m]) return `<section class="wrap sec"><h1>Strategies</h1><p class="sub">${G.err["si" + SB.m] ? "The strategy book could not be read (" + esc(G.err["si" + SB.m]) + "). Reload the page to try again." : "Opening the strategy book…"}</p></section>`;
   const s = SB.open && stratAt(SB.m, SB.open); if (s) return vStrat(s); SB.open = ""; return vMapOf(G.SI[SB.m]);
 }
 function mStrategies() {
@@ -1056,7 +1056,7 @@ function vMapOf(I) {
   const lead = SB.m === "us" ? "Four rules on 200 US stocks, on paper. Every number here is flattered: the list was picked in 2026 from stocks that had gone up a lot." : SB.m === "short" ? "Trades held for days, not weeks. None has passed its exam. They are here to be watched, and nothing here is traded." : b && pl ? `In ${yrs(P)}, <b>${esc(nm(best))}</b> grew the most: ${pct(b.g)} a year, but it once fell ${pct(b.dd, 1, false)}. Your plan grew ${pct(pl.g)} a year and never fell more than ${pct(pl.dd, 1, false)}.` : "";
   const groups = GROUPS[SB.m].map((t, k) => [t, L.filter(s => standing(s)[2] === k)]).filter(g => g[1].length);
   const fams = [...new Set(L.map(s => s.fam))];
-  return `<section class="wrap sec"><h2>Strategies</h2><p class="sub">${lead}</p>
+  return `<section class="wrap sec"><h1>Strategies</h1><p class="sub">${lead}</p>
 <div class="tools">${seg("smkt", [["sa", "Saudi"], ["short", "Saudi short"], ["us", "US 200"]], SB.m, "Which rules")}</div>
 <div class="cols side" style="margin-top:18px"><div>
 <h3>Growth against the worst fall</h3><p class="note" style="margin-top:4px">${PSAY[P] || ""}</p>
@@ -1136,7 +1136,7 @@ function vStrat(s) {
   const line = (t, f) => `<tr><td>${t}</td>${cols.map(k => `<td>${f(pOf(s, k))}</td>`).join("")}</tr>`, watch = Object.keys(s.periods || {}).find(k => /^watch/.test(k)), wp = watch && s.periods[watch];
   const pk = Object.keys(s.pick || {}).filter(k => s.pick[k].days && !/2013-26|2001-26/.test(k)).sort();
   return `<section class="wrap sec" style="padding-top:8px"><a class="link" href="#strategies">${BACK}All strategies</a>
-<div class="row wrapx" style="gap:8px 12px;margin-top:4px"><h2>${esc(nm(s))}</h2><span class="chip ${st[0]}">${st[1]}</span></div><p class="sub">${esc(sayOf(s))}</p>
+<div class="row wrapx" style="gap:8px 12px;margin-top:4px"><h1>${esc(nm(s))}</h1><span class="chip ${st[0]}">${st[1]}</span></div><p class="sub">${esc(sayOf(s))}</p>
 <div class="stats four">${stat(`<span class="${tone(p.g)}">${pct(p.g)}</span>`, term("growth", "growth a year"), "2020 to 2026")}${stat(pct(p.dd, 1, false), term("fall", "worst fall"), "2020 to 2026")}${stat(pct(p.win, 0, false), "of its trades won")}${stat(`<span class="${tone(p.avg)}">${pct(p.avg)}</span>`, "average trade", "after costs")}</div>
 ${watch ? `<p class="note">Since the watch began on 17 December: ${ways(wp.trades, "trade")}, account ${pct(wp.g)}.</p>` : ""}${chooseBox(s)}</section>
 <section class="wrap sec"><h2>Watch it trade</h2><p class="sub">The whole account at the top, one bar for each trade below. Press play, or drag to any day since ${String((s.curve.d || [])[0]).slice(0, 4)}.</p><div id="film">${filmBox()}</div></section>
@@ -1248,7 +1248,7 @@ function stormSums() {
   const P = G.D.past || [], b = book("sa", "A"); if (!b) return null; const k = s => +s.replace(/-/g, "");
   return P.map((p, i) => { const a = k(p.start), z = i + 1 < P.length ? k(P[i + 1].start) : 99999999, t = b.rows.filter(r => r[5] === 1 && r[0] >= a && r[0] < z); return { p, n: t.length, won: t.filter(r => r[10] > 0).length, v: t.reduce((x, r) => x + (r[10] || 0) * (r[13] || 0), 0) }; });
 }
-const vProof = () => { const T = PTABS(); if (!T.some(t => t[0] === PF.tab)) PF.tab = "works"; return `<section class="wrap" style="padding-top:26px"><h2>Proof</h2><div class="tools">${seg("ptab", T, PF.tab, "What to look at", true)}</div></section>${({ works: pfWorks, storms: pfStorms, leaders: pfLeaders, choices: pfChoices, record: pfRecord })[PF.tab]()}<section class="wrap sec"><button type="button" class="link" data-words="1">Every word on these screens, explained</button></section>`; };
+const vProof = () => { const T = PTABS(); if (!T.some(t => t[0] === PF.tab)) PF.tab = "works"; return `<section class="wrap" style="padding-top:26px"><h1>Proof</h1><div class="tools">${seg("ptab", T, PF.tab, "What to look at", true)}</div></section>${({ works: pfWorks, storms: pfStorms, leaders: pfLeaders, choices: pfChoices, record: pfRecord })[PF.tab]()}<section class="wrap sec"><button type="button" class="link" data-words="1">Every word on these screens, explained</button></section>`; };
 const mProof = () => { const need = ["sa", "short", "us"].filter(m => !G.SI[m] && !G.err["si" + m]); if (PF.tab === "works" && need.length) Promise.all(need.map(loadIndex)).then(() => { if (G.view === "proof" && PF.tab === "works") paint(true); }); };
 const openWords = () => openSheet("Every word, explained", `<dl class="words">${Object.keys(MEAN).sort((a, b) => MEAN[a][0].localeCompare(MEAN[b][0])).map(k => `<div><dt>${esc(MEAN[k][0])}</dt><dd>${esc(MEAN[k][1])}</dd></div>`).join("")}</dl>`);
 
@@ -1388,7 +1388,10 @@ function paint(keep) {
   try { main.innerHTML = v[0](); mountFigs(main); v[1](); } catch (e) { console.error("view " + G.view, e); main.innerHTML = `<div class="wrap sec"><h2>This screen could not be drawn</h2><p class="sub">The other screens still work. ${esc(why(e))}</p></div>`; }
   scrollTo(0, keep ? y : 0);
 }
-function route() { if (CT.full) fullChart(false); const p = location.hash.replace("#", "").split("/"), h = ALIAS[p[0]] || p[0]; if (FM.play) filmStop(); G.view = VIEW[h] ? h : "today"; G.arg = p.slice(1).join("/"); closeSheet(); paint(); }
+function route() { if (CT.full) fullChart(false); const p = location.hash.replace("#", "").split("-"), h = ALIAS[p[0]] || p[0]; if (FM.play) filmStop(); G.view = VIEW[h] ? h : "today"; G.arg = p.slice(1).join("-");
+  if (G.view === "chart" && G.arg && G.D) { if (G.D.chart.index[G.arg] != null) pick(G.arg, "sa"); else if (((G.U || {}).chart || {}).index && G.U.chart.index[G.arg] != null) pick(G.arg, "us"); }
+  if (G.view === "proof" && PTABS().some(t => t[0] === G.arg)) { PF.tab = G.arg; store.set("prooftab", G.arg); }
+  closeSheet(); paint(); }                                                     /* #chart-2222 opens one stock, #proof-storms one part, #strategies-trendR one rule */
 const go = v => { if (location.hash === "#" + v) route(); else location.hash = v; };
 function pick(sym, mk = G.mkt) { G.mkt = mk; G.sym[mk] = sym; store.set("mkt", mk); store.set(mk === "us" ? "usym" : "sym", sym); }
 function toggleFav(sym) { const k = G.fav.indexOf(sym); if (k >= 0) G.fav.splice(k, 1); else G.fav.push(sym); store.set("fav", JSON.stringify(G.fav)); }
@@ -1407,17 +1410,17 @@ const TAP = {                                                                /* 
   smkt: v => { if (SB.m === v) return; SB.m = v; SB.hi = ""; store.set("smkt", v); paint(true); },
   per: v => { SB.per[SB.m] = v; paint(true); },
   mixe: (v, el) => { SB.mixe = v; store.set("mixe", v); press(el); mixOut(); },
-  choose: v => { const m = SB.m, s = stratAt(m, v), d = { key: v, name: s.name, at: new Date().toISOString().slice(0, 10) }; SB.saving = true; SB.say = ""; paint(true); G.db.doc(PREFS[m]).set(d).then(() => { G.choice[m] = d; }, e => { SB.say = "It could not be saved (" + why(e) + "). Try again in a moment."; }).then(() => { SB.saving = false; if (G.view === "strategies") paint(true); }); },
+  choose: v => { const m = SB.m, s = stratAt(m, v), d = { key: v, name: s.name, at: new Date().toLocaleDateString("en-CA") }; SB.saving = true; SB.say = ""; paint(true); G.db.doc(PREFS[m]).set(d).then(() => { G.choice[m] = d; }, e => { SB.say = "It could not be saved (" + why(e) + "). Try again in a moment."; }).then(() => { SB.saving = false; if (G.view === "strategies") paint(true); }); },
   sbf: (v, el) => { SB.filt = v; SB.n = 12; press(el); sigList(); },
   sbmore: () => { SB.n += 40; sigList(); },
   play: () => filmPlay(),
   spd: (v, el) => { FM.spd = +v; press(el); },
   /* the proof */
-  ptab: v => { PF.tab = v; store.set("prooftab", v); paint(); },
+  ptab: v => go("proof-" + v),
   words: () => openWords(),
   wn: (v, el) => { PF.n = v; press(el); redraw("water"); },
   srule: v => { PF.rule = v; const L = sizeRules()[v][1]; PF.size = Math.max(0, L.findIndex(s => Math.abs(s.mult - 1) < .01)); $("#sizing").innerHTML = sizeBox(); },
-  film: v => { SB.m = "sa"; store.set("smkt", "sa"); FM.want = v; go("strategies/A"); },
+  film: v => { SB.m = "sa"; store.set("smkt", "sa"); FM.want = v; go("strategies-A"); },
   /* the chart */
   picker: () => openPicker(),
   pkmk: v => { G.mkt = v; store.set("mkt", v); pkQ = ""; openPicker(); },
@@ -1449,6 +1452,11 @@ addEventListener("hashchange", route);
 const recolour = () => { inkCache = {}; chartRepaint(); filmDraw(); };
 try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolour); } catch (e) { /* old browser: colours follow on the next draw */ }
 new MutationObserver(recolour).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+/* a new version of the page reloads it for everyone who has it open: keep what was typed in the search fields */
+const HOT = window.claude && window.claude.hot;
+if (HOT && HOT.snapshot) HOT.snapshot(() => ({ v: 1, st: ST.q, sb: SB.q }));
+if (HOT && HOT.ready) HOT.ready(d => { if (!d || d.v !== 1 || !(d.st || d.sb)) return; ST.q = String(d.st || ""); SB.q = String(d.sb || ""); if (G.D) paint(true); });
 
 /* ---------- start ---------- */
 const say = t => { const w = $("#wait"); if (w) w.textContent = t; };

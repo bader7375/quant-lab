@@ -12,7 +12,10 @@ function paint(keep) {
   try { main.innerHTML = v[0](); mountFigs(main); v[1](); } catch (e) { console.error("view " + G.view, e); main.innerHTML = `<div class="wrap sec"><h2>This screen could not be drawn</h2><p class="sub">The other screens still work. ${esc(why(e))}</p></div>`; }
   scrollTo(0, keep ? y : 0);
 }
-function route() { if (CT.full) fullChart(false); const p = location.hash.replace("#", "").split("/"), h = ALIAS[p[0]] || p[0]; if (FM.play) filmStop(); G.view = VIEW[h] ? h : "today"; G.arg = p.slice(1).join("/"); closeSheet(); paint(); }
+function route() { if (CT.full) fullChart(false); const p = location.hash.replace("#", "").split("-"), h = ALIAS[p[0]] || p[0]; if (FM.play) filmStop(); G.view = VIEW[h] ? h : "today"; G.arg = p.slice(1).join("-");
+  if (G.view === "chart" && G.arg && G.D) { if (G.D.chart.index[G.arg] != null) pick(G.arg, "sa"); else if (((G.U || {}).chart || {}).index && G.U.chart.index[G.arg] != null) pick(G.arg, "us"); }
+  if (G.view === "proof" && PTABS().some(t => t[0] === G.arg)) { PF.tab = G.arg; store.set("prooftab", G.arg); }
+  closeSheet(); paint(); }                                                     /* #chart-2222 opens one stock, #proof-storms one part, #strategies-trendR one rule */
 const go = v => { if (location.hash === "#" + v) route(); else location.hash = v; };
 function pick(sym, mk = G.mkt) { G.mkt = mk; G.sym[mk] = sym; store.set("mkt", mk); store.set(mk === "us" ? "usym" : "sym", sym); }
 function toggleFav(sym) { const k = G.fav.indexOf(sym); if (k >= 0) G.fav.splice(k, 1); else G.fav.push(sym); store.set("fav", JSON.stringify(G.fav)); }
@@ -31,17 +34,17 @@ const TAP = {                                                                /* 
   smkt: v => { if (SB.m === v) return; SB.m = v; SB.hi = ""; store.set("smkt", v); paint(true); },
   per: v => { SB.per[SB.m] = v; paint(true); },
   mixe: (v, el) => { SB.mixe = v; store.set("mixe", v); press(el); mixOut(); },
-  choose: v => { const m = SB.m, s = stratAt(m, v), d = { key: v, name: s.name, at: new Date().toISOString().slice(0, 10) }; SB.saving = true; SB.say = ""; paint(true); G.db.doc(PREFS[m]).set(d).then(() => { G.choice[m] = d; }, e => { SB.say = "It could not be saved (" + why(e) + "). Try again in a moment."; }).then(() => { SB.saving = false; if (G.view === "strategies") paint(true); }); },
+  choose: v => { const m = SB.m, s = stratAt(m, v), d = { key: v, name: s.name, at: new Date().toLocaleDateString("en-CA") }; SB.saving = true; SB.say = ""; paint(true); G.db.doc(PREFS[m]).set(d).then(() => { G.choice[m] = d; }, e => { SB.say = "It could not be saved (" + why(e) + "). Try again in a moment."; }).then(() => { SB.saving = false; if (G.view === "strategies") paint(true); }); },
   sbf: (v, el) => { SB.filt = v; SB.n = 12; press(el); sigList(); },
   sbmore: () => { SB.n += 40; sigList(); },
   play: () => filmPlay(),
   spd: (v, el) => { FM.spd = +v; press(el); },
   /* the proof */
-  ptab: v => { PF.tab = v; store.set("prooftab", v); paint(); },
+  ptab: v => go("proof-" + v),
   words: () => openWords(),
   wn: (v, el) => { PF.n = v; press(el); redraw("water"); },
   srule: v => { PF.rule = v; const L = sizeRules()[v][1]; PF.size = Math.max(0, L.findIndex(s => Math.abs(s.mult - 1) < .01)); $("#sizing").innerHTML = sizeBox(); },
-  film: v => { SB.m = "sa"; store.set("smkt", "sa"); FM.want = v; go("strategies/A"); },
+  film: v => { SB.m = "sa"; store.set("smkt", "sa"); FM.want = v; go("strategies-A"); },
   /* the chart */
   picker: () => openPicker(),
   pkmk: v => { G.mkt = v; store.set("mkt", v); pkQ = ""; openPicker(); },
@@ -73,6 +76,11 @@ addEventListener("hashchange", route);
 const recolour = () => { inkCache = {}; chartRepaint(); filmDraw(); };
 try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolour); } catch (e) { /* old browser: colours follow on the next draw */ }
 new MutationObserver(recolour).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+/* a new version of the page reloads it for everyone who has it open: keep what was typed in the search fields */
+const HOT = window.claude && window.claude.hot;
+if (HOT && HOT.snapshot) HOT.snapshot(() => ({ v: 1, st: ST.q, sb: SB.q }));
+if (HOT && HOT.ready) HOT.ready(d => { if (!d || d.v !== 1 || !(d.st || d.sb)) return; ST.q = String(d.st || ""); SB.q = String(d.sb || ""); if (G.D) paint(true); });
 
 /* ---------- start ---------- */
 const say = t => { const w = $("#wait"); if (w) w.textContent = t; };

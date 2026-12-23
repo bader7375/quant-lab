@@ -76,7 +76,7 @@ const secSelect = list => `<label class="mut" for="st-sec" style="display:none">
 
 function vStocks() {
   const us = G.mkt === "us", d = X(); if (us && ST.mode === "co") ST.mode = "map";
-  let h = `<section class="sec"><div class="wrap"><div class="row wrapx" style="justify-content:space-between"><h2>${ST.mode === "co" ? "Companies" : ST.mode === "list" ? "Every stock" : "The map"}</h2>${mktSeg()}</div><div style="margin-top:14px">${seg("stmode", us ? [["map", "Map"], ["list", "List"]] : [["map", "Map"], ["list", "List"], ["co", "Companies"]], ST.mode, "Show as")}</div>`;
+  let h = `<section class="sec"><div class="wrap"><div class="row wrapx" style="justify-content:space-between"><h1>${ST.mode === "co" ? "Companies" : ST.mode === "list" ? "Every stock" : "The map"}</h1>${mktSeg()}</div><div style="margin-top:14px">${seg("stmode", us ? [["map", "Map"], ["list", "List"]] : [["map", "Map"], ["list", "List"], ["co", "Companies"]], ST.mode, "Show as")}</div>`;
   if (!d) return h + `<p class="sub">${G.err.us ? "The US figures could not be loaded." : "Loading the US figures…"}</p></div></section>`;
   if (ST.mode === "co") {
     if (!G.fin) return h + `<p class="sub">${esc(G.finErr || G.err.fin || "Loading the accounts…")}</p></div></section>`;
