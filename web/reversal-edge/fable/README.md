@@ -30,7 +30,7 @@ scheduled tasks are untouched.
 | `pick.py` | research only (rounds 95-97): the learned pick score's events, the features known at the close (with Bollinger and range measures from round 97), swing-trade and reversal outcomes, yearly walk-forward models. Nothing beat "most volatile first" or volatility alone, so nothing daily uses it |
 | `upload_plan.py`, `check_live.py`, `daily_note.py` | the daily refresh: which documents to write (and which to skip), the check against your live list, the reply's table |
 | `store_from_list.py` | the daily refresh (2026-12-23): turns a saved `db_list` / `db_query` file into the store folder `upload_plan.py` reads |
-| `terminal/reversal-edge-fable.html` | the phone terminal (a Claude artifact): https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 |
+| `terminal/reversal-edge-fable.html` | the phone terminal (a Claude artifact): https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 . Built from `terminal/src/`; do not edit it by hand |
 | `../pine/fable_swing.pine`, `../pine/fable_ladder.pine` | TradingView: market weather behind the price, the buys and sales of each rule, the buy-line and sell-level prices |
 | `../pine/rebound_edge.pine` | TradingView: the Rebound Edge pane, its table and its cone. Written by `pine/make_rebound_edge.py` from the model file |
 | `../pine/hold_edge.pine` | TradingView: the Hold Edge line and table for a trade whose buy date you give. Written by `pine/make_hold_edge.py` |
@@ -74,26 +74,36 @@ the Saudi design gate), `r78` (the Fable swing: confirmed against the live rule)
 | what it settles | the stop question: trades that were down 10% or more after 5 or 10 sessions went on to make +6% to +16% from there, in both periods |
 
 ## The terminal
-Six views, one page, built for the phone:
-- **Today**: the market weather, the swing's orders for the 10:00 open, your live plan, the stocks nearest the buy zone.
-- **Scanner**: a Signals | Company figures switch (2026-12-17): the company figures show every Saudi stock's latest accounts side by side (market value, P/E, yield, return on equity, profit growth, margin, debt), with filters and sorting. Signals: every liquid stock with its stretch Z, the close that puts it on the buy line tomorrow, the gates, its state (buy, sell, held, in the zone, near). Search, filters, sorting, your own starred list.
-- **Chart**: (2026-12-20) a **decision card** for every Saudi stock, at the top of the panel under the chart: one verdict (buy at the next open, held, sell at the next open, near a swing buy, near a trend buy, watch, or avoid) from your live plan's book (Strategy A), the trend book with the stock ranker, the company figures and the chart lines; the reasons in three rows (business, price against the sector, timing), the conditions your research tested marked ✓ / ✕, and what would change the verdict. (2026-12-17) a ranker pane (the stock ranker's reading each session, 50% = your gate), a strength pane (the last 60 sessions against the market), trend lines (100- and 200-day averages, the 6-month high), the trend book's trades and dividend days, and a company card with the latest accounts and the trend book's checklist. Candlesticks for any stock you choose, with the buy line and the sell level as prices, the weather behind, the tested swing's buys and sales with their results, crosses that were not bought and why, Bollinger Bands (20, 2: the 20-session average with lines 2 standard deviations above and below; a Bollinger switch, %B and band width in the readout), the stretch Z below, an Edge pane under it (bars: Rebound Edge on every stretched session; line: Hold Edge on every session a trade was held), and a cone of where similar past cases stood 1 to 40 sessions on. A Swing / Live switch shows your live rule's trades instead (tested book, 40-session hold) with the 40-session versions of both indicators, the ones in your daily list.
-- **Books**: the swing, the live rule and the ladder: orders, positions, the record by year.
-- **Strategies** (the strategy book, 2026-12-14, your request "every strategy put it in the book and i choose which one"): every
-  strategy side by side by period; for the one you open: its rule in words, its numbers by period (with what its skipped signals
-  would have made), which signal to buy on a busy day (the most volatile, the second and a random signal of the same day, with
-  each signal's place in its day's order), its account curve against the Fable swing, year by year, its book today (a replay since 2013, not your
-  account), and every signal with filters (bought / skipped, year, stock). "Work with this one" saves your choice in the
-  terminal's database (`prefs/choice`); it changes nothing in your live list. A Saudi | US 200 switch (2026-12-15) shows the four US
-  rules of round 98 the same way, with every signal since 2001 (busy rules keep their older signals in fewer years); the US choice is
-  `prefs/choice_us`. Nothing US is traded. A third option, Saudi short (2026-12-16), shows the short reversal rules of rounds
-  100-101 the same way (`fable/s_short_*`; choice `prefs/choice_short`); none has passed, they are there to be watched.
-- **Research**: the evidence tables, every change that was tested and rejected (Ideas), the US 200 results (round 84), every sell-off since 2013, a position-size calculator, and the edge map (average next 5 sessions by stretch and weather).
+Rebuilt on 2026-12-23 (your request: "upgrade it, like everything inside, from the chart and visuals until the strategy").
+One page, five screens, made for the phone, light and dark. The source is in `terminal/src/` (one style sheet, nine script parts);
+`python3 terminal/src/build.py` writes the page that is published, `terminal/reversal-edge-fable.html`. The page of before is in git
+(commit `5e0b868`).
+- **Today**: one sentence for tomorrow's open from your live plan (Strategy A), over a picture of the market's last 380 sessions as
+  a dune under its weather. Then your real positions (from `plan/now`, see below) with the day of 40 each one is on, how they
+  compare with 483 past storm buys, the prices that would make a stock a buy at the next close, which engine works in this weather,
+  this storm so far, the US in three lines, and your account size (kept on the device only).
+- **Stocks**: a map of every stock (stretch against the stock model's score, your plan's buy corner shaded), a list, and the
+  companies with one figure at a time as a strip per sector. Saudi or US 200.
+- **Chart**: candles on a canvas: drag, pinch, tap a day. Four ready views (Simple, Storm plan, Trend, All) and 16 layers you can
+  switch by hand. A slider tries a close for tomorrow and says what your plan would do. Below: the verdict, what matters most in
+  order, the rest of the trade, the company, and what each rule did in this stock. Full screen, also sideways.
+- **Strategies**: every rule on one map (growth against its worst fall), one line each in the list, and per rule a **film** of its
+  account and trades since 2013 that you can play, scrub or start at any storm. "Give the calm weather a job" mixes Strategy A with
+  a second engine at any share from 0 to 75%. "Work with this one" saves a bookmark (`prefs/choice`, `prefs/choice_us`,
+  `prefs/choice_short`); it changes nothing in your live list.
+- **Proof**: the evidence as questions with an answer and a picture: Strategy A storm by storm, practice years against exam years,
+  why it buys only in storms, other countries, what is not proven; this storm against the 17 before it; the stop question, position
+  size, the 36 changes that were tested; and the record of every evening. Old links (`#scanner`, `#books`, `#research`) still work.
 
-**US 200** (round 84, on paper, for watching): a Saudi | US 200 switch on the Scanner and the Chart shows the 200 US-listed stocks with
+Two documents are new in the terminal's database. Both are optional; the page says so when one is missing:
+- `plan/now`: your real positions and the day they were checked, copied by hand from your decision log. Today shows them, and says
+  how old the copy is. The daily refresh does not write it yet (a decision for you).
+- `lab/leaders`: round 106's results, for the Strategies and Proof screens.
+
+**US 200** (round 84, on paper, for watching): a Saudi | US 200 switch on Stocks, the Chart and Strategies shows the 200 US-listed stocks with
 the most options activity (Yahoo's option screeners, 2026-11-24: NVDA, INTC, AAPL, TSLA ...). Same swing rule, price-only (the US has
 no ML rank, market model or company-accounts check), the US weather from the equal-weight average of the 183 stocks with 3+ years of
-prices; stocks with less history are shown and marked new, never bought. Today has a US 200 card (weather, paper orders, positions).
+prices; stocks with less history are shown and marked new, never bought. Today has three lines on the US.
 Nothing in the US view is traded. Rebound Edge and Hold Edge there use formulas fitted on 23 markets outside the US (`fable/us_model.json`).
 
 ## How the terminal gets its data
