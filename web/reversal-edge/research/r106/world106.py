@@ -73,8 +73,8 @@ if __name__ == "__main__":
         with ProcessPoolExecutor(int(os.environ.get("WORKERS", 4))) as ex: res = list(ex.map(report, mks))
         ps = [e[0] for e in ERAS] + ["2007-26"]; print("market        " + " | ".join(f"{p}: link (calm), growth, random, beats" for p in ps))
         for o in sorted(res, key=lambda o: -o["2020-26"]["ic"]): print(f"{o['market']:12s}  " + " | ".join(f"{o[p]['ic']:+.3f} ({o[p]['ic_calm']:+.3f}) {100*o[p]['g']:+6.1f}% {100*o[p]['random']:+6.1f}% {100*o[p]['beats']:3.0f}%" for p in ps) + f" | {o['stocks']} stocks, {o['places']} places")
-        n = len(res); sm = {p: dict(link_above_0=sum(o[p]["ic"] > 0 for o in res), calm_link_above_0=sum(o[p]["ic_calm"] > 0 for o in res), mean_link=round(float(np.mean([o[p]["ic"] for o in res])), 4), mean_calm_link=round(float(np.mean([o[p]["ic_calm"] for o in res])), 4),
+        n = len(res); sm = {p: dict(link_above_0=sum(o[p]["ic"] > 0 for o in res), calm_link_above_0=sum(o[p]["ic_calm"] > 0 for o in res), with_data=sum(o[p]["days"] > 0 for o in res), mean_link=round(float(np.nanmean([o[p]["ic"] for o in res])), 4), mean_calm_link=round(float(np.nanmean([o[p]["ic_calm"] for o in res])), 4),
                                     beats_middle_random=sum(o[p]["g"] > o[p]["random"] for o in res), mean_gain=round(float(np.mean([o[p]["g"] - o[p]["random"] for o in res])), 4)) for p in ps}
         for p in ps: print(p, sm[p], "of", n)
-        w = sm["2020-26"]; ok = w["link_above_0"] >= 18 and w["beats_middle_random"] >= 17; print("works abroad (as written before the run):", "yes" if ok else "no"); json.dump(dict(markets=res, summary=sm, count=n, works_abroad=bool(ok)), open(os.path.join(OUT, "..", "r106_world.json"), "w"), indent=1)
+        w = sm["2020-26"]; ok = w["link_above_0"] >= 18 and w["beats_middle_random"] >= 17; print("works abroad (as written before the run):", "yes" if ok else "no"); json.dump(json.loads(json.dumps(dict(markets=res, summary=sm, count=n, works_abroad=bool(ok))), parse_constant=lambda _: None), open(os.path.join(OUT, "..", "r106_world.json"), "w"), indent=1)      # no data = null
     print(f"{time.time() - t0:.0f}s")

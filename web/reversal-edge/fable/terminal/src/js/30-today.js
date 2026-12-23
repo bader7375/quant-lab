@@ -79,7 +79,7 @@ FIG.normal = (el, W) => {
 /* ---------- which rule works in which weather ---------- */
 FIG.shifts = (el, W) => {
   const ms = G.D.weather.ms, lo = Math.min(-4.2, ms - .4), hi = Math.max(3, ms + .4), x = v => (v - lo) / (hi - lo) * W, RH = 50, T = 48;
-  const rows = [["Strategy A, your live plan", "buys stocks that fell too far", lo, GATE, "var(--pet)", 1], ["Trend book, on paper", "buys rising, profitable companies", GATE, hi, "var(--och)", 0], ["The Leaders, being tested", "holds the ten best-ranked stocks", CALM, hi, "var(--plum)", 0]], H = T + rows.length * RH + 4;
+  const rows = [["Strategy A, your live plan", "buys stocks that fell too far", lo, GATE, "var(--pet)", 1], ["Trend book, on paper", "buys rising, profitable companies", GATE, hi, "var(--och)", 0], ["The Leaders, on paper", "holds the ten best-ranked stocks", CALM, hi, "var(--plum)", 0]], H = T + rows.length * RH + 4;
   const name = r => r[0] + (ms > r[2] && ms <= r[3] ? ": on duty" : ": waits"), cut = rows.map((r, i) => { const w = name(r).length * 7.3 + 6, m = x(ms); return (i ? m > W - w : m < w) ? [T + i * RH + 12, T + i * RH + 37] : null; }).filter(Boolean);
   const zs = [["Deep storm", lo, DEEP, 3], ["Storm", DEEP, GATE, 2], ["", GATE, CALM, 1], ["Calm", CALM, hi, 0]];
   el.innerHTML = svg(W, H, zs.map(z => `<rect x="${f1(x(z[1]) + (z[1] === lo ? 0 : 1))}" y="20" width="${f1(x(z[2]) - x(z[1]) - (z[1] === lo ? 1 : 2))}" height="12" rx="3" fill="var(--w${z[3]})"/>` + (z[0] ? txt((x(z[1]) + x(z[2])) / 2, 13, z[0], { a: "middle", c: "ink2" }) : "")).join("")

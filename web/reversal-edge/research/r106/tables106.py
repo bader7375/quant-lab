@@ -21,9 +21,18 @@ if C:
     print("\nPASS:", "yes" if C["PASS"] else "no"); print("\nYear by year, A + Leaders 75%:", ", ".join(f"{y} {g(v)}" for y, v in C["by_year"].items() if int(y) >= 2013))
 if M:
     for key, nm in (("mix", "idle money earning nothing"), ("interest", "idle money earning the US T-bill rate")):
-        print(f"\n### Strategy A with a second engine, {nm}\n"); ps = ["2013-19", "2020-26", "2023-26"]; head("share for the second engine", *[f"Leaders {p}" for p in ps], *[f"trend + model {p}" for p in ps]); cel = lambda c: f"{g(c[0])} / {d(c[1])}"
-        for s in sorted(M[key]["leaders"], key=float): row(s + "%", *[cel(M[key][e][s][p]) for e in ("leaders", "trendR") for p in ps])
+        print(f"\n### Strategy A with a second engine, {nm}\n"); ps = ["2013-19", "2020-26", "2023-26"]; head("share for the second engine", *[f"Leaders {p}" for p in ps], *[f"trend + model {p}" for p in ps], *[f"half of each {p}" for p in ps]); cel = lambda c: f"{g(c[0])} / {d(c[1])}"
+        for s in ("0", "10", "25", "50", "75"): row(s + "%", *[cel(M[key][e][s][p]) for e in ("leaders", "trendR", "both") for p in ps])
+YR = J("r106_years.json")
+if YR:
+    BK = [k for k in YR if k != "calm_share_of_days"]; print("\n### Year by year, the whole account\n"); head("year", *BK)
+    for y in YR[BK[0]]["by_year"]: row(y, *[g(YR[k]["by_year"][y]) for k in BK])
+    row("losing years since 2013", *[YR[k]["losing_years"] for k in BK]); row("longest wait below an old high, months", *[f"{YR[k]['longest_wait_months']:.0f}" for k in BK]); row("below its high on 2026-12-23", *[d(YR[k]["below_high_now"]) for k in BK])
+    for p in ("2013-19", "2020-26", "2023-26"): row(f"money at work, {p}", *[f"{100 * YR[k]['invested'][p]:.0f}%" for k in BK])
+    print("\nShare of days on which the Leaders' weather was IN: " + ", ".join(f"{p} {100 * v:.0f}%" for p, v in YR["calm_share_of_days"].items()))
 if W:
     print("\n### Other markets (information only)\n"); ps = ["2007-12", "2013-19", "2020-26"]; head("market", "stocks", "places", *[f"{p}: link / Leaders / middle random / beats" for p in ps])
-    for o in sorted(W["markets"], key=lambda o: -o["2020-26"]["ic"]): row(o["market"], o["stocks"], o["places"], *[f"{o[p]['ic']:+.3f} / {g(o[p]['g'])} / {g(o[p]['random'])} / {100 * o[p]['beats']:.0f}%" for p in ps])
-    print(); [print("-", p, W["summary"][p]) for p in ps]; print("\nWorks abroad (as defined before the run):", "yes" if W["works_abroad"] else "no")
+    for o in sorted(W["markets"], key=lambda o: -o["2020-26"]["ic"]): row(o["market"], o["stocks"], o["places"], *["no data" if o[p]["ic"] is None else f"{o[p]['ic']:+.3f} / {g(o[p]['g'])} / {g(o[p]['random'])} / {100 * o[p]['beats']:.0f}%" for p in ps])
+    print("\nIn short:\n"); head("", *ps); Q = lambda k, f=str: [f(W["summary"][p][k]) for p in ps]; wd = lambda p: [o[p]["g"] - o[p]["random"] for o in W["markets"] if o[p]["days"]]
+    row("markets with data", *Q("with_data")); row("rank link above 0 (18 needed in 2020-26)", *Q("link_above_0")); row("the Leaders beat the middle random book (17 needed in 2020-26)", *Q("beats_middle_random"))
+    row("average rank link", *Q("mean_link", lambda v: f"{v:+.3f}")); row("average gain over the middle random book, points a year", *[f"{100 * sum(wd(p)) / len(wd(p)):+.1f}" for p in ps]); print("\nWorks abroad (as defined before the run):", "yes" if W["works_abroad"] else "no")

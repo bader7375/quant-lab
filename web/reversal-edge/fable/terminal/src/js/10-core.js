@@ -95,7 +95,8 @@ function loadFin() { if (!G.db || G.fin) return Promise.resolve(G.fin);
     return G.fin = { asof: d.asof, by, list, divs: d.divs || {}, sum: d.summary || {} }; })); }
 const BOOKS = { sa: "fable/s_", us: "us/s_", short: "fable/s_short_" };
 /* the weekly lines are stamped with the end of the week: the last point must not carry a date after the last close */
-const loadIndex = m => !G.db || G.SI[m] ? Promise.resolve(G.SI[m]) : once("si" + m, () => readDoc(BOOKS[m] + "index").then(d => { const z = d && +String(d.asof).replace(/-/g, ""); return G.SI[m] = d && Object.assign({}, d, { strategies: (d.strategies || []).map(s => { const c = s.curve; return c && c.d && c.d.length && z && c.d[c.d.length - 1] > z ? Object.assign({}, s, { curve: { d: c.d.slice(0, -1).concat(z), v: c.v } }) : s; }) }); }));
+const trimmed = (s, asof) => { const c = s.curve, z = +String(asof || "").replace(/-/g, ""); return c && c.d && c.d.length && z && c.d[c.d.length - 1] > z ? Object.assign({}, s, { curve: { d: c.d.slice(0, -1).concat(z), v: c.v } }) : s; };
+const loadIndex = m => !G.db || G.SI[m] ? Promise.resolve(G.SI[m]) : once("si" + m, () => readDoc(BOOKS[m] + "index").then(d => G.SI[m] = d && Object.assign({}, d, { strategies: (d.strategies || []).map(s => trimmed(s, d.asof)) })));
 const loadBook = (m, k) => !G.db || G.SDOC[m + k] ? Promise.resolve(G.SDOC[m + k]) : once("s" + m + k, () => readDoc(BOOKS[m] + k).then(d => { if (d) G.SDOC[m + k] = { asof: d.asof, now: d.now || {}, rows: flatRows(d.sig, (d.fields || []).length || 15) }; return G.SDOC[m + k]; }));
 const book = (m, k) => G.SDOC[m + k] || null, strat = (m, k) => G.SI[m] && (G.SI[m].strategies || []).find(s => s.key === k) || null;
 

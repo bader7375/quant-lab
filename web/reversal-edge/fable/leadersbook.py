@@ -39,15 +39,15 @@ def main():
     import strategies as ST, bookparts as BP
     B = ST.BY; T = B.T; d = B.dates; D2 = json.load(open(os.path.join(R106, "r106_d2.json"))); loss = B.LOSS if D2["leave_out_losses"] else None
     if len(sys.argv) > 1 and sys.argv[1] == "check": raise SystemExit(0 if check(B, loss) else 1)
-    E = L.engine(B, loss=loss, w=.10); eq0, inv, tr, _ = L.run(B, [E], start=START); eqi, _, _, _ = L.run(B, [E], start=START, cash=True); out = ~E["regime"]     # the whole account in the book, as the other strategies are shown
-    rows = [(int(r.i), int(r.j), 1, int(r.d1), float(r.entry), int(r.xo) if r.xo >= 0 else None, float(r.exit), float(r.net), -1 if r.xo < 0 else (1 if out[r.xo - 1] else 0), .10) for r in tr.itertuples()]
+    W1 = L.RULE["w"]; E = L.engine(B, loss=loss); eq0, inv, tr, _ = L.run(B, [E], start=START); eqi, _, _, _ = L.run(B, [E], start=START, cash=True); out = ~E["regime"]     # exactly the tested book: 10 places of 7.5%, the rest in cash
+    rows = [(int(r.i), int(r.j), 1, int(r.d1), float(r.entry), int(r.xo) if r.xo >= 0 else None, float(r.exit), float(r.net), -1 if r.xo < 0 else (1 if out[r.xo - 1] else 0), W1) for r in tr.itertuples()]
     held = {int(r.j): r for r in tr[tr.xo < 0].itertuples()}; sells, buys = orders(E, T - 1, set(held)); nm = ST.nmof; R = BP.R
-    pos = lambda j, r: dict(sym=str(B.cols[j]), name=nm(str(B.cols[j]))[:30], w=.10, signal=str(d[r.i].date()), bought=str(d[r.d1].date()), entry=R(r.entry, 3), last=R(B.Cf[T - 1, j], 3), ret=R(B.Cf[T - 1, j] / r.entry - 1, 4), held=int(T - r.d1))
-    now = dict(held=[pos(j, r) for j, r in held.items() if j not in sells], due=[pos(j, held[j]) for j in sells], buys=[dict(sym=str(B.cols[j]), name=nm(str(B.cols[j]))[:30], w=.10, signal=str(d[T - 1].date()), close=R(B.Cl[T - 1, j], 3)) for j in buys],
+    pos = lambda j, r: dict(sym=str(B.cols[j]), name=nm(str(B.cols[j]))[:30], w=W1, signal=str(d[r.i].date()), bought=str(d[r.d1].date()), entry=R(r.entry, 3), last=R(B.Cf[T - 1, j], 3), ret=R(B.Cf[T - 1, j] / r.entry - 1, 4), held=int(T - r.d1))
+    now = dict(held=[pos(j, r) for j, r in held.items() if j not in sells], due=[pos(j, held[j]) for j in sells], buys=[dict(sym=str(B.cols[j]), name=nm(str(B.cols[j]))[:30], w=W1, signal=str(d[T - 1].date()), close=R(B.Cl[T - 1, j], 3)) for j in buys],
                **{"in": bool(E["regime"][T - 1])}); now["invested"] = R(sum(p["w"] for p in now["held"]) + sum(p["w"] for p in now["buys"]), 4)
     pers = {k: v for k, v in ST.PER.items() if k != "2004-12"}; text = json.load(open(os.path.join(R106, "lab_text.json"))); C = json.load(open(os.path.join(R106, "r106_confirm.json"))); M = json.load(open(os.path.join(R106, "r106_mix.json")))
     sig = BP.pack(B, rows, lambda i, j: 0, Z=np.where(E["rank"] >= 0, E["rank"] * 100, np.nan)); n = len(ST.FIELDS); sig[14::n] = [0] * (len(sig) // n)
-    strat = dict(key="leaders", name="The Leaders", status="research", since=text["since"], fam="trend", gated=True, text=text["text"], note=text["note"], stand=text["stand"], zname="stock model score", exit0="its model score fell below 50",
+    strat = dict(key="leaders", name="The Leaders", status="research", since=text["since"], fam="trend", gated=True, share=round(E["slots"] * W1, 4), text=text["text"], note=text["note"], stand=text["stand"], zname="stock model score", exit0="its model score fell below 50",
                  exit1="the weather turned: the book sold everything", sellnote="at a weekly check when its score is below 50, or when the weather turns", periods=BP.stats(B, rows, eq0, eqi, pers), pick={}, years=BP.years(B, rows, eq0, START), curve=BP.curve(eq0, START),
                  now=dict(held=len(now["held"]), due=len(now["due"]), buys=len(now["buys"]), invested=now["invested"]))
     doc = dict(v=1, asof=str(d[-1].date()), day=str(ST.day.date()), fields=ST.FIELDS, sig=sig, now=now, strat=strat, mix=M["mix"], mixi=M["interest"], sizes=M["sizes"], passed=bool(C["PASS"]), blocks=text["blocks"])

@@ -2,6 +2,24 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+27. OPEN since 2026-12-23 (the user: "I have system I want to upgrde it ... like everything inside. from the chart and visuals until the
+   strategy by itself"): round 106 (r106/RESULTS.md). A second engine for calm weather next to Strategy A. The Leaders (the ten stocks the
+   ranker likes most, checked once a week, sold when the weather turns) PASSED all seven registered tests, but by the registered order the
+   trend book with the ranker (round 105, item 26) stays the first candidate. Nothing traded changed; the Leaders are on paper from the
+   2026-12-24 session (fable/leadersbook.py, terminal document lab/leaders).
+   DECISION for the user: which calm engine (trend book with ranker, the Leaders, half of each, or none), and with which share of the account.
+   One account, growth a year / worst fall, idle money earning nothing (this session's retrain of the ranker):
+   | share | 2020-26: trend + ranker | the Leaders | half of each | 2023-26: trend + ranker | the Leaders | half of each |
+   |---|---|---|---|---|---|---|
+   | 0% (A alone) | +1.1% / 3.8% | +1.1% / 3.8% | +1.1% / 3.8% | +0.9% / 3.4% | +0.9% / 3.4% | +0.9% / 3.4% |
+   | 25% | +5.2% / 7.8% | +4.6% / 4.5% | +5.0% / 5.8% | +3.8% / 3.7% | +2.4% / 3.7% | +3.1% / 3.4% |
+   | 50% | +9.0% / 13.1% | +8.1% / 6.2% | +8.6% / 9.3% | +6.4% / 8.1% | +3.8% / 6.2% | +5.1% / 6.4% |
+   | 75% | +12.5% / 18.1% | +11.4% / 9.3% | +12.1% / 12.6% | +8.9% / 12.5% | +5.1% / 9.3% | +7.1% / 9.5% |
+   Facts to weigh: no calm engine can buy anything until the storm is over, so waiting costs nothing now. "Half of each" was looked at only
+   after the exam (a lead, not proof). The weekday of the Leaders' decision moves their yearly number by several points (luck). 2017 and 2026
+   lost money. About 50 buys and 50 sales a year with either engine at any share.
+   Also for the user: idle money. If the waiting cash had earned the short government rate, Strategy A alone made +3.8% a year in 2020-26 and
+   +5.1% in 2023-26 (against +1.1% and +0.9%), with no bigger fall.
 26. OPEN since 2026-12-17 (the user: "what if we train model to understand the market and help with taking decision"): round 105
    (r105/RESULTS.md). The market model cannot steer the money (rank correlation +0.02 with the next 20 sessions, 2013-19; stopped
    on the design years). The stock ranker as a filter on the trend book (50%+) PASSED its registered test: 2020-26 +13.5% / 20.9%

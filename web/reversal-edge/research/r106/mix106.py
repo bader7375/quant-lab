@@ -1,8 +1,8 @@
 """Round 106, information after the judged run (nothing here is judged): exact day-by-day numbers for the terminal's mixer.
   1. check: the trend book with the ranker (round 105) in the several-engine account gives round 105's trades;
-  2. Strategy A plus a calm engine at 0, 5 ... 75% of the account, for the trend book with the ranker and for the Leaders (and the same with
-     idle money earning the T-bill rate, "interest");
-  3. Strategy A alone at other position sizes.
+  2. Strategy A plus a calm engine at 0, 5 ... 75% of the account: the trend book with the ranker, the Leaders, or half of each (addendum 2 of
+     PREREG.md: looked at after the exam); and the same with idle money earning the T-bill rate, "interest";
+  3. the yardstick: all the money at the T-bill rate and no strategy; Strategy A alone at other position sizes.
 One account, one pot of cash, Strategy A served first, 0.2% a side, idle money earns nothing.
 Usage: RE_WORK=<work folder> python3 mix106.py -> <work>/r106/r106_mix.json"""
 import os, sys, json, numpy as np, pandas as pd
@@ -31,11 +31,13 @@ def main():
     theirs = {(a, s, b, x if x is not None and x <= ref["asof"] else None) for a, s, b, _, x, _ in ref["trades"]}
     out["check_r105"] = dict(trades=len(theirs), different=len(mine ^ theirs), alone=nums(e)); print("round 105 in this engine:", out["check_r105"])
     D2 = json.load(open(f"{R6.OUT}/r106_d2.json")); loss = B.LOSS if D2["leave_out_losses"] else None
-    A = L.strategy_a(B, gated=True); out["mix"] = {"trendR": {}, "leaders": {}}; out["interest"] = {"trendR": {}, "leaders": {}}; out["missed"] = {}
-    for nm, mk in (("trendR", lambda s: trend_engine(B, X, s)), ("leaders", lambda s: L.engine(B, loss=loss, w=s / 10))):
+    A = L.strategy_a(B, gated=True); out["mix"] = {"trendR": {}, "leaders": {}, "both": {}}; out["interest"] = {"trendR": {}, "leaders": {}, "both": {}}; out["missed"] = {}
+    le, te = (lambda s: L.engine(B, loss=loss, w=s / 10)), (lambda s: trend_engine(B, X, s))
+    for nm, mk in (("trendR", lambda s: [te(s)]), ("leaders", lambda s: [le(s)]), ("both", lambda s: [le(s / 2), te(s / 2)])):
         for s in range(0, 80, 5):
-            E = [A] if s == 0 else [A, mk(s / 100)]; e, _, t, miss = L.run(B, E); out["mix"][nm][str(s)] = nums(e); out["missed"][f"{nm} {s}"] = int(miss); out["interest"][nm][str(s)] = nums(L.run(B, E, cash=True)[0])
+            E = [A] if s == 0 else [A] + mk(s / 100); e, _, t, miss = L.run(B, E); out["mix"][nm][str(s)] = nums(e); out["missed"][f"{nm} {s}"] = int(miss); out["interest"][nm][str(s)] = nums(L.run(B, E, cash=True)[0])
         print(nm, {s: out["mix"][nm][s] for s in ("0", "25", "50", "75")}, "buys missed for lack of cash at 75%:", out["missed"][nm + " 75"]); print("   with interest", {s: out["interest"][nm][s] for s in ("0", "25", "50", "75")})
+    cash = pd.Series(np.cumprod(1 + np.nan_to_num(np.ravel(B.rate))), B.dates); out["cash"] = nums(cash); print("all the money at the T-bill rate, no strategy:", out["cash"])
     out["sizes"] = []
     for w in (.01, .015, .02, .025, .03, .04, .05, .075, .10):
         e, _, _, _ = L.run(B, [L.strategy_a(B, gated=True, size=w)]); out["sizes"].append(dict(mult=round(w / .025, 2), pos=w, most=round(10 * w, 3), eras=nums(e))); print("Strategy A at", w, out["sizes"][-1]["eras"])
