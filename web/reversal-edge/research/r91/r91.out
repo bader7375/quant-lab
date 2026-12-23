@@ -1,0 +1,24 @@
+[     8s] breadth of A's candidate signals 2013-19 (share of eligible stocks at or below -2.22 ): {0.35: 33.33, 0.5: 48.03, 0.65: 58.96} | all days median 0.0
+[     8s]    A's trades 2013-19 narrow: n42 win 69% avg +9.4%
+[     8s]    A's trades 2013-19 broad : n16 win 88% avg +18.5%
+[     8s]    A's trades 2020-26 narrow: n56 win 71% avg +8.2%
+[     8s]    A's trades 2020-26 broad : n4 win 50% avg +0.6%
+[     8s] full rule (snapshot); scaled A = A with other position sizes at the same worst drawdown:
+[     8s]    A                2013-19 +3.26%/6.0% (scaled A +3.26%) n58 stocks 3.5%/max 29% | 2020-26 +4.54%/3.7% (scaled A +4.54%) n60 stocks 3.7%/max 28%
+[     8s]    B1               2013-19 +3.41%/9.0% (scaled A +4.46%) n58 stocks 4.3%/max 37% | 2020-26 +5.35%/5.6% (scaled A +5.36%) n60 stocks 5.3%/max 36%
+[     8s]    B1 35th pct      2013-19 +2.60%/9.0% (scaled A +4.46%) n58 stocks 3.7%/max 36% | 2020-26 +5.28%/5.6% (scaled A +5.36%) n60 stocks 5.2%/max 36%
+[     8s]    B1 65th pct      2013-19 +3.61%/9.0% (scaled A +4.46%) n58 stocks 4.4%/max 37% | 2020-26 +5.34%/5.6% (scaled A +5.36%) n60 stocks 5.4%/max 36%
+[     8s]    B1 mild (info)   2013-19 +3.34%/7.5% (scaled A +3.87%) n58 stocks 3.9%/max 33% | 2020-26 +4.94%/4.6% (scaled A +4.95%) n60 stocks 4.5%/max 30%
+[     9s]    era-1 A's trades 2004-12 narrow: n83 win 57% avg +16.0%
+[     9s]    era-1 A's trades 2004-12 broad : n24 win 50% avg +1.6%
+[     9s] era 1, library 2004-12, simplified rule:
+[     9s]    A                2004-12 +4.55%/14.3% (scaled A +4.55%) n107 stocks 4.7%/max 39%
+[     9s]    B1               2004-12 +5.95%/18.3% (scaled A +5.23%) n107 stocks 5.9%/max 50%
+[     9s]    B1 35th pct      2004-12 +5.05%/17.7% (scaled A +5.14%) n107 stocks 5.1%/max 50%
+[     9s]    B1 65th pct      2004-12 +5.92%/19.8% (scaled A +5.47%) n107 stocks 6.5%/max 53%
+[     9s]    B1 mild (info)   2004-12 +5.26%/16.2% (scaled A +4.89%) n107 stocks 5.3%/max 43%
+[     9s]    crisis-year drawdown A: modern {'2015': 0.024586463340665388, '2020': 0.03065365432846001, '2022': 0.03703662481685244} | era 1 {'2006': 0.12485661508670509, '2008': 0.1426370321475935, '2015': 0.05503819096728502, '2020': -0.0}
+[     9s]    crisis-year drawdown B1: modern {'2015': 0.021909217266059544, '2020': 0.033551137318575064, '2022': 0.055676977286095664} | era 1 {'2006': 0.13539595567251994, '2008': 0.18258171156725855, '2015': 0.07787153854310513, '2020': -0.0}
+[    12s] noise: share of 100 paired replays where B1 beats that replay's scaled A: {'2013-19': 0.0, '2020-26': 0.0}
+[    12s] decision: {'beats_A_and_scaled': {'2013-19': False, '2020-26': False}, 'neighbours': {'B1 35th pct': {'2013-19': False, '2020-26': False}, 'B1 65th pct': {'2013-19': False, '2020-26': False}}, 'noise': {'2013-19': False, '2020-26': False}, 'era1': True, 'passes': False}
+[    12s] done 4 s

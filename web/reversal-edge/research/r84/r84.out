@@ -1,0 +1,38 @@
+[     0s] engine check (max curve difference vs round 78): 0.0
+[     0s] live at each size (drawdown, growth): {'2013-19': [(3.35, 1.95), (6.65, 3.1), (9.85, 4.21), (12.96, 5.31), (15.99, 6.37), (18.92, 7.42)], '2020-26': [(2.46, 4.06), (4.87, 5.22), (7.23, 6.37), (9.55, 7.52), (11.83, 8.66), (14.06, 9.79)]}
+[     0s] full live rule (snapshot), 5% positions:
+[     0s]    live   2013-19 +3.10%/6.6% (scaled live +3.10%) n33 w67% avg+9.9% extra n0 w0% avg+0.0% in stocks 4.0%/max 30% | 2020-26 +5.22%/4.9% (scaled live +5.22%) n39 w77% avg+8.4% extra n0 w0% avg+0.0% in stocks 4.9%/max 29%
+[     0s]    L      2013-19 +5.76%/8.1% (scaled live +3.60%) n48 w73% avg+14.6% extra n16 w81% avg+23.3% in stocks 5.9%/max 47% | 2020-26 +5.96%/5.7% (scaled live +5.64%) n45 w78% avg+9.4% extra n8 w88% avg+15.7% in stocks 5.6%/max 45%
+[     0s]    L x2   2013-19 +4.79%/7.7% (scaled live +3.45%) n43 w72% avg+13.2% extra n11 w82% avg+21.5% in stocks 5.2%/max 42% | 2020-26 +5.60%/5.1% (scaled live +5.35%) n43 w77% avg+8.7% extra n6 w83% avg+13.0% in stocks 5.4%/max 39%
+[     0s]    L x4   2013-19 +6.22%/8.9% (scaled live +3.88%) n53 w72% avg+14.6% extra n21 w76% avg+21.1% in stocks 6.5%/max 52% | 2020-26 +6.05%/6.3% (scaled live +5.89%) n47 w79% avg+9.3% extra n10 w90% avg+13.8% in stocks 5.8%/max 49%
+[     0s]    L s3   2013-19 +5.40%/9.3% (scaled live +4.01%) n48 w73% avg+13.5% extra n16 w81% avg+19.3% in stocks 5.9%/max 46% | 2020-26 +5.69%/5.9% (scaled live +5.74%) n48 w77% avg+8.1% extra n14 w86% avg+7.0% in stocks 5.9%/max 44%
+[     0s]    L s10  2013-19 +5.55%/8.1% (scaled live +3.60%) n45 w76% avg+14.8% extra n12 w100% avg+28.6% in stocks 5.5%/max 48% | 2020-26 +5.73%/5.2% (scaled live +5.38%) n43 w79% avg+9.1% extra n6 w100% avg+15.9% in stocks 5.4%/max 39%
+[     0s]    T      2013-19 +4.32%/10.0% (scaled live +4.27%) n48 w67% avg+10.5% extra n16 w69% avg+18.3% in stocks 5.8%/max 47% | 2020-26 +5.98%/5.9% (scaled live +5.74%) n50 w80% avg+8.6% extra n17 w82% avg+11.8% in stocks 6.2%/max 44%
+[     0s]    T x2   2013-19 +4.01%/8.2% (scaled live +3.64%) n43 w67% avg+10.6% extra n11 w73% avg+14.7% in stocks 5.2%/max 42% | 2020-26 +5.57%/5.9% (scaled live +5.73%) n47 w79% avg+8.0% extra n12 w83% avg+10.9% in stocks 5.8%/max 39%
+[     0s]    T x4   2013-19 +4.83%/11.5% (scaled live +4.79%) n53 w68% avg+11.0% extra n21 w76% avg+17.4% in stocks 6.4%/max 52% | 2020-26 +6.08%/6.3% (scaled live +5.92%) n53 w81% avg+8.4% extra n21 w86% avg+10.8% in stocks 6.6%/max 49%
+[     4s] era 1, library 2004-12, simplified rule:
+[     4s]    live   2004-12 +5.62%/19.1% (scaled live +5.62%) n58 w50% avg+15.8% extra n0 w0% avg+0.0% in stocks 5.2%/max 41%
+[     4s]    L      2004-12 +4.94%/23.2% (scaled live +6.38%) n79 w46% avg+10.6% extra n25 w40% avg-6.2% in stocks 6.9%/max 50%
+[     4s]    L x2   2004-12 +5.13%/22.0% (scaled live +6.15%) n74 w46% avg+11.7% extra n19 w37% avg-4.6% in stocks 6.5%/max 50%
+[     4s]    L x4   2004-12 +5.13%/23.2% (scaled live +6.38%) n84 w46% avg+10.5% extra n31 w39% avg-6.4% in stocks 7.4%/max 50%
+[     4s]    L s3   2004-12 +5.56%/23.2% (scaled live +6.39%) n84 w46% avg+11.6% extra n30 w50% avg+4.8% in stocks 7.4%/max 54%
+[     4s]    L s10  2004-12 +5.35%/23.6% (scaled live +6.46%) n75 w49% avg+11.9% extra n19 w53% avg+0.9% in stocks 6.6%/max 46%
+[     4s]    T      2004-12 +6.05%/23.6% (scaled live +6.47%) n83 w45% avg+12.6% extra n31 w48% avg+21.1% in stocks 7.3%/max 54%
+[     4s]    T x2   2004-12 +5.70%/21.8% (scaled live +6.12%) n76 w46% avg+12.5% extra n22 w50% avg+24.8% in stocks 6.7%/max 50%
+[     4s]    T x4   2004-12 +6.58%/23.2% (scaled live +6.38%) n90 w44% avg+13.0% extra n40 w48% avg+18.4% in stocks 7.9%/max 58%
+[     4s] simplified rule on 2013-26 (link between the eras):
+[     4s]    live   2013-19 +0.47%/12.6% (scaled live +0.47%) n46 w48% avg-0.6% extra n0 w0% avg+0.0% in stocks 5.3%/max 28% | 2020-26 +4.28%/4.9% (scaled live +4.28%) n60 w53% avg+3.6% extra n0 w0% avg+0.0% in stocks 7.3%/max 29%
+[     4s]    L      2013-19 +1.50%/13.5% (scaled live +0.44%) n67 w52% avg+1.8% extra n25 w52% avg+5.8% in stocks 7.8%/max 43% | 2020-26 +5.05%/8.1% (scaled live +5.19%) n87 w56% avg+3.9% extra n28 w64% avg+6.3% in stocks 10.5%/max 45%
+[     4s]    L x2   2013-19 +1.15%/13.1% (scaled live +0.45%) n61 w49% avg+1.2% extra n18 w50% avg+7.0% in stocks 7.1%/max 38% | 2020-26 +4.71%/7.3% (scaled live +4.95%) n79 w54% avg+3.6% extra n19 w58% avg+3.8% in stocks 9.5%/max 39%
+[     4s]    L x4   2013-19 +1.65%/13.6% (scaled live +0.44%) n73 w51% avg+2.0% extra n31 w52% avg+5.9% in stocks 8.5%/max 49% | 2020-26 +5.43%/8.7% (scaled live +5.34%) n93 w57% avg+4.2% extra n35 w66% avg+5.0% in stocks 11.2%/max 49%
+[     4s]    L s3   2013-19 +1.66%/14.3% (scaled live +0.41%) n70 w56% avg+2.1% extra n28 w57% avg+4.7% in stocks 8.2%/max 43% | 2020-26 +5.17%/8.1% (scaled live +5.19%) n92 w58% avg+3.9% extra n34 w71% avg+7.0% in stocks 11.1%/max 44%
+[     4s]    L s10  2013-19 +1.57%/13.3% (scaled live +0.45%) n64 w55% avg+2.1% extra n20 w75% avg+8.5% in stocks 7.5%/max 42% | 2020-26 +4.97%/8.1% (scaled live +5.19%) n83 w57% avg+3.9% extra n24 w67% avg+6.3% in stocks 10.0%/max 42%
+[     4s]    T      2013-19 +2.31%/13.6% (scaled live +0.44%) n63 w57% avg+3.7% extra n18 w67% avg+12.4% in stocks 7.4%/max 42% | 2020-26 +5.13%/7.9% (scaled live +5.14%) n80 w60% avg+4.3% extra n23 w65% avg+6.3% in stocks 9.7%/max 44%
+[     4s]    T x2   2013-19 +1.75%/14.0% (scaled live +0.42%) n58 w53% avg+2.7% extra n13 w62% avg+6.6% in stocks 6.8%/max 37% | 2020-26 +4.58%/7.3% (scaled live +4.95%) n74 w58% avg+3.6% extra n16 w56% avg+2.2% in stocks 8.9%/max 39%
+[     4s]    T x4   2013-19 +2.70%/13.6% (scaled live +0.44%) n68 w57% avg+4.3% extra n23 w65% avg+10.8% in stocks 8.0%/max 47% | 2020-26 +5.15%/8.0% (scaled live +5.16%) n85 w60% avg+4.1% extra n29 w66% avg+5.8% in stocks 10.2%/max 49%
+[     4s]    crisis-year drawdown live: modern {'2015': 0.04390365551679731, '2020': 0.048690633772420555, '2022': 0.04060634675939123} | era 1 {'2006': 0.1241598841232815, '2008': 0.17612366019067027, '2015': 0.0714245979284498, '2020': -0.0}
+[     4s]    crisis-year drawdown L: modern {'2015': 0.06108721340683776, '2020': 0.05733845926254666, '2022': 0.05195964683611376} | era 1 {'2006': 0.20414976021811182, '2008': 0.22710882722012782, '2015': 0.10024504987862393, '2020': -0.0}
+[     4s]    crisis-year drawdown T: modern {'2015': 0.050787358431350405, '2020': 0.059386624786583075, '2022': 0.05195964683611365} | era 1 {'2006': 0.1818959992255509, '2008': 0.22710882722012726, '2015': 0.08228480462798715, '2020': -0.0}
+[     7s] noise: share of 100 paired replays where the candidate beats that replay's scaled live: {'L': {'2013-19': 1.0, '2020-26': 1.0}, 'T': {'2013-19': 0.57, '2020-26': 0.68}}
+[     7s] decision: {'L': {'beats_live_and_scaled': True, 'plateau': False, 'noise': True, 'era1': False, 'passes': False}, 'T': {'beats_live_and_scaled': True, 'plateau': False, 'noise': False, 'era1': False, 'passes': False}}
+[     7s] done
