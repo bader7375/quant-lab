@@ -1,0 +1,24 @@
+# Round 123 plan: the turn of the year in income funds (written and pushed on 24 December 2026, before the run)
+
+**Why.** American investors sell losing holdings in December to lower their tax bill. Two studies found that this pushes the prices of municipal-bond closed-end funds below what they own, and that the price comes back in January while the bonds inside do nothing special: Starks, Yong and Zheng,
+Journal of Finance 2006 (years up to 2000), and Carrion and Zhang, Journal of Financial Research 2024 (19 more years; stronger lately). Neither tests a trade after costs. It is a reversal with a reason, and the next window opens on Monday 28 December. Round 114's prices and worths are used.
+
+**The rule, fixed now, nothing tuned.**
+- Evening of the signal: the close of the fifth-last New York session of the year (this year 24 December). Buy at the next open.
+- Which funds: closed-end funds of the types bond, municipal bond and preferred share, usable by round 114's rules, whose **price** is lower than at the last close of the year before (only those can be sold at a tax loss). Of these, the 40 whose gap (price against worth) is furthest below its own usual
+  level of the last 250 sessions. 2.5% of the pot each; with fewer than 40 funds the rest stays idle.
+- Sell at the first open of February. Costs 0.4% a round trip.
+- *Gap part*: the change of price against worth between the two evenings. That is what the idea promises; the rest is what bonds did.
+
+**Step 1, the 14 turns from 2005/06 to 2018/19 only.** (a) the average turn makes 1.0% or more on the money placed after costs, and at least 10 of 14 are above 0; (b) the gap part is 0.5 points or more on average with t 2 or more; (c) it is the calendar: the same choice on the fifth-last session of the
+other eleven months (price lower than 247 sessions earlier, sold at the first open after the next month's end) closes less gap, difference with t 2 or more. One fails: the round ends and the later turns are not computed.
+
+**Step 2, once, the 7 turns from 2019/20 to 2025/26.** 1. average 1.0% or more after costs, at least 5 of 7 above 0; 2. gap part 0.5 points or more on average, above 0 in at least 5 of 7; 3. better than 95% of 200 random choices (40 funds of the same types on the same evenings); 4. above 0 at 0.8% costs and a day
+late together; 5. all 21 turns: after costs and after what bills paid, t 2 or more; 6. put into the idle money of the Rebound 100 pot (x1.5) in the careful account of round 115, growth is higher and the worst fall not more than 1 point deeper, in 2013-19 and in 2020-26. All hold: proposed on paper, never started without the user's yes.
+
+**Neighbours, reported, not chosen from:** signal on the 10th-last, 3rd-last or last session of the year; 20 or 80 funds; without the "price has fallen" condition; chosen by round 114's learned score; sold in the middle of January or at the end of February.
+
+**What I already know.** These prices are open: round 114 used them up to 23 December 2026, and I once printed the results of that book by month of purchase. I have not looked at this rule or at the average fund in January. The two studies saw the years up to about 2019.
+It is the eleventh question of the night, so one lucky yes among them would not be strange. That is why there are six lines.
+
+My guess: 1 in 2 to reach step 2, 1 in 3 to pass.
