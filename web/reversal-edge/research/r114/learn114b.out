@@ -1,0 +1,5 @@
+633172 rows, 73 indicators 54s
+line    | 05-07 link +0.131, best tenth +0.73%, best twentieth +0.91%, worst tenth -0.59% | 08-12 link +0.154, best tenth +0.86%, best twentieth +0.98%, worst tenth -1.14% | 13-19 link +0.153, best tenth +0.61%, best twentieth +0.70%, worst tenth -0.68%
+tree    | 05-07 link +0.141, best tenth +0.76%, best twentieth +1.01%, worst tenth -0.75% | 08-12 link +0.152, best tenth +0.91%, best twentieth +0.97%, worst tenth -1.42% | 13-19 link +0.178, best tenth +0.67%, best twentieth +0.77%, worst tenth -0.85%
+both    | 05-07 link +0.142, best tenth +0.73%, best twentieth +0.91%, worst tenth -0.70% | 08-12 link +0.158, best tenth +0.91%, best twentieth +0.99%, worst tenth -1.32% | 13-19 link +0.171, best tenth +0.66%, best twentieth +0.76%, worst tenth -0.80%
+206s

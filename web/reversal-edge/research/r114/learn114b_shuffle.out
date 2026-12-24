@@ -1,0 +1,5 @@
+633172 rows, 51 indicators 41s
+trained on shuffled results (must be about zero):
+line    | 05-07 link +0.028, best tenth +0.07%, best twentieth +0.06%, worst tenth +0.02% | 08-12 link +0.031, best tenth +0.31%, best twentieth +0.35%, worst tenth -0.02% | 13-19 link -0.006, best tenth -0.07%, best twentieth -0.10%, worst tenth +0.11%
+tree    | 05-07 link +0.014, best tenth +0.09%, best twentieth +0.16%, worst tenth -0.01% | 08-12 link +0.019, best tenth +0.31%, best twentieth +0.43%, worst tenth -0.14% | 13-19 link -0.012, best tenth -0.15%, best twentieth -0.19%, worst tenth +0.09%
+both    | 05-07 link +0.026, best tenth +0.08%, best twentieth +0.03%, worst tenth +0.03% | 08-12 link +0.029, best tenth +0.36%, best twentieth +0.50%, worst tenth -0.01% | 13-19 link -0.010, best tenth -0.09%, best twentieth -0.08%, worst tenth +0.13%

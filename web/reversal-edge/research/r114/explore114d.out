@@ -1,0 +1,24 @@
+usable bond-like funds a day: {2003: 20, 2005: 55, 2007: 60, 2009: 67, 2011: 90, 2013: 117, 2015: 115, 2017: 123, 2019: 120}
+average bond-like fund, worst 5 sessions: [('2008-10-10', np.float64(-28.6)), ('2009-02-23', np.float64(-14.4)), ('2001-09-21', np.float64(-11.6)), ('2011-08-08', np.float64(-9.1)), ('2007-08-16', np.float64(-7.3)), ('2010-05-06', np.float64(-6.4))]
+average bond-like fund, worst 10 sessions: [('2008-10-10', np.float64(-33.2)), ('2009-02-23', np.float64(-15.6)), ('2001-09-21', np.float64(-11.7)), ('2011-08-08', np.float64(-9.9)), ('2007-08-16', np.float64(-8.3)), ('2004-04-15', np.float64(-7.3))]
+average bond-like fund, worst 20 sessions: [('2008-10-10', np.float64(-39.4)), ('2009-03-09', np.float64(-23.1)), ('2001-09-21', np.float64(-11.4)), ('2013-06-24', np.float64(-11.3)), ('2011-08-08', np.float64(-10.9)), ('2007-08-16', np.float64(-10.6))]
+average bond-like fund, worst 25 sessions: [('2008-10-10', np.float64(-41.7)), ('2009-03-09', np.float64(-21.5)), ('2004-05-10', np.float64(-13.0)), ('2007-08-16', np.float64(-12.3)), ('2013-06-24', np.float64(-11.9)), ('2001-09-21', np.float64(-11.0))]
+average bond-like fund, worst 60 sessions: [('2008-10-10', np.float64(-41.2)), ('2007-08-16', np.float64(-15.2)), ('2004-05-10', np.float64(-13.8)), ('2013-08-19', np.float64(-13.8)), ('2011-08-08', np.float64(-9.6)), ('2001-09-21', np.float64(-9.1))]
+
+US pot, Rebound x1.5: rest in bills          05-07  +5.6/ 7.8  08-12  +8.2/17.9  13-19  +7.9/10.3
+  + bond-like 20 x 5%                  alone 05-07  +6.7/ 6.1  08-12 +26.8/17.8  13-19 +18.0/ 7.8   in the pot 05-07  +6.9/10.2  08-12 +28.6/24.1  13-19 +19.5/12.4   211 trades a year, invested 70% in 13-19
+  + bond-like 20 x 4%                  alone 05-07  +6.2/ 4.9  08-12 +21.2/14.4  13-19 +14.4/ 6.2   in the pot 05-07  +6.6/ 9.6  08-12 +24.4/22.8  13-19 +17.1/11.6   211 trades a year, invested 56% in 13-19
+  + bond-like 20 x 3%                  alone 05-07  +5.6/ 3.6  08-12 +15.7/10.9  13-19 +10.8/ 4.7   in the pot 05-07  +6.4/ 9.1  08-12 +20.2/21.5  13-19 +14.8/10.9   211 trades a year, invested 42% in 13-19
+  + bond-like 20 x 2.5%                alone 05-07  +5.3/ 2.9  08-12 +13.0/ 9.1  13-19  +9.1/ 3.9   in the pot 05-07  +6.2/ 8.8  08-12 +18.2/20.9  13-19 +13.6/10.6   211 trades a year, invested 35% in 13-19
+  + bond-like top tenth 30 x 3%        alone 05-07  +6.3/ 4.3  08-12 +24.0/14.1  13-19 +14.0/ 7.2   in the pot 05-07  +6.7/ 9.7  08-12 +25.9/23.8  13-19 +16.6/12.6   377 trades a year, invested 64% in 13-19
+  + bond-like top tenth 30 x 2%        alone 05-07  +5.5/ 2.8  08-12 +15.7/ 9.6  13-19  +9.4/ 4.8   in the pot 05-07  +6.3/ 8.9  08-12 +19.8/21.8  13-19 +13.6/11.5   377 trades a year, invested 43% in 13-19
+  + bond-like by swing, 30 places      alone 05-07  +5.0/ 3.4  08-12  +9.6/ 5.5  13-19 +10.1/ 4.9   in the pot 05-07  +6.1/ 8.6  08-12 +15.5/19.7  13-19 +14.0/11.3   228 trades a year, invested 46% in 13-19
+
+US pot, Rebound x2: rest in bills          05-07  +6.1/10.4  08-12 +10.3/23.6  13-19 +10.4/12.9
+  + bond-like 20 x 5%                  alone 05-07  +6.7/ 6.1  08-12 +26.8/17.8  13-19 +18.0/ 7.8   in the pot 05-07  +6.9/12.1  08-12 +28.7/27.8  13-19 +20.0/15.5   211 trades a year, invested 70% in 13-19
+  + bond-like 20 x 4%                  alone 05-07  +6.2/ 4.9  08-12 +21.2/14.4  13-19 +14.4/ 6.2   in the pot 05-07  +6.7/11.6  08-12 +25.0/27.0  13-19 +18.1/14.8   211 trades a year, invested 56% in 13-19
+  + bond-like 20 x 3%                  alone 05-07  +5.6/ 3.6  08-12 +15.7/10.9  13-19 +10.8/ 4.7   in the pot 05-07  +6.6/11.2  08-12 +21.2/26.2  13-19 +16.2/14.1   211 trades a year, invested 42% in 13-19
+  + bond-like 20 x 2.5%                alone 05-07  +5.3/ 2.9  08-12 +13.0/ 9.1  13-19  +9.1/ 3.9   in the pot 05-07  +6.5/11.0  08-12 +19.4/25.7  13-19 +15.2/13.7   211 trades a year, invested 35% in 13-19
+  + bond-like top tenth 30 x 3%        alone 05-07  +6.3/ 4.3  08-12 +24.0/14.1  13-19 +14.0/ 7.2   in the pot 05-07  +6.8/11.7  08-12 +26.1/27.8  13-19 +17.5/15.8   377 trades a year, invested 64% in 13-19
+  + bond-like top tenth 30 x 2%        alone 05-07  +5.5/ 2.8  08-12 +15.7/ 9.6  13-19  +9.4/ 4.8   in the pot 05-07  +6.6/11.1  08-12 +20.7/26.4  13-19 +15.1/14.5   377 trades a year, invested 43% in 13-19
+  + bond-like by swing, 30 places      alone 05-07  +5.0/ 3.4  08-12  +9.6/ 5.5  13-19 +10.1/ 4.9   in the pot 05-07  +6.4/10.8  08-12 +16.9/24.9  13-19 +15.3/14.4   228 trades a year, invested 46% in 13-19

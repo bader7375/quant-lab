@@ -1,0 +1,26 @@
+bills a year: 05-07 3.9 08-12 0.2 13-19 0.6
+bond-like 20 x 5%, bills                    05-07  +6.7/ 6.1  08-12 +26.8/17.8  13-19 +18.0/ 7.8 |  211 trades a year, 74% won, +1.59%, held 13, above peers after costs 05-07 +0.46% 08-12 +1.55% 13-19 +0.75%
+bond-like 30 x 3.3%, bills                  05-07  +5.8/ 4.0  08-12 +17.7/12.1  13-19 +13.2/ 5.6 |  230 trades a year, 74% won, +1.54%, held 13, above peers after costs 05-07 +0.46% 08-12 +1.53% 13-19 +0.70%
+bond-like by swing, bills                   05-07  +5.0/ 3.4  08-12  +9.5/ 5.5  13-19  +9.3/ 4.3 |  211 trades a year, 74% won, +1.59%, held 13, above peers after costs 05-07 +0.46% 08-12 +1.55% 13-19 +0.74%
+bond-like by swing, 30 places, bills        05-07  +5.0/ 3.4  08-12  +9.6/ 5.5  13-19 +10.1/ 4.9 |  228 trades a year, 74% won, +1.54%, held 13, above peers after costs 05-07 +0.46% 08-12 +1.53% 13-19 +0.70%
+bond-like by swing, top tenth, 30 places, bills05-07  +5.6/ 4.1  08-12 +14.2/ 7.3  13-19 +11.7/ 6.7 |  370 trades a year, 71% won, +1.26%, held 11, above peers after costs 05-07 +0.28% 08-12 +1.43% 13-19 +0.51%
+bond-like by swing, top tenth, sell .4, 30, bills05-07  +5.5/ 4.2  08-12 +16.2/ 7.7  13-19 +13.1/ 6.9 |  313 trades a year, 74% won, +1.66%, held 15, above peers after costs 05-07 +0.34% 08-12 +1.74% 13-19 +0.65%
+all by swing, bills                         05-07  +9.7/ 6.3  08-12 +11.1/13.2  13-19 +11.1/ 6.3 |  280 trades a year, 70% won, +1.73%, held 17, above peers after costs 05-07 +1.16% 08-12 +1.42% 13-19 +0.91%
+all by swing, 30 places, bills              05-07  +9.4/ 7.3  08-12 +13.5/15.2  13-19 +15.5/ 8.9 |  408 trades a year, 70% won, +1.50%, held 15, above peers after costs 05-07 +1.11% 08-12 +1.23% 13-19 +0.77%
+all by swing, top tenth, 30 places, bills   05-07 +11.1/10.1  08-12 +16.8/19.4  13-19 +15.8/ 8.9 |  489 trades a year, 70% won, +1.43%, held 14, above peers after costs 05-07 +0.80% 08-12 +1.23% 13-19 +0.74%
+all by swing, top tenth, 40 places, bills   05-07 +10.9/10.3  08-12 +18.5/19.9  13-19 +18.3/10.6 |  595 trades a year, 69% won, +1.30%, held 14, above peers after costs 05-07 +0.79% 08-12 +1.11% 13-19 +0.66%
+all by swing, top tenth, sell .4, 40, bills 05-07 +11.6/12.2  08-12 +19.9/23.4  13-19 +17.3/12.0 |  440 trades a year, 71% won, +1.82%, held 20, above peers after costs 05-07 +0.99% 08-12 +1.46% 13-19 +0.84%
+bond-like 20 x 5%, out in the funds' storm (-0.59)05-07  +3.7/ 4.8  08-12 +18.7/10.1  13-19 +12.7/ 4.6 |  172 trades a year, 72% won, +1.34%, held 12, above peers after costs 05-07 -0.03% 08-12 +1.19% 13-19 +0.53%
+bond-like 20 x 5%, out in the funds' storm (-1.18)05-07  +3.9/ 6.6  08-12 +20.1/10.1  13-19 +13.5/ 5.0 |  185 trades a year, 72% won, +1.33%, held 12, above peers after costs 05-07 +0.10% 08-12 +1.23% 13-19 +0.57%
+bond-like 20 x 5%, no buys in the storm (-0.59)05-07  +3.9/ 6.2  08-12 +20.6/10.1  13-19 +14.1/ 5.5 |  167 trades a year, 76% won, +1.51%, held 13, above peers after costs 05-07 +0.10% 08-12 +1.34% 13-19 +0.65%
+bond-like 20 x 5%, no buys in the storm (-1.18)05-07  +4.9/ 6.1  08-12 +21.9/10.1  13-19 +15.3/ 6.6 |  178 trades a year, 75% won, +1.55%, held 13, above peers after costs 05-07 +0.23% 08-12 +1.36% 13-19 +0.67%
+bond-like by swing 30, out in the storm (-0.59)05-07  +3.8/ 2.6  08-12  +6.9/ 3.1  13-19  +7.4/ 2.5 |  185 trades a year, 72% won, +1.29%, held 12, above peers after costs 05-07 -0.03% 08-12 +1.18% 13-19 +0.49%
+bond-like by swing 30, out in the storm (-1.18)05-07  +3.8/ 3.6  08-12  +7.3/ 3.1  13-19  +7.9/ 3.2 |  199 trades a year, 72% won, +1.28%, held 12, above peers after costs 05-07 +0.10% 08-12 +1.22% 13-19 +0.53%
+all by swing 40 top tenth, out in the storm (-0.59)05-07  +6.9/ 4.8  08-12 +13.1/13.2  13-19 +13.1/ 9.3 |  487 trades a year, 67% won, +1.03%, held 13, above peers after costs 05-07 +0.41% 08-12 +0.78% 13-19 +0.50%
+all by swing 40 top tenth, out in the storm (-1.18)05-07  +7.7/ 7.0  08-12 +15.5/12.0  13-19 +13.6/11.9 |  518 trades a year, 68% won, +1.13%, held 13, above peers after costs 05-07 +0.51% 08-12 +0.81% 13-19 +0.53%
+all by swing 40 top tenth, no buys in storm (-0.59)05-07  +7.6/ 6.7  08-12 +14.5/14.6  13-19 +14.6/ 9.6 |  475 trades a year, 70% won, +1.18%, held 14, above peers after costs 05-07 +0.63% 08-12 +0.84% 13-19 +0.58%
+all by swing 40 top tenth, no buys in storm (-1.18)05-07  +9.4/ 7.5  08-12 +16.9/15.0  13-19 +16.1/10.0 |  509 trades a year, 70% won, +1.30%, held 14, above peers after costs 05-07 +0.72% 08-12 +0.89% 13-19 +0.64%
+all by swing 40 top tenth, 1 buys a day     05-07  +8.5/ 8.3  08-12  +8.6/10.6  13-19  +9.8/ 6.1 |  247 trades a year, 69% won, +1.66%, held 19, above peers after costs 05-07 +0.93% 08-12 +1.35% 13-19 +0.95%
+bond-like 20 x 5% top tenth, 1 buys a day   05-07  +7.3/ 7.2  08-12 +23.9/21.0  13-19 +14.3/ 7.1 |  195 trades a year, 73% won, +1.50%, held 13, above peers after costs 05-07 +0.35% 08-12 +1.56% 13-19 +0.72%
+all by swing 40 top tenth, 2 buys a day     05-07 +10.5/10.2  08-12 +14.2/16.7  13-19 +15.2/ 8.9 |  436 trades a year, 70% won, +1.47%, held 15, above peers after costs 05-07 +0.82% 08-12 +1.24% 13-19 +0.80%
+bond-like 20 x 5% top tenth, 2 buys a day   05-07  +7.8/ 7.3  08-12 +34.7/21.5  13-19 +18.3/ 9.5 |  282 trades a year, 72% won, +1.39%, held 12, above peers after costs 05-07 +0.29% 08-12 +1.49% 13-19 +0.61%

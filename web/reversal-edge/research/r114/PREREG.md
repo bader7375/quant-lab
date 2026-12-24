@@ -43,3 +43,49 @@ earns nothing (bills are an extra line). No borrowing.
 6. In the US pot beside Rebound 100 (1.5 size, bills on what is left): growth at least 1.5 points higher in 2020-26, worst fall not more than 3 points deeper.
 7. Truncation (2021-06-30, 2024-06-28): same trades from cut data.
 Reported too: 30% of distributions lost to tax, "graves" (2% of the trades lose 80%), yearly walk-forward choice, by type of fund, by year.
+
+---
+# Addendum: the exam rule (written after the design work, before any price after 2019 was loaded)
+
+**Data repairs made during the design work.** Yahoo mixes share units after splits and books some distributions wrongly (one fund "earned" 180 times its money).
+`lib114.mend` puts price and worth on the same units and books no distribution above 5% that the worth does not show. Funds left out: BMEZ, BSTZ (wrong worth
+ticker), FXBY (not on an exchange). 267 funds up to 2019.
+
+**What the design years showed** (every run is in explore114a-e.out, learn114.out, learn114b.out, books114.out; growth a year / worst fall):
+
+| free money in bills | 2005-07 | 2008-12 | 2013-19 |
+|---|---|---|---|
+| average bond-type fund, always owned | +3.5/15.7 | +12.5/46.7 | +6.4/14.8 |
+| simple rule (gap Z over 60 sessions), 20 x 5% | +5.1/11.8 | +29.7/19.4 | +9.7/13.9 |
+| learned score, 20 x 5% | +6.7/6.1 | +26.8/17.8 | +18.0/7.8 |
+| **learned score, 20 x 2.5% (the exam rule)** | +5.3/2.9 | +13.0/9.1 | +9.1/3.9 |
+| US pot now (Rebound x1.5, rest in bills) | +5.6/7.8 | +8.2/17.9 | +7.9/10.3 |
+| US pot with the exam rule in its free money | +6.2/8.8 | +18.2/20.9 | +13.6/10.6 |
+
+The score's link with the next 20 sessions: +0.14, +0.16, +0.165 (gap Z alone +0.12, +0.135, +0.085; the Saudi ranker has 0.11-0.12). Trained on shuffled results
+it falls to about zero (learn114b_shuffle.out). 22 more indicators (look-alike funds, payment cuts, tax season, night against day) added nothing: not used.
+100 of 100 random books were beaten in each period. All neighbours tried work; share-type funds earn more but fall 30-40% in 2008: not bought.
+
+## The exam rule
+1. **Funds that may be bought:** US closed-end funds of bond type (bonds, municipal bonds, preferred shares; my grouping in fetch114.py), usable that day (above).
+2. **The learned score** (learn114.py, version 1, 51 indicators): trees and a straight line, average of their ranks, four holding times (5, 10, 20, 40 sessions), learned
+   from all usable funds, retrained each January on everything before it (results that end after New Year are left out).
+3. **Buy** when a fund's score is in the best 5% of all usable funds; highest first; at most 4 buys a day; at most 20 places.
+4. **Sell** when its score falls below the middle of all usable funds. No other exit, no stop.
+5. **Size:** 2.5% of the account a place, so at most half the money. Reason: the average bond-type fund lost 41.7% in the worst 25 sessions of 2008.
+6. Next open, 0.2% a side, free money in US bills (13-week rate less 0.25 points).
+
+## How the lines are measured
+- Lines 1, 2, 6: 2020-01-01 to 2026-12-23 and 2023-01-01 to 2026-12-23. S&P 500 = the SPY fund with dividends.
+- Line 3: peers = all usable bond-type funds, equal money, bought and sold on the same days (against all usable funds: reported too).
+- Line 4: 400 books that buy a random usable bond-type fund on the same day, with the same size and holding time.
+- Line 5: 0.8% costs, and separately one session late: growth above 0 and the average trade above its peers after costs.
+- Line 6: Rebound 100 at 1.5 size is served first (risk111.pkl, as in round 113); money moved in or out of the book costs 0.2%.
+- Line 7: the whole chain (indicators, models, scores, trades) from data cut at the two dates.
+
+## Reported too, whatever they show
+Places of 3%, 4%, 5%; best 2.5% and 10%; out below 0.4 and 0.6; 15 and 25 places; 2 buys a day; ranked among bond-type funds only; all funds and share funds; line only,
+tree only, simple gap Z; places sized by swing; out in the funds' own storm; filled at the next close; 0.8% and late together; 30% of distributions lost; graves;
+yearly walk-forward choice among nine neighbours (best 2.5/5/10% x out below 0.4/0.5/0.6) by growth per fall of all earlier years.
+
+**If it passes all seven lines:** a paper book beside Rebound 100, and its score on the Fable terminal. Nothing live changes. **If any line fails:** the result is written down as failed.
