@@ -21,11 +21,11 @@
 | 6 | one pot with the discount book: more growth, and growth per point of fall not lower | +16.9 / 28.1 against +11.0 / 14.8; +15.1 / 8.0 against +10.4 / 4.0 | **NO** |
 | 7 | 1% of the trades lose 80%: 2020-26 still above 0 | +9.6 / 23.6 | yes |
 | 8 | the same trades from data cut at two dates | 250 of 250, 191 of 191 | yes |
-| 9 | buying only papers at most 15% below their year's high: above bills, and 0.3 above peers | +3.9 / 18.7 and +9.2 / 5.7; +1.06, +1.33 | yes |
+| 9 | buying only papers at most 15% below their year's high (the test counts in logarithms: 13.9% in plain percent): above bills, and 0.3 above peers | +3.9 / 18.7 and +9.2 / 5.7; +1.06, +1.33 | yes |
 
 ## What it means
-- **The score is real.** Rank link with the next 20 sessions +0.21 in 2020-26 and +0.20 in 2023-26 (bar in the learning years: 0.05; the discount score has 0.165; the Saudi stock model 0.11). It was above 0 in every single year. The simple gap has +0.135.
-- **The big number is flattered.** 175 of the 1,006 trades bought a paper more than 30% below its high and earned +16.9% each, nearly all in 2020. My list has only companies that survived. Line 9 is the more honest picture: **+3.9% a year with a
+- **The score is real.** Rank link with the next 20 sessions +0.21 in 2020-26 and +0.20 in 2023-26 (bar in the learning years: 0.05; the discount score had +0.21 and +0.19 there; the Saudi stock model about 0.11). It was above 0 in every single year. The simple gap has +0.135.
+- **The big number is flattered.** 175 of the 1,006 trades bought a paper more than a quarter below its high and earned +16.9% each; 91 of them in 2020 (+24.9% each). My list has only companies that survived. Line 9 is the more honest picture: **+3.9% a year with a
   fall of 18.7% in 2020-26, +9.2% with 5.7% in 2023-26.**
 - **It is no second leg.** It falls in the same weeks as the discount book (link by month 0.73). Together they earn more and fall much deeper, so per point of fall the pot gets worse.
 - Costs eat much of the honest version: at 0.8% it earned +2.3% and +7.3%.
