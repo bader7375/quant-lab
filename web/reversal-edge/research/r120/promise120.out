@@ -1,0 +1,56 @@
+845 mixes, 87 of them with two pots 0s
+check, A: growth 2005-26 2.3, worst fall 14.0
+check, D2.5: growth 2005-26 10.0, worst fall 14.8
+check, half L50, half R1.5: growth 2005-26 11.6, worst fall 13.3
+
+asked for a fall of at most                           10-19        20-26        23-26        10-26   growth a year / worst fall
+two pots, limit 8%                               +3.6/ 4.2    +5.2/ 4.8    +5.9/ 2.9    +4.3/ 4.8    2010: A 60, R1 40, - 0; 2015: A 60, R1 40, - 0; 2020: A 60, R1 40, - 0; 2026: A 60, R1 40, - 0
+two pots, limit 10%                              +3.6/ 4.2    +5.2/ 4.8    +5.9/ 2.9    +4.3/ 4.8    2010: A 60, R1 40, - 0; 2015: A 60, R1 40, - 0; 2020: A 60, R1 40, - 0; 2026: A 60, R1 40, - 0
+two pots, limit 12%                              +6.9/ 6.8   +11.6/ 7.7   +11.1/ 5.7    +8.8/ 7.7    2010: L75 30, R1 70, - 0; 2015: L75 30, R1 70, - 0; 2020: L75 30, R1 70, - 0; 2026: L75 30, R1 70, - 0
+two pots, limit 15%                              +8.9/ 8.8   +14.3/ 9.9   +13.1/ 7.5   +11.1/ 9.9    2010: L75 40, R1.5 60, - 0; 2015: L75 40, R1.5 60, - 0; 2020: L75 40, R1.5 60, - 0; 2026: L75 40, R1.5 60, - 0
+two pots, limit 20%                             +10.5/10.2   +15.9/11.2   +14.2/ 8.6   +12.7/11.2    2010: L75 50, R2 50, - 0; 2015: L75 50, R2 50, - 0; 2020: L75 50, R2 50, - 0; 2026: L75 50, R2 50, - 0
+two pots, limit 25%                             +11.1/ 9.7   +14.3/ 9.0   +10.8/ 7.3   +12.4/ 9.7    2010: L75 70, R2 30, - 0; 2015: L75 70, R2 30, - 0; 2020: L75 70, R2 30, - 0; 2026: L75 70, R2 30, - 0
+two pots, limit 8%, past at most 80% of it       +3.6/ 4.2    +5.2/ 4.8    +5.9/ 2.9    +4.3/ 4.8 
+two pots, limit 10%, past at most 80% of it      +3.6/ 4.2    +5.2/ 4.8    +5.9/ 2.9    +4.3/ 4.8 
+two pots, limit 12%, past at most 80% of it      +3.6/ 4.2    +5.2/ 4.8    +5.9/ 2.9    +4.3/ 4.8 
+two pots, limit 15%, past at most 80% of it      +6.9/ 6.8   +11.6/ 7.7   +11.1/ 5.7    +8.8/ 7.7 
+two pots, limit 20%, past at most 80% of it      +8.9/ 8.8   +14.3/ 9.9   +13.1/ 7.5   +11.1/ 9.9 
+two pots, limit 25%, past at most 80% of it     +10.5/10.2   +15.9/11.2   +14.2/ 8.6   +12.7/11.2 
+two pots, limit 8%, past at most 67% of it       +3.6/ 4.2    +5.2/ 4.8    +5.9/ 2.9    +4.3/ 4.8 
+two pots, limit 10%, past at most 67% of it      +3.6/ 4.2    +5.2/ 4.8    +5.9/ 2.9    +4.3/ 4.8 
+two pots, limit 12%, past at most 67% of it      +3.6/ 4.2    +5.2/ 4.8    +5.9/ 2.9    +4.3/ 4.8 
+two pots, limit 15%, past at most 67% of it      +3.6/ 4.2    +5.2/ 4.8    +5.9/ 2.9    +4.3/ 4.8 
+two pots, limit 20%, past at most 67% of it      +8.0/ 7.2   +12.1/ 8.6   +11.1/ 6.3    +9.7/ 8.6 
+two pots, limit 25%, past at most 67% of it      +8.9/ 8.8   +14.3/ 9.9   +13.1/ 7.5   +11.1/ 9.9 
+three pots, limit 8%                             +8.3/ 3.5    +8.1/13.7    +7.2/ 2.0    +8.2/13.7    2010: - 0, R1 20, D2.5 80; 2015: - 0, R1 20, D2.5 80; 2020: - 0, R1 20, D2.5 80; 2026: A 40, R1 20, D2.5 40
+three pots, limit 10%                            +9.8/ 3.6   +10.6/13.0    +8.5/ 2.2   +10.2/13.0    2010: L75 20, R2 10, D2.5 70; 2015: L75 20, R2 10, D2.5 70; 2020: L75 20, R2 10, D2.5 70; 2026: L50 40, R1 20, D2.5 40
+three pots, limit 12%                           +12.6/ 5.1   +13.2/15.4   +10.7/ 4.2   +12.8/15.4    2010: L75 30, R1 30, D5 40; 2015: L75 30, R1 30, D5 40; 2020: L75 30, R1 30, D5 40; 2026: L75 30, R1 50, D5 20
+three pots, limit 15%                           +15.0/ 6.5   +15.4/20.0   +11.6/ 4.1   +15.1/20.0    2010: L75 40, R2 20, D5 40; 2015: L75 40, R2 20, D5 40; 2020: L75 30, R2 10, D5 60; 2026: L75 40, R1 20, D5 40
+three pots, limit 20%                           +15.5/ 5.6   +15.8/16.6   +11.7/ 5.1   +15.6/16.6    2010: L75 50, - 0, D5 50; 2015: L75 50, - 0, D5 50; 2020: L75 50, - 0, D5 50; 2026: L75 40, - 0, D5 60
+three pots, limit 25%                           +14.0/ 8.1   +15.8/14.5   +12.0/ 4.8   +14.7/14.5    2010: L75 70, - 0, D5 30; 2015: L75 70, - 0, D5 30; 2020: L75 60, - 0, D5 40; 2026: L75 30, - 0, D5 70
+three pots, limit 8%, past at most 80% of it     +8.3/ 3.5    +8.1/13.7    +7.2/ 2.0    +8.2/13.7 
+three pots, limit 10%, past at most 80% of it    +8.3/ 3.5    +8.1/13.7    +7.2/ 2.0    +8.2/13.7 
+three pots, limit 12%, past at most 80% of it    +9.8/ 3.6   +10.9/13.0    +9.7/ 3.2   +10.3/13.0 
+three pots, limit 15%, past at most 80% of it   +12.6/ 5.1   +13.2/15.4   +10.7/ 4.2   +12.8/15.4 
+three pots, limit 20%, past at most 80% of it   +15.1/ 5.6   +15.8/17.6   +12.6/ 4.2   +15.4/17.6 
+three pots, limit 25%, past at most 80% of it   +15.5/ 5.6   +15.8/16.6   +11.7/ 5.1   +15.6/16.6 
+three pots, limit 8%, past at most 67% of it     +8.3/ 3.5    +8.1/13.7    +7.2/ 2.0    +8.2/13.7 
+three pots, limit 10%, past at most 67% of it    +8.3/ 3.5    +8.1/13.7    +7.2/ 2.0    +8.2/13.7 
+three pots, limit 12%, past at most 67% of it    +8.3/ 3.5    +8.1/13.7    +7.2/ 2.0    +8.2/13.7 
+three pots, limit 15%, past at most 67% of it    +9.8/ 3.6   +10.6/13.0    +8.5/ 2.2   +10.2/13.0 
+three pots, limit 20%, past at most 67% of it   +14.0/ 4.7   +13.6/17.3   +10.7/ 3.4   +13.8/17.3 
+three pots, limit 25%, past at most 67% of it   +15.5/ 5.6   +16.6/23.5   +13.5/ 4.4   +15.9/23.5 
+
+the best mix with hindsight (what the picker shows today), 2010-26:
+two pots, limit 10%                              +9.3/ 3.9   +11.0/14.8   +10.4/ 4.0   +10.0/14.8    - 0, - 0, D2.5 100
+two pots, limit 15%                              +8.9/ 8.8   +14.3/ 9.9   +13.1/ 7.5   +11.1/ 9.9    L75 40, R1.5 60, - 0
+two pots, limit 20%                             +10.5/10.2   +15.9/11.2   +14.2/ 8.6   +12.7/11.2    L75 50, R2 50, - 0
+three pots, limit 10%                            +8.3/ 4.2   +10.1/ 9.1    +8.5/ 2.2    +9.0/ 9.1    L50 40, R1 20, D2.5 40
+three pots, limit 15%                           +13.3/ 5.4   +14.7/14.9   +11.6/ 4.1   +13.9/14.9    L75 40, R1 20, D5 40
+three pots, limit 20%                           +16.1/ 4.8   +16.2/18.7   +12.3/ 5.4   +16.2/18.7    L75 40, - 0, D5 60
+
+Lines
+HOLDS 1 two pots: worst fall at most a quarter above the limit (10, 15, 20%)
+FAILS 2 three pots: the same
+FAILS 3 three pots: more growth per point of fall, 2010-26 and 2020-26, in two of three limits each
+0s

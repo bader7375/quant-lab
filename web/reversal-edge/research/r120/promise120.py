@@ -7,13 +7,13 @@ P = [("10-19", "2010-01-01", "2019-12-31"), ("20-26", "2020-01-01", "2026-12-23"
 def engines():
     R = pickle.load(open(os.path.join(L.BASE, "r114", "rule_open.pkl"), "rb")); bill = R["bill"]; po = pickle.load(open(os.path.join(L.BASE, "r107", "risk111.pkl"), "rb")); SA = pickle.load(open(os.path.join(L.BASE, "r107", "saudi_long109.pkl"), "rb")); br = pickle.load(open(os.path.join(L.BASE, "r114", "brake118.pkl"), "rb"))["R"]
     E = {"A": SA["A"], "L50": SA["L50"], "L75": SA["L75"], **{f"R{k}": D4.pot(*po[(l, .002, 0)][:2], bl=bill) for k, l in ((1, "8 x 5% + 20 x 2.5%"), (1.5, "8 x 7.5% + 20 x 3.75%"), (2, "8 x 10% + 20 x 5%"))}, "D2.5": br[("none", 0, .025)][0], "D5": br[("none", 0, .05)][0]}
-    X = pd.concat({k: v.loc["2004-12-30":] for k, v in E.items()}, axis=1, sort=True).ffill(); X = X.loc["2004-12-31":"2026-12-23"].dropna(); return X / X.iloc[0]
+    X = pd.concat({k: v.dropna().loc["2004-12-30":] for k, v in E.items()}, axis=1, sort=True).ffill().loc["2004-12-30":"2026-12-23"]; X = X.bfill(); assert X.index[0].year == 2004 and X.notna().all().all() and (X.iloc[:6].max() / X.iloc[:6].min() < 1.02).all(); return X / X.iloc[0]
 
 
 def yearly(X):
     """for every engine its path inside each year, from 1 at the last day of the year before; a mix is a weighted sum of these paths because shares are set back each January."""
     o = {}
-    for y in range(2005, 2027): i = np.flatnonzero(X.index.year == y); o[y] = (X.values[i] / X.values[i[0] - 1], X.index[i])
+    for y in range(2005, 2027): i = np.flatnonzero(X.index.year == y); assert i[0] > 0; o[y] = (X.values[i] / X.values[i[0] - 1], X.index[i])
     return o
 
 
@@ -35,6 +35,7 @@ if __name__ == "__main__":
     lev = {}; pk = np.ones(len(W)); v = np.ones(len(W)); dd = np.zeros(len(W)); past = {}                       # growth and worst fall up to the end of each year
     for y in range(2005, 2027):
         q = v * T[y]; m = np.maximum(np.maximum.accumulate(q, 0), pk); dd = np.maximum(dd, (1 - q / m).max(0)); pk = m[-1]; v = q[-1]; past[y] = (v ** (1 / (y - 2004)) - 1, dd.copy())
+    for w_, nm in (([1, 0, 0, 0, 0, 0, 0, 0], "A"), ([0, 0, 0, 0, 0, 0, 1, 0], "D2.5"), ([0, .5, 0, 0, .5, 0, 0, 0], "half L50, half R1.5")): i = int(np.abs(W - np.array(w_)).sum(1).argmin()); print(f"check, {nm}: growth 2005-26 {100*past[2026][0][i]:.1f}, worst fall {100*past[2026][1][i]:.1f}")
     days = np.concatenate([Y[y][1] for y in range(2010, 2027)]); d0 = pd.DatetimeIndex([X.index[X.index < "2010-01-01"][-1]]).append(pd.DatetimeIndex(days)); O = {}
     def follow(lim, ok, margin=1.):
         p = [np.ones(1)]; c = {}
