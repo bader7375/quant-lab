@@ -121,3 +121,24 @@ known for 7% of the stocks in 2016 and 82% in 2018: too short for the design gat
 **Details fixed now for section 6** (`health112.py`): a year's accounts are used from 91 days after its end until 18 months after it; sector middles need four known stocks; the 7 half-years start on
 1 April 2023; `cheap` = profit / (price x share count), only where the accounts are in the market's own currency. All weathers together.
 **Details for the exam** (`exam112.py`): all weathers together, each week with that week's weather's weights. For U1 (`uses112.py exam`): the same line as in design, in 2020-26 and in 2023-26.
+
+---
+# Attempt 2 of 2: a stock model that also reads the money and the neighbours (written 2026-12-24, after the exam above, before any number of this part)
+
+**Why.** Attempt 1 failed on one line: the hand-made weight did not beat the stock model alone. Two of its parts (`alike5`, `month`) were worth nothing in the new years,
+others (`pays`, `raised`, `yield`, `steady`, `high`, `family`) held. Dropping the losers now would be choosing after seeing. The fair way to let data choose is the stock model's own
+training: it learns only from the past, again every quarter. Today it reads 42 price facts and no money fact at all.
+
+**One comparison, no tuning.** M0 = the stock model's recipe (`r106/rank106.py`: same learner, same settings, four horizons, purged, refit every quarter, trained from 2011) trained here again.
+M1 = exactly the same with nine more facts: `pays`, `raised`, `yield`, `steady`, `shares`, `alike`, `alike5`, `family`, `month`. Both are judged on the same weeks, by the link with the next 40
+sessions, and the weekly difference M1 - M0 with its Newey-West t. US copy: the same recipe on the 200 most traded shares, trained from 1988 on every fifth session, refit every January, judged 1994-2026.
+
+**It passes only if all hold:**
+1. Saudi design: M1's link is above M0's in 2013-16 and in 2017-19.
+2. Saudi 2020-26: above with t 1.65 or more; 2023-26: above.
+3. Saudi: M1's heavy third minus light third is not smaller than M0's in 2020-26 and in 2023-26.
+4. Saudi, stocks that fell (stretch -1 or lower): M1's link is not below M0's in both.
+5. US: M1 above M0 in at least 2 of 1994-2003, 2004-12, 2013-19, and in 2020-26.
+
+**How much a pass would be worth.** 2020-26 has now been seen for the single facts, and the dividend facts held there. So a Saudi pass would be "promising", not proof; the US copy and a paper record would
+have to carry it. Whatever comes out, this is the last attempt of this round. **Guess before looking: 1 in 4 that all five hold.**

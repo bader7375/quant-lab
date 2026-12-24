@@ -1,0 +1,133 @@
+frozen: build B2, weights {'pays': 1, 'raised': 2, 'yield': 1, 'steady': 1, 'shares': 0, 'alike': 0, 'alike5': 2, 'model': 2, 'mom': 0, 'high': 2, 'family': 2, 'steadyprice': 1, 'nojump': 1, 'month': 2, 'quiet': 0}, in storms {'pays': 0, 'raised': 0, 'yield': 0, 'steady': 0, 'shares': 0, 'alike': 0, 'alike5': 2, 'model': 2, 'mom': 0, 'high': 0, 'family': 0, 'steadyprice': -1, 'nojump': 0, 'month': 0, 'quiet': 0}
+
+== sa: the height of the map. Rank link x 100, heavy third minus light third over 40 sessions in points (t of the link)
+  all stocks                              B0               20-26 +13.4  +2.70 (t +7.5)   23-26 +11.2  +1.91 (t +4.8)   20-22 +16.0  +3.60 (t +6.1)
+  all stocks                              B1               20-26  +8.3  +1.30 (t +5.1)   23-26  +6.7  +0.79 (t +3.6)   20-22 +10.2  +1.89 (t +3.8)
+  all stocks                              B2 <- the weight  20-26 +13.4  +2.56 (t +7.5)   23-26 +10.8  +1.74 (t +5.1)   20-22 +16.4  +3.50 (t +5.9)
+  stocks that fell (stretch -1 or lower)  B0               20-26  +7.8  +1.85 (t +4.1)   23-26  +9.9  +1.88 (t +4.2)   20-22  +4.6  +1.81 (t +1.8)
+  stocks that fell (stretch -1 or lower)  B1               20-26  +9.1  +2.13 (t +5.0)   23-26 +10.3  +2.40 (t +4.1)   20-22  +7.4  +1.74 (t +3.3)
+  stocks that fell (stretch -1 or lower)  B2 <- the weight  20-26 +10.0  +2.06 (t +6.2)   23-26 +10.8  +1.64 (t +4.8)   20-22  +8.8  +2.68 (t +4.0)
+  a day late                              B0               20-26 +13.0  +2.61 (t +7.3)   23-26 +11.0  +1.89 (t +4.6)   20-22 +15.3  +3.46 (t +6.0)
+  a day late                              B1               20-26  +8.1  +1.27 (t +5.0)   23-26  +6.5  +0.77 (t +3.4)   20-22  +9.8  +1.86 (t +3.7)
+  a day late                              B2 <- the weight  20-26 +13.0  +2.46 (t +7.3)   23-26 +10.6  +1.71 (t +4.8)   20-22 +15.7  +3.33 (t +5.8)
+  20 sessions                             B0               20-26 +11.6  +1.61 (t +7.6)   23-26  +8.8  +0.99 (t +4.6)   20-22 +15.0  +2.35 (t +6.7)
+  20 sessions                             B1               20-26  +7.8  +0.87 (t +5.8)   23-26  +5.8  +0.50 (t +3.8)   20-22 +10.1  +1.30 (t +4.6)
+  20 sessions                             B2 <- the weight  20-26 +11.9  +1.57 (t +7.7)   23-26  +8.8  +0.95 (t +5.0)   20-22 +15.5  +2.31 (t +6.5)
+  not storm                               B0               20-26 +14.2  +2.82 (t +7.0)   23-26 +11.8  +1.98 (t +5.3)   20-22 +17.4  +3.90 (t +5.1)
+  not storm                               B1               20-26  +8.6  +1.23 (t +4.1)   23-26  +7.6  +0.89 (t +3.5)   20-22  +9.8  +1.67 (t +2.6)
+  not storm                               B2 <- the weight  20-26 +14.6  +2.67 (t +6.5)   23-26 +12.1  +1.88 (t +5.4)   20-22 +17.9  +3.69 (t +4.5)
+  storm                                   B0               20-26 +10.7  +2.28 (t +3.1)   23-26  +8.7  +1.61 (t +1.2)   20-22 +12.2  +2.82 (t +6.3)
+  storm                                   B1               20-26  +7.3  +1.53 (t +3.3)   23-26  +2.7  +0.35 (t +0.9)   20-22 +11.1  +2.48 (t +6.0)
+  storm                                   B2 <- the weight  20-26  +9.4  +2.17 (t +3.3)   23-26  +5.4  +1.12 (t +1.1)   20-22 +12.6  +3.01 (t +5.9)
+  one at a time, not storm | storm (information)
+    pays         weight 1 | 20-26  +7.7  +0.58 (t +2.8)   23-26  +9.1  +0.92 (t +3.4) | 20-26  +8.1  +1.26 (t +2.6)   23-26 +11.1  +2.05 (t +2.8)
+    raised       weight 2 | 20-26  +4.1  +0.95 (t +3.9)   23-26  +4.7  +0.79 (t +3.1) | 20-26  +4.0  +0.86 (t +3.0)   23-26  +4.3  +1.20 (t +3.9)
+    yield        weight 1 | 20-26  +7.3  +0.39 (t +2.3)   23-26  +8.6  +0.72 (t +2.5) | 20-26  +8.7  +1.70 (t +2.4)   23-26 +13.0  +2.92 (t +2.6)
+    steady       weight 1 | 20-26  +6.6  +0.30 (t +2.3)   23-26  +8.0  +0.66 (t +2.6) | 20-26  +7.0  +1.12 (t +2.4)   23-26  +9.7  +1.87 (t +2.8)
+    shares       weight 0 | 20-26  +3.1  +0.45 (t +2.6)   23-26  +0.9  -0.37 (t +0.6) | 20-26  +3.7  +1.66 (t +2.7)   23-26  +2.5  +1.30 (t +1.5)
+    alike        weight 0 | 20-26  -2.9  -0.93 (t -2.0)   23-26  -4.3  -1.21 (t -2.6) | 20-26  +2.3  +0.28 (t +0.9)   23-26  -3.6  -1.23 (t -1.5)
+    alike5       weight 2 | 20-26  -0.2  -0.19 (t -0.3)   23-26  -1.0  -0.18 (t -1.1) | 20-26  +3.9  +0.97 (t +2.3)   23-26  -0.4  -0.08 (t -0.3)
+    model        weight 2 | 20-26 +14.2  +2.82 (t +7.0)   23-26 +11.8  +1.98 (t +5.3) | 20-26 +10.7  +2.28 (t +3.1)   23-26  +8.7  +1.61 (t +1.2)
+    mom          weight 0 | 20-26  +6.6  +1.97 (t +2.5)   23-26  +8.9  +2.23 (t +3.2) | 20-26  +8.1  +2.11 (t +2.3)   23-26  +8.9  +2.29 (t +2.9)
+    high         weight 2 | 20-26 +11.6  +2.48 (t +4.2)   23-26 +10.1  +2.00 (t +3.6) | 20-26  +5.7  +1.07 (t +1.6)   23-26  +8.5  +1.19 (t +1.8)
+    family       weight 2 | 20-26  +6.1  +1.90 (t +3.7)   23-26  +5.4  +1.17 (t +2.6) | 20-26  +5.5  +1.38 (t +1.7)   23-26  +2.4  +0.74 (t +0.8)
+    steadyprice  weight 1 | 20-26 +10.6  +0.75 (t +3.0)   23-26  +7.6  +0.32 (t +2.1) | 20-26  +3.8  +0.26 (t +1.2)   23-26  +7.7  +0.81 (t +1.8)
+    nojump       weight 1 | 20-26  +4.5  -0.16 (t +2.5)   23-26  +2.6  -0.48 (t +1.5) | 20-26  +5.4  +1.02 (t +2.2)   23-26  +1.5  -0.19 (t +0.4)
+    month        weight 2 | 20-26  +0.5  +0.07 (t +0.4)   23-26  -0.0  -0.04 (t -0.0) | 20-26  +1.4  +0.23 (t +0.7)   23-26  +1.4  +0.52 (t +0.5)
+    quiet        weight 0 | 20-26  -2.7  -0.98 (t -1.3)   23-26  -1.2  -0.46 (t -0.8) | 20-26  -4.2  -0.81 (t -2.4)   23-26  -1.8  -0.01 (t -1.0)
+    deep         weight - | 20-26  -5.1  -1.65 (t -2.6)   23-26  -5.3  -1.32 (t -2.7) | 20-26  +0.7  -0.02 (t +0.2)   23-26  -5.5  -1.22 (t -1.5)
+
+== us: the height of the map. Rank link x 100, heavy third minus light third over 40 sessions in points (t of the link)
+  all stocks                              B0               20-26  +1.6  +1.27 (t +0.5)   23-26  +2.2  +1.63 (t +0.7)   20-22  +0.8  +0.82 (t +0.1)
+  all stocks                              B1               20-26  +4.0  +0.79 (t +2.1)   23-26  +3.2  +0.18 (t +1.5)   20-22  +5.0  +1.56 (t +1.5)
+  all stocks                              B2 <- the weight  20-26  +2.8  +1.59 (t +1.0)   23-26  +3.5  +1.86 (t +1.1)   20-22  +2.0  +1.25 (t +0.4)
+  stocks that fell (stretch -1 or lower)  B0               20-26  +2.2  +1.39 (t +0.5)   23-26  +2.2  +1.13 (t +0.5)   20-22  +2.2  +1.71 (t +0.3)
+  stocks that fell (stretch -1 or lower)  B1               20-26 +11.3  +3.66 (t +3.8)   23-26 +10.2  +2.69 (t +2.7)   20-22 +12.8  +4.88 (t +2.6)
+  stocks that fell (stretch -1 or lower)  B2 <- the weight  20-26  +6.3  +2.27 (t +2.0)   23-26  +5.2  +1.71 (t +1.3)   20-22  +7.7  +2.96 (t +1.7)
+  a day late                              B0               20-26  +1.5  +1.22 (t +0.5)   23-26  +2.4  +1.65 (t +0.7)   20-22  +0.3  +0.69 (t +0.1)
+  a day late                              B1               20-26  +4.1  +0.84 (t +2.1)   23-26  +3.2  +0.13 (t +1.4)   20-22  +5.3  +1.72 (t +1.6)
+  a day late                              B2 <- the weight  20-26  +2.8  +1.55 (t +1.0)   23-26  +3.6  +1.85 (t +1.2)   20-22  +1.8  +1.18 (t +0.4)
+  20 sessions                             B0               20-26  +1.8  +0.73 (t +0.8)   23-26  +1.3  +0.77 (t +0.5)   20-22  +2.4  +0.69 (t +0.7)
+  20 sessions                             B1               20-26  +4.0  +0.59 (t +2.7)   23-26  +2.9  +0.25 (t +1.7)   20-22  +5.5  +1.03 (t +2.2)
+  20 sessions                             B2 <- the weight  20-26  +2.9  +0.88 (t +1.4)   23-26  +2.3  +0.86 (t +0.9)   20-22  +3.7  +0.92 (t +1.1)
+  not storm                               B0               20-26  +0.6  +1.07 (t +0.2)   23-26  +1.4  +1.45 (t +0.4)   20-22  -0.6  +0.54 (t -0.1)
+  not storm                               B1               20-26  +2.9  +0.17 (t +1.4)   23-26  +1.4  -0.68 (t +0.6)   20-22  +5.2  +1.38 (t +1.4)
+  not storm                               B2 <- the weight  20-26  +1.4  +1.13 (t +0.5)   23-26  +1.8  +1.31 (t +0.6)   20-22  +0.8  +0.86 (t +0.1)
+  storm                                   B0               20-26  +9.9  +2.97 (t +2.2)   23-26 +16.7  +4.98 (t +nan)   20-22  +7.3  +2.20 (t +1.3)
+  storm                                   B1               20-26 +13.3  +6.13 (t +1.2)   23-26 +36.9 +15.78 (t +nan)   20-22  +4.3  +2.42 (t +0.4)
+  storm                                   B2 <- the weight  20-26 +15.1  +5.54 (t +2.6)   23-26 +32.8 +11.83 (t +nan)   20-22  +8.2  +3.12 (t +2.4)
+  one at a time, not storm | storm (information)
+    pays         weight 1 | 20-26  +6.3  +0.90 (t +1.8)   23-26  +4.2  +0.14 (t +1.2) | 20-26  -9.4  -5.67 (t -1.0)   23-26 -27.9 -12.44 (t +nan)
+    raised       weight 2 | 20-26  +2.8  -0.85 (t +0.9)   23-26  +1.6  +0.43 (t +0.6) | 20-26  -0.2  +0.71 (t -0.0)   23-26 -22.6  +0.56 (t +nan)
+    yield        weight 1 | 20-26  +4.9  +0.64 (t +1.3)   23-26  +2.6  -0.31 (t +0.6) | 20-26  -8.0  -4.86 (t -0.8)   23-26 -30.4 -13.75 (t +nan)
+    steady       weight 1 | 20-26  +5.4  +0.87 (t +1.7)   23-26  +3.3  +0.18 (t +0.9) | 20-26 -10.1  -5.54 (t -1.1)   23-26 -25.4 -10.60 (t +nan)
+    shares       weight 0 | 20-26  +5.3  +0.30 (t +2.1)   23-26  +4.3  -0.63 (t +1.5) | 20-26  -4.0  -6.36 (t -0.5)   23-26 -18.8 -14.19 (t +nan)
+    alike        weight 0 | 20-26  -1.1  -0.36 (t -1.0)   23-26  -1.1  -0.32 (t -0.8) | 20-26  +7.0  +1.99 (t +2.4)   23-26 +10.8  +2.23 (t +nan)
+    alike5       weight 2 | 20-26  -0.5  -0.08 (t -1.0)   23-26  -0.3  -0.05 (t -0.5) | 20-26  +4.0  +0.89 (t +2.4)   23-26  +5.5  +0.45 (t +nan)
+    mom          weight 0 | 20-26  +0.6  +1.07 (t +0.2)   23-26  +1.4  +1.45 (t +0.4) | 20-26  +9.9  +2.97 (t +2.2)   23-26 +16.7  +4.98 (t +nan)
+    high         weight 2 | 20-26  +3.8  +0.86 (t +1.4)   23-26  +3.1  +0.24 (t +1.3) | 20-26  -9.2  -4.63 (t -0.7)   23-26 -38.1 -16.86 (t +nan)
+    family       weight 2 | 20-26  +0.2  +0.50 (t +0.1)   23-26  -1.3  -0.07 (t -0.5) | 20-26  +2.9  +0.45 (t +0.6)   23-26  +0.6  -1.39 (t +nan)
+    steadyprice  weight 1 | 20-26  +4.1  -0.21 (t +1.0)   23-26  +2.5  -1.25 (t +0.5) | 20-26 -15.1  -7.61 (t -1.1)   23-26 -46.7 -20.42 (t +nan)
+    nojump       weight 1 | 20-26  +4.3  +0.19 (t +1.3)   23-26  +1.9  -0.98 (t +0.5) | 20-26  -8.7  -4.56 (t -0.8)   23-26 -35.4 -15.75 (t +nan)
+    month        weight 2 | 20-26  -0.7  -0.38 (t -0.4)   23-26  -1.0  -0.51 (t -0.5) | 20-26  +0.4  +0.59 (t +0.2)   23-26  +2.5  +0.72 (t +nan)
+    quiet        weight 0 | 20-26  -0.6  -0.23 (t -0.5)   23-26  +0.0  -0.17 (t +0.0) | 20-26  +2.1  +1.16 (t +0.6)   23-26  +0.3  -0.56 (t +nan)
+    deep         weight - | 20-26  -0.5  -0.31 (t -0.2)   23-26  -0.1  -0.11 (t -0.1) | 20-26  +7.4  +1.25 (t +0.9)   23-26 +26.6  +7.56 (t +nan)
+
+  HOLDS  1 Saudi: heavy beats light in 2020-26 and 2023-26, t 1.65 or more in 2020-26
+  FAILS  2 Saudi: its link is above the stock model's own in both
+  HOLDS  3 Saudi, stocks that fell: heavy beats light in both
+  HOLDS  4 US: heavy beats light in both
+  HOLDS  5 a day late changes no sign
+  => THE WEIGHT DID NOT PASS
+
+ground of 2004-19 against 20-26: 21 of 25 patches kept their sign; link between old and new patch results +0.69
+    not storm  -1.5 to -0.8               light   before  -1.4  20-26  -2.1  won  32%   1210 stock-weeks 
+    not storm  -1.5 to -0.8               middle  before  -0.4  20-26  -0.9  won  34%   1646 stock-weeks 
+    not storm  -1.5 to -0.8               heavy   before  -0.5  20-26  +1.1  won  40%   1145 stock-weeks   <- turned round
+    not storm  -0.8 to 0                  light   before  -1.8  20-26  -1.9  won  37%   4182 stock-weeks 
+    not storm  -0.8 to 0                  middle  before  -0.7  20-26  -0.3  won  40%   4540 stock-weeks 
+    not storm  -0.8 to 0                  heavy   before  +0.6  20-26  +0.9  won  45%   3994 stock-weeks 
+    not storm  0 to 0.8                   light   before  -0.7  20-26  -1.3  won  43%   4401 stock-weeks 
+    not storm  0 to 0.8                   heavy   before  +1.6  20-26  +1.6  won  52%   5056 stock-weeks 
+    not storm  0.8 to 1.5                 light   before  +0.2  20-26  -0.4  won  46%   2058 stock-weeks   <- turned round
+    not storm  0.8 to 1.5                 middle  before  +1.2  20-26  +0.7  won  52%   1835 stock-weeks 
+    not storm  0.8 to 1.5                 heavy   before  +1.6  20-26  +1.6  won  54%   2245 stock-weeks 
+    not storm  above 1.5                  heavy   before  +0.3  20-26  +2.2  won  54%    826 stock-weeks 
+    storm      at the buy line or below   light   before  -3.5  20-26  -0.7  won  66%    111 stock-weeks 
+    storm      at the buy line or below   middle  before  +1.3  20-26  +0.6  won  73%    236 stock-weeks 
+    storm      at the buy line or below   heavy   before  +6.6  20-26  +2.8  won  73%    378 stock-weeks 
+    storm      -2.2 to -1.5               light   before  -4.2  20-26  -0.9  won  59%    304 stock-weeks 
+    storm      -2.2 to -1.5               heavy   before  +5.0  20-26  +0.4  won  61%    504 stock-weeks 
+    storm      -1.5 to -0.8               light   before  -3.8  20-26  -1.0  won  49%    947 stock-weeks 
+    storm      -1.5 to -0.8               middle  before  -0.5  20-26  +0.0  won  54%   1080 stock-weeks   <- turned round
+    storm      -1.5 to -0.8               heavy   before  +2.4  20-26  +0.5  won  52%   1057 stock-weeks 
+    storm      -0.8 to 0                  light   before  -3.7  20-26  -1.4  won  46%   1296 stock-weeks 
+    storm      -0.8 to 0                  heavy   before  +2.9  20-26  +0.5  won  51%   1180 stock-weeks 
+    storm      0 to 0.8                   light   before  -3.2  20-26  -0.8  won  49%    748 stock-weeks 
+    storm      0 to 0.8                   heavy   before  +1.4  20-26  +2.1  won  47%    548 stock-weeks 
+    storm      0.8 to 1.5                 light   before  -2.2  20-26  +0.6  won  45%    273 stock-weeks   <- turned round
+ground of 2004-19 against 23-26: 17 of 24 patches kept their sign; link between old and new patch results +0.22
+    not storm  -1.5 to -0.8               light   before  -1.4  23-26  -1.6  won  38%    826 stock-weeks 
+    not storm  -1.5 to -0.8               middle  before  -0.4  23-26  -0.9  won  38%   1170 stock-weeks 
+    not storm  -1.5 to -0.8               heavy   before  -0.5  23-26  +0.5  won  40%    809 stock-weeks   <- turned round
+    not storm  -0.8 to 0                  light   before  -1.8  23-26  -0.8  won  40%   2641 stock-weeks 
+    not storm  -0.8 to 0                  middle  before  -0.7  23-26  -0.1  won  41%   2891 stock-weeks 
+    not storm  -0.8 to 0                  heavy   before  +0.6  23-26  +0.7  won  43%   2517 stock-weeks 
+    not storm  0 to 0.8                   light   before  -0.7  23-26  -0.5  won  39%   2414 stock-weeks 
+    not storm  0 to 0.8                   heavy   before  +1.6  23-26  +1.0  won  46%   2725 stock-weeks 
+    not storm  0.8 to 1.5                 light   before  +0.2  23-26  -1.0  won  40%   1043 stock-weeks   <- turned round
+    not storm  0.8 to 1.5                 middle  before  +1.2  23-26  +0.4  won  46%    883 stock-weeks 
+    not storm  0.8 to 1.5                 heavy   before  +1.6  23-26  +1.4  won  47%   1127 stock-weeks 
+    not storm  above 1.5                  heavy   before  +0.3  23-26  +3.4  won  57%    369 stock-weeks 
+    storm      at the buy line or below   middle  before  +1.3  23-26  -2.7  won  46%     69 stock-weeks   <- turned round
+    storm      at the buy line or below   heavy   before  +6.6  23-26  -0.5  won  50%     84 stock-weeks   <- turned round
+    storm      -2.2 to -1.5               light   before  -4.2  23-26  -1.5  won  46%    136 stock-weeks 
+    storm      -2.2 to -1.5               heavy   before  +5.0  23-26  +0.1  won  46%    206 stock-weeks 
+    storm      -1.5 to -0.8               light   before  -3.8  23-26  -0.9  won  43%    489 stock-weeks 
+    storm      -1.5 to -0.8               middle  before  -0.5  23-26  +0.1  won  48%    578 stock-weeks   <- turned round
+    storm      -1.5 to -0.8               heavy   before  +2.4  23-26  +0.6  won  46%    541 stock-weeks 
+    storm      -0.8 to 0                  light   before  -3.7  23-26  -0.3  won  42%    623 stock-weeks 
+    storm      -0.8 to 0                  heavy   before  +2.9  23-26  -0.2  won  44%    586 stock-weeks   <- turned round
+    storm      0 to 0.8                   light   before  -3.2  23-26  -0.1  won  39%    304 stock-weeks 
+    storm      0 to 0.8                   heavy   before  +1.4  23-26  +2.5  won  44%    253 stock-weeks 
+    storm      0.8 to 1.5                 light   before  -2.2  23-26  +0.7  won  33%    106 stock-weeks   <- turned round
