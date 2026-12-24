@@ -19,6 +19,7 @@ through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2
    "Be ready for" is the deeper of the plan's own worst fall since 2004 and an October 1987 in New York with the unluckiest of 40 lists of companies.
    Both crashes at the same moment: 27% (careful), 35% (bold). Choosing the mix again every January since 2009 from the past only gave the same two
    mixes every time. The 2004-08 row holds the Saudi bubble of 2005, whose gains will not come back.
+   Round 110 asked whether a third pot in 13 other countries helps: no (2004-26 +10.6 / 18.7 instead of +11.6 / 13.3). The plan stays at two pots.
    DECISIONS for the user, when they want to decide: (a) one small new daily task that writes the Rebound 100 paper list before each New York open
    (fable/schedule_prompt_rebound.txt; no existing task changes); (b) can their broker trade US shares, and at what fee; (c) careful, bold or neither,
    which includes the calm engine of item 27. The advice: paper first, at least until about 50 trades are finished (roughly half a year).

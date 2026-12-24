@@ -110,7 +110,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 - **A rule that decides once a week carries luck from its weekday.** Always report all five weekdays and their average.
 - **Rebound (rounds 107-108, before round 109 passed).** The same dip rule on about 700 US shares and in 39 countries makes money on average (32 of 39
   countries) but falls too deep: 27% in the US, 33% abroad. On the 100 most traded US shares with 20 calm places it fell 26% in October 1987. On Saudi
-  shares it lost 2.5% a year. Stops of any kind made it worse; shorting and index hedges did not help (r107, r108: `tails107`, `short108`, `hedge108`).
+  shares it lost 2.5% a year. A small world pot next to the Saudi and the US pot made the plan worse (r110). Stops of any kind made it worse; shorting and index hedges did not help (r107, r108: `tails107`, `short108`, `hedge108`).
 - **A backtest's worst fall depends on the list of companies far more than its growth does.** With a third of the companies removed at random, growth
   stayed close, but October 1987 at twice the size cost 27% to 39% instead of 28%. Use the deep end when you tell the user what to be ready for.
 
@@ -132,7 +132,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 ### The Fable product (this branch)
 - **Code and records:**
   - `fable/README.md` lists every file.
-  - Rounds `research/r71` to `r109` each have a PREREG.md and a RESULTS.md.
+  - Rounds `research/r71` to `r110` each have a PREREG.md and a RESULTS.md.
   - The open decisions are in `research/PENDING.md` (items 22-28 are the newest).
   - The report is `fable/REPORT.md`; the newest results are `research/r106/RESULTS.md` (the Leaders) and `research/r109/RESULTS.md` (Rebound 100).
 - **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
@@ -239,7 +239,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 1. **Read** this file, then `FABLE_PROMPT.md` (the brief), `fable/README.md`, `research/PENDING.md`, `research/r106/RESULTS.md`
    and `research/r109/RESULTS.md`.
 2. **Work on branch `claude/cool-franklin-k81mby`.** The daily task still takes its code from `claude/bold-hamilton-txnvqu` until decision 2.
-   New research goes in `research/r110` onward.
+   New research goes in `research/r111` onward.
 3. **Rebuild a work folder and reproduce first:** `planbook.py`'s live numbers, round 104's 704 trades (expect the June 2019 difference),
    and `fable/leadersbook.py check` (following the daily orders must give exactly the tested trades).
 4. **Write PREREG.md before any new rule.**
