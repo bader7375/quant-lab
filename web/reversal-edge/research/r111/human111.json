@@ -1,0 +1,180 @@
+{
+"since": "2004-01-02",
+"sizes": {
+"1x": {
+"every order": [
+0.05734,
+0.12051,
+0.12051
+],
+"10 of 100 evenings missed": [
+0.05436,
+0.12051,
+0.20062
+],
+"20 of 100 evenings missed": [
+0.0509,
+0.11816,
+0.21644
+],
+"33 of 100 evenings missed": [
+0.04644,
+0.11964,
+0.2133
+],
+"50 of 100 evenings missed": [
+0.03779,
+0.12464,
+0.209
+],
+"25 of 100 buys missed": [
+0.0511,
+0.09881,
+0.12144
+],
+"50 of 100 buys missed": [
+0.04218,
+0.07867,
+0.11523
+],
+"holiday: 1-21 July of every year, no order": [
+0.05211,
+0.12051,
+0.12051
+],
+"orders only after the closes of Mon, Wed, Fri": [
+0.05192,
+0.09733,
+0.09733
+],
+"orders only after the closes of Sun-Thu, Riyadh office days (Mon-Thu closes)": [
+0.05097,
+0.11616,
+0.11616
+],
+"orders once a week, after Friday's close": [
+0.02401,
+0.10567,
+0.10567
+]
+},
+"1.5x": {
+"every order": [
+0.0856,
+0.17888,
+0.17888
+],
+"10 of 100 evenings missed": [
+0.08102,
+0.17888,
+0.28507
+],
+"20 of 100 evenings missed": [
+0.07575,
+0.17523,
+0.30863
+],
+"33 of 100 evenings missed": [
+0.06895,
+0.17619,
+0.30403
+],
+"50 of 100 evenings missed": [
+0.05614,
+0.18331,
+0.29694
+],
+"25 of 100 buys missed": [
+0.0764,
+0.14696,
+0.18033
+],
+"50 of 100 buys missed": [
+0.06318,
+0.11729,
+0.16974
+],
+"holiday: 1-21 July of every year, no order": [
+0.07761,
+0.17888,
+0.17888
+],
+"orders only after the closes of Mon, Wed, Fri": [
+0.07758,
+0.14473,
+0.14473
+],
+"orders only after the closes of Sun-Thu, Riyadh office days (Mon-Thu closes)": [
+0.07594,
+0.17206,
+0.17206
+],
+"orders once a week, after Friday's close": [
+0.03555,
+0.15403,
+0.15403
+]
+},
+"2x": {
+"every order": [
+0.11172,
+0.23601,
+0.23601
+],
+"10 of 100 evenings missed": [
+0.10541,
+0.23601,
+0.33094
+],
+"20 of 100 evenings missed": [
+0.09785,
+0.23179,
+0.32566
+],
+"33 of 100 evenings missed": [
+0.08918,
+0.23072,
+0.3218
+],
+"50 of 100 evenings missed": [
+0.07345,
+0.23964,
+0.31634
+],
+"25 of 100 buys missed": [
+0.10033,
+0.19426,
+0.238
+],
+"50 of 100 buys missed": [
+0.08396,
+0.15542,
+0.22277
+],
+"holiday: 1-21 July of every year, no order": [
+0.101,
+0.23601,
+0.23601
+],
+"orders only after the closes of Mon, Wed, Fri": [
+0.10264,
+0.19131,
+0.19131
+],
+"orders only after the closes of Sun-Thu, Riyadh office days (Mon-Thu closes)": [
+0.09875,
+0.22657,
+0.22657
+],
+"orders once a week, after Friday's close": [
+0.04676,
+0.19969,
+0.19969
+]
+}
+},
+"none": 0.56,
+"week": 4.01,
+"most": 16,
+"emptyweeks": 0.133
+}

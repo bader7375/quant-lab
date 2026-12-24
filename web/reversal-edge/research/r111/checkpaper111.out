@@ -1,0 +1,8 @@
+2025-03-03 to 2025-07-31: 105 evenings, 374 s, document 24 KB | evening by evening 40 finished trades, in one go 40, the same 40, largest difference in a result 0.0000; orders the same on 105 of 105 evenings; account 1.05123 / 1.10348 / 1.07723 against 1.05123 / 1.10348 / 1.07723
+    the test's engine: 40 finished trades, the same 40, largest difference in a result 0.0000; only daily: []; only test: []; account 1.05123
+
+2025-09-02 to 2026-01-30: 105 evenings, 399 s, document 23 KB | evening by evening 39 finished trades, in one go 39, the same 39, largest difference in a result 0.0000; orders the same on 105 of 105 evenings; account 1.10126 / 1.20791 / 1.15392 against 1.10126 / 1.20791 / 1.15392
+    the test's engine: 39 finished trades, the same 39, largest difference in a result 0.0000; only daily: []; only test: []; account 1.10126          (the first run of this line started the test one evening late and showed 37 of 39; the start was corrected and this window run again)
+
+2026-07-01 to 2026-12-23: 123 evenings, 454 s, document 26 KB | evening by evening 54 finished trades, in one go 54, the same 54, largest difference in a result 0.0000; orders the same on 123 of 123 evenings; account 1.05586 / 1.10701 / 1.08204 against 1.05586 / 1.10701 / 1.08204
+    the test's engine: 54 finished trades, the same 54, largest difference in a result 0.0000; only daily: []; only test: []; account 1.05586

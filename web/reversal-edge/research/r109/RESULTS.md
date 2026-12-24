@@ -2,6 +2,8 @@
 
 **Short answer: PASSED, all seven lines, on both closed sets.** It is the first plan of this search (rounds 107-109) that passes. It stays on paper until the owner decides.
 
+**Later the same day (round 111):** the list of shares behind this report came from memory and missed some companies (14 of the 100 in 2026). The frozen rule was run again on the complete list and held all its lines, with a little less growth: 1972-2026 +5.9 / 14.5 at normal size instead of +6.2 / 14.5. The terminal and the paper list use the complete list: see `../r111/RESULTS.md`. The numbers below are kept as they were first reported.
+
 ## The rule, frozen today
 Every evening, after the US market closes:
 1. **The list:** the 100 most traded US-listed shares (middle of the money traded over 60 sessions; at least $20m a day; at least 250 sessions of history; no one-day move above 60% in the last 250 sessions).
