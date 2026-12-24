@@ -113,7 +113,7 @@ In 2023-26 it was 17 of 24, with a link of only +0.22. The good corner in storms
 
 ## What was made after the exam (information, not a test)
 **The ground.** The map is cut into 7 bands of stretch and 3 thirds of the stock model's score, storms apart from normal days. A patch is painted only where 2004-12, 2013-19 and 2020-26 all have
-the same sign, each with 50 stock-weeks or more. (The registered ground used the weight as its height; its test is in the next section.)
+the same sign, each with 50 stock-weeks or more. (The registered ground used the weight as its height; its test is in the section above.)
 - Saudi: **22 of 42 patches agree. By luck about 10 would.** In 4,000 draws that turn the sign of whole 13-week blocks, 22 or more came up in 0.03%; with another stock's results, never in 1,500 (`luck112.out`).
   Normal days 12 of 21 (luck 5, 0.7%), storms 10 of 21 (luck 4, 1.6%).
 - Drawn at the end of 2019, 26 patches would have had a colour. **22 of the 26 were right again in 2020-26, and 20 of 26 in 2023-26** (normal days 12 and 11 of 13, storms 10 and 9 of 13).
@@ -126,7 +126,7 @@ the same sign, each with 50 stock-weeks or more. (The registered ground used the
 
 **The scale.** The six ideas that held, sized by what they were worth in 2020-26: model 2.8, near its high 2.5, sector 1.9, raised dividend 1.0, calm price 0.7, pays 0.6; in storms the model alone (2.3).
 Added up they look better than the model alone in almost every window (2020-26 +3.48 against +2.82, 2023-26 +2.51 against +1.98). **That is hindsight: the ideas and the sizes were picked after seeing these years.**
-So it is not used to choose anything. The page seals it on 24 December 2026 and marks it, and the colours, week by week (the report card). First mark at the end of February 2027, and 26 weeks before it means anything.
+So it is not used to choose anything. The page seals it on 24 December 2026 and marks it, and the colours, week by week (the report card). First mark at the end of February 2027. It needs 26 weeks for the colours and 18 for the scale before it says something.
 
 ## Checks
 - No look-ahead: data cut at three dates in each of the three data sets, every fact, list and weather identical (`trunc112.py`).
