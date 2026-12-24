@@ -1,0 +1,23 @@
+average of all usable funds (no costs)      05-07  +7.7/15.7  08-12  +8.0/50.6  13-19  +8.1/14.6
+S&P 500 fund                                05-07  +8.5/ 9.9  08-12  +1.7/52.3  13-19 +14.6/19.3
+score simple                                05-07 +15.4/12.8  08-12 +36.0/28.3  13-19 +14.2/17.9 |  225 trades a year, 69% won, +1.86%, held 22, above peers after costs 05-07 +0.80% 08-12 +1.79% 13-19 +0.57%
+score line                                  05-07 +17.7/16.1  08-12 +29.2/42.2  13-19 +20.5/14.7 |  274 trades a year, 68% won, +1.64%, held 17, above peers after costs 05-07 +1.08% 08-12 +1.30% 13-19 +0.81%
+score tree                                  05-07 +14.7/16.3  08-12 +34.5/37.5  13-19 +21.9/14.2 |  267 trades a year, 71% won, +1.79%, held 18, above peers after costs 05-07 +0.96% 08-12 +1.69% 13-19 +0.85%
+score both                                  05-07 +17.9/15.7  08-12 +32.4/40.3  13-19 +22.7/15.2 |  279 trades a year, 70% won, +1.73%, held 17, above peers after costs 05-07 +1.16% 08-12 +1.42% 13-19 +0.91%
+both, {'buy': 0.9}                          05-07 +21.2/15.4  08-12 +33.3/40.0  13-19 +22.8/14.9 |  296 trades a year, 70% won, +1.69%, held 17, above peers after costs 05-07 +0.93% 08-12 +1.42% 13-19 +0.91%
+both, {'buy': 0.975}                        05-07 +13.7/13.1  08-12 +28.3/33.6  13-19 +23.1/13.6 |  240 trades a year, 70% won, +1.84%, held 18, above peers after costs 05-07 +1.31% 08-12 +1.53% 13-19 +0.97%
+both, {'sell': 0.3}                         05-07 +16.4/16.3  08-12 +21.0/51.1  13-19 +17.1/17.2 |  120 trades a year, 73% won, +3.13%, held 41, above peers after costs 05-07 +1.38% 08-12 +2.16% 13-19 +1.42%
+both, {'sell': 0.7}                         05-07 +16.3/12.1  08-12 +34.7/29.7  13-19 +24.1/13.9 |  532 trades a year, 66% won, +0.92%, held 8, above peers after costs 05-07 +0.77% 08-12 +0.91% 13-19 +0.47%
+both, {'sell': 0.8}                         05-07 +13.8/ 9.4  08-12 +27.7/21.9  13-19 +20.0/12.9 |  663 trades a year, 62% won, +0.61%, held 5, above peers after costs 05-07 +0.53% 08-12 +0.67% 13-19 +0.30%
+both, {'slots': 10, 'w': 0.1}               05-07 +21.5/16.2  08-12 +31.7/38.6  13-19 +23.2/15.0 |  117 trades a year, 71% won, +2.11%, held 21, above peers after costs 05-07 +1.21% 08-12 +1.70% 13-19 +1.15%
+both, {'slots': 30, 'w': 0.0333}            05-07 +11.4/12.8  08-12 +26.3/31.6  13-19 +21.8/13.3 |  411 trades a year, 70% won, +1.49%, held 15, above peers after costs 05-07 +1.11% 08-12 +1.23% 13-19 +0.77%
+both, {'cap': 20}                           05-07 +14.0/15.6  08-12 +31.9/39.3  13-19 +22.9/14.9 |  387 trades a year, 68% won, +1.20%, held 12, above peers after costs 05-07 +0.64% 08-12 +1.01% 13-19 +0.65%
+both, {'cap': 40}                           05-07 +15.7/15.6  08-12 +32.4/40.8  13-19 +22.8/14.9 |  310 trades a year, 69% won, +1.52%, held 15, above peers after costs 05-07 +0.88% 08-12 +1.26% 13-19 +0.82%
+both, only bond-like funds                  05-07  +3.8/ 6.2  08-12 +26.6/17.9  13-19 +17.8/ 7.8 |  211 trades a year, 74% won, +1.59%, held 13, above peers after costs 05-07 +0.46% 08-12 +1.55% 13-19 +0.75%
+both, only share funds                      05-07 +13.3/14.1  08-12 +13.7/36.2  13-19 +14.9/16.5 |  208 trades a year, 66% won, +1.39%, held 17, above peers after costs 05-07 +1.52% 08-12 +1.00% 13-19 +0.79%
+both, out when US shares are in a storm     05-07  +7.9/13.1  08-12 +22.7/23.3  13-19 +17.5/11.0 |  260 trades a year, 67% won, +1.29%, held 15, above peers after costs 05-07 +0.58% 08-12 +0.94% 13-19 +0.76%
+both, no new buys in a storm                05-07 +12.7/15.6  08-12 +23.1/33.1  13-19 +17.3/16.7 |  245 trades a year, 70% won, +1.45%, held 18, above peers after costs 05-07 +0.95% 08-12 +1.08% 13-19 +0.78%
+both, out when the funds are in a storm     05-07  +8.0/ 9.9  08-12 +23.1/26.3  13-19 +15.5/10.6 |  244 trades a year, 68% won, +1.33%, held 15, above peers after costs 05-07 +0.62% 08-12 +0.93% 13-19 +0.66%
+both, no new buys when funds in a storm     05-07 +10.5/12.6  08-12 +26.3/27.5  13-19 +17.0/11.9 |  229 trades a year, 71% won, +1.58%, held 18, above peers after costs 05-07 +0.99% 08-12 +1.07% 13-19 +0.78%
+both, 0.8% costs                            05-07 +13.7/16.0  08-12 +24.8/41.5  13-19 +15.9/17.0 |  277 trades a year, 65% won, +1.35%, held 17, above peers after costs 05-07 +0.76% 08-12 +1.03% 13-19 +0.51%
+both, a day late                            05-07 +14.4/16.0  08-12 +22.5/43.4  13-19 +16.1/17.5 |  275 trades a year, 65% won, +1.31%, held 17, above peers after costs 05-07 +0.79% 08-12 +0.95% 13-19 +0.53%

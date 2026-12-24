@@ -1,0 +1,51 @@
+middle gap Z of all usable funds, lowest days: {Timestamp('2008-10-10 00:00:00'): -4.7, Timestamp('2008-10-09 00:00:00'): -4.6, Timestamp('2008-10-08 00:00:00'): -4.0, Timestamp('2008-09-17 00:00:00'): -3.8, Timestamp('2008-09-18 00:00:00'): -3.6}
+
+bought at the next open, held 10 sessions, before costs: average by gap Z today (above the peers of the same day, each day counts once)
+  Z -9.0 to -3.0  | 01-07:   1329 fund-days +1.65% above peers +0.65% (t +1.2) | 08-12:   2123 fund-days +2.87% above peers +0.75% (t +1.0) | 13-19:   2848 fund-days +1.44% above peers +0.38% (t +1.3)
+  Z -3.0 to -2.5  | 01-07:   1827 fund-days +0.64% above peers +0.59% (t +1.9) | 08-12:   2046 fund-days +0.79% above peers +0.75% (t +1.4) | 13-19:   5255 fund-days +0.50% above peers +0.46% (t +2.3)
+  Z -2.5 to -2.0  | 01-07:   4455 fund-days +0.68% above peers +0.40% (t +1.7) | 08-12:   4258 fund-days +1.67% above peers +0.49% (t +1.5) | 13-19:  13425 fund-days +0.29% above peers +0.29% (t +2.2)
+  Z -2.0 to -1.5  | 01-07:   8706 fund-days +0.49% above peers +0.05% (t +0.3) | 08-12:   8913 fund-days +1.17% above peers +0.28% (t +1.2) | 13-19:  26367 fund-days +0.31% above peers +0.10% (t +1.2)
+  Z -1.5 to -1.0  | 01-07:  12084 fund-days +0.49% above peers +0.08% (t +0.7) | 08-12:  14652 fund-days +0.79% above peers +0.27% (t +1.6) | 13-19:  39944 fund-days +0.34% above peers +0.06% (t +1.0)
+  Z -1.0 to +0.0  | 01-07:  26575 fund-days +0.44% above peers +0.06% (t +0.7) | 08-12:  46608 fund-days +0.60% above peers +0.13% (t +1.2) | 13-19:  87209 fund-days +0.38% above peers +0.06% (t +1.4)
+  Z +0.0 to +1.0  | 01-07:  24416 fund-days +0.42% above peers -0.04% (t -0.5) | 08-12:  54288 fund-days +0.48% above peers -0.16% (t -1.0) | 13-19:  78743 fund-days +0.35% above peers +0.02% (t +0.3)
+  Z +1.0 to +2.0  | 01-07:  20407 fund-days +0.18% above peers -0.20% (t -1.7) | 08-12:  37142 fund-days +0.02% above peers -0.61% (t -3.7) | 13-19:  68509 fund-days +0.27% above peers -0.19% (t -2.7)
+  Z +2.0 to +9.0  | 01-07:   6285 fund-days -0.15% above peers -0.53% (t -2.4) | 08-12:   8853 fund-days -1.16% above peers -1.43% (t -5.0) | 13-19:  20960 fund-days +0.03% above peers -0.55% (t -5.1)
+
+bought at the next open, held 20 sessions, before costs: average by gap Z today (above the peers of the same day, each day counts once)
+  Z -9.0 to -3.0  | 01-07:   1329 fund-days +2.53% above peers +0.69% (t +0.8) | 08-12:   2123 fund-days +5.23% above peers +0.60% (t +0.5) | 13-19:   2848 fund-days +1.66% above peers +0.24% (t +0.4)
+  Z -3.0 to -2.5  | 01-07:   1827 fund-days +1.06% above peers +0.75% (t +1.2) | 08-12:   2046 fund-days +3.38% above peers +0.47% (t +0.4) | 13-19:   5255 fund-days +0.65% above peers +0.53% (t +1.3)
+  Z -2.5 to -2.0  | 01-07:   4455 fund-days +0.85% above peers +0.38% (t +0.9) | 08-12:   4258 fund-days +3.44% above peers +0.80% (t +1.4) | 13-19:  13425 fund-days +0.39% above peers +0.33% (t +1.2)
+  Z -2.0 to -1.5  | 01-07:   8706 fund-days +1.01% above peers +0.18% (t +0.6) | 08-12:   8913 fund-days +1.89% above peers +0.37% (t +0.8) | 13-19:  26367 fund-days +0.54% above peers +0.13% (t +0.8)
+  Z -1.5 to -1.0  | 01-07:  12084 fund-days +0.94% above peers +0.12% (t +0.5) | 08-12:  14652 fund-days +1.39% above peers +0.43% (t +1.4) | 13-19:  39944 fund-days +0.66% above peers +0.08% (t +0.6)
+  Z -1.0 to +0.0  | 01-07:  26575 fund-days +0.83% above peers +0.11% (t +0.7) | 08-12:  46608 fund-days +1.09% above peers +0.21% (t +1.0) | 13-19:  87209 fund-days +0.77% above peers +0.12% (t +1.4)
+  Z +0.0 to +1.0  | 01-07:  24416 fund-days +0.78% above peers -0.07% (t -0.4) | 08-12:  54288 fund-days +0.94% above peers -0.20% (t -0.8) | 13-19:  78743 fund-days +0.63% above peers +0.02% (t +0.2)
+  Z +1.0 to +2.0  | 01-07:  20407 fund-days +0.41% above peers -0.38% (t -1.7) | 08-12:  37142 fund-days +0.22% above peers -0.85% (t -2.7) | 13-19:  68509 fund-days +0.59% above peers -0.26% (t -1.9)
+  Z +2.0 to +9.0  | 01-07:   6285 fund-days -0.09% above peers -0.93% (t -2.3) | 08-12:   8853 fund-days -1.48% above peers -1.80% (t -3.5) | 13-19:  20960 fund-days +0.36% above peers -0.76% (t -3.7)
+
+bought at the next open, held 40 sessions, before costs: average by gap Z today (above the peers of the same day, each day counts once)
+  Z -9.0 to -3.0  | 01-07:   1329 fund-days +4.89% above peers +1.15% (t +0.8) | 08-12:   2123 fund-days +0.62% above peers +1.40% (t +0.4) | 13-19:   2848 fund-days +2.08% above peers +0.01% (t +0.0)
+  Z -3.0 to -2.5  | 01-07:   1827 fund-days +3.08% above peers +0.94% (t +0.8) | 08-12:   2046 fund-days +3.49% above peers +0.91% (t +0.5) | 13-19:   5255 fund-days +1.31% above peers +0.60% (t +0.7)
+  Z -2.5 to -2.0  | 01-07:   4455 fund-days +2.01% above peers +0.52% (t +0.7) | 08-12:   4258 fund-days +4.95% above peers +1.20% (t +1.1) | 13-19:  13425 fund-days +1.06% above peers +0.24% (t +0.4)
+  Z -2.0 to -1.5  | 01-07:   8706 fund-days +1.76% above peers +0.14% (t +0.2) | 08-12:   8913 fund-days +3.15% above peers +0.89% (t +1.0) | 13-19:  26367 fund-days +0.99% above peers +0.03% (t +0.1)
+  Z -1.5 to -1.0  | 01-07:  12084 fund-days +1.78% above peers +0.32% (t +0.6) | 08-12:  14652 fund-days +2.37% above peers +0.78% (t +1.3) | 13-19:  39944 fund-days +1.28% above peers +0.09% (t +0.4)
+  Z -1.0 to +0.0  | 01-07:  26575 fund-days +1.50% above peers +0.20% (t +0.6) | 08-12:  46608 fund-days +2.07% above peers +0.46% (t +1.4) | 13-19:  87209 fund-days +1.56% above peers +0.21% (t +1.4)
+  Z +0.0 to +1.0  | 01-07:  24416 fund-days +1.46% above peers -0.04% (t -0.1) | 08-12:  54288 fund-days +2.00% above peers -0.31% (t -0.8) | 13-19:  78743 fund-days +1.22% above peers +0.06% (t +0.3)
+  Z +1.0 to +2.0  | 01-07:  20407 fund-days +0.92% above peers -0.58% (t -1.4) | 08-12:  37142 fund-days +1.10% above peers -1.23% (t -2.5) | 13-19:  68509 fund-days +1.10% above peers -0.41% (t -1.7)
+  Z +2.0 to +9.0  | 01-07:   6285 fund-days +0.04% above peers -1.50% (t -2.1) | 08-12:   8853 fund-days -0.99% above peers -2.13% (t -2.5) | 13-19:  20960 fund-days +1.02% above peers -1.05% (t -2.4)
+
+bought at the next open, held 60 sessions, before costs: average by gap Z today (above the peers of the same day, each day counts once)
+  Z -9.0 to -3.0  | 01-07:   1329 fund-days +4.72% above peers +1.38% (t +0.7) | 08-12:   2123 fund-days +4.34% above peers +2.61% (t +0.4) | 13-19:   2848 fund-days +3.02% above peers +0.39% (t +0.2)
+  Z -3.0 to -2.5  | 01-07:   1827 fund-days +3.53% above peers +1.64% (t +0.8) | 08-12:   2046 fund-days +3.17% above peers +1.90% (t +0.6) | 13-19:   5255 fund-days +2.14% above peers +0.61% (t +0.4)
+  Z -2.5 to -2.0  | 01-07:   4455 fund-days +2.73% above peers +0.58% (t +0.5) | 08-12:   4258 fund-days +4.61% above peers +1.72% (t +1.0) | 13-19:  13425 fund-days +1.76% above peers -0.07% (t -0.1)
+  Z -2.0 to -1.5  | 01-07:   8706 fund-days +2.42% above peers +0.49% (t +0.6) | 08-12:   8913 fund-days +3.50% above peers +1.20% (t +0.9) | 13-19:  26367 fund-days +1.68% above peers -0.25% (t -0.5)
+  Z -1.5 to -1.0  | 01-07:  12084 fund-days +2.68% above peers +0.50% (t +0.6) | 08-12:  14652 fund-days +3.15% above peers +0.93% (t +1.0) | 13-19:  39944 fund-days +1.98% above peers +0.06% (t +0.2)
+  Z -1.0 to +0.0  | 01-07:  26575 fund-days +2.12% above peers +0.23% (t +0.4) | 08-12:  46608 fund-days +3.18% above peers +0.71% (t +1.5) | 13-19:  87209 fund-days +2.29% above peers +0.28% (t +1.4)
+  Z +0.0 to +1.0  | 01-07:  24416 fund-days +2.08% above peers -0.12% (t -0.2) | 08-12:  54288 fund-days +3.11% above peers -0.37% (t -0.7) | 13-19:  78743 fund-days +1.86% above peers +0.17% (t +0.7)
+  Z +1.0 to +2.0  | 01-07:  20407 fund-days +1.45% above peers -0.71% (t -1.0) | 08-12:  37142 fund-days +2.09% above peers -1.36% (t -2.2) | 13-19:  68509 fund-days +1.47% above peers -0.51% (t -1.4)
+  Z +2.0 to +9.0  | 01-07:   6285 fund-days +0.53% above peers -1.89% (t -1.8) | 08-12:   8853 fund-days +0.19% above peers -2.40% (t -1.8) | 13-19:  20960 fund-days +1.51% above peers -1.24% (t -2.0)
+rank link with the next 20 sessions, gap Z 250            01-07 -0.084  08-12 -0.144  13-19 -0.045
+rank link with the next 20 sessions, gap Z 60             01-07 -0.113  08-12 -0.133  13-19 -0.084
+rank link with the next 20 sessions, gap Z 500            01-07 -0.074  08-12 -0.127  13-19 -0.056
+rank link with the next 20 sessions, gap itself           01-07 -0.061  08-12 -0.088  13-19 -0.059
+rank link with the next 20 sessions, gap change 5 days    01-07 -0.092  08-12 -0.100  13-19 -0.076
+rank link with the next 20 sessions, gap change 20 days   01-07 -0.101  08-12 -0.114  13-19 -0.065

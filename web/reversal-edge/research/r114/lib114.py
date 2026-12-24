@@ -2,32 +2,55 @@
 Data: <RE_WORK>/../r114/cef (fetch114.py, fetch114b.py, events114.py)."""
 import os, sys, json, pickle, numpy as np, pandas as pd, warnings; warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.dirname(os.environ.get("RE_WORK", ".").rstrip("/")); DATA = os.path.join(BASE, "r114", "cef"); OPEN = os.environ.get("R114_OPEN") == "1"; CUT = "2019-12-31"
-WRONG = {"BMEZ", "BSTZ"}                                     # Yahoo's worth ticker belongs to another fund (BME, BST)
+WRONG = {"BMEZ", "BSTZ", "FXBY"}                              # Yahoo's worth ticker belongs to another fund (BME, BST); FXBY is not on an exchange
+REAL = {("PFD", "2008-10-13"), ("TYG", "2020-03-19"), ("SRV", "2009-04-09")}; FROM = {"SRV": "2011-07-01"}      # checked by hand: two real one-day moves, one stretch of broken worth prints
 sys.path.insert(0, HERE); import fetch114 as F
 GROUP = {s: g for g, v in list(F.L.items())[::-1] for s in v.split()}
 
 
-def rd(f, end=None):
-    d = pd.read_csv(f, index_col=0, parse_dates=True); d = d[~d.index.duplicated(keep="last")].sort_index(); d = d[(d.close > 0)]; end = end or (None if OPEN else CUT)
+def raw(f): d = pd.read_csv(f, index_col=0, parse_dates=True); d = d[~d.index.duplicated(keep="last")].sort_index(); return d[(d.close > 0)]
+def last(end=None):
+    end = end or (None if OPEN else CUT)
     if not OPEN and str(end)[:10] > CUT: raise SystemExit("the exam years are closed")
-    return d.loc[:end]
+    return end
+def rd(f, end=None): return raw(f).loc[:last(end)]
+
+
+NICE = np.log([2, 3, 4, 5, 6, 8, 10, 20]); NICE = np.r_[-NICE[::-1], NICE]; BIG = np.log(1.7)
+
+
+def mend(p, n, s=""):
+    """Units only. Yahoo puts old prices on today's share count, sometimes only in part, and the worth usually not at all. Where price and worth part by a factor of 1.7 or more in one day, one of the two changed its unit:
+    the series that jumped is put on one footing (nearest whole split ratio), a value that is back the next day is a wrong print and is left out. A real crash moves both and is untouched. Returns price table, worth."""
+    p = p.copy(); n = n.reindex(p.index).copy(); q = ["open", "high", "low", "close", "adjclose"]
+    units = []
+    for _ in range(12):
+        lp, ln = np.log(p.close.values), np.log(n.ffill().values); x = lp - ln; dx = np.diff(x, prepend=x[0]); js = np.flatnonzero(np.abs(np.nan_to_num(dx)) > BIG); done = True
+        for t in js[::-1]:
+            if (s, str(p.index[t].date())) in REAL: continue
+            if t + 1 < len(x) and np.isfinite(x[t + 1]) and abs(x[t + 1] - x[t - 1]) < .25: n.iloc[t] = np.nan; done = False; break
+            dp, dn = lp[t] - lp[t - 1], ln[t] - ln[t - 1]; k = NICE[np.abs(NICE - dx[t]).argmin()]
+            if abs(k - dx[t]) > .15: continue
+            if abs(dp) > abs(dn): p.iloc[:t, [p.columns.get_loc(c) for c in q]] *= np.exp(k); units.append((t, float(np.exp(-abs(k)))))
+            else: n.iloc[:t] *= np.exp(-k)
+            done = False; break
+        if done: break
+    # distributions: Yahoo's dividend-adjusted price holds wrong ones (paid in new units on old prices, or ten times too large). What a day's distribution was: the part of the adjusted move the price did not make.
+    dp = np.diff(np.log(p.close.values), prepend=np.log(p.close.values[0])); a0 = np.log(np.maximum(p.adjclose.values, 1e-300)); d = np.clip(np.nan_to_num(np.diff(a0, prepend=a0[0]) - dp), 0, None); d[d < 2e-4] = 0
+    for t, r in units: d[:t] *= r                                                     # old prices left in old units, distributions already in new ones
+    ln = np.log(n.ffill().values); dn = np.diff(ln, prepend=ln[0]); dn = np.nan_to_num(np.minimum(dn, np.r_[dn[1:], 0])); wrong = (d > .05) & (dn > -.5 * d); d[wrong] = 0          # a real large payment takes the worth down by as much; if it did not, no payment is booked
+    d = np.minimum(d, .5); p["adjclose"] = p.close.iloc[-1] * np.exp((dp + d).cumsum() - (dp + d).sum()); return p, n
 
 
 def panel(end=None, tax=0.):
-    """dates x funds: P price, N worth (same footing), G gap, O next-open prices and A closes with distributions in, V dollars traded, bad = the day the worth jumped alone."""
-    ev = json.load(open(os.path.join(DATA, "events.json"))); spy = rd(os.path.join(BASE, "r113", "funds", "etf", "SPY.csv"), end); idx = spy.index[spy.index >= "1998-10-01"]; D = {}
+    """dates x funds: P price, N worth (same units, see mend), G gap, O next-open prices and A closes with distributions in, V dollars traded, bad = the day the worth jumped alone."""
+    spy = rd(os.path.join(BASE, "r113", "funds", "etf", "SPY.csv"), end); idx = spy.index[spy.index >= "1998-10-01"]; D = {}
     for f in sorted(os.listdir(os.path.join(DATA, "price"))):
         s = f[:-4]; w = os.path.join(DATA, "worth", f"X{s}X.csv")
         if s in WRONG or not os.path.exists(w): continue
-        p, n = rd(os.path.join(DATA, "price", f), end), rd(w, end).close
-        if len(p) < 60 or len(n) < 60: continue
-        n = n.reindex(p.index); fac = np.ones(len(p))
-        for d, r in ev.get(s, {}).get("split", []):        # is the worth series split too? it jumped by 1/r near that day: then it is not, and is put on the price's footing
-            i = p.index.searchsorted(pd.Timestamp(d))
-            if i < 5 or i >= len(p) - 1 or abs(np.log(r)) < .02: continue
-            q = np.log(n).ffill(); jumps = [q.iloc[j] - q.iloc[j - 1] for j in range(max(1, i - 4), min(len(p), i + 5))]; k = int(np.nanargmin([abs(z + np.log(r)) for z in jumps])) + max(1, i - 4)
-            if abs(jumps[k - max(1, i - 4)] + np.log(r)) < max(.12, .25 * abs(np.log(r))): fac[:k] /= r
-        n = n * fac; a = p.adjclose
+        p, n = mend(raw(os.path.join(DATA, "price", f)), raw(w).close, s); n = n.where(n.index >= pd.Timestamp(FROM.get(s, "1990-01-01"))); p, n = p.loc[:last(end)], n.loc[:last(end)]
+        if len(p) < 60 or n.notna().sum() < 60: continue
+        a = p.adjclose
         if tax:                                              # part of every distribution is lost
             rp = p.close.pct_change().fillna(0); ra = p.adjclose.pct_change().fillna(0); a = (1 + rp + (1 - tax) * (ra - rp)).cumprod()
         k = a / p.close; o = p.open.where((p.open > 0) & ((p.open / p.close - 1).abs() < .25), p.close) * k
