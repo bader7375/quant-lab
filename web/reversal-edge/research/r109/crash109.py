@@ -19,9 +19,13 @@ def saudi():
     pickle.dump(o, open(f, "wb")); return o
 
 
+def first(z): m = z.resample("ME").last(); y = (m / m.shift(12) - 1).dropna(); return round(float((y > 0).mean()), 3), round(float(y.min()), 4)          # twelve months after every month-end since 2004: how often ahead, and the worst
+
+
 if __name__ == "__main__":
-    SA = saudi(); R = pickle.load(open(RK.F, "rb")); us = {k: R[(v, .002, 0)][0].loc["2003-12-31":] for k, v in US.items()}; J = json.load(open(os.path.join(D.ROOT, "third109_old_100.json"))); fund = pickle.load(open(os.path.join(D.ROOT, "fund109.pkl"), "rb"))
-    cus = {k: J[k]["80-89"]["dd"][2] / 100 for k in US}; csa = {k: S.perf(SA[k], "2004-01-01", "2008-12-31")["dd"] for k in SA}; low = lambda e, a, b: 100 * (1 - (e.loc[a:b] / e.loc[a:b].cummax()).min())
+    SA = saudi(); R = pickle.load(open(RK.F, "rb")); us = {k: R[(v, .002, 0)][0].loc["2003-12-31":] for k, v in US.items()}; J = json.load(open(os.path.join(D.ROOT, f"third{RK.TAG}_old_100.json"))); fund = pickle.load(open(os.path.join(D.ROOT, "fund109.pkl"), "rb"))
+    N = json.load(open(os.path.join(D.ROOT, f"third{RK.TAG}_new_100.json"))) if RK.TAG != "109" else None          # round 111: the deepest fall of any of the 40 lists in 1980-2003 or in 2004-26, not only October 1987
+    cus = {k: max(J[k]["80-89"]["dd"][2], N[k]["all"]["dd"][2] if N else 0) / 100 for k in US}; csa = {k: S.perf(SA[k], "2004-01-01", "2008-12-31")["dd"] for k in SA}; low = lambda e, a, b: 100 * (1 - (e.loc[a:b] / e.loc[a:b].cummax()).min())
     print("crash number of each pot: US " + ", ".join(f"{k}x {100*v:.1f}%" for k, v in cus.items()) + " | Saudi " + ", ".join(f"{k} {100*v:.1f}%" for k, v in csa.items()))
     print(f"{'':40s}" + " ".join(f"{e[0]:>10s}" for e in E) + " | fall in 2006, 2008, 2020 | be ready: one market crashes, both at once")
     def line(nm, e, r=None): print(f"{nm:40s}" + " ".join(f"{100*S.perf(e, a, b)['g']:+5.1f}/{100*S.perf(e, a, b)['dd']:4.1f}" for _, a, b in E) + f" | {low(e, '2006-01-01', '2006-12-31'):4.1f} {low(e, '2008-01-01', '2009-03-31'):4.1f} {low(e, '2020-01-01', '2020-04-30'):4.1f}" + (f" | {100*r[0]:4.1f} {100*r[1]:4.1f}" if r else ""))
@@ -31,6 +35,6 @@ if __name__ == "__main__":
     for s in SA:
         for k in us:
             for h in range(0, 11):
-                e = SA[s] if h == 0 else us[k] if h == 10 else T.mix([(1 - h / 10, SA[s]), (h / 10, us[k])]); one, both = max(h / 10 * cus[k], (1 - h / 10) * csa[s]), h / 10 * cus[k] + (1 - h / 10) * csa[s]; p = [S.perf(e, a, b) for _, a, b in E]; z = e.loc["2004-01-01":]; out[f"{s}|{k}|{h}"] = [round(v, 4) for x in p for v in (x["g"], x["dd"])] + [round(one, 4), round(both, 4), int((z / z.cummax()).idxmin().year)]
+                e = SA[s] if h == 0 else us[k] if h == 10 else T.mix([(1 - h / 10, SA[s]), (h / 10, us[k])]); one, both = max(h / 10 * cus[k], (1 - h / 10) * csa[s]), h / 10 * cus[k] + (1 - h / 10) * csa[s]; p = [S.perf(e, a, b) for _, a, b in E]; z = e.loc["2004-01-01":]; out[f"{s}|{k}|{h}"] = [round(v, 4) for x in p for v in (x["g"], x["dd"])] + [round(one, 4), round(both, 4), int((z / z.cummax()).idxmin().year), *first(z)]
                 if h in (3, 4, 5, 6): line(f"{s} {10-h}0% + US {k}x {h}0%", e, (one, both))
-    json.dump(dict(eras=[e[0] for e in E], us=cus, sa=csa, mix=out), open(os.path.join(H, "crash109.json"), "w"), separators=(",", ":"))
+    json.dump(dict(eras=[e[0] for e in E], us=cus, sa=csa, mix=out, sp=first(fund.loc["2004-01-01":])), open(os.path.join(H, "..", "r" + RK.TAG, f"crash{RK.TAG}.json"), "w"), separators=(",", ":"))

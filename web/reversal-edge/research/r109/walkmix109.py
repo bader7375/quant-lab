@@ -5,7 +5,8 @@ import os, sys; H = os.path.dirname(os.path.abspath(__file__))
 import crash109 as C, risk109 as RK, data107 as D, numpy as np, pandas as pd, pickle, json
 import together108 as T
 import sim106 as S
-SA = C.saudi(); R = pickle.load(open(RK.F, "rb")); us = {k: R[(v, .002, 0)][0].loc["2003-12-31":] for k, v in C.US.items()}; hard = json.load(open(os.path.join(H, "crash109.json"))); fund = pickle.load(open(os.path.join(D.ROOT, "fund109.pkl"), "rb"))
+SA = C.saudi(); R = pickle.load(open(RK.F, "rb")); us = {k: R[(v, .002, 0)][0].loc["2003-12-31":] for k, v in C.US.items()}; hard = json.load(open(os.path.join(H, "..", "r" + RK.TAG, f"crash{RK.TAG}.json"))); fund = pickle.load(open(os.path.join(D.ROOT, "fund109.pkl"), "rb"))
+TOL = .001 if RK.TAG == "109" else .005          # round 111: a fall is compared in whole percents, as it is shown
 M = {}
 for s in SA:
     for k in us:
@@ -20,7 +21,7 @@ def walk(lim, lead, score):
         for q, e in M.items():
             if not lead and q[0] != "A": continue
             p = S.perf(e, a, b); need = max(p["dd"], q[2] / 10 * hard["us"][q[1]])
-            if need <= lim + .001: L.append((p["g"] if score == "growth" else p["g"] / max(p["dd"], .01), q))
+            if need <= lim + TOL: L.append((p["g"] if score == "growth" else p["g"] / max(p["dd"], .01), q))
         q = max(L)[1] if L else min(M, key=lambda z: max(S.perf(M[z], a, b)["dd"], z[2] / 10 * hard["us"][z[1]]) + (0 if lead or z[0] == "A" else 9)); picks.append(f"{y%100:02d}:{q[0]}/{q[1]}x/{q[2]}0"); out.append(M[q].loc[f"{y-1}-12-15":f"{y}-12-31"].pct_change().loc[f"{y}-01-01":])
     r = pd.concat(out); return (1 + r).cumprod(), picks
 f = lambda e: " ".join(f"{100*S.perf(e, a, b)['g']:+5.1f}/{100*S.perf(e, a, b)['dd']:4.1f}" for _, a, b in P)
@@ -38,8 +39,8 @@ if __name__ == "__main__":
         for q, e in M.items():
             v = hard["mix"]["|".join(map(str, q))]
             if lead or q[0] == "A": L.append((S.perf(e, "2013-01-01", "2026-12-23")["g"], -max(v[9], q[2] / 10 * hard["us"][q[1]]), q))
-        x = [z for z in L if -z[1] <= lim + .001]; return max(x)[2] if x else max(L, key=lambda z: z[1])[2]
+        x = [z for z in L if -z[1] <= lim + TOL]; return max(x)[2] if x else max(L, key=lambda z: z[1])[2]
     same = {}
     for lead in (True, False):
         same["1" if lead else "0"] = [n for n in range(10, 41) if len(set(z[3:] for z in walk(n / 100, lead, "growth")[1])) == 1 and walk(n / 100, lead, "growth")[1][0][3:] == "{}/{}x/{}0".format(*today(n / 100, lead))]
-    print("slider positions with the same choice every January since 2009 as today:", same); json.dump(same, open(os.path.join(H, "walkmix109.json"), "w"))
+    print("slider positions with the same choice every January since 2009 as today:", same); json.dump(same, open(os.path.join(H, "..", "r" + RK.TAG, f"walkmix{RK.TAG}.json"), "w"))

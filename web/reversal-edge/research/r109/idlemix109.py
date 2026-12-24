@@ -16,4 +16,4 @@ for nm, E in SA.items():
     for k, sz in zip(RK.K, ("normal size", "1.5 times", "twice the size")):
         u0, u1 = us(k)
         for lab, p, u in (("earns nothing", a0, u0), ("earns the short rate", a1, u1)): e = T.mix([(.5, p), (.5, u)]); T.show(f"half {nm} + half US {sz}: idle {lab}", e); out[f"{nm}|{sz}|{lab}"] = [[round(S.perf(e, a, b)[z], 4) for z in ("g", "dd")] for _, a, b in E3]
-json.dump(out, open(os.path.join(D.ROOT, "idlemix109.json"), "w"))
+json.dump(out, open(os.path.join(D.ROOT, f"idlemix{RK.TAG}.json"), "w"))

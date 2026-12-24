@@ -1,0 +1,69 @@
+Saudi accounts: ['A alone', 'A + Leaders 25%', 'A + Leaders 50%', 'A + Leaders 75%']
+                                                                               13-19      20-26      23-26      13-26
+Saudi alone: A alone                                                       +2.6/ 5.9  +1.1/ 3.8  +0.9/ 3.4  +1.8/ 5.9 | growth for 1% of fall 0.31 | months won 24%, worst  -2.5% | Sharpe 0.64
+Saudi alone: A + Leaders 25%                                               +5.5/ 7.9  +4.7/ 4.5  +2.6/ 3.6  +5.1/ 7.9 | growth for 1% of fall 0.65 | months won 57%, worst  -2.5% | Sharpe 1.18
+Saudi alone: A + Leaders 50%                                               +8.4/ 9.9  +8.3/ 7.1  +4.2/ 7.1  +8.4/ 9.9 | growth for 1% of fall 0.85 | months won 56%, worst  -3.3% | Sharpe 1.18
+Saudi alone: A + Leaders 75%                                              +11.2/12.9 +11.8/10.5  +5.7/10.5 +11.5/12.9 | growth for 1% of fall 0.89 | months won 55%, worst  -4.9% | Sharpe 1.15
+US Rebound 100 alone, 8 x 5% + 20 x 2.5%                                   +4.9/ 6.9  +8.9/ 9.4  +9.5/ 7.2  +6.9/ 9.4 | growth for 1% of fall 0.73 | months won 63%, worst  -3.8% | Sharpe 1.15
+US Rebound 100 alone, 8 x 7.5% + 20 x 3.75%                                +7.4/10.3 +13.3/13.9 +14.3/10.7 +10.3/13.9 | growth for 1% of fall 0.74 | months won 63%, worst  -5.7% | Sharpe 1.14
+US Rebound 100 alone, 8 x 10% + 20 x 5%                                    +9.9/12.9 +17.3/18.3 +19.1/14.2 +13.6/18.3 | growth for 1% of fall 0.74 | months won 63%, worst  -7.7% | Sharpe 1.10
+S&P 500 fund                                                              +14.2/19.4 +13.9/33.8 +19.4/18.8 +14.1/33.8 | growth for 1% of fall 0.42 | months won 68%, worst -13.2% | Sharpe 0.93
+how much they move together (monthly):
+                 A alone  A + Leaders 25%  A + Leaders 50%  A + Leaders 75%    1x  1.5x    2x
+A alone             1.00             0.70             0.45             0.33  0.01  0.01  0.01
+A + Leaders 25%     0.70             1.00             0.95             0.91  0.18  0.18  0.18
+A + Leaders 50%     0.45             0.95             1.00             0.99  0.22  0.22  0.22
+A + Leaders 75%     0.33             0.91             0.99             1.00  0.23  0.23  0.23
+1x                  0.01             0.18             0.22             0.23  1.00  1.00  1.00
+1.5x                0.01             0.18             0.22             0.23  1.00  1.00  1.00
+2x                  0.01             0.18             0.22             0.23  1.00  1.00  1.00
+75% Saudi (A alone) + 25% US (1x)                                          +3.2/ 4.8  +3.1/ 3.8  +3.0/ 2.9  +3.1/ 4.8 | growth for 1% of fall 0.65 | months won 68%, worst  -2.0% | Sharpe 1.17
+75% Saudi (A alone) + 25% US (1.5x)                                        +3.9/ 5.0  +4.2/ 4.9  +4.2/ 3.1  +4.1/ 5.0 | growth for 1% of fall 0.81 | months won 66%, worst  -2.1% | Sharpe 1.26
+75% Saudi (A alone) + 25% US (2x)                                          +4.6/ 5.2  +5.3/ 6.0  +5.5/ 3.9  +4.9/ 6.0 | growth for 1% of fall 0.82 | months won 65%, worst  -2.3% | Sharpe 1.26
+75% Saudi (A + Leaders 25%) + 25% US (1x)                                  +5.4/ 6.4  +5.8/ 4.6  +4.3/ 2.9  +5.6/ 6.4 | growth for 1% of fall 0.88 | months won 66%, worst  -2.1% | Sharpe 1.45
+75% Saudi (A + Leaders 25%) + 25% US (1.5x)                                +6.1/ 6.5  +7.0/ 5.6  +5.5/ 3.6  +6.5/ 6.5 | growth for 1% of fall 1.00 | months won 66%, worst  -2.5% | Sharpe 1.50
+75% Saudi (A + Leaders 25%) + 25% US (2x)                                  +6.8/ 6.7  +8.0/ 6.6  +6.8/ 4.5  +7.4/ 6.7 | growth for 1% of fall 1.10 | months won 66%, worst  -3.1% | Sharpe 1.48
+75% Saudi (A + Leaders 50%) + 25% US (1x)                                  +7.6/ 8.0  +8.5/ 5.7  +5.5/ 5.5  +8.1/ 8.0 | growth for 1% of fall 1.01 | months won 63%, worst  -2.8% | Sharpe 1.38
+75% Saudi (A + Leaders 50%) + 25% US (1.5x)                                +8.3/ 8.1  +9.6/ 6.6  +6.7/ 5.5  +9.0/ 8.1 | growth for 1% of fall 1.10 | months won 63%, worst  -3.3% | Sharpe 1.43
+75% Saudi (A + Leaders 50%) + 25% US (2x)                                  +9.0/ 8.3 +10.7/ 7.6  +8.0/ 5.7  +9.8/ 8.3 | growth for 1% of fall 1.19 | months won 64%, worst  -3.9% | Sharpe 1.45
+75% Saudi (A + Leaders 75%) + 25% US (1x)                                  +9.8/ 9.7 +11.1/ 8.2  +6.7/ 8.2 +10.5/ 9.7 | growth for 1% of fall 1.08 | months won 62%, worst  -3.8% | Sharpe 1.30
+75% Saudi (A + Leaders 75%) + 25% US (1.5x)                               +10.4/ 9.7 +12.3/ 8.2  +7.9/ 8.2 +11.4/ 9.7 | growth for 1% of fall 1.17 | months won 62%, worst  -4.3% | Sharpe 1.35
+75% Saudi (A + Leaders 75%) + 25% US (2x)                                 +11.1/ 9.8 +13.4/ 8.6  +9.1/ 8.2 +12.2/ 9.8 | growth for 1% of fall 1.24 | months won 63%, worst  -4.9% | Sharpe 1.38
+50% Saudi (A alone) + 50% US (1x)                                          +3.8/ 3.8  +5.0/ 5.5  +5.2/ 3.7  +4.4/ 5.5 | growth for 1% of fall 0.80 | months won 65%, worst  -2.0% | Sharpe 1.31
+50% Saudi (A alone) + 50% US (1.5x)                                        +5.1/ 5.4  +7.3/ 7.8  +7.6/ 5.6  +6.2/ 7.8 | growth for 1% of fall 0.79 | months won 66%, worst  -3.1% | Sharpe 1.27
+50% Saudi (A alone) + 50% US (2x)                                          +6.5/ 6.9  +9.4/10.1 +10.0/ 7.6  +7.9/10.1 | growth for 1% of fall 0.78 | months won 65%, worst  -4.4% | Sharpe 1.21
+50% Saudi (A + Leaders 25%) + 50% US (1x)                                  +5.3/ 4.8  +6.9/ 5.9  +6.0/ 4.0  +6.1/ 5.9 | growth for 1% of fall 1.03 | months won 68%, worst  -2.5% | Sharpe 1.50
+50% Saudi (A + Leaders 25%) + 50% US (1.5x)                                +6.6/ 5.8  +9.1/ 8.2  +8.4/ 5.7  +7.8/ 8.2 | growth for 1% of fall 0.95 | months won 67%, worst  -3.6% | Sharpe 1.44
+50% Saudi (A + Leaders 25%) + 50% US (2x)                                  +7.9/ 7.3 +11.2/10.5 +10.9/ 7.4  +9.6/10.5 | growth for 1% of fall 0.91 | months won 66%, worst  -4.8% | Sharpe 1.36
+50% Saudi (A + Leaders 50%) + 50% US (1x)                                  +6.8/ 6.0  +8.7/ 6.5  +6.8/ 4.7  +7.7/ 6.5 | growth for 1% of fall 1.19 | months won 66%, worst  -3.1% | Sharpe 1.50
+50% Saudi (A + Leaders 50%) + 50% US (1.5x)                                +8.1/ 6.4 +10.9/ 8.6  +9.2/ 6.4  +9.5/ 8.6 | growth for 1% of fall 1.11 | months won 67%, worst  -4.2% | Sharpe 1.49
+50% Saudi (A + Leaders 50%) + 50% US (2x)                                  +9.4/ 7.9 +13.0/10.8 +11.7/ 8.1 +11.2/10.8 | growth for 1% of fall 1.03 | months won 67%, worst  -5.3% | Sharpe 1.43
+50% Saudi (A + Leaders 75%) + 50% US (1x)                                  +8.2/ 7.2 +10.5/ 7.1  +7.6/ 5.7  +9.3/ 7.2 | growth for 1% of fall 1.29 | months won 64%, worst  -3.8% | Sharpe 1.45
+50% Saudi (A + Leaders 75%) + 50% US (1.5x)                                +9.5/ 7.5 +12.7/ 9.2 +10.0/ 7.0 +11.1/ 9.2 | growth for 1% of fall 1.21 | months won 67%, worst  -4.8% | Sharpe 1.47
+50% Saudi (A + Leaders 75%) + 50% US (2x)                                 +10.9/ 8.4 +14.8/11.2 +12.5/ 8.7 +12.8/11.2 | growth for 1% of fall 1.14 | months won 67%, worst  -5.9% | Sharpe 1.44
+25% Saudi (A alone) + 75% US (1x)                                          +4.4/ 5.2  +7.0/ 7.5  +7.3/ 5.5  +5.7/ 7.5 | growth for 1% of fall 0.76 | months won 65%, worst  -2.9% | Sharpe 1.24
+25% Saudi (A alone) + 75% US (1.5x)                                        +6.3/ 7.8 +10.3/10.9 +10.9/ 8.2  +8.3/10.9 | growth for 1% of fall 0.76 | months won 65%, worst  -4.5% | Sharpe 1.20
+25% Saudi (A alone) + 75% US (2x)                                          +8.2/ 9.8 +13.4/14.2 +14.5/11.0 +10.8/14.2 | growth for 1% of fall 0.76 | months won 65%, worst  -6.1% | Sharpe 1.15
+25% Saudi (A + Leaders 25%) + 75% US (1x)                                  +5.1/ 5.4  +7.9/ 7.7  +7.7/ 5.4  +6.5/ 7.7 | growth for 1% of fall 0.85 | months won 65%, worst  -3.2% | Sharpe 1.35
+25% Saudi (A + Leaders 25%) + 75% US (1.5x)                                +7.0/ 7.9 +11.3/11.1 +11.3/ 8.1  +9.1/11.1 | growth for 1% of fall 0.82 | months won 65%, worst  -4.7% | Sharpe 1.28
+25% Saudi (A + Leaders 25%) + 75% US (2x)                                  +9.0/ 9.9 +14.3/14.4 +14.9/10.9 +11.6/14.4 | growth for 1% of fall 0.81 | months won 66%, worst  -6.3% | Sharpe 1.21
+25% Saudi (A + Leaders 50%) + 75% US (1x)                                  +5.9/ 5.7  +8.8/ 7.8  +8.1/ 5.7  +7.3/ 7.8 | growth for 1% of fall 0.93 | months won 66%, worst  -3.5% | Sharpe 1.42
+25% Saudi (A + Leaders 50%) + 75% US (1.5x)                                +7.8/ 8.2 +12.2/11.2 +11.7/ 8.1  +9.9/11.2 | growth for 1% of fall 0.88 | months won 65%, worst  -5.0% | Sharpe 1.34
+25% Saudi (A + Leaders 50%) + 75% US (2x)                                  +9.7/10.2 +15.2/14.6 +15.3/10.8 +12.4/14.6 | growth for 1% of fall 0.85 | months won 65%, worst  -6.5% | Sharpe 1.26
+25% Saudi (A + Leaders 75%) + 75% US (1x)                                  +6.6/ 6.0  +9.7/ 8.0  +8.5/ 6.0  +8.1/ 8.0 | growth for 1% of fall 1.02 | months won 66%, worst  -3.8% | Sharpe 1.45
+25% Saudi (A + Leaders 75%) + 75% US (1.5x)                                +8.5/ 8.5 +13.1/11.4 +12.1/ 8.5 +10.8/11.4 | growth for 1% of fall 0.94 | months won 66%, worst  -5.3% | Sharpe 1.38
+25% Saudi (A + Leaders 75%) + 75% US (2x)                                 +10.5/10.5 +16.1/14.8 +15.7/10.9 +13.3/14.8 | growth for 1% of fall 0.90 | months won 65%, worst  -6.8% | Sharpe 1.31
+
+stress: US costs 0.8%, and US one more day late (Saudi as tested)
+50% Saudi (A alone) + 50% US (2x), US costs 0.8%                           +4.6/ 7.8  +7.3/10.3  +7.9/ 7.7  +5.9/10.3 | growth for 1% of fall 0.57 | months won 60%, worst  -4.4% | Sharpe 0.93
+50% Saudi (A alone) + 50% US (2x), US one day late                         +5.7/ 6.8  +6.7/10.2  +5.9/ 9.9  +6.2/10.2 | growth for 1% of fall 0.61 | months won 62%, worst  -4.7% | Sharpe 0.93
+50% Saudi (A alone) + 50% US (2x), US costs 0.1%                           +7.9/ 6.8 +11.0/10.0 +11.6/ 7.5  +9.5/10.0 | growth for 1% of fall 0.95 | months won 69%, worst  -4.3% | Sharpe 1.42
+50% Saudi (A + Leaders 25%) + 50% US (2x), US costs 0.8%                   +6.0/ 8.1  +9.1/10.7  +8.8/ 7.6  +7.6/10.7 | growth for 1% of fall 0.71 | months won 62%, worst  -4.8% | Sharpe 1.10
+50% Saudi (A + Leaders 25%) + 50% US (2x), US one day late                 +7.2/ 7.2  +8.5/10.4  +6.7/ 9.6  +7.8/10.4 | growth for 1% of fall 0.75 | months won 66%, worst  -4.6% | Sharpe 1.11
+50% Saudi (A + Leaders 25%) + 50% US (2x), US costs 0.1%                   +9.4/ 7.1 +12.8/10.3 +12.5/ 7.3 +11.1/10.3 | growth for 1% of fall 1.08 | months won 67%, worst  -4.8% | Sharpe 1.55
+50% Saudi (A + Leaders 50%) + 50% US (2x), US costs 0.8%                   +7.5/ 8.6 +10.9/11.0  +9.6/ 8.3  +9.2/11.0 | growth for 1% of fall 0.83 | months won 63%, worst  -5.3% | Sharpe 1.20
+50% Saudi (A + Leaders 50%) + 50% US (2x), US one day late                 +8.7/ 7.7 +10.3/10.7  +7.5/ 9.4  +9.5/10.7 | growth for 1% of fall 0.88 | months won 66%, worst  -5.1% | Sharpe 1.21
+50% Saudi (A + Leaders 50%) + 50% US (2x), US costs 0.1%                  +10.9/ 7.6 +14.6/10.7 +13.3/ 7.9 +12.7/10.7 | growth for 1% of fall 1.19 | months won 68%, worst  -5.3% | Sharpe 1.60
+50% Saudi (A + Leaders 75%) + 50% US (2x), US costs 0.8%                   +9.0/ 9.3 +12.7/11.5 +10.4/ 8.9 +10.8/11.5 | growth for 1% of fall 0.94 | months won 64%, worst  -5.9% | Sharpe 1.24
+50% Saudi (A + Leaders 75%) + 50% US (2x), US one day late                +10.1/ 8.2 +12.1/11.2  +8.3/ 9.2 +11.1/11.2 | growth for 1% of fall 0.99 | months won 63%, worst  -5.7% | Sharpe 1.26
+50% Saudi (A + Leaders 75%) + 50% US (2x), US costs 0.1%                  +12.4/ 8.2 +16.4/11.1 +14.1/ 8.5 +14.4/11.1 | growth for 1% of fall 1.30 | months won 67%, worst  -5.8% | Sharpe 1.59

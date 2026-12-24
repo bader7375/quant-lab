@@ -1,0 +1,22 @@
+                                                                       13-19      20-26      23-26      13-26
+[A alone: rebuilt account against the stored one, largest gap in level 0.0% (the ranker was retrained in between)]
+half A alone + half US normal size: idle earns nothing             +3.8/ 3.8  +5.0/ 5.5  +5.2/ 3.7  +4.4/ 5.5 | growth for 1% of fall 0.80 | months won 65%, worst  -2.0% | Sharpe 1.31
+half A alone + half US normal size: idle earns the short rate      +4.5/ 3.8  +7.6/ 5.5  +9.2/ 3.5  +6.0/ 5.5 | growth for 1% of fall 1.10 | months won 72%, worst  -2.0% | Sharpe 1.76
+half A alone + half US 1.5 times: idle earns nothing               +5.1/ 5.4  +7.3/ 7.8  +7.6/ 5.6  +6.2/ 7.8 | growth for 1% of fall 0.79 | months won 66%, worst  -3.1% | Sharpe 1.27
+half A alone + half US 1.5 times: idle earns the short rate        +5.7/ 5.4  +9.8/ 7.8 +11.5/ 5.5  +7.8/ 7.8 | growth for 1% of fall 0.99 | months won 71%, worst  -3.1% | Sharpe 1.58
+half A alone + half US twice the size: idle earns nothing          +6.5/ 6.9  +9.4/10.1 +10.0/ 7.6  +7.9/10.1 | growth for 1% of fall 0.78 | months won 65%, worst  -4.4% | Sharpe 1.21
+half A alone + half US twice the size: idle earns the short rate   +7.1/ 6.9 +11.8/10.1 +13.8/ 7.4  +9.4/10.1 | growth for 1% of fall 0.94 | months won 70%, worst  -4.3% | Sharpe 1.44
+[A + Leaders 50%: rebuilt account against the stored one, largest gap in level 1.9% (the ranker was retrained in between)]
+half A + Leaders 50% + half US normal size: idle earns nothing     +6.8/ 6.0  +8.6/ 6.5  +6.6/ 4.7  +7.7/ 6.5 | growth for 1% of fall 1.18 | months won 66%, worst  -3.1% | Sharpe 1.49
+half A + Leaders 50% + half US normal size: idle earns the short rate +7.3/ 6.0 +10.9/ 6.4 +10.2/ 4.4  +9.1/ 6.4 | growth for 1% of fall 1.42 | months won 69%, worst  -3.1% | Sharpe 1.77
+half A + Leaders 50% + half US 1.5 times: idle earns nothing       +8.1/ 6.4 +10.8/ 8.6  +9.0/ 6.4  +9.4/ 8.6 | growth for 1% of fall 1.10 | months won 67%, worst  -4.2% | Sharpe 1.48
+half A + Leaders 50% + half US 1.5 times: idle earns the short rate +8.6/ 6.4 +13.1/ 8.5 +12.5/ 6.1 +10.8/ 8.5 | growth for 1% of fall 1.26 | months won 71%, worst  -4.2% | Sharpe 1.69
+half A + Leaders 50% + half US twice the size: idle earns nothing  +9.4/ 7.9 +12.9/10.8 +11.5/ 8.1 +11.1/10.8 | growth for 1% of fall 1.03 | months won 67%, worst  -5.3% | Sharpe 1.42
+half A + Leaders 50% + half US twice the size: idle earns the short rate +9.9/ 7.9 +15.1/10.8 +14.8/ 7.9 +12.5/10.8 | growth for 1% of fall 1.15 | months won 69%, worst  -5.3% | Sharpe 1.58
+[A + Leaders 75%: rebuilt account against the stored one, largest gap in level 2.8% (the ranker was retrained in between)]
+half A + Leaders 75% + half US normal size: idle earns nothing     +8.2/ 7.2 +10.3/ 7.1  +7.3/ 5.4  +9.3/ 7.2 | growth for 1% of fall 1.28 | months won 63%, worst  -3.8% | Sharpe 1.44
+half A + Leaders 75% + half US normal size: idle earns the short rate +8.7/ 7.2 +12.5/ 7.0 +10.6/ 5.2 +10.6/ 7.2 | growth for 1% of fall 1.46 | months won 66%, worst  -3.8% | Sharpe 1.65
+half A + Leaders 75% + half US 1.5 times: idle earns nothing       +9.5/ 7.5 +12.5/ 9.2  +9.7/ 7.1 +11.0/ 9.2 | growth for 1% of fall 1.20 | months won 67%, worst  -4.8% | Sharpe 1.46
+half A + Leaders 75% + half US 1.5 times: idle earns the short rate+10.0/ 7.5 +14.7/ 9.1 +12.9/ 6.9 +12.3/ 9.1 | growth for 1% of fall 1.35 | months won 68%, worst  -4.8% | Sharpe 1.63
+half A + Leaders 75% + half US twice the size: idle earns nothing +10.9/ 8.4 +14.6/11.2 +12.2/ 8.7 +12.7/11.2 | growth for 1% of fall 1.13 | months won 67%, worst  -5.9% | Sharpe 1.43
+half A + Leaders 75% + half US twice the size: idle earns the short rate+11.3/ 8.4 +16.6/11.2 +15.2/ 8.6 +14.0/11.2 | growth for 1% of fall 1.25 | months won 68%, worst  -5.9% | Sharpe 1.57

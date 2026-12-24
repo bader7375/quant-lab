@@ -11,4 +11,4 @@ for k, nm in zip(RK.K, ("1", "1.5", "2")):
     e, i, t = R[(k, .002, 0)]; d = e.pct_change().fillna(e.iloc[0] - 1); q = (r.reindex(e.index, method="ffill") - .25).clip(lower=0) / 100 / 252; idle = (1 - i.reindex(e.index)).clip(0, 1); x = (1 + d + (idle * q).shift(1).fillna(0)).cumprod()
     for lab, s in (("idle money earns nothing", e), ("idle money earns the short rate", x)): print(f"{k:24s} {lab[11:]:19s}" + " ".join(f"{100*S.perf(s, a, b)['g']:+5.1f}/{100*S.perf(s, a, b)['dd']:4.1f}" for _, a, b in E))
     out[nm] = {n: [round(S.perf(x, a, b)["g"], 4), round(S.perf(x, a, b)["dd"], 4)] for n, a, b in E}
-json.dump(out, open(os.path.join(D.ROOT, "idle109.json"), "w"))
+json.dump(out, open(os.path.join(D.ROOT, f"idle{RK.TAG}.json"), "w"))

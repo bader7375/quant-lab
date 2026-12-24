@@ -4,7 +4,8 @@ import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(
 import lab108 as L, guard108 as G8, exam109 as X9, stress108 as ST, data107 as D, clean107 as CL, pool107 as P, numpy as np, pandas as pd, pickle, multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor
 import sim106 as S
-F = os.path.join(D.ROOT, "risk109.pkl"); K = {"8 x 5% + 20 x 2.5%": dict(slots=8), "8 x 7.5% + 20 x 3.75%": dict(slots=8, w=.075, w2=.0375), "8 x 10% + 20 x 5%": dict(slots=8, w=.10, w2=.05)}
+TAG = os.environ.get("REB", "109"); F = os.path.join(D.ROOT, f"risk{TAG}.pkl");        # REB=111: the same questions for the complete list of round 111 (r111/risk111.py)
+K = {"8 x 5% + 20 x 2.5%": dict(slots=8), "8 x 7.5% + 20 x 3.75%": dict(slots=8, w=.075, w2=.0375), "8 x 10% + 20 x 5%": dict(slots=8, w=.10, w2=.05)}
 COST = (.002, .0005, .004, .0075); END = "2026-12-23"
 E = [("72-79", "1972-01-01", "1979-12-31"), ("80-89", "1980-01-01", "1989-12-31"), ("90-99", "1990-01-01", "1999-12-31"), ("00-09", "2000-01-01", "2009-12-31"), ("10-19", "2010-01-01", "2019-12-31"), ("20-26", "2020-01-01", END), ("72-26", "1972-01-01", END)]
 

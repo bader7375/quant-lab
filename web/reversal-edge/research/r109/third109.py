@@ -14,9 +14,18 @@ SET = {"new": dict(start="2002-01-01", end=None, minval=20e6, a="2004-01-01", b=
        "old": dict(start="1978-01-01", end="2003-05-31", minval=1e6, a="1980-01-01", b="2003-05-31", E=[("80-89", "1980-01-01", "1989-12-31"), ("90-99", "1990-01-01", "1999-12-31"), ("00-03", "2000-01-01", "2003-05-31"), ("all", "1980-01-01", "2003-05-31")])}
 
 
+TAG = os.environ.get("REB", "109")
+
+
+def FILES():
+    """round 109: my list from memory. REB=111: the complete list of round 111 (every share that was ever among the 200 most traded)."""
+    if TAG == "109": return sorted(glob.glob(os.path.join(D.ST, "us", "*.csv")))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../r111")); import world111 as W1; a, b = W1.files(); k = set(json.load(open(W1.KEEP))); return [f for s, f in sorted({**a, **b}.items()) if s in k]
+
+
 def raw(q):
     E, B = {}, {}
-    for f in sorted(glob.glob(os.path.join(D.ST, "us", "*.csv"))):
+    for f in FILES():
         s = os.path.basename(f)[:-4]
         if s in D.DROP: continue
         d = CL.read(f).loc[q["start"]:q["end"]]; d = d.loc[D.BAD[s]:] if s in D.BAD else d
@@ -50,5 +59,5 @@ if __name__ == "__main__":
     if _M == "sizes": sys.exit()
     Z = R[6:]; A = np.array([r[3] for r in Z]); print(f"\na random third removed, {len(Z)} times: middle (worst to best) of growth a year / worst fall")
     for k, nm in ((0, "normal size"), (1, "1.5 times"), (2, "twice the size")): print(f"  {nm:16s}" + " | ".join(f"{e[0]}: {np.median(A[:, k, i, 0]):+.1f} ({A[:, k, i, 0].min():+.1f} to {A[:, k, i, 0].max():+.1f}) / {np.median(A[:, k, i, 1]):.1f} ({A[:, k, i, 1].min():.1f} to {A[:, k, i, 1].max():.1f})" for i, e in enumerate(_Q["E"])))
-    q3 = lambda v: [round(float(x), 1) for x in (v.min(), np.median(v), v.max())]; json.dump({nm: {e[0]: dict(g=q3(A[:, k, i, 0]), dd=q3(A[:, k, i, 1]), asis=[round(x, 1) for x in R[0][3][k][i]]) for i, e in enumerate(_Q["E"])} for k, nm in ((0, "1"), (1, "1.5"), (2, "2"))}, open(os.path.join(D.ROOT, f"third109_{_K}_{_M}.json"), "w"))
+    q3 = lambda v: [round(float(x), 1) for x in (v.min(), np.median(v), v.max())]; json.dump({nm: {e[0]: dict(g=q3(A[:, k, i, 0]), dd=q3(A[:, k, i, 1]), asis=[round(x, 1) for x in R[0][3][k][i]]) for i, e in enumerate(_Q["E"])} for k, nm in ((0, "1"), (1, "1.5"), (2, "2"))}, open(os.path.join(D.ROOT, f"third{TAG}_{_K}_{_M}.json"), "w"))
     print("  trades a year {:.0f} ({:.0f} to {:.0f}), won {:.0f}% ({:.0f} to {:.0f})".format(np.median([r[4] for r in Z]), min(r[4] for r in Z), max(r[4] for r in Z), np.median([r[5] for r in Z]), min(r[5] for r in Z), max(r[5] for r in Z))); print("\nevery draw:"); [print(line(r)) for r in Z]
