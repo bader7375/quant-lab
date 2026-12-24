@@ -1,0 +1,69 @@
+chosen on the design years: {'W': 'W1', 'S': 'S2'}
+models 25s
+
+                                  growth a year / worst fall
+government bills                  20-26  +2.7/ 0.0  23-26  +4.3/ 0.0  13-19  +0.6/ 0.0  08-26  +1.3/ 0.0
+S&P 500 fund                      20-26 +14.1/33.7  23-26 +19.3/18.8  13-19 +14.6/19.3  08-26 +10.9/52.3
+ETFs         W1     <- chosen     20-26  +3.9/13.0  23-26  +5.1/ 6.9  13-19  +2.7/ 5.8  08-26  +3.9/13.0   invested  68%, 0.9x
+ETFs         W2                   20-26  +2.4/13.0  23-26  +3.8/ 6.3  13-19  +2.4/ 4.9  08-26  +3.3/13.0   invested  67%, 1.1x
+ETFs         W3                   20-26  +2.6/13.0  23-26  +4.4/ 4.4  13-19  +1.8/ 5.5  08-26  +3.0/13.0   invested  55%, 1.1x
+ETFs         W4                   20-26  +4.4/16.9  23-26  +5.9/ 7.6  13-19  +2.4/10.3  08-26  +4.4/16.9   invested  80%, 2.7x
+ETFs         W5                   20-26  +6.3/20.0  23-26  +7.2/20.0  13-19  +1.0/17.6  08-26  +3.7/22.5   invested  93%, 3.7x
+ETFs         W6                   20-26  +1.4/20.9  23-26  +6.6/ 7.3  13-19  +3.1/ 9.0  08-26  +2.7/20.9   invested  88%, 1.0x
+ETFs         W7                   20-26  +1.1/23.0  23-26  +6.6/ 7.2  13-19  +2.4/ 8.9  08-26  +2.9/23.0   invested  82%, 1.7x
+ETFs         HOLD                 20-26  +5.3/20.9  23-26  +8.7/ 8.1  13-19  +4.3/11.8  08-26  +5.1/32.7   invested  98%, 0.1x
+ETFs         HOLDRP               20-26  +2.9/21.2  23-26  +6.6/ 7.3  13-19  +3.4/ 8.9  08-26  +4.0/21.3   invested  99%, 0.4x
+long funds   W1     <- chosen     20-26  +4.3/11.6  23-26  +4.8/ 7.4  13-19  +3.0/ 6.3  08-26  +4.0/11.6   invested  70%, 0.8x
+long funds   W2                   20-26  +2.7/11.8  23-26  +3.9/ 6.2  13-19  +2.5/ 5.1  08-26  +3.3/11.8   invested  71%, 1.0x
+long funds   W3                   20-26  +2.8/12.4  23-26  +4.4/ 3.6  13-19  +2.2/ 4.8  08-26  +3.5/12.4   invested  56%, 1.0x
+long funds   W4                   20-26  +4.9/13.2  23-26  +4.9/ 7.0  13-19  +3.0/10.0  08-26  +5.0/13.2   invested  79%, 2.7x
+long funds   W5                   20-26  +4.5/19.2  23-26  +5.2/17.3  13-19  +3.1/18.6  08-26  +4.6/21.4   invested  92%, 3.3x
+long funds   W6                   20-26  +1.6/21.3  23-26  +6.5/ 7.2  13-19  +3.5/ 7.6  08-26  +3.1/21.3   invested  89%, 0.8x
+long funds   W7                   20-26  +1.1/23.9  23-26  +6.8/ 7.1  13-19  +2.8/ 8.2  08-26  +3.2/23.9   invested  83%, 1.7x
+long funds   HOLD                 20-26  +5.4/22.4  23-26  +8.4/ 8.5  13-19  +4.7/11.1  08-26  +5.5/33.1   invested  99%, 0.1x
+long funds   HOLDRP               20-26  +2.9/21.3  23-26  +6.6/ 7.2  13-19  +3.7/ 7.7  08-26  +4.3/22.5   invested 100%, 0.3x
+sector ETFs  S1                   20-26  +9.7/41.2  23-26  +7.5/39.3  13-19  +5.6/27.3  08-26  +4.0/45.5   invested  98%, 4.2x
+sector ETFs  S2     <- chosen     20-26  +5.5/55.2  23-26  +0.4/35.2  13-19  +6.2/19.6  08-26  +5.9/55.2   invested  83%, 4.2x
+sector ETFs  S3                   20-26  +9.7/38.8  23-26  +7.1/37.9  13-19  +6.4/24.0  08-26  +6.2/40.9   invested  90%, 3.5x
+sector ETFs  S4                   20-26  +5.6/41.7  23-26  +3.4/32.1  13-19  +5.1/23.7  08-26  +3.2/45.7   invested  98%, 4.8x
+sector ETFs  S5                   20-26  +9.1/41.5  23-26  +7.7/22.5  13-19  +3.8/20.8  08-26  +4.0/41.5   invested  90%, 6.3x
+sector ETFs  HOLD                 20-26 +12.1/38.9  23-26 +14.4/19.4  13-19  +8.8/23.4  08-26  +7.6/52.1   invested  97%, 0.3x
+sector funds S1                   20-26 +13.2/30.6  23-26 +16.2/20.9  13-19 +12.9/22.9  08-26 +10.5/34.7   invested  98%, 3.4x
+sector funds S2     <- chosen     20-26  +7.8/30.6  23-26 +12.5/20.9  13-19 +12.1/17.1  08-26  +8.4/30.6   invested  89%, 3.4x
+sector funds S3                   20-26 +13.9/31.7  23-26 +17.8/17.2  13-19 +11.0/19.6  08-26 +10.2/33.7   invested  92%, 2.9x
+sector funds S4                   20-26  +9.6/28.3  23-26 +12.5/23.8  13-19  +9.8/20.7  08-26  +7.5/33.6   invested  98%, 3.9x
+sector funds S5                   20-26  +5.6/26.0  23-26  +6.9/22.9  13-19  +5.9/17.7  08-26  +3.8/28.2   invested  92%, 6.6x
+sector funds HOLD                 20-26 +13.4/35.8  23-26 +16.9/16.7  13-19 +13.4/19.6  08-26 +10.8/49.5   invested  96%, 0.0x
+
+=== W1 on the ETFs: pass lines
+0.8% costs                        20-26  +3.5/13.0  23-26  +4.7/ 7.4  13-19  +2.3/ 6.3  08-26  +3.5/13.0
+one day late                      20-26  +4.0/12.8  23-26  +5.0/ 6.9  13-19  +2.9/ 5.6  08-26  +3.8/12.8
+free money earns nothing          20-26  +3.1/13.0  23-26  +4.1/ 7.7  13-19  +2.6/ 6.0  08-26  +3.5/13.0
+400 random books 2020-26: middle +4.0% / 15.0%, best tenth above +4.7%; beaten 42% by growth, 56% by growth above the bill per fall
+US pot: Rebound x1.5, rest idle   20-26 +13.3/13.9  23-26 +14.1/10.7  13-19  +7.4/10.3  08-26  +9.7/17.9
+US pot: Rebound x1.5 + bills      20-26 +15.7/13.9  23-26 +17.8/10.6  13-19  +7.9/10.3  08-26 +10.7/17.9
+US pot: Rebound x1.5 + W1         20-26 +14.2/22.3  23-26 +16.1/13.5  13-19  +7.3/14.7  08-26 +10.6/22.3
+  1. 2 points above the bill, and above it in 2023-26     NO
+  2. worst fall at most 15%                               yes
+  3. better than the S&P 500 per fall                     NO
+  4. 0.8% costs and a day late still above the bill       yes
+  5. beats 80% of 400 random books                        NO
+  6. US pot 2 points better, fall not 3 points deeper     NO
+VERDICT W1 FAIL
+
+=== S2 on the ETFs: pass lines
+0.8% costs                        20-26  +3.6/58.6  23-26  -1.5/36.0  13-19  +4.4/21.2  08-26  +4.2/58.6
+one day late                      20-26  +5.0/55.6  23-26  +3.0/35.0  13-19  +6.2/22.8  08-26  +5.1/55.6
+free money earns nothing          20-26  +5.0/56.2  23-26  -0.2/35.2  13-19  +6.1/20.0  08-26  +5.7/56.2
+400 random books 2020-26: middle +8.1% / 33.9%, best tenth above +12.7%; beaten 24% by growth, 18% by growth above the bill per fall
+US pot: Rebound x1.5, rest idle   20-26 +13.3/13.9  23-26 +14.1/10.7  13-19  +7.4/10.3  08-26  +9.7/17.9
+US pot: Rebound x1.5 + bills      20-26 +15.7/13.9  23-26 +17.8/10.6  13-19  +7.9/10.3  08-26 +10.7/17.9
+US pot: Rebound x1.5 + S2         20-26 +12.8/43.0  23-26 +10.2/31.5  13-19  +6.1/26.1  08-26  +9.6/43.0
+  1. 2 points above the bill, and above it in 2023-26     NO
+  2. worst fall at most 25%                               NO
+  3. better than the S&P 500 per fall                     NO
+  4. 0.8% costs and a day late still above the bill       yes
+  5. beats 80% of 400 random books                        NO
+  6. US pot 2 points better, fall not 3 points deeper     NO
+VERDICT S2 FAIL
+44s

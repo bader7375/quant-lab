@@ -74,3 +74,20 @@ A book passes with all six.
 Neighbours (average 150/250 sessions, 3/7 places, weekly instead of monthly), a version without any bonds or bills (free money earns
 nothing), 30% of all dividends lost to US tax (what a foreign holder pays), a yearly walk-forward choice among all versions, truncation
 (decisions rebuilt from cut data must match), and the whole-account table against Strategy A alone, the careful and the bold plan.
+
+# Addendum B (written after part A failed, before any run of this part)
+Part A failed: bills were as good as the wide book, and the sector book was worse than random sectors. One simpler thing is left for the US
+pot's waiting money, and it needs no new setting: **own the plain S&P 500 fund while the weather is calm, bills otherwise.** The weather rule is
+taken unchanged from the Leaders (fable/leaders.py, fixed in round 106 on Saudi shares): IN when the last 60 sessions are above -0.59 of the
+market's normal swing and the last 20 sessions above -1.5. It reads the S&P 500 itself. What is already known: the S&P 500 made +14.1% a year with
+a 33.7% fall in 2020-26 (part A's table); this rule on this index was never run.
+
+- Data: ^GSPC without dividends 1970-1979, the VFINX fund 1980 on (dividends in), traded at the next close; SPY from 1994 at the next open.
+  Bills ^IRX less 0.25%. 0.2% of every trade. Decided every day at the close.
+- H1 the weather rule. For comparison, not candidates: H2 above its 200-session average, H3 always owned.
+- Judged inside the US pot (Rebound 100 at 1.5 size first, H1 in the free money, all of it or half of it) against the same pot with bills.
+- Periods: 1972-1989, 1990-2012, 2013-19, exam 2020-26 and 2023-26. One run.
+- **Pass lines:** (1) growth above the pot with bills by 1.5 points a year or more in all of 1972-89, 1990-2012, 2013-19 and 2020-26;
+  (2) worst fall over 1972-2026 not above 25% with half the free money, and growth per worst fall in 2020-26 not below 85% of the pot with bills;
+  (3) (1) holds with 0.8% costs and a day late in at least three of the four periods; (4) 9 neighbours (line -0.8/-0.59/-0.4, brake -1.2/-1.5/-1.8)
+  all above the pot with bills over 1972-2026.
