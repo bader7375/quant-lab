@@ -67,7 +67,13 @@ The Saudi and the US pot hardly move together (0.01 to 0.18 on a scale to 1). Th
 - The US list was written from memory in 2026: companies that died are missing, and that flatters the growth. The comparison with random strong shares of the same list on the same days is the fair one, and the rule beat all of them in every set.
 - Set A is a small list, and trading in the 1970s cost far more than 0.4%. It tests the pattern, not what a person could have earned.
 - The rule does not work on Saudi shares (round 107). It needs an account that can trade US shares at low cost.
-- Nothing here has been traded, not even on paper. The forward test starts now, with the rule frozen in this folder (`rebound109.py`).
+- Nothing here has been traded. The forward test on paper starts now, with the rule frozen in this folder (`rebound109.py`).
+
+## The paper record (started 24 December 2026)
+The rule is frozen. `fable/rebound100.py` writes each evening's list from fresh prices (3.5 years are enough) and follows two paper accounts from empty, one with the tested size and one with twice the size.
+- **First list, close of 23 December 2026, for the New York open of 24 December: no orders.** Weather -1.10 (calm starts at -0.59), and no share of the 100 is at a stretch of -2.22 or lower. It is stored in `paper.json`, committed before that open.
+- The producer was checked against the test (`checkpaper109.py`): the same 142 finished trades since 2 June 2025, and the same readings on each of the last 130 evenings. The first check failed on 3 of 60 trades because the producer's list held second share classes (GOOG next to GOOGL) that the test leaves out; those five were removed.
+- Nothing runs by itself. A daily paper list needs the user's yes.
 
 ## Files
-`PREREG.md` (plan, committed before the exam) · `exam109.py`, `exam109_us70.out`, `exam109_w90.out` (every variant) · `rebound109.py` (the daily form) · `replay109.py/.out` (line 7) · `risk109.py/.out` · `together109.py/.out`
+`PREREG.md` (plan, committed before the exam) · `exam109.py`, `exam109_us70.out`, `exam109_w90.out` (every variant) · `rebound109.py` (the daily form) · `replay109.py/.out` (line 7) · `risk109.py/.out` · `together109.py/.out` · `checkpaper109.py` · `paper.json` (evening by evening, as first written)
