@@ -21,7 +21,7 @@ def line(a):
 def net(a):
     from sklearn.neural_network import MLPRegressor
     mk, y, seed = a; D = load(mk); a_ = pd.Timestamp(f"{y}-01-01"); d = np.sort(D.ti[D.date < a_].unique()); tr = D[(D.ti <= d.max() - (max(HZ) + 2)) & D.qm.notna()]; tr = tr.sample(min(len(tr), 120000), random_state=seed); te = D[(D.date >= a_) & (D.date <= f"{y}-12-31")]
-    m = MLPRegressor((32, 16), alpha=1e-2, batch_size=2048, learning_rate_init=2e-3, max_iter=12, early_stopping=False, random_state=seed).fit(np.nan_to_num(tr[FE].values) * 3.46, tr.qm.values * 3.46); return te.ti.values, te.si.values, m.predict(np.nan_to_num(te[FE].values) * 3.46)
+    m = MLPRegressor(hidden_layer_sizes=(32, 16), alpha=1e-2, batch_size=2048, learning_rate_init=2e-3, max_iter=12, early_stopping=False, random_state=seed).fit(np.nan_to_num(tr[FE].values) * 3.46, tr.qm.values * 3.46); return te.ti.values, te.si.values, m.predict(np.nan_to_num(te[FE].values) * 3.46)
 
 
 if __name__ == "__main__":
