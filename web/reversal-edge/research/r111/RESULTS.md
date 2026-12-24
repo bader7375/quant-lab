@@ -102,6 +102,7 @@ A missed buy costs little. A missed sale can cost more: that is where the 31% co
 ## Can it be followed?
 - **Evening by evening since 2004** (`replay111.out`): 5,781 evenings, 2,318 of 2,318 trades the same as in the test, at normal size and at 1.5 times; 2,303 of 2,303 at twice the size.
 - **No look-ahead:** the prices were cut at 18 random evenings and everything computed again: 61,022 readings, 0 different.
+- **Every trade from the raw prices** (`audit111.out`): all 2,318 trades worked out again straight from Yahoo's files, without the test's code: the same result for every one (largest difference 0.00 points). The share was traded on both days, and the open lies between that day's low and high, every time. Bought and sold at the closes of the same days instead of the opens, the mean trade is +1.45% instead of +1.58%.
 - **The real daily program** (`checkpaper111.out`): run once an evening on files cut at that evening, its own document written and read back each time. 333 evenings in three windows of 2025 and 2026: the same orders every evening, 133 of 133 finished trades the same as in one go and as in the test.
 
 ## Cautions
@@ -110,4 +111,4 @@ A missed buy costs little. A missed sale can cost more: that is where the 31% co
 - 2020-26 was better than the 55 years (+8.9 against +5.9). Expect the lower one.
 
 ## Files
-`PREREG.md` (plan, committed before the download) · `list111.py`, `fetch111.py`, `check111.py`, `twins111.py` (list, prices, data checks) · `world111.py/.out` · `exam111.py/.out/.json` (every variant) · `risk111.py/.out` · `third111_old.out`, `third111_new.out` · `crash111.out/.json` · `walkmix111.out/.json` · `together111.out` · `idle111.out` · `idlemix111.out` · `sectors111.py/.out/.json` · `replay111.py/.out` · `checkpaper111.py/.out` · `human111.py/.out/.json` · `paper.json` (the first evening). Several of them run round 109's scripts with `REB=111`.
+`PREREG.md` (plan, committed before the download) · `list111.py`, `fetch111.py`, `check111.py`, `twins111.py` (list, prices, data checks) · `world111.py/.out` · `exam111.py/.out/.json` (every variant) · `risk111.py/.out` · `third111_old.out`, `third111_new.out` · `crash111.out/.json` · `walkmix111.out/.json` · `together111.out` · `idle111.out` · `idlemix111.out` · `sectors111.py/.out/.json` · `replay111.py/.out` · `checkpaper111.py/.out` · `human111.py/.out/.json` · `audit111.py/.out` · `paper.json` (the first evening). Several of them run round 109's scripts with `REB=111`.

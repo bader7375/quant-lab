@@ -1,0 +1,3 @@
+2318 finished trades 2004-01-02 to 2026-12-23; found in the raw files: 2318; both days traded: 2318; open between that day's low and high on both days: 2318
+difference between the test's result and the raw one: none (under 0.05 points) in 2318, up to 0.5 points in 0, more in 0; largest 0.00 points
+mean trade: test +1.579%, straight from the raw files +1.579%; won 66.2% and 66.2%; bought and sold at the closes of the same days instead of the opens: +1.446%

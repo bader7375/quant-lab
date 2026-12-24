@@ -139,13 +139,13 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   - The report is `fable/REPORT.md`; the newest results are `research/r106/RESULTS.md` (the Leaders), `research/r109/RESULTS.md` (Rebound 100, its exam) and
     `research/r111/RESULTS.md` (Rebound 100 on the complete list: the numbers to quote).
 - **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
-  - Its page is version `1798117467-433c`, built from `fable/terminal/src/` by `python3 build.py` (never edit
+  - Its page is version `1798118299-fc70`, built from `fable/terminal/src/` by `python3 build.py` (never edit
     `fable/terminal/reversal-edge-fable.html` by hand). Update it with the claude-artifacts publish tools and that version as the base.
   - Screens: **Today**, **Stocks** (Map | List | Companies), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
     rule, the mixer), **Proof** (Tests | Storms | Leaders | Choices | Record), and **Rebound 100** (`#rebound`, opened from a card on Strategies). The page before it is in git at commit `5e0b868`.
 - **Its database:** Saudi to the Wed 23 Dec close; US 200 to the Mon 21 Dec New York close (nothing of these was rewritten by the second
   session). Four documents are new:
-  - `lab/rebound` (version 4): the picture book of Rebound 100 (55 years, 99 mixes, crash numbers, the last 60 trades), made by `fable/reboundbook.py`.
+  - `lab/rebound` (version 5): the picture book of Rebound 100 (55 years, 99 mixes, crash numbers, the last 60 trades), made by `fable/reboundbook.py`.
     It changes only when the research changes.
   - `lab/rebpaper` (version 3): its paper list for the next New York open, made by `fable/rebound100.py fetch` and `list`. Nothing renews it by itself yet.
   - `plan/now` (version 1): the user's real positions, copied from the live decision log (read only).
@@ -216,7 +216,8 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   `r109/exam109.py`, `r109/replay109.py`, `r109/risk109.py make`, `r109/together109.py`, `r109/third109.py old | new [100 | 67 | sizes]`,
   `r109/crash109.py`, `r109/walkmix109.py`, `r109/idle109.py`, `r109/idlemix109.py`, then `fable/rebound100.py fetch | list` and `fable/reboundbook.py`.
   Round 111 (the complete list): `r111/list111.py`, `r111/fetch111.py pick | fetch`, `r111/check111.py`, `r111/twins111.py`, `r111/world111.py keep`,
-  `r111/exam111.py`, `r111/risk111.py`, `r111/sectors111.py`, `r111/replay111.py`, `r111/checkpaper111.py`; with `REB=111` in front, round 109's `third109.py`,
+  `r111/exam111.py`, `r111/risk111.py`, `r111/sectors111.py`, `r111/replay111.py`, `r111/checkpaper111.py`, `r111/human111.py`
+  (missed evenings and buys), `r111/audit111.py` (every trade from the raw files); with `REB=111` in front, round 109's `third109.py`,
   `crash109.py`, `walkmix109.py`, `idle109.py` and `idlemix109.py` run on the complete list and write into `r111/`. `fable/reboundbook.py` uses the complete list.
   The daily paper list needs none of this: `fable/rebound100.py` fetches its own prices.
 
