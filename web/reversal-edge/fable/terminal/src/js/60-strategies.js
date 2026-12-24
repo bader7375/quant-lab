@@ -70,6 +70,7 @@ function vMapOf(I) {
   const fams = [...new Set(L.map(s => s.fam))];
   return `<section class="wrap sec"><h1>Strategies</h1><p class="sub">${lead}</p>
 <div class="tools">${seg("smkt", [["sa", "Saudi"], ["short", "Saudi short"], ["us", "US 200"]], SB.m, "Which rules")}</div>
+${SB.m === "short" ? "" : rbCard()}
 <div class="cols side" style="margin-top:18px"><div>
 <h3>Growth against the worst fall</h3><p class="note" style="margin-top:4px">${PSAY[P] || ""}</p>
 <div class="tools" style="margin-top:10px">${seg("per", PERS[SB.m].map(p => [p, yrs(p)]), P, "Years")}</div>

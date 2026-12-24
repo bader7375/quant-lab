@@ -1,14 +1,14 @@
 /* ---------- the shell: views, routes, taps and data ---------- */
-const VIEW = { today: [vToday, mToday], stocks: [vStocks, mStocks], chart: [vChart, mChart], strategies: [vStrategies, mStrategies], proof: [vProof, mProof] };
+const VIEW = { today: [vToday, mToday], stocks: [vStocks, mStocks], chart: [vChart, mChart], strategies: [vStrategies, mStrategies], proof: [vProof, mProof], rebound: [vRebound, mRebound] };
 const ALIAS = { scanner: "stocks", books: "strategies", research: "proof" };
 const main = $("#main");
 function paint(keep) {
   if (!G.D) return;
   const y = scrollY, v = VIEW[G.view]; untip();
   document.body.classList.toggle("onsky", G.view === "today"); main.dataset.v = G.view;
-  $$("#tabs a").forEach(a => a.dataset.v === G.view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  $$("#tabs a").forEach(a => a.dataset.v === (G.view === "rebound" ? "strategies" : G.view) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const d = G.mkt === "us" && (G.view === "stocks" || G.view === "chart") && G.U ? G.U : G.D;
-  $("#dayline").textContent = "Prices to " + day(d.asof);
+  $("#dayline").textContent = "Prices to " + day(G.view === "rebound" && G.rebp ? G.rebp.asof : d.asof);
   try { main.innerHTML = v[0](); mountFigs(main); v[1](); } catch (e) { console.error("view " + G.view, e); main.innerHTML = `<div class="wrap sec"><h2>This screen could not be drawn</h2><p class="sub">The other screens still work. ${esc(why(e))}</p></div>`; }
   scrollTo(0, keep ? y : 0);
 }
@@ -57,6 +57,7 @@ const TAP = {                                                                /* 
   kind: (v, el) => { CT.kind = v; store.set("kind", v); press(el); chartRepaint(); },
   layer: (v, el) => { CT.on.has(v) ? CT.on.delete(v) : CT.on.add(v); el.setAttribute("aria-checked", CT.on.has(v)); CT.pre = "own"; store.set("preset", "own"); store.set("layers", JSON.stringify([...CT.on])); chartLayers(true); }
 };
+Object.assign(TAP, RBTAP);
 const chartLayers = keep => { if (!keep) CT.on = layersNow(); $("#ctpre").innerHTML = presetSeg(); $("#ctkey").innerHTML = chartKey(); $("#ro")._k = null; setRange(rangeNow()); };
 main.addEventListener("click", tapped); $("#sheetin").addEventListener("click", tapped); $("#fullin").addEventListener("click", tapped);
 function tapped(e) {

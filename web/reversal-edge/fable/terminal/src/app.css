@@ -154,6 +154,9 @@ tr.sm td{padding-top:0;color:var(--mut);font-size:14px}tr:has(+tr.sm) td{border-
 .tick{display:flex;align-items:center;gap:10px;min-height:44px}.tick input{width:22px;height:22px;accent-color:var(--pet)}
 button.hrow{width:100%;text-align:left}
 @media(min-width:700px){.stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}.names{min-height:3em}}
+/* ---- Rebound 100 ---- */
+.mixbar{display:flex;gap:2px;height:16px;margin-top:14px}.mixbar i{border-radius:4px}.mixwho{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;font-size:14px;line-height:1.4;color:var(--ink2)}.mixwho b{display:block;color:var(--ink);font-size:16px}
+.gauge{position:relative;height:14px;margin:20px 0 8px}.gauge i{position:absolute;top:0;bottom:0}.gauge i:first-child{border-radius:0 7px 7px 0}.gauge i:nth-child(2){border-radius:7px 0 0 7px;border-right:2px solid var(--bg)}.gauge b{position:absolute;top:-5px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#ffd27a;border:3px solid var(--ink)}
 /* ---- the proof ---- */
 .key i.ho{background:none;border:2px solid var(--c)}.limits li{padding:12px 0;line-height:1.5;color:var(--ink2);max-width:72ch}.limits b{color:var(--ink)}
 .words div{padding:12px 0;border-top:1px solid var(--line)}.words dt{font-weight:600}.words dd{color:var(--ink2);margin-top:2px}
