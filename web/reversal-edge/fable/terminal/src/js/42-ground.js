@@ -1,11 +1,14 @@
 /* ---------- the map: the ground under it, the way back in time, and the facts that are weighed (research/r112) ---------- */
 const MP = { k: 0, wx: null, timer: 0, patch: null, vs: "", kin: false, paint: store.get("paint") || "chg", want: 0 };
+const SEAL = 20261224;                                                         /* the colours and the sizes were fixed on this day: whatever comes after it is a real test */
 const YBACK = 250;                                                             /* how many sessions the map can go back: about a year */
 const BANDS = ["Fell to the buy line or lower", "Fell a lot", "Fell", "Fell a little", "Rose a little", "Rose", "Ran far"], THIRDS = ["liked least by the stock model", "in the middle for the stock model", "liked most by the stock model"];
 const bandOf = z => { let b = 0; while (b < 6 && z > WT.edges[b]) b++; return b; };
 const patchKey = (z, ml, storm) => z == null || (G.mkt !== "us" && ml == null) ? null : (storm ? 1 : 0) + "|" + bandOf(z) + (G.mkt === "us" ? "" : "|" + Math.min(2, Math.floor(ml * 3 + 1e-9)));
 const patchAt = k => k && WT[G.mkt].p[k] || null, steady = p => p && p[5] === 1 ? p[0] : null;     /* a number only where every period agreed, and only in a weather that beats luck */
-MEAN.ground[1] = `The map is cut into patches. Each patch is coloured by what happened to the stocks that stood there on past days: did they do better (green) or worse (red) than the average stock over the next 8 weeks? A patch has a colour only where 2004–12, 2013–19 and 2020–26 all agreed. ${WT.sa.luck[2][0]} of the ${WT.sa.luck[2][1]} Saudi patches agree; by pure luck about ${Math.round(WT.sa.luck[2][2])} would. So some colours can still be luck.`;
+const fades = p => steady(p) != null && p[7] != null && p[7] * p[0] <= 0;      /* painted, but it has given nothing since 2023 */
+MEAN.ground[1] = `The map is cut into patches. Each patch is coloured by what happened to the stocks that stood there on past days: did they do better (green) or worse (red) than the average stock over the next 8 weeks? A patch has a colour only where 2004–12, 2013–19 and 2020–26 all agreed. ${WT.sa.luck[2][0]} of the ${WT.sa.luck[2][1]} Saudi patches agree; by pure luck about ${Math.round(WT.sa.luck[2][2])} would. The better test: colours drawn at the end of 2019 were right again in ${WT.sa.drawn[1]} of ${WT.sa.drawn[0]} patches in 2020–26. A number with a question mark has not worked since 2023.`;
+const fadeSay = () => Object.entries(WT[G.mkt].p).some(([k, p]) => k[0] === (stormOn() ? "1" : "0") && fades(p)) ? `<p class="note" style="margin:0 0 8px">A number with ? has not worked since 2023.</p>` : "";
 const bareSay = () => { const L = WT[G.mkt].luck[stormOn() ? 1 : 0]; return Object.entries(WT[G.mkt].p).some(([k, p]) => k[0] === (stormOn() ? "1" : "0") && p[5] === 1) ? "" : `No colours: ${stormOn() ? "in storms" : "on normal days"} ${L[0]} of ${L[1]} patches agreed, and luck alone gives about ${Math.round(L[2])}.`; };
 
 /* the names people say, for tight places: the exchange's own short names */
@@ -23,15 +26,17 @@ const msThen = () => { const m = G.M[G.mkt]; return MP.k && m ? m.ms[dayIx()] : 
 const stormThen = () => wxOf(msThen()) >= 2, stormOn = () => MP.wx == null ? stormThen() : MP.wx === 1;
 const thenOf = r => { if (!MP.k) return { z: r.z, ml: r.ml }; const s = stockNow(r.sym, G.mkt), i = dayIx(); return s && i >= 0 ? { z: s.z[i], ml: s.ml && s.ml[i] != null ? s.ml[i] / 100 : null } : { z: null, ml: null }; };
 /* what came next: bought at the next open, sold at the open 40 sessions later or at the last close so far, after costs */
-function nextOf(sym) { const s = stockNow(sym, G.mkt), i = dayIx(); if (!s || i == null || i + 1 >= s.c.length) return null; const a = s.o[i + 1] || s.c[i + 1], e = i + 41, b = e < s.c.length ? s.o[e] || s.c[e] : [...s.c].reverse().find(ok); return a && b ? b / a * .998 / 1.002 - 1 : null; }
+const openAt = (s, i) => { if (ok(s.o[i]) && s.o[i] > 0) return s.o[i]; for (let j = i; j >= 0; j--) if (ok(s.c[j])) return s.c[j]; return null; };      /* no trade that day: the last price known, as in the research */
+function nextOf(sym) { const s = stockNow(sym, G.mkt), i = dayIx(); if (!s || i == null || i + 1 >= s.c.length) return null; const a = openAt(s, i + 1), e = i + 41, b = e < s.c.length ? openAt(s, e) : [...s.c].reverse().find(ok); return a && b ? b / a * .998 / 1.002 - 1 : null; }
+const groundPatch = r => patchAt(patchKey(r.z, r.ml, wxOf((X().weather || {}).ms) >= 2));
 const groundNow = r => { const m = G.mkt, k = patchKey(r.z, r.ml, wxOf((X(m).weather || {}).ms) >= 2); return steady(patchAt(k)); };
 
 /* ---------- the facts: worked out here from the daily documents by the recipes of research/r112/lib112.py ---------- */
 const FACT = { model: "The stock model", high: "Near its one-year high", family: "Its sector is rising", raised: "Raised its dividend", steadyprice: "A calm price", pays: "Pays dividends" }, FK = Object.keys(FACT);
 const avg = L => L.length ? L.reduce((a, b) => a + b, 0) / L.length : null, daynum = v => Date.UTC(Math.floor(v / 1e4), Math.floor(v / 100) % 100 - 1, v % 100) / 864e5;
-function priceFacts() {
+function priceFacts(at) {                                                     /* at = a session's place in the files (nothing after it is read); left out = today */
   const o = { asof: G.D.asof, high: {}, family: {}, steadyprice: {}, young: {} }, sec = {}, m = {};
-  G.D.scan.forEach(r => { sec[r.sym] = r.sec; const s = stockNow(r.sym, "sa"), c = s && s.c; if (!c) return; const n = c.length, now = c[n - 1], y = c.slice(-250).filter(ok);
+  G.D.scan.forEach(r => { sec[r.sym] = r.sec; const s = stockNow(r.sym, "sa"), c = s && s.c && (at == null ? s.c : s.c.slice(0, at + 1)); if (!c) return; const n = c.length, now = c[n - 1], y = c.slice(-250).filter(ok);
     if (ok(now) && y.length >= 120) o.high[r.sym] = now / Math.max(...y);
     const mv = []; for (let i = Math.max(1, n - 250); i < n; i++) if (ok(c[i]) && ok(c[i - 1])) mv.push(clamp(Math.log(c[i] / c[i - 1]), -.25, .25));
     if (mv.length >= 120) { const a = avg(mv); o.steadyprice[r.sym] = Math.sqrt(mv.reduce((t, v) => t + (v - a) * (v - a), 0) / (mv.length - 1)); }
@@ -52,14 +57,19 @@ function dividendOf(sym, today) {
 }
 /* a stock's place among today's stocks, 0 to 1; unknown = the middle */
 function places(L, val) { const v = L.map(s => val[s]).filter(ok).sort((a, b) => a - b), n = v.length, o = {}; L.forEach(s => { const x = val[s]; if (!ok(x) || !n) { o[s] = null; return; } let lo = 0, hi = 0; for (const q of v) { if (q < x) lo++; else if (q === x) hi++; } o[s] = (lo + (hi + 1) / 2 - .5) / n; }); return o; }
+/* every fact of a list of stocks on day t, as places from 0 to 1 */
+function placed(list, mlOf, P, t) {
+  const L = list.map(r => r.sym), V = { model: {}, high: P.high, family: P.family, raised: {}, steadyprice: {}, pays: {} }, dv = {};
+  list.forEach(r => { V.model[r.sym] = mlOf(r); if (P.steadyprice[r.sym] != null) V.steadyprice[r.sym] = -P.steadyprice[r.sym]; const y = P.young[r.sym]; if (y && t < daynum(y) + 400) return; const d = dv[r.sym] = dividendOf(r.sym, t); V.raised[r.sym] = d.st; V.pays[r.sym] = d.pays; });
+  const at = {}, gap = {}; for (const k of FK) { at[k] = places(L, V[k]); const u = [...new Set(L.map(s => V[k][s]).filter(ok))].sort((a, b) => a - b); const of = x => at[k][L.find(s => V[k][s] === x)]; gap[k] = u.length > 1 && u.length <= 3 ? of(u[u.length - 1]) - of(u[0]) : 2 / 3; }
+  return { V, at, gap, dv };
+}
 function facts112() {
   const D = G.D; if (!D || !G.fin) return null; if (G.WF && G.WF.asof === D.asof) return G.WF;
   let P = null; try { P = JSON.parse(store.get("wf") || "null"); } catch (e) { P = null; }
   if (!P || P.v !== 1 || P.asof !== D.asof) { if (!allIn("sa") || iso(new Date(daynum(G.M.sa.d[G.M.sa.d.length - 1]) * 864e5)) !== D.asof) return null; P = Object.assign({ v: 1 }, priceFacts()); store.set("wf", JSON.stringify(P)); }
-  const L = D.scan.map(r => r.sym), t = daynum(+D.asof.replace(/-/g, "")), V = { model: {}, high: P.high, family: P.family, raised: {}, steadyprice: {}, pays: {} }, dv = {};
-  D.scan.forEach(r => { V.model[r.sym] = r.ml; if (P.steadyprice[r.sym] != null) V.steadyprice[r.sym] = -P.steadyprice[r.sym]; const y = P.young[r.sym]; if (y && t < daynum(y) + 400) return; const d = dv[r.sym] = dividendOf(r.sym, t); V.raised[r.sym] = d.st; V.pays[r.sym] = d.pays; });
-  const at = {}, gap = {}; for (const k of FK) { at[k] = places(L, V[k]); const u = [...new Set(L.map(s => V[k][s]).filter(ok))].sort((a, b) => a - b); const of = x => at[k][L.find(s => V[k][s] === x)]; gap[k] = u.length > 1 && u.length <= 3 ? of(u[u.length - 1]) - of(u[0]) : 2 / 3; }
-  return G.WF = { asof: D.asof, V, at, gap, dv, vol: P.steadyprice };
+  const F = placed(D.scan, r => r.ml, P, daynum(+D.asof.replace(/-/g, "")));
+  return G.WF = Object.assign({ asof: D.asof, vol: P.steadyprice }, F);
 }
 /* what each fact weighs for one stock, in points over 8 weeks: how far it stands from the average stock, times what the gap was worth in 2020–26 */
 function weighs(sym, storm) { const F = facts112(); if (!F) return null; const W = storm ? WT.sizeStorm : WT.size, o = {}; FK.forEach(k => { const p = F.at[k][sym]; o[k] = W[k] == null ? null : p == null ? 0 : W[k] * (p - .5) / F.gap[k]; }); return o; }
@@ -83,9 +93,9 @@ const move5 = sym => { const c = (stockNow(sym, "sa") || {}).c; if (!c) return n
 
 /* the lenses: light up the stocks that carry one fact */
 const topThird = k => r => { const F = facts112(), p = F && F.at[k][r.sym]; return p != null && p >= 2 / 3; };
-const LENS = { good: ["Good ground", r => groundNow(r) > 0], high: ["Near its high", topThird("high")], family: ["Rising sector", topThird("family")], raised: ["Raised dividend", r => { const F = facts112(); return !!F && F.V.raised[r.sym] === 1; }], pays: ["Pays dividends", r => { const F = facts112(); return !!F && F.V.pays[r.sym] === 1; }], steadyprice: ["Calm price", topThird("steadyprice")] };
+const LENS = { good: ["Good ground", r => groundNow(r) > 0 && !fades(groundPatch(r))], high: ["Near its high", topThird("high")], family: ["Rising sector", topThird("family")], raised: ["Raised dividend", r => { const F = facts112(); return !!F && F.V.raised[r.sym] === 1; }], pays: ["Pays dividends", r => { const F = facts112(); return !!F && F.V.pays[r.sym] === 1; }], steadyprice: ["Calm price", topThird("steadyprice")] };
 function lensSay() {
-  const k = ST.filt, n = rowsNow().length, L = LENS[k]; if (!L) return ""; if (k === "good") { const w = wxOf((X().weather || {}).ms) >= 2; return n ? `${ways(n, "stock")} on ground where past ${w ? "storms" : "normal days"} were followed by more than the average stock made.` : "No stock stands on good ground today."; }
+  const k = ST.filt, n = rowsNow().length, L = LENS[k]; if (!L) return ""; if (k === "good") { const w = wxOf((X().weather || {}).ms) >= 2; return n ? `${ways(n, "stock")} on ground that beat the average stock after past ${w ? "storms" : "normal days"}, also since 2023.` : "No stock stands on good ground today."; }
   if (!facts112()) return "Weighing the stocks…"; const i = WT.ideas.find(q => q.k === k), top = k === "raised" ? "Raisers against cutters" : k === "pays" ? "Payers against the rest" : "The top third against the bottom third";
   return `${ways(n, "stock")} lit. ${top}, on normal days: <b>+${num(i.sa[1])} points</b> in 8 weeks (2020–26), +${num(i.sa[0])} before 2020. In storms it changed sides, so it is no reason to buy in one.`;
 }
@@ -102,7 +112,7 @@ FIG.map = (el, W) => {
   const key = p => own[p.r.sym] && !past ? 3 : near(p) ? 2 : 1, col = p => past ? (p.nx == null ? "var(--mut)" : p.nx >= mean ? "var(--up)" : "var(--dn)") : key(p) === 3 ? "var(--pet)" : key(p) === 2 ? "var(--och)" : "var(--mut)";
   /* the ground: a colour only where all three periods agreed */
   const cell = (b, t, k) => { const p = G_[k], v = steady(p), x0 = x(E[b] + (b ? 0 : -9)) - (b ? 0 : x(lo) - L), x1 = b === 6 ? R : x(E[b + 1]), y0 = us || t === 2 ? T : y((t + 1) / 3), y1 = us || !t ? B : y(t / 3), w = x1 - x0 - 2, h = y1 - y0 - 2; return `<rect data-p="${k}" x="${f1(x0 + 1)}" y="${f1(y0 + 1)}" width="${f1(w)}" height="${f1(h)}" rx="7" fill="${v == null ? "var(--surf)" : v > 0 ? "var(--up)" : "var(--dn)"}" fill-opacity="${v == null ? .75 : (.1 + .3 * Math.min(1, Math.abs(v) / 4.5)).toFixed(2)}"/>` ; };
-  const tag = (b, t, k) => { const v = steady(G_[k]); if (v == null) return ""; const x0 = b ? x(E[b]) : L, x1 = b === 6 ? R : x(E[b + 1]); return `<text x="${f1((x0 + x1) / 2)}" y="${f1((us || t === 2 ? T : y((t + 1) / 3)) + 17)}" text-anchor="middle" class="gn" style="fill:var(--${v > 0 ? "upink" : "dnink"})">${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}</text>`; };
+  const tag = (b, t, k) => { const v = steady(G_[k]); if (v == null) return ""; const x0 = b ? x(E[b]) : L, x1 = b === 6 ? R : x(E[b + 1]); return `<text x="${f1((x0 + x1) / 2)}" y="${f1((us || t === 2 ? T : y((t + 1) / 3)) + 17)}" text-anchor="middle" class="gn" style="fill:var(--${v > 0 ? "upink" : "dnink"})">${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}${fades(G_[k]) ? "?" : ""}</text>`; };
   let g = "", gt = ""; for (let b = 0; b < 7; b++) for (let t = 0; t < (us ? 1 : 3); t++) { const k = (storm ? 1 : 0) + "|" + b + (us ? "" : "|" + t); g += cell(b, t, k); gt += tag(b, t, k); }
   const s0 = P.find(p => p.r.sym === sel), hot = MP.patch || (s0 ? patchKey(s0.at.z, s0.at.ml, storm) : null);
   /* the plan's corner, the axis words */
@@ -140,14 +150,14 @@ function sayAgain() { const t = $("#mtsay"); if (t) { t.innerHTML = timeSay(); t
 /* ---------- the way back in time ---------- */
 const wxSeg = () => { const st = stormThen(), when = MP.k ? "that day" : "today"; return seg("mwx", [["1", st ? "Storm, " + when : "In a storm"], ["0", st ? "On normal days" : "Normal, " + when]], stormOn() ? "1" : "0", "The ground in which weather", true) + (bareSay() ? `<p class="note" style="margin:0 0 10px">${bareSay()}</p>` : ""); };
 const sw = (c, w) => `<span class="sw"><i style="background:color-mix(in oklab,var(--${c}) 38%,var(--bg))"></i>${w}</span>`, GKEY = `${sw("up", "better")}, ${sw("dn", "worse")} or <span class="sw"><i style="background:var(--surf2)"></i>no steady answer</span>`;
-const mapKey = () => legend(MP.k ? [["var(--up)", "beat the average stock after that day", "dt"], ["var(--dn)", "did not", "dt ho"]] : [["var(--pet)", G.mkt === "us" ? "held on paper" : "you hold it", "dt"], ["var(--och)", "near its buy price", "dt"]].concat(G.mkt === "us" ? [] : [["var(--mut)", "losing money", "dt ho"]]));
+const mapKey = () => fadeSay() + legend(MP.k ? [["var(--up)", "beat the average stock after that day", "dt"], ["var(--dn)", "did not", "dt ho"]] : [["var(--pet)", G.mkt === "us" ? "held on paper" : "you hold it", "dt"], ["var(--och)", "near its buy price", "dt"]].concat(G.mkt === "us" ? [] : [["var(--mut)", "losing money", "dt ho"]]));
 function timeSay() {
   const us = G.mkt === "us"; if (MP.want && !allIn(G.mkt)) return `<b>Loading the last year…</b><span>Every price of ${us ? "200" : "143"} stocks. A few seconds.</span>`;
   if (!MP.k) return `<b>Today</b><span>Pull the handle to the left to see any day of the last year, and what came next.</span>`;
   const m = G.M[G.mkt], i = dayIx(), dd = ymd(m.d[i]), n = Math.min(40, MP.k - 1), st = stormThen(), P = (X().scan || []).map(r => { const t = thenOf(r), p = patchAt(patchKey(t.z, t.ml, st)); return { v: steady(p), nx: nextOf(r.sym), z: t.z }; }).filter(p => p.z != null && p.nx != null), mean = avg(P.map(p => p.nx)), grp = f => { const q = P.filter(f); return { n: q.length, a: avg(q.map(p => p.nx)), w: q.filter(p => p.nx > mean).length }; }, good = grp(p => p.v > 0), bad = grp(p => p.v < 0);
   const head = `<b>${day(dd)} ${dd.slice(0, 4)}</b><span class="wx" style="--c:var(--w${wxOf(m.ms[i]) || 0})">${WX[wxOf(m.ms[i]) || 0].toLowerCase()}, ${ways(MP.k, "session")} ago</span>`; if (n < 1) return head + `<span>Nothing has followed yet.</span>`;
   const say = (g, nm) => g.n ? `${nm} (${g.n}): <b class="${tone(g.a)}">${pct(g.a)}</b>, ${g.w} of ${g.n} beat the average` : `${nm}: no stock stood there`;
-  return head + `<span>${n === 40 ? "The 8 weeks after it" : "Since then, " + ways(n, "session")}: the average stock made <b class="${tone(mean)}">${pct(mean)}</b> after costs.</span><span>${say(good, "Good ground")}.</span><span>${say(bad, "Poor ground")}.</span><span class="mut">A replay, not a test: these months helped to make the colours.</span>`;
+  return head + `<span>${n === 40 ? "The 8 weeks after it" : "Since then, " + ways(n, "session")}: the average stock made <b class="${tone(mean)}">${pct(mean)}</b> after costs.</span><span>${say(good, "Good ground")}.</span><span>${say(bad, "Poor ground")}.</span><span class="mut">${m.d[i] < SEAL ? "A replay, not a test: these months helped to make the colours." : `A real test: the colours were fixed on ${dfull(ymd(SEAL))}, before this day.`}</span>`;
 }
 const mapStop = () => { if (MP.timer) { clearInterval(MP.timer); MP.timer = 0; const b = $("#mplay"); if (b) { b.innerHTML = PLAY; b.setAttribute("aria-label", "Play the last six months"); } document.body.classList.remove("mplaying"); } };
 function mapTo(k) { MP.k = clamp(k, 0, YBACK); MP.patch = null; MP.wx = null; const s = $("#mt"); if (s && +s.value !== YBACK - MP.k) s.value = YBACK - MP.k; redraw("map"); sayAgain(); if (!MP.timer) cardAgain(); }

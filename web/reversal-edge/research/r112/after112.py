@@ -34,7 +34,10 @@ def ground():
                 if a is None: r += f"{'-':>42s}"; continue
                 same = np.isfinite(v).all() and len({np.sign(x) for x in v}) == 1; late = P["23-26"].above.get(k, np.nan); o[f"{w}|{s}|{h}"] = dict(n=int(a.n), above=round(float(a.above), 1), won=int(round(a.won)), raw=round(float(a.raw), 1), worst=round(float(a.worst), 0), by=[None if np.isnan(x) else round(x, 1) for x in v], late=None if np.isnan(late) else round(float(late), 1), same=bool(same)); r += f"{a.above:+5.1f} ({v[0]:+5.1f},{v[1]:+5.1f},{v[2]:+5.1f}) {a.won:3.0f}% {int(a.n):5d}{' *' if same else '  '}"
             print(r)
-    print(f"\npatches with the same sign in all three periods: {sum(v['same'] for v in o.values())} of {len(o)}"); json.dump(dict(edges=SB, names=SN, base=base, patches=o), open(os.path.join(L.HERE, "ground112_model.json"), "w"), indent=1)
+    val = lambda n, k: float(P[n].above[k]) if k in P[n].index and P[n].n[k] >= 50 else np.nan; K = [k for k in ALL.index if np.sign(val("04-12", k)) == np.sign(val("13-19", k)) != 0]; dr = {}
+    for w, nm in ((None, "all"), (0, "not storm"), (1, "storm")):
+        q = [k for k in K if w is None or k[0] == w]; dr[nm] = dict(agreed=len(q), **{t: [int(sum(np.sign(val(n, k)) == np.sign(val("13-19", k)) for k in q)), int(sum(np.isfinite(val(n, k)) for k in q))] for t, n in (("kept", "20-26"), ("late", "23-26"))}); print(f"drawn at the end of 2019 (2004-12 and 2013-19 agree), {nm}: {len(q)} patches; right again in 2020-26: {dr[nm]['kept'][0]} of {dr[nm]['kept'][1]}; in 2023-26: {dr[nm]['late'][0]} of {dr[nm]['late'][1]}")
+    print(f"\npatches with the same sign in all three periods: {sum(v['same'] for v in o.values())} of {len(o)}"); json.dump(dict(edges=SB, names=SN, base=base, drawn2019=dr, patches=o), open(os.path.join(L.HERE, "ground112_model.json"), "w"), indent=1)
 
 
 def scale():
@@ -60,12 +63,14 @@ def ground_us():
         o = []
         for t in L.weeks(B, a, b, 40): g = np.flatnonzero(B["el"][t] & np.isfinite(ab[t]) & np.isfinite(B["S"][t])); o.append(pd.DataFrame(dict(s=np.digitize(B["S"][t][g], SB, right=True), wx=int(B["ms"][t] <= L.STORM), above=ab[t][g], raw=raw[t][g])))
         R[n] = pd.concat(o)
-    A = pd.concat(R.values()); o = {}; base = {WN[w]: dict(won=round(100 * float((g.raw > 0).mean())), raw=round(100 * float(g.raw.mean()), 1)) for w, g in A.groupby("wx")}; print("US, an average stock on an average week:", base)
+    o = []
+    for t in L.weeks(B, "2023-01-01", "2026-12-31", 40): g = np.flatnonzero(B["el"][t] & np.isfinite(ab[t]) & np.isfinite(B["S"][t])); o.append(pd.DataFrame(dict(s=np.digitize(B["S"][t][g], SB, right=True), wx=int(B["ms"][t] <= L.STORM), above=ab[t][g])))
+    Y = pd.concat(o); late = lambda w, s: (lambda x: round(100 * float(x.mean()), 1) if len(x) >= 50 else None)(Y.above[(Y.wx == w) & (Y.s == s)]); A = pd.concat(R.values()); o = {}; base = {WN[w]: dict(won=round(100 * float((g.raw > 0).mean())), raw=round(100 * float(g.raw.mean()), 1)) for w, g in A.groupby("wx")}; print("US, an average stock on an average week:", base)
     for w in (0, 1):
         for s in range(7):
             q = A[(A.wx == w) & (A.s == s)]; v = [100 * float(x.above[(x.wx == w) & (x.s == s)].mean()) if ((x.wx == w) & (x.s == s)).sum() >= 50 else np.nan for x in R.values()]; same = np.isfinite(v).all() and len({np.sign(x) for x in v}) == 1
-            if len(q): o[f"{w}|{s}"] = dict(n=len(q), above=round(100 * float(q.above.mean()), 1), won=round(100 * float((q.raw > 0).mean())), raw=round(100 * float(q.raw.mean()), 1), by=[None if np.isnan(x) else round(x, 1) for x in v], same=bool(same)); print(f"  {WN[w]:10s}{SN[s]:26s}{o[f'{w}|{s}']['above']:+5.1f} ({', '.join(f'{x:+.1f}' for x in v)}) won {o[f'{w}|{s}']['won']}%  {len(q)} stock-weeks{' *' if same else ''}")
-    print("separate storms, US:", {n: storms(B, a, b) for n, a, b in PU}, "| Saudi:", {n: storms(L.load(m), a, b) for n, m, a, b in PER}); json.dump(dict(edges=SB, names=SN, base=base, patches=o, storms=dict(us=sum(storms(B, a, b) for _, a, b in PU), sa=sum(storms(L.load(m), a, b) for _, m, a, b in PER))), open(os.path.join(L.HERE, "ground112_us.json"), "w"), indent=1)
+            if len(q): o[f"{w}|{s}"] = dict(n=len(q), above=round(100 * float(q.above.mean()), 1), won=round(100 * float((q.raw > 0).mean())), raw=round(100 * float(q.raw.mean()), 1), by=[None if np.isnan(x) else round(x, 1) for x in v], late=late(w, s), same=bool(same)); print(f"  {WN[w]:10s}{SN[s]:26s}{o[f'{w}|{s}']['above']:+5.1f} ({', '.join(f'{x:+.1f}' for x in v)}) won {o[f'{w}|{s}']['won']}%  {len(q)} stock-weeks{' *' if same else ''} | since 2023 {late(w, s)}")
+    print("separate storms, US:", {n: storms(B, a, b) for n, a, b in PU}, "| Saudi:", {n: storms(L.load(m), a, b) for n, m, a, b in PER}); json.dump(dict(edges=SB, names=SN, base=base, patches=o, storms=dict(us=sum(storms(B, a, b) for _, a, b in PU), sa=sum(storms(L.load(m), a, b) for _, m, a, b in PER), us23=storms(B, "2023-01-01", "2026-12-31"), sa23=storms(L.load("sa"), "2023-01-01", "2026-12-31"))), open(os.path.join(L.HERE, "ground112_us.json"), "w"), indent=1)
 
 
 if __name__ == "__main__": dict(ground=ground, scale=scale, ground_us=ground_us)[sys.argv[1]]()
