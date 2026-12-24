@@ -1,0 +1,24 @@
+== ALL 21: 5050 trades | percentiles 1/5/25/50/75/95/99: -17.9 -9.4 -1.4 +1.9 +4.5 +10.1 +16.2 | mean +1.35 | without the best 1%: +1.15, without best and worst 1%: +1.39 | held 10.3 sessions
+  best: hongkong:0027.HK 2005-01-12 +51%; brazil:CSNA3.SA 2016-03-16 +33%; japan:8802.T 2013-04-02 +33%; australia:FMG.AX 2004-11-18 +29%; turkey:SASA.IS 2017-06-01 +28%; brazil:PETR4.SA 2007-11-06 +28%; australia:FMG.AX 2005-03-31 +27%; turkey:ASELS.IS 2005-03-18 +25%; hongkong:2313.HK 2009-08-18 +25%; indonesia:BRPT.JK 2009-05-18 +25%; turkey:GUBRF.IS 2008-06-10 +25%; malaysia:7277.KL 2007-02-28 +25%
+  worst: indonesia:CTRA.JK 2006-05-16 -31%; australia:XRO.AX 2014-03-28 -29%; india:IOC.NS 2008-01-11 -29%; canada:CCO.TO 2011-02-23 -28%; brazil:CSNA3.SA 2004-04-20 -28%; hongkong:2382.HK 2018-08-02 -28%; taiwan:2474.TW 2012-07-10 -26%; china:600104.SS 2007-10-19 -25%; turkey:GARAN.IS 2008-01-03 -24%; india:KOTAKBANK.NS 2008-01-11 -24%; india:INDUSINDBK.NS 2008-01-11 -23%; hongkong:2007.HK 2018-01-18 -23%
+  by year: 2003:+33%(0) 2004:+nan%(318) 2005:+33%(322) 2006:+30%(343) 2007:+40%(355) 2008:-14%(101) 2009:+76%(354) 2010:+21%(338) 2011:+1%(276) 2012:+20%(361) 2013:+40%(399) 2014:+15%(368) 2015:+22%(263) 2016:+26%(313) 2017:+37%(431) 2018:+2%(237) 2019:+11%(271)
+== 8 DEVELOPED: 3607 trades | percentiles 1/5/25/50/75/95/99: -16.7 -8.3 -1.2 +1.7 +3.8 +8.1 +13.4 | mean +1.03 | without the best 1%: +0.84, without best and worst 1%: +1.05 | held 9.4 sessions
+  best: hongkong:0027.HK 2005-01-12 +51%; hongkong:0027.HK 2004-11-29 +49%; japan:8802.T 2013-04-02 +33%; australia:FMG.AX 2004-11-18 +29%; australia:FMG.AX 2005-03-31 +27%; hongkong:2313.HK 2009-08-18 +25%; hongkong:0175.HK 2009-09-15 +23%; canada:TECK-B.TO 2009-05-14 +23%; hongkong:0175.HK 2017-09-26 +19%; canada:FM.TO 2004-01-14 +19%; uk:RR.L 2004-02-06 +19%; hongkong:1093.HK 2007-06-05 +19%
+  worst: germany:G1A.DE 2016-10-10 -29%; hongkong:0688.HK 2004-04-16 -27%; france:ML.PA 2011-07-12 -25%; australia:FMG.AX 2010-04-28 -25%; hongkong:0027.HK 2004-04-19 -25%; hongkong:1211.HK 2015-06-19 -24%; france:RMS.PA 2007-12-18 -24%; canada:WPM.TO 2011-04-14 -23%; canada:WPM.TO 2006-04-25 -21%; hongkong:2382.HK 2013-05-24 -21%; australia:STO.AX 2016-08-23 -21%; canada:CCO.TO 2011-02-23 -21%
+  by year: 2003:+22%(0) 2004:+nan%(250) 2005:+21%(258) 2006:+14%(238) 2007:+13%(238) 2008:-9%(51) 2009:+34%(215) 2010:+7%(217) 2011:-2%(171) 2012:+12%(225) 2013:+25%(301) 2014:+2%(262) 2015:+10%(213) 2016:+15%(248) 2017:+28%(305) 2018:-4%(157) 2019:+11%(258)
+== STOPS ALL 21
+                                                   04-08      09-12      13-16      17-19      04-19
+no stop                                        +22.5/16.3 +26.8/11.1 +25.3/ 9.0 +15.8/ 6.6 +23.0/17.5 |  316/y  67% +1.35% use  53% | months: Sharpe 1.92
+trailing stop 3 normal days                    +15.9/17.6 +20.0/10.3 +19.4/ 7.1 +12.7/ 7.2 +17.1/18.3 |  362/y  63% +0.91% use  49% | months: Sharpe 1.41
+trailing stop 5 normal days                    +17.5/18.1 +24.1/11.2 +21.4/10.2 +14.9/ 6.4 +19.6/21.0 |  331/y  67% +1.12% use  52% | months: Sharpe 1.57
+trailing stop 8 normal days                    +21.6/16.5 +25.3/11.7 +24.6/ 8.4 +15.2/ 6.2 +22.0/18.2 |  318/y  67% +1.29% use  53% | months: Sharpe 1.81
+sold if below the buy price after 5 sessions   +17.7/15.4 +21.5/10.0 +23.4/ 6.5 +13.4/ 6.7 +19.2/15.4 |  368/y  57% +0.99% use  47% | months: Sharpe 1.67
+sold if below the buy price after 10 sessions  +20.4/17.2 +25.8/10.5 +22.2/ 8.1 +17.3/ 7.0 +21.6/17.2 |  342/y  62% +1.18% use  49% | months: Sharpe 1.80
+== STOPS 8 DEVELOPED
+                                                   04-08      09-12      13-16      17-19      04-19
+no stop                                        +11.7/13.1 +11.9/ 9.4 +12.8/10.3 +10.7/ 8.0 +11.9/16.7 |  226/y  68% +1.03% use  40% | months: Sharpe 1.36
+trailing stop 3 normal days                     +6.7/13.8  +7.5/10.8  +7.6/10.2  +6.7/12.8  +7.1/18.3 |  258/y  63% +0.56% use  35% | months: Sharpe 0.83
+trailing stop 5 normal days                     +9.9/13.1 +11.2/ 9.6  +9.8/11.1 +10.5/ 8.9 +10.3/16.3 |  238/y  68% +0.86% use  39% | months: Sharpe 1.13
+trailing stop 8 normal days                    +10.5/14.6 +11.6/ 9.3 +11.2/11.6 +10.3/ 8.7 +10.9/18.5 |  228/y  68% +0.94% use  40% | months: Sharpe 1.20
+sold if below the buy price after 5 sessions    +7.0/12.2  +8.4/ 8.3  +8.0/ 9.2  +4.4/11.8  +7.1/13.5 |  255/y  54% +0.56% use  31% | months: Sharpe 0.93
+sold if below the buy price after 10 sessions   +9.1/14.5  +9.8/ 8.8 +10.5/11.1  +7.7/ 8.5  +9.3/18.6 |  239/y  61% +0.77% use  35% | months: Sharpe 1.12

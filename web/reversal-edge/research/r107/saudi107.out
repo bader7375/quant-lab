@@ -1,0 +1,34 @@
+== SAUDI library, 10 places of 10%
+                                                         04-08      09-12      13-16      17-19      04-19
+6m leaders, z3<-1.5, sell z3>1, max 20               -19.2/74.0  -1.3/25.4  +2.5/16.5  +0.5/19.1  -6.1/75.6 |   64/y  58% -0.51% use  26% | months: Sharpe -0.26
+ranker 0.7, z3<-1.5, sell z3>1, max 20                -8.0/63.9  -1.4/29.6  +6.7/19.6  +0.9/11.4  -1.1/64.7 |   81/y  60% +0.12% use  31% | months: Sharpe -0.06
+ranker 0.8, z3<-1.5, sell z3>1, max 20                -6.8/64.2  -1.3/30.0  +4.2/18.2  +0.1/11.2  -1.5/64.2 |   65/y  60% +0.09% use  24% | months: Sharpe -0.07
+ranker 0.9, z3<-1.5, sell z3>1, max 20                -4.2/58.4  -0.5/22.0  +1.5/14.1  +0.9/ 8.9  -0.9/58.4 |   44/y  60% +0.18% use  16% | months: Sharpe -0.05
+ranker .8, z3<-1, sell z3>1, max 20                   -6.9/64.2  -0.6/25.2  +4.8/25.9  -3.5/15.8  -1.8/66.6 |  107/y  58% +0.04% use  43% | months: Sharpe -0.09
+ranker .8, z3<-1, sell z3>1, max 40                   -4.8/62.0  +2.2/26.1  +3.1/27.9  -5.2/18.0  -1.2/64.0 |   95/y  60% +0.09% use  47% | months: Sharpe -0.06
+ranker .8, z3<-1, sell when ranker<.5                 +1.4/70.3 +20.0/23.1  +4.9/32.7  +1.6/11.8  +6.8/70.3 |   75/y  53% +1.34% use  59% | months: Sharpe 0.25
+ranker .9, no dip needed, sell when ranker<.5        +40.4/64.1 +27.2/22.0  +6.6/38.7  +8.5/15.8 +21.9/64.1 |  101/y  60% +2.54% use  79% | months: Sharpe 0.62
+ranker .8, near high 10%, z3<-1, sell z3>1, max 40    -0.2/29.4  -1.2/18.4  +5.0/16.6  -1.1/10.0  +0.7/37.4 |   59/y  61% +0.20% use  27% | months: Sharpe 0.07
+ranker .8, near high 10%, z3<-.5, max 40             +23.0/37.5  +3.6/19.2  +4.2/34.7  +3.2/15.2  +9.5/43.4 |   37/y  57% +2.96% use  57% | months: Sharpe 0.50
+storm S<-2.22, sell z5>1, max 30                      -3.5/51.9  +4.4/14.4  +3.0/22.1  +4.8/10.2  +1.8/51.9 |   26/y  60% +1.19% use  12% | months: Sharpe 0.12
+storm S<-2.22, hold 40                                -2.4/54.1  +7.4/17.4  -2.2/29.3  +7.7/13.2  +2.1/54.1 |   13/y  50% +4.57% use  21% | months: Sharpe 0.10
+storm S<-2.22 & ranker>.5, hold 40                    +2.4/52.5  +7.1/17.0  +3.7/23.9 +10.5/14.5  +5.6/52.5 |   12/y  56% +8.22% use  19% | months: Sharpe 0.25
+storm S<-2.22 & ranker>.5, sell z5>1, max 40          -0.0/50.2  +6.0/ 9.4  +3.3/22.9  +5.9/ 6.7  +3.6/50.2 |   23/y  61% +2.10% use  10% | months: Sharpe 0.22
+storm S<-2.22 & ranker>.5, sell S>0, max 60           -4.9/45.3  +9.8/10.2  +1.9/22.1  +4.3/15.4  +2.3/45.3 |   12/y  64% +2.65% use  15% | months: Sharpe 0.17
+storm S<-2.22 & ranker>.8, hold 40                    +5.2/49.2 +10.8/16.5  +4.2/22.0  +6.9/11.0  +7.0/49.2 |   11/y  58% +9.73% use  18% | months: Sharpe 0.33
+== ALL 21
+                                                         04-08      09-12      13-16      17-19      04-19
+calm half, world gate from the 21 markets            +22.6/16.3 +26.8/11.1 +25.3/ 9.0 +15.8/ 6.6 +23.0/17.5 |  316/y  67% +1.35% use  53% | months: Sharpe 1.92
+calm half, world gate from the funds                 +23.5/16.0 +26.3/11.3 +26.8/ 9.1 +16.9/ 8.6 +23.7/16.0 |  341/y  67% +1.29% use  58% | months: Sharpe 1.95
+calm half, no world gate                             +19.2/33.9 +29.4/11.4 +28.6/10.8 +16.7/10.4 +23.4/34.1 |  372/y  67% +1.18% use  63% | months: Sharpe 1.77
+calm half, funds above 0                             +22.9/11.1 +26.4/ 7.8 +22.6/ 6.2 +14.0/ 9.0 +21.9/11.1 |  285/y  68% +1.43% use  48% | months: Sharpe 2.01
+both halves, funds gate                              +29.2/15.1 +32.5/11.9 +32.3/10.9 +22.5/ 9.1 +29.5/15.1 |  432/y  68% +1.57% use  66% | months: Sharpe 2.36
+both halves, 21-market gate                          +28.1/15.8 +33.1/12.7 +32.2/ 8.3 +22.5/ 6.5 +29.3/15.8 |  413/y  68% +1.65% use  62% | months: Sharpe 2.37
+== 8 DEVELOPED
+                                                         04-08      09-12      13-16      17-19      04-19
+calm half, world gate from the 21 markets            +11.7/13.1 +11.9/ 9.4 +12.8/10.3 +10.7/ 8.0 +11.9/16.7 |  226/y  68% +1.03% use  40% | months: Sharpe 1.36
+calm half, world gate from the funds                 +11.4/14.9 +11.4/11.6 +14.0/ 8.9 +10.8/ 8.3 +11.9/17.8 |  226/y  68% +1.03% use  40% | months: Sharpe 1.35
+calm half, no world gate                             +10.7/23.0 +11.9/13.7 +13.4/11.1 +10.8/ 9.0 +11.7/25.0 |  241/y  67% +0.96% use  43% | months: Sharpe 1.25
+calm half, funds above 0                             +11.2/11.9 +12.4/ 9.2 +11.0/ 8.6  +9.2/ 8.8 +11.0/11.9 |  186/y  68% +1.16% use  34% | months: Sharpe 1.47
+both halves, funds gate                              +14.3/14.2 +15.3/15.7 +16.6/10.4 +14.3/ 8.0 +15.1/16.4 |  286/y  68% +1.23% use  46% | months: Sharpe 1.70
+both halves, 21-market gate                          +14.7/14.7 +15.5/16.2 +15.1/12.8 +13.2/ 8.0 +14.7/16.9 |  285/y  68% +1.20% use  46% | months: Sharpe 1.62
