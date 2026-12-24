@@ -1,0 +1,66 @@
+turn           bought        sold  funds   of  after costs %  gap part  worst fall  all funds %  their gap  bills %  S&P 500 %
+2005/06      2005-12-27  2006-02-01     40   56          +5.25     +4.12         0.2        +4.57      +3.44     0.37       +0.6
+2006/07      2006-12-26  2007-02-01     10   57          +1.91     +2.27         0.1        +1.74      +1.33     0.45       +2.1
+2007/08      2007-12-26  2008-02-01     40   71          +5.98     +7.09         2.8        +5.36      +6.07     0.25       -7.9
+2008/09      2008-12-26  2009-02-02     40   72         +17.33    +10.50         3.1       +15.00      +8.52     0.00       -4.4
+2009/10      2009-12-28  2010-02-01      1   78          -0.88     -1.38         0.1        +1.29      -0.41     0.00       -4.5
+2010/11      2010-12-28  2011-02-01     37   99          +0.72     +2.37         4.6        +1.78      +1.23     0.00       +2.4
+2011/12      2011-12-27  2012-02-01     36   91          +7.38     +2.08         0.7        +5.59      +0.60     0.00       +3.9
+2012/13      2012-12-26  2013-02-01      7  108          +8.58     +5.41         0.1        +3.21      +1.59     0.00       +5.2
+2013/14      2013-12-26  2014-02-03     40  123          +1.44     +0.11         1.2        +1.81      -0.30     0.00       -2.6
+2014/15      2014-12-26  2015-02-02     40  124          +0.87     +1.07         1.1        +2.47      +1.15     0.00       -4.0
+2015/16      2015-12-28  2016-02-01     40  119          -3.34     -1.00         8.2        -1.21      -0.23     0.00       -5.8
+2016/17      2016-12-27  2017-02-01     40  131          +3.68     +2.72         0.7        +3.86      +2.26     0.02       +0.8
+2017/18      2017-12-26  2018-02-01     27  126          -0.98     -1.21         1.4        -1.88      -2.22     0.11       +5.4
+2018/19      2018-12-26  2019-02-01     40  138         +13.32     +7.39         0.3       +10.34      +6.04     0.21      +15.2
+2019/20      2019-12-26  2020-02-03      6  116          +2.08     +0.77         0.1        +2.08      +0.63     0.12       +0.2
+2020/21      2020-12-28  2021-02-01     40  110          +2.06     +0.77         0.5        +1.38      +0.11     0.00       +0.3
+2021/22      2021-12-28  2022-02-01     36  118          -3.94     -1.41         5.4        -5.29      -2.54     0.00       -5.7
+2022/23      2022-12-27  2023-02-01     40  128          +8.16     +3.10         0.6        +8.18      +3.22     0.40       +6.2
+2023/24      2023-12-26  2024-02-01     40  126          +2.69     +1.86         1.8        +2.19      +1.59     0.49       +1.9
+2024/25      2024-12-26  2025-02-03     40  131          +3.33     +2.32         1.1        +2.04      +1.27     0.38       +0.1
+2025/26      2025-12-26  2026-02-02     40  134          +1.71     +1.59         0.4        +1.88      +1.36     0.31       +0.2
+
+14 turns to 2018/19:   after costs +4.38% (above 0 in 11 of 14, worst -3.3%), gap part +2.97 (above 0 in 11 of 14); on the whole pot +3.80%
+7 turns since 2019/20: after costs +2.30% (above 0 in 6 of 7, worst -3.9%), gap part +1.29 (above 0 in 6 of 7); on the whole pot +2.10%
+all 21 turns:          after costs +3.68% (above 0 in 17 of 21, worst -3.9%), gap part +2.41 (above 0 in 17 of 21); on the whole pot +3.23%
+all 21, after costs and after bills: +3.53% (t +3.2); the same choice in the other months of 2020-26: after costs +0.73%, gap part +0.75
+200 random choices of 40 funds, 7 turns: middle one +1.77%, best twentieth +2.04%; the rule beats 100%
+
+after costs % (above 0) / gap part                               14 turns to 2018/19     7 turns since 2019/20
+  the rule                                                      +4.38 (11/14)  +2.97        +2.30 ( 6/ 7)  +1.29  
+  costs 0.8%                                                    +3.96 (11/14)  +2.97        +1.89 ( 6/ 7)  +1.29  
+  a day late                                                    +4.27 (11/14)  +2.97        +2.58 ( 6/ 7)  +1.29  
+  costs 0.8% and a day late                                     +3.85 (11/14)  +2.97        +2.17 ( 6/ 7)  +1.29  
+  signal on the 10th-last session                               +5.87 (10/14)  +3.93        +2.26 ( 6/ 7)  +1.21  
+  signal on the 3rd-last session                                +4.37 (11/14)  +3.03        +2.53 ( 6/ 7)  +1.62  
+  signal on the last session                                    +3.49 (10/14)  +2.73        +1.80 ( 6/ 7)  +1.34  
+  20 funds                                                      +5.02 (11/14)  +3.41        +2.28 ( 6/ 7)  +1.31  
+  80 funds                                                      +4.13 (11/14)  +2.68        +2.19 ( 6/ 7)  +1.15  
+  without the 'price has fallen' condition                      +4.35 (12/14)  +2.76        +2.48 ( 6/ 7)  +1.45  
+  chosen by the learned score of round 114                      +4.67 (11/14)  +3.22        +2.46 ( 6/ 7)  +1.38  
+  sold in the middle of January                                 +2.71 (10/14)  +1.78        +1.55 ( 6/ 7)  +1.00  
+  sold at the end of February                                   +4.91 (12/14)  +3.08        +0.61 ( 5/ 7)  +0.17  
+  all usable income funds                                       +3.85 (12/14)  +2.08        +1.78 ( 6/ 7)  +0.80
+
+growth a year / worst fall                                        05-12        13-19        20-26        23-26        05-26
+  the pot alone (bills between the turns)                    +6.0/ 4.6    +2.9/ 8.2    +4.6/ 5.4    +7.7/ 1.8    +4.5/ 8.2 
+  bills alone                                                +1.6/ 0.0    +0.6/ 0.0    +2.7/ 0.0    +4.3/ 0.0    +1.6/ 0.0 
+  Strategy A alone (live)                                    +3.2/14.0    +2.6/ 5.9    +1.1/ 3.8    +0.9/ 3.4    +2.3/14.0 
+  Rebound 100 x1.5, free money in bills                      +7.2/17.9    +7.9/10.3   +15.7/13.9   +17.8/10.6   +10.0/17.9 
+  Rebound 100 x1.5, free money in this book and bills       +11.0/17.9    +9.7/12.4   +17.3/13.9   +20.5/10.6   +12.5/17.9 
+  careful: half A + Leaders 50%, half Rebound x1.5          +14.2/13.3    +8.3/ 6.4   +12.1/ 8.6   +11.1/ 6.3   +11.6/13.3 
+  careful, with the turn of the year                        +16.2/13.4    +9.2/ 7.3   +12.9/ 8.6   +12.4/ 6.3   +12.9/13.4 
+cut on 2019-12-24 6 funds, the same: True
+cut on 2021-12-27 36 funds, the same: True
+cut on 2024-12-24 40 funds, the same: True
+
+Lines
+HOLDS 1 average 1.0% or more after costs, at least 5 of 7 above 0
+HOLDS 2 gap part 0.5 points or more, above 0 in at least 5 of 7
+HOLDS 3 better than 95% of 200 random choices
+HOLDS 4 above 0 at 0.8% costs and a day late together
+HOLDS 5 all 21 turns after costs and bills: t 2 or more
+HOLDS 6 whole account: more growth, worst fall not more than 1 point deeper, 2013-19 and 2020-26
+cut data, the same funds: True
+33s

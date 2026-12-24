@@ -26,3 +26,9 @@ My guess: 1 in 2 to reach step 2, 1 in 3 to pass.
 ## Addendum (written and pushed before the 7 late turns were computed)
 Step 1 holds: 14 turns, +4.38% on average after costs, above 0 in 11 of 14, gap part +2.97 points (t 3.1), 2.68 points more than the same choice in the other months (t 2.7) (`design123.out`). The exam script `exam123.py` was tried on closed years only (with 2012/13-2018/19 in the place of the exam).
 What I saw there and what stays: line 6 will be tight, because January 2016 cost the pot 8% on the way; the lines, the rule and the script are not changed. "Data cut on the evening of the signal gives the same funds" is checked as well.
+
+## Addendum B: harder questions (written and pushed after the exam, before these runs)
+The exam: all six lines hold (`exam123.out`). Now a second market and a simpler way to do it. Fixed before running:
+- **B1, second market.** The same rule and dates for the closed-end funds that hold **shares** (every other type in round 114's list). Holds if the gap part is above 0 with t 2 or more over all 21 turns and above 0 on average in the last 7.
+- **B2, the lazy version.** One or two orders instead of 40: funds that themselves hold closed-end funds, PCEF (income funds, since 2010) and XMPT (municipal funds, since 2011), half each, same evenings, 0.2% a side. Holds if the last 7 turns make 1.0% or more on average after costs and at least 5 of 7 are above 0.
+- Information only: by type of fund, 30% tax on payouts, orders at the close, costs of 1.2%, without the two best turns, starting gap against result, one turn checked by hand against the raw files.
