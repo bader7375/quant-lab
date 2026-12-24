@@ -42,6 +42,8 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;-web
 .btn{min-height:46px;padding:0 20px;border-radius:12px;background:var(--pet);color:#fff;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.quiet{background:var(--surf);color:var(--ink)}.btn[disabled]{opacity:.5}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:8px;background:var(--surf);padding:3px 9px;font-size:14px;color:var(--ink2);line-height:1.4}
+.upd{margin-top:20px;padding:3px 16px;border-radius:var(--r);background:var(--ochbg);color:var(--ochink)}.upd li{padding:12px 0;line-height:1.5;text-wrap:pretty}.upd li+li{border-top:1px solid color-mix(in srgb,var(--ochink) 20%,transparent)}#dayline b{font-weight:600}
+.dots{display:grid;gap:6px;margin-top:8px}.dots li{position:relative;padding-left:16px;font-size:14px;line-height:1.5;color:var(--ink2)}.dots li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--och)}
 .chip.good{background:var(--upbg);color:var(--upink)}.chip.bad{background:var(--dnbg);color:var(--dnink)}.chip.look{background:var(--ochbg);color:var(--ochink)}.chip.pet{background:var(--petbg);color:var(--petink)}
 /* segmented choices scroll sideways inside themselves when a phone is too narrow */
 .seg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--surf);border-radius:12px;padding:4px;max-width:100%;width:max-content}
@@ -284,7 +286,7 @@ const MEAN = {
 const term = (k, label) => MEAN[k] ? `<button type="button" class="term" data-term="${k}">${esc(label || MEAN[k][0].toLowerCase())}</button>` : esc(label || k);
 
 /* ---------- state ---------- */
-const G = { db: null, dbok: false, D: null, U: null, plan: null, lab: null, log: [], M: { sa: null, us: null }, C: { sa: {}, us: {} }, err: {}, fin: null, finErr: null,
+const G = { db: null, dbok: false, D: null, U: null, plan: null, lab: null, log: [], M: { sa: null, us: null }, C: { sa: {}, us: {} }, err: {}, st: {}, fin: null, finErr: null,
   SI: { sa: null, us: null, short: null }, SDOC: {}, choice: { sa: null, us: null, short: null }, busy: {}, view: "today", mkt: store.get("mkt") === "us" ? "us" : "sa",
   sym: { sa: store.get("sym") || "", us: store.get("usym") || "" }, acct: Math.max(0, +(store.get("acct") || 0)) || 0, fav: (() => { try { return JSON.parse(store.get("fav") || "[]"); } catch (e) { return []; } })() };
 const X = (mk = G.mkt) => mk === "us" ? G.U : G.D;                          /* the latest document of a market */
@@ -504,10 +506,10 @@ function vToday() {
   const nextDay = addSessions(D.day, 1);
   let h = `<section class="sky" data-wx="${d.wx}"><div class="wrap skytext"><p class="cond"><b>${WX[d.wx]}</b>${E.open ? ", day " + E.day : ""} · ${term("momentum", "momentum")} ${num(W.ms, 2)}</p><h1>${esc(d.head)}</h1><p class="because">For the open on ${day(D.day)}, 10:00. ${esc(d.because)}</p></div><figure id="scene" class="fig" style="margin-top:4px" data-fig="scene"></figure></section>`;
   /* holdings */
-  h += `<section class="sec"><div class="wrap"><h2>${H.length ? "Your " + (["", "one position", "two positions", "three positions", "four positions", "five positions"][H.length] || H.length + " positions") : "You hold nothing"}</h2>`;
+  h += `<div id="updflag"></div><section class="sec"><div class="wrap"><h2>${H.length ? "Your " + (["", "one position", "two positions", "three positions", "four positions", "five positions"][H.length] || H.length + " positions") : "You hold nothing"}</h2>`;
   if (!G.plan) h += `<p class="sub">Your holdings are not in this terminal yet. Your 16:41 list is the record.</p>`;
   else {
-    h += `<p class="sub">${H.length ? `Each one is sold 40 ${term("session", "sessions")} after it was bought, whatever its price. ${pct(H.reduce((a, b) => a + b.w, 0), 1, false)} of your account is invested.` : ""}</p>${late || d.extra.length ? `<p class="note"><span class="chip look">Copied from your decision log on ${dshort(G.plan.through)}</span> ${d.extra.length ? "Since then the rule gave a buy in " + d.extra.map(s => esc(nameOf(s))).join(", ") + ". Check your list." : "Your 16:41 list is the record of anything newer."}</p>` : ""}<div class="hold">${H.map(posCard).join("")}</div>`;
+    h += `<p class="sub">${H.length ? `Each one is sold 40 ${term("session", "sessions")} after it was bought, whatever its price. ${pct(H.reduce((a, b) => a + b.w, 0), 1, false)} of your account is invested.` : ""}</p>${late || d.extra.length ? `<p class="note"><span class="chip look">Copied from ${/live list/.test(G.plan.source) ? "your live list" : "your decision log"} on ${dshort(G.plan.through)}</span> ${d.extra.length ? "Since then the rule gave a buy in " + d.extra.map(s => esc(nameOf(s))).join(", ") + ". Check your list." : "Your 16:41 list is the record of anything newer."}</p>` : ""}<div class="hold">${H.map(posCard).join("")}</div>`;
     if (H.length && D.expect) h += `<div style="margin-top:30px"><h3>Is this normal?</h3><p class="sub" style="margin-top:4px" id="normsay">${normalSay(H)}</p>${fig("normal", "Your positions against past storm buys")}${legend(H.map((p, i) => [HUE[i % 5], esc(tidy(p.name))]).concat([["var(--w0)", "half of past buys", "bx"], ["var(--surf2)", "9 in 10", "bx"], ["var(--mut)", "the middle one"]]))}<p class="note">${D.expect.n} past storm buys since 2013 on the same 40-session clock, from the slightly stricter buy line your plan used until 3 December. ${pct(D.expect.final.all.win, 0, false)} of them ended in profit, ${pct(D.expect.final.all.avg)} on average.</p></div>`;
   }
   h += `</div></section>`;
@@ -520,14 +522,13 @@ function vToday() {
   h += `</div></div></section>`;
   /* the US and the account */
   h += `<section class="sec"><div class="wrap cols two"><div><h2>US market</h2><p class="sub">For watching only. Nothing US is traded.</p>${u && !u.error ? `<ul class="list">${Object.keys(u.etf || {}).map(k => { const e = u.etf[k]; return `<li class="item"><span><span class="t">${k === "SPY" ? "The 500 biggest companies" : k === "QQQ" ? "The big technology companies" : esc(k)}</span><br><span class="s">${esc(k)} · ${e.above ? "above" : "below"} its ${term("avg200", "200-day average")}: the dip rule is ${e.above ? "ready" : "off"}</span></span><span class="v">${px(e.close)}<br><span class="s">avg ${px(e.s200)}</span></span></li>`; }).join("")}${G.U && G.U.weather ? `<li><button type="button" class="item" data-mk="us" data-goto="stocks"><span><span class="t">200 busiest US stocks</span><br><span class="s">${WX[wxOf(G.U.weather.ms)]}, momentum ${num(G.U.weather.ms, 2)}</span></span><span class="v">${(G.U.swing.book.held || []).length}<br><span class="s">held on paper</span></span></button></li>` : ""}</ul><p class="note">New York prices to ${day(u.date)}.</p>` : `<p class="note">No US figures in today's file.</p>`}</div>
-    <div><h2>Your account size</h2><p class="sub">Type it once to see riyals beside the percentages. It stays on this device.</p><label class="mut" for="acct" style="display:block;margin:16px 0 6px;font-size:14px">Account in riyals</label><input id="acct" class="fld" inputmode="numeric" autocomplete="off" placeholder="for example 100000" value="${G.acct || ""}">${G.acct ? `<p class="note">One Strategy A position is 2.5%: ${sar(G.acct * .025)}. All ten together: ${sar(G.acct * .25)}.</p>` : ""}
-    ${(D.record_warn || []).length || D.stale ? `<details style="margin-top:14px"><summary>${ways((D.record_warn || []).length + (D.stale ? 1 : 0), "note")} about the data</summary>${D.stale ? `<p class="note">The newest close in the data is ${day(D.asof)}. Yahoo has not published a later one yet, or the market was closed.</p>` : ""}${(D.record_warn || []).map(w => `<p class="note" style="margin-top:8px"><b>${esc(w.sym)} ${esc(tidy(w.name))}</b>: the old test book of ${w.rule === "live" ? "the Bader rule" : "the ladder"} still counts it (signal ${dshort(w.signal)}, sale ${dshort(w.sell)}), although a later refit of the models no longer shows that signal. It is not one of your positions.</p>`).join("")}</details>` : ""}</div></div></section>`;
+    <div><h2>Your account size</h2><p class="sub">Type it once to see riyals beside the percentages. It stays on this device.</p><label class="mut" for="acct" style="display:block;margin:16px 0 6px;font-size:14px">Account in riyals</label><input id="acct" class="fld" inputmode="numeric" autocomplete="off" placeholder="for example 100000" value="${G.acct || ""}">${G.acct ? `<p class="note">One Strategy A position is 2.5%: ${sar(G.acct * .025)}. All ten together: ${sar(G.acct * .25)}.</p>` : ""}</div></div></section><section class="sec" id="updbox" hidden></section>`;
   return h;
 }
 function normalSay(H) {
   const F = G.D.expect.fan; return H.map(h => { if (h.held == null || h.ret == null) return ""; const k = Math.min(h.held, 40), lo = F.p25[k], hi = F.p75[k], p5 = F.p5[k]; const w = h.ret >= lo && h.ret <= hi ? "inside the usual range" : h.ret > hi ? "better than most" : h.ret >= p5 ? "lower than most, but still inside what 9 in 10 past buys did" : "weaker than 19 in 20 past buys"; return `<b>${esc(tidy(h.name))}</b> is ${w} for day ${h.held}.`; }).join(" ");
 }
-function mToday() { holdings().forEach(h => { if (!stockNow(h.sym, "sa")) loadStock(h.sym, "sa").then(() => { if (G.view === "today") redraw("normal"); }); }); }
+function mToday() { updDraw(); holdings().forEach(h => { if (!stockNow(h.sym, "sa")) loadStock(h.sym, "sa").then(() => { if (G.view === "today") redraw("normal"); }); }); }
 
 /* ---------- stocks: the map, the list, the companies ---------- */
 const CHANGE = {}, INPUT = {};
@@ -1889,9 +1890,9 @@ FIG.rbgrow = (el, W) => {
 /* ---- the list for the next New York open ---- */
 function rbTonight() {
   const p = G.rebp; if (!p) return `<h2>Its list</h2><p class="sub">No list has been written yet.</p>`;
-  const old = daysBetween(p.asof, iso(new Date())) > 4, no = a => a.length ? a.map(q => `<b>${esc(tidy(q.name))}</b> (${esc(q.sym)})`).join(", ") : "", b = no(p.buys), s = no(p.sells), near = p.shares.slice().map(r => ({ r, gap: p.calm ? (r[3] >= p.lead ? r[4] - p.dip : 99) : r[5] - p.deep })).filter(q => q.gap < 90).sort((a, z) => a.gap - z.gap), lo = -4, hi = 3, X_ = v => clamp((v - lo) / (hi - lo) * 100, 1, 99), n = p.eq.length, open = p.pos.length;
+  const old = !!missed("rebound") || daysBetween(p.asof, iso(new Date())) > 6, st = G.st.rebound || {}, no = a => a.length ? a.map(q => `<b>${esc(tidy(q.name))}</b> (${esc(q.sym)})`).join(", ") : "", b = no(p.buys), s = no(p.sells), near = p.shares.slice().map(r => ({ r, gap: p.calm ? (r[3] >= p.lead ? r[4] - p.dip : 99) : r[5] - p.deep })).filter(q => q.gap < 90).sort((a, z) => a.gap - z.gap), lo = -4, hi = 3, X_ = v => clamp((v - lo) / (hi - lo) * 100, 1, 99), n = p.eq.length, open = p.pos.length;
   return `<div class="cols two"><div><h2>${b || s ? "Its orders" : "Nothing to buy, nothing to sell"}</h2><p class="sub">For the New York open of ${day(p.next)}, on paper.${old ? "" : ` ${p.calm ? "The US weather is calm, so it looks for strong shares after a sharp dip." : "The US weather is not calm, so it buys only deep falls."}`} ${!b ? (p.calm ? "No strong share dropped far enough." : "No share of the 100 fell far enough.") : ""}</p>
-${old ? `<p class="note"><span class="chip look">Old list</span> It was written after the close of ${dfull(p.asof)}. It is not renewed by itself yet.</p>` : ""}${b ? `<p class="sub">Buy ${b}.</p>` : ""}${s ? `<p class="sub">Sell ${s}.</p>` : ""}
+${old ? `<p class="note"><span class="chip look">Old list</span> It was written after the close of ${dfull(p.asof)}. ${updLate("rebound")}</p>` : ""}${(st.problems || []).concat(st.notes || []).map(q => `<p class="note">${esc(q)}</p>`).join("")}${b ? `<p class="sub">Buy ${b}.</p>` : ""}${s ? `<p class="sub">Sell ${s}.</p>` : ""}
 <div class="gauge" role="img" aria-label="US weather ${num(p.weather, 2)}, calm starts at −0.59"><i style="left:${X_(p.line)}%;right:0;background:var(--w0)"></i><i style="left:0;width:${X_(p.line)}%;background:var(--w2)"></i><b style="left:${X_(p.weather)}%"></b></div><div class="ends"><span>not calm: buys deep falls</span><span>calm: buys dips of strong shares</span></div>
 <p class="note">US weather ${num(p.weather, 2)}. Calm starts at −0.59. ${open ? `It holds ${ways(open, "share")} on paper.` : "It holds nothing on paper."} ${n > 1 ? `The paper account since ${dfull(p.first)}: ${pct(p.eq[n - 1][1] - 1)}.` : `The paper account starts now.`}</p></div>
 <div><h3>${p.calm ? "Strong shares nearest to a buy" : "Shares nearest to a buy"}</h3><p class="note" style="margin-top:4px">${p.calm ? `The 3-day move in ${term("wobble", "normal swings")}. It buys at −1.50 or lower.` : `How far each one is from its normal, in ${term("wobble", "normal swings")}. It buys at −2.22 or lower.`}</p><ul class="list" style="margin-top:10px">${near.slice(0, RB.all ? 100 : 5).map(q => { const v = p.calm ? q.r[4] : q.r[5], line = p.calm ? p.dip : p.deep; return `<li class="srow"><span><span class="t">${esc(tidy(q.r[1]))}</span><span class="s">${esc(q.r[0])} · $${px(q.r[2])}</span></span><span class="mid"><span class="sbar" aria-hidden="true"><i style="${v < 0 ? `right:50%;width:${clamp(-v / 4 * 50, 1, 50)}%;background:var(--och)` : `left:50%;width:${clamp(v / 4 * 50, 1, 50)}%;background:var(--w1)`}"></i><b style="left:${50 + line / 4 * 50}%"></b></span></span><span class="v"><b>${num(v, 2)}</b></span></li>`; }).join("")}</ul>${near.length > 5 ? `<button type="button" class="link" data-rball="1">${RB.all ? "Show fewer" : p.calm ? `Show all ${near.length} strong shares` : `Show all ${near.length}`}</button>` : ""}</div></div>`;
@@ -1947,6 +1948,48 @@ Object.assign(INPUT, { rbfall: v => { RB.fall = +v; RB.pick = null; store.set("r
 /* the way in, from the list of strategies */
 const rbCard = () => `<a class="mcard" href="#rebound" style="margin:18px 0 0"><span class="row wrapx" style="gap:6px 10px"><b class="t">Rebound 100: US reversals</b><span class="chip good">passed its exam</span><span class="chip look">on paper</span></span><span class="d">Buys big US shares after a sharp drop, sells after the bounce. About 100 trades a year. See which mix with your Saudi plan suits you, and its list for the next open.</span><span class="link">Open Rebound 100</span></a>`;
 
+/* ---------- the daily update: since 24 December 2026 it writes nothing in the chat, so the page itself says when it ran, what it brought and what went wrong.
+   The two runs leave one small document each (fable/updatelog.py); a run that did not come is noticed here, from the clock ---------- */
+const UPD = { refresh: { doc: "lab/st_refresh", at: [16, 55], days: [0, 1, 2, 3, 4, 5, 6], slack: 120 }, rebound: { doc: "lab/st_rebound", at: [7, 20], days: [2, 3, 4, 5, 6], slack: 60 } };      /* Riyadh time; slack: minutes a run may need */
+const riy = t => new Date(t + 108e5);                                        /* read with the UTC getters, it is the clock in Riyadh */
+const clock = t => riy(t).toISOString().slice(11, 16);
+const whenRiy = t => { const d = iso(riy(t)), b = daysBetween(d, iso(riy(Date.now()))); return (b === 0 ? "today" : b === 1 ? "yesterday" : day(d)) + " " + clock(t); };
+function missed(k, now = Date.now()) {                                       /* the newest planned run that should have ended by now, if nothing was written since: its time, else null */
+  const U = UPD[k], s = G.st[k]; if (!s) return null;
+  for (let b = 0; b < 8; b++) { const d = riy(now - b * 864e5), t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), U.at[0], U.at[1]) - 108e5; if (U.days.includes(d.getUTCDay()) && t + U.slack * 6e4 <= now) return Date.parse(s.at) < t - 6e5 ? t : null; }
+  return null;
+}
+const updLate = k => { const t = missed(k); return t ? `The update of ${day(iso(riy(t)))}, ${clock(t)} did not come.` : ""; };
+function updFlag() {                                                         /* above your positions, only when something needs your eye */
+  const s = G.st.refresh; if (!s) return ""; const L = s.live, o = a => a.length ? a.map(q => esc(nameOf(q))).join(", ") : "nothing", late = updLate("refresh"), P = (s.problems || []).map(esc);
+  const h = (late ? [`${late} Everything here is as of ${day(G.D.asof)}. Your 16:41 list is the record.`] : []).concat(L && !L.same && L.asof === G.D.asof ? [`<b>Your live list says something else than this page for ${day(G.D.day)}:</b> buy ${o(L.buys)}; sell ${o(L.sells)}. Your live list counts.`] : [], P);
+  return h.length ? `<div class="wrap"><ul class="upd">${h.map(q => `<li>${q}</li>`).join("")}</ul></div>` : "";
+}
+function updNotes() {                                                        /* smaller things about the data */
+  const D = G.D, n = [...((G.st.refresh || {}).notes || []), ...((G.st.rebound || {}).notes || [])].map(esc).concat(D.stale ? [`The newest Saudi close in the data is ${day(D.asof)}. Yahoo has not published a later one yet, or the market was closed.`] : [], (D.record_warn || []).map(w => `<b>${esc(w.sym)} ${esc(tidy(w.name))}</b>: the old test book of ${w.rule === "live" ? "the Bader rule" : "the ladder"} still counts it (signal ${dshort(w.signal)}, sale ${dshort(w.sell)}), although a later refit of the models no longer shows that signal. It is not one of your positions.`));
+  return n.length ? `<details style="margin-top:14px"><summary>${ways(n.length, "note")} about the data</summary>${n.map(q => `<p class="note" style="margin-top:8px">${q}</p>`).join("")}</details>` : "";
+}
+function updBox() {
+  const a = G.st.refresh, b = G.st.rebound; if (!a && !b) return updNotes() ? `<div class="wrap"><h2>About the data</h2>${updNotes()}</div>` : "";
+  const row = (t, s, v, w) => `<li class="item"><span><span class="t">${t}</span><br><span class="s">${s}</span></span><span class="v">${v}<br><span class="s">${w}</span></span></li>`, P = [...((a || {}).problems || []), ...((b || {}).problems || [])], late = [a && updLate("refresh"), b && updLate("rebound")].filter(Boolean);
+  const ran = "Last run: " + [a && `prices ${whenRiy(Date.parse(a.at))}`, b && `Rebound list ${whenRiy(Date.parse(b.at))}`].filter(Boolean).join(", "), bad = late.concat(P.map(esc));
+  return `<div class="wrap cols two"><div><h2>The daily update</h2><p class="sub">It runs by itself and writes only here, never in the chat. If a run fails or does not come, this page says so.</p><p class="note">${ran}. ${bad.length ? "" : "Everything arrived."}</p>${bad.length ? `<ul class="dots">${bad.map(q => `<li>${q}</li>`).join("")}</ul>` : ""}${updNotes()}</div>
+<div><ul class="list">${a ? row("Saudi prices and your plan", "Every day at 16:55", day(a.saudi), "close") + row("New York prices", "In the same run", day(a.us), "close") : ""}${G.plan ? row("Your real positions", "Copied from your live list", day(G.plan.through), "close") : ""}${b ? row("Rebound 100 paper list", "Tuesday to Saturday at 07:20", day(b.next), "open") : ""}</ul></div></div>`;
+}
+function updDraw() {                                                         /* the two places on the Today screen and the line at the top, without drawing the whole screen again */
+  if (!G.D) return; const f = $("#updflag"), b = $("#updbox"), k = G.view === "rebound" ? "rebound" : "refresh", d = $("#dayline"); if (f) f.innerHTML = updFlag(); if (b) { b.innerHTML = updBox(); b.hidden = !b.innerHTML; }
+  if (d.dataset.t) d.innerHTML = esc(d.dataset.t) + (missed(k) ? ` <b>· late</b>` : "");
+}
+const setLab = d => { G.lab = d && d.strat ? Object.assign({}, d, { strat: trimmed(d.strat, d.asof) }) : d; };
+function updListen() {
+  for (const k of Object.keys(UPD)) G.db.doc(UPD[k].doc).onSnapshot(s => {
+    const first = G.st[k] === undefined; G.st[k] = s.exists ? s.data() : null; updDraw(); if (first || !G.D) return;      /* a run has just ended while the page was open: read again what only that run writes */
+    if (k === "rebound") readDoc("lab/rebpaper").then(d => { if (d) G.rebp = d; if (G.view === "rebound") paint(true); }).catch(() => {});
+    else Promise.all([readDoc("plan/now"), readDoc("lab/leaders")]).then(([p, l]) => { if (p) G.plan = p; if (l) setLab(l); if (["today", "strategies", "proof"].includes(G.view)) paint(true); }).catch(() => {});
+  }, e => { G.err[k] = why(e); });
+  setInterval(() => { if (!document.hidden) updDraw(); }, 3e5);
+}
+
 /* ---------- the shell: views, routes, taps and data ---------- */
 const VIEW = { today: [vToday, mToday], stocks: [vStocks, mStocks], chart: [vChart, mChart], strategies: [vStrategies, mStrategies], proof: [vProof, mProof], rebound: [vRebound, mRebound] };
 const ALIAS = { scanner: "stocks", books: "strategies", research: "proof" };
@@ -1957,7 +2000,7 @@ function paint(keep) {
   document.body.classList.toggle("onsky", G.view === "today"); main.dataset.v = G.view;
   $$("#tabs a").forEach(a => a.dataset.v === (G.view === "rebound" ? "strategies" : G.view) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const d = G.mkt === "us" && (G.view === "stocks" || G.view === "chart") && G.U ? G.U : G.D;
-  $("#dayline").textContent = "Prices to " + day(G.view === "rebound" && G.rebp ? G.rebp.asof : d.asof);
+  $("#dayline").dataset.t = "Prices to " + day(G.view === "rebound" && G.rebp ? G.rebp.asof : d.asof); updDraw();
   try { main.innerHTML = v[0](); mountFigs(main); v[1](); } catch (e) { console.error("view " + G.view, e); main.innerHTML = `<div class="wrap sec"><h2>This screen could not be drawn</h2><p class="sub">The other screens still work. ${esc(why(e))}</p></div>`; }
   scrollTo(0, keep ? y : 0);
 }
@@ -2049,7 +2092,8 @@ const say = t => { const w = $("#wait"); if (w) w.textContent = t; };
       else paint(true);
     }, e => say("The data could not be read (" + why(e) + "). Reload the page to try again."));
     G.db.doc("us/latest").onSnapshot(s => { if (!s.exists) return; const first = !G.U; G.U = s.data(); if (!first) { G.M.us = null; G.C.us = {}; } if (G.D && (G.view === "today" || G.mkt === "us")) paint(true); }, e => { G.err.us = why(e); });
-    readDoc("lab/leaders").then(d => { G.lab = d && d.strat ? Object.assign({}, d, { strat: trimmed(d.strat, d.asof) }) : d; }).catch(e => { G.err.lab = why(e); }).then(() => { G.labDone = true; if (G.D && (G.view === "proof" || G.view === "strategies")) paint(true); });
+    updListen();
+    readDoc("lab/leaders").then(setLab).catch(e => { G.err.lab = why(e); }).then(() => { G.labDone = true; if (G.D && (G.view === "proof" || G.view === "strategies")) paint(true); });
     G.db.collection("days").orderBy("asof", "desc").limit(30).get().then(q => { G.log = q.docs.map(d => d.data()); }).catch(e => { G.err.log = why(e); });
     for (const [k, p] of [["sa", "prefs/choice"], ["us", "prefs/choice_us"], ["short", "prefs/choice_short"]]) readDoc(p).then(d => { G.choice[k] = d; }).catch(e => { G.err[p] = why(e); });
   } catch (e) { console.error("start", e); say("The terminal could not open (" + why(e) + "). Reload the page to try again."); }

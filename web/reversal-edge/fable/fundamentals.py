@@ -165,7 +165,9 @@ def build():
     summ["sectors"] = secs
     doc = dict(v=1, asof=str(T.pdate.max()), made=time.strftime("%Y-%m-%d %H:%M"), units="money in millions of riyals; ratios as fractions", fields=FIELDS, rows=flat, divs=divs, summary=summ)
     out = os.path.join(WORK, "fable", "fin_table.json"); json.dump(doc, open(out, "w"), separators=(",", ":"), allow_nan=False)
-    xl = os.path.join(WORK, "fable", "financials.xlsx"); write_xlsx(T, xl, summ)
+    xl = os.path.join(WORK, "fable", "financials.xlsx")
+    try: write_xlsx(T, xl, summ)
+    except ModuleNotFoundError as e: xl = f"no Excel file ({e})"             # the terminal needs only fin_table.json: a missing package must not count as a failed update
     print(f"financials table: {n} stocks, {summ['with_accounts']} with accounts, {summ['profitable']} profitable, {summ['loss']} loss-making, "
           f"{summ['payers']} paid a dividend in 12 months | {os.path.getsize(out) // 1000} KB | {xl}", flush=True)
     return T, summ

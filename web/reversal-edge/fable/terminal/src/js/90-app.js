@@ -8,7 +8,7 @@ function paint(keep) {
   document.body.classList.toggle("onsky", G.view === "today"); main.dataset.v = G.view;
   $$("#tabs a").forEach(a => a.dataset.v === (G.view === "rebound" ? "strategies" : G.view) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const d = G.mkt === "us" && (G.view === "stocks" || G.view === "chart") && G.U ? G.U : G.D;
-  $("#dayline").textContent = "Prices to " + day(G.view === "rebound" && G.rebp ? G.rebp.asof : d.asof);
+  $("#dayline").dataset.t = "Prices to " + day(G.view === "rebound" && G.rebp ? G.rebp.asof : d.asof); updDraw();
   try { main.innerHTML = v[0](); mountFigs(main); v[1](); } catch (e) { console.error("view " + G.view, e); main.innerHTML = `<div class="wrap sec"><h2>This screen could not be drawn</h2><p class="sub">The other screens still work. ${esc(why(e))}</p></div>`; }
   scrollTo(0, keep ? y : 0);
 }
@@ -100,7 +100,8 @@ const say = t => { const w = $("#wait"); if (w) w.textContent = t; };
       else paint(true);
     }, e => say("The data could not be read (" + why(e) + "). Reload the page to try again."));
     G.db.doc("us/latest").onSnapshot(s => { if (!s.exists) return; const first = !G.U; G.U = s.data(); if (!first) { G.M.us = null; G.C.us = {}; } if (G.D && (G.view === "today" || G.mkt === "us")) paint(true); }, e => { G.err.us = why(e); });
-    readDoc("lab/leaders").then(d => { G.lab = d && d.strat ? Object.assign({}, d, { strat: trimmed(d.strat, d.asof) }) : d; }).catch(e => { G.err.lab = why(e); }).then(() => { G.labDone = true; if (G.D && (G.view === "proof" || G.view === "strategies")) paint(true); });
+    updListen();
+    readDoc("lab/leaders").then(setLab).catch(e => { G.err.lab = why(e); }).then(() => { G.labDone = true; if (G.D && (G.view === "proof" || G.view === "strategies")) paint(true); });
     G.db.collection("days").orderBy("asof", "desc").limit(30).get().then(q => { G.log = q.docs.map(d => d.data()); }).catch(e => { G.err.log = why(e); });
     for (const [k, p] of [["sa", "prefs/choice"], ["us", "prefs/choice_us"], ["short", "prefs/choice_short"]]) readDoc(p).then(d => { G.choice[k] = d; }).catch(e => { G.err[p] = why(e); });
   } catch (e) { console.error("start", e); say("The terminal could not open (" + why(e) + "). Reload the page to try again."); }

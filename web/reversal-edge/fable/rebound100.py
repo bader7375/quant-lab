@@ -64,8 +64,17 @@ def grow(floor):
     return new, len(L)
 
 
+def day_over(ny):
+    """is today's New York session finished (half an hour ago or longer)? Yahoo gives the end of today's session, so a short day counts too (13:00 on the day before Christmas); without an answer: 16:30."""
+    end = ny.replace(hour=16, minute=0, second=0, microsecond=0)
+    try: e = dt.datetime.fromtimestamp(yf.chart("IBM", "range=1d&interval=1d")["chart"]["result"][0]["meta"]["currentTradingPeriod"]["regular"]["end"], ny.tzinfo); end = e if e.date() == ny.date() and 12 <= e.hour < 16 else end
+    except Exception: pass
+    return ny >= end + dt.timedelta(minutes=30)
+
+
 def fetch(threads=8):
-    os.makedirs(DIR, exist_ok=True); ny = dt.datetime.now(ZoneInfo("America/New_York")); today = ny.strftime("%Y-%m-%d"); unfinished = (ny.hour, ny.minute) < (16, 30); t0 = int(time.time()) - 1290 * 86400
+    """-> (shares that came, shares asked for)"""
+    os.makedirs(DIR, exist_ok=True); ny = dt.datetime.now(ZoneInfo("America/New_York")); today = ny.strftime("%Y-%m-%d"); unfinished = not day_over(ny); t0 = int(time.time()) - 1290 * 86400
     sh = stored().get("shares") or []; floor = (min(r[6] for r in sh) * 1e9 if sh else 8e8) / 4; new, n = grow(floor); old = json.load(open(GROW)) if os.path.exists(GROW) else {}; json.dump({**old, **{s: [v, None] for s, v in new.items()}}, open(GROW, "w"))
     print(f"Yahoo's lists: {n} US shares; " + (f"new, trading at least ${floor/1e9:.2f}bn a day: " + ", ".join(f"{s} ({v})" for s, v in new.items()) if new else "no new share trades enough to matter") if n > 2000 else f"Yahoo's lists did not come ({n} shares): the known list is used"); L = symbols()
 
@@ -80,7 +89,7 @@ def fetch(threads=8):
         if unfinished and rows[-1].startswith(today): open(p, "w").write("\n".join(rows[:-1]) + "\n")            # today's bar is not finished
         return s, None
     with ThreadPoolExecutor(threads) as ex: bad = [r for r in ex.map(one, L) if r[1]]
-    print(f"US prices for Rebound 100: {len(L) - len(bad)} of {len(L)} shares" + (f"; not refreshed: {', '.join(a + ' (' + b + ')' for a, b in bad[:12])}{' ...' if len(bad) > 12 else ''}" if bad else ""))
+    print(f"US prices for Rebound 100: {len(L) - len(bad)} of {len(L)} shares" + (f"; not refreshed: {', '.join(a + ' (' + b + ')' for a, b in bad[:12])}{' ...' if len(bad) > 12 else ''}" if bad else "")); return len(L) - len(bad), len(L)
 
 
 def raw(folder=DIR): L = symbols(); return {os.path.basename(f)[:-4]: CL.read(f) for f in sorted(glob.glob(os.path.join(folder, "*.csv"))) if os.path.basename(f)[:-4] in L}

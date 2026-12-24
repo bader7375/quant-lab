@@ -1,16 +1,16 @@
 """Plan the daily upload of the Fable terminal's database: which documents to write, in which batches, with which versions.
-It never writes anything itself; it prints the batches for the ArtifactData tool (one JSON array per line) and saves them as files.
+It never writes anything itself; it prints one line per call of the db_write_files tool ("SEND n: [...]", the call's files) and saves the batches as files.
 
 Usage: python3 upload_plan.py <work folder> <store folder> [collection=version ...] [collection/doc=version ...] [--force-saudi] [--force-us] [--us-book]
-  <store folder>: where the current documents were saved with ArtifactData list/query out_dir (fable/, chart/, us/, uschart/, days/).
-  Versions come from those list results: "chart=5" is the version of every chart document, "chart/market=4" overrides one.
+  <store folder>: where store_from_list.py put the current documents (fable/, chart/, us/, uschart/, days/, lab/) and their versions
+  (_versions.json). With that file no version has to be given. By hand, "chart=5" is the version of every chart document, "chart/market=4" overrides one.
   "fable=<v>" is the version of fable/latest. The strategy book (fable/s_index, fable/s_<key>, fable/s_<key>_old; strategies.py) is
   written as one set, so its documents share a version: pass "fable/s_*=<v>" (or fable/s_<name>=<v> for one that differs). The US
   strategy book (us/s_index, us/s_<key>, us/s_<key>_old; strategies_us.py) likewise: "us/s_*=<v>". --us-book uploads the US book alone
   when the US close did not move (for example after a change to the book itself). The Saudi short book (fable/s_short_*;
   strategies_short.py) goes with the Saudi book and keeps its own version: "fable/s_short_*=<v>" (the longest matching * wins).
   The company figures (fable/fin; fundamentals.py) go with the Saudi upload when they are for the same close: pass "fable/fin=<v>".
-  The Leaders' paper book (lab/leaders; leadersbook.py) goes with it too, but only when "lab=<v>" is given (0 = the document does not exist yet).
+  The Leaders' paper book (lab/leaders; leadersbook.py) goes with it too when the collection lab was listed (by hand: "lab=<v>", 0 = the document does not exist yet).
 A market is uploaded only when its new close is later than the stored one (or with --force-<market>). Chart documents go first and
 the "latest" documents last, so the terminal never points at chart data that is not there yet. A day's record (days/<close>) is
 written once and never rewritten. Each batch stays under the 1 MiB request limit and 50 writes."""
@@ -20,7 +20,8 @@ LIMIT_BATCH, LIMIT_DOC, MAX_WRITES = 850_000, 250_000, 50
 args = [a for a in sys.argv[1:] if not a.startswith("--")]; flags = {a for a in sys.argv[1:] if a.startswith("--")}
 if len(args) < 2: raise SystemExit(__doc__)
 W, D = os.path.abspath(args[0]), os.path.abspath(args[1]); FD, UD = os.path.join(W, "fable"), os.path.join(W, "fable", "us")
-VER = {}
+VER, GIVEN = {}, os.path.join(D, "_versions.json")
+if os.path.exists(GIVEN): VER.update(json.load(open(GIVEN)))                      # every document's own version, kept by store_from_list.py: nothing to copy by hand
 for a in args[2:]:
     k, _, v = a.partition("="); VER[k] = int(v)
 
@@ -58,10 +59,21 @@ def complete(coll, latest_path):                                # a listing that
     if miss: raise SystemExit(f"STOP: the saved listing of {coll} misses {', '.join(sorted(miss))}: list {coll} again and follow next_cursor until it ends")
 complete("chart", os.path.join(D, "fable", "latest.json")); complete("uschart", os.path.join(D, "us", "latest.json"))
 charts, last, notes = [], [], []
+def leaders(close, alone=False):
+    """the Leaders' paper book (leadersbook.py), only for the close the terminal shows. alone: the Saudi close did not move, but the stored book is still for an older one."""
+    lab = os.path.join(FD, "lab_leaders.json"); mine, theirs = read_asof(lab), read_asof(os.path.join(D, "lab", "leaders.json"))
+    v_ = VER.get("lab/leaders", VER.get("lab", 0 if os.path.exists(GIVEN) and any(k.startswith("lab/") for k in VER) else None))
+    if mine is None or (alone and (mine != close or v_ is None or (theirs or "") >= mine)): return
+    if mine != close: notes.append(f"Saudi: the Leaders' paper book is for {mine}, not {close}: not uploaded, the terminal keeps its own")
+    elif v_ is None: notes.append("Saudi: the Leaders' paper book was built but not uploaded (list the collection lab and pass lab=<version>)")
+    else:
+        w_, n_ = write("lab", "leaders", lab)
+        if v_ > 0: w_["if_version"] = v_
+        charts.append((w_, n_)); notes.append(f"Saudi: the Leaders' paper book goes {'up alone, the stored one is for ' + (theirs or 'no close') if alone else 'with it'} (lab/leaders)")
 # ---- Saudi
 new_sa, old_sa = read_asof(os.path.join(FD, "fable_latest.json")), read_asof(os.path.join(D, "fable", "latest.json"))
 if new_sa is None: notes.append("Saudi: no export found (fable_latest.json is missing): nothing to upload")
-elif old_sa is not None and new_sa <= old_sa and "--force-saudi" not in flags: notes.append(f"Saudi: the export is for the {new_sa} close, the terminal already has {old_sa}: skipped")
+elif old_sa is not None and new_sa <= old_sa and "--force-saudi" not in flags: notes.append(f"Saudi: the export is for the {new_sa} close, the terminal already has {old_sa}: skipped"); leaders(old_sa, alone=True)
 else:
     notes.append(f"Saudi: upload the {new_sa} close (the terminal has {old_sa or 'nothing'})")
     files = sorted(glob.glob(os.path.join(FD, "chart_*.json")), key=lambda f: int(re.findall(r"\d+", os.path.basename(f))[0]))
@@ -98,15 +110,7 @@ else:
     fin = os.path.join(FD, "fin_table.json")                                   # the company figures (fundamentals.py), when built today
     if os.path.exists(fin) and read_asof(fin) == new_sa: charts.append(write("fable", "fin", fin)); notes.append("Saudi: the company figures go with it (fable/fin)")
     elif os.path.exists(fin): notes.append(f"Saudi: the company figures are for {read_asof(fin)}, not {new_sa}: not uploaded, the terminal keeps its own")
-    lab = os.path.join(FD, "lab_leaders.json")                                 # the Leaders' paper book (leadersbook.py): only when its version was given
-    if os.path.exists(lab):
-        v_ = VER.get("lab/leaders", VER.get("lab"))
-        if read_asof(lab) != new_sa: notes.append(f"Saudi: the Leaders' paper book is for {read_asof(lab)}, not {new_sa}: not uploaded, the terminal keeps its own")
-        elif v_ is None: notes.append("Saudi: the Leaders' paper book was built but not uploaded (list the collection lab and pass lab=<version>)")
-        else:
-            w_, n_ = write("lab", "leaders", lab)
-            if v_ > 0: w_["if_version"] = v_
-            charts.append((w_, n_)); notes.append("Saudi: the Leaders' paper book goes with it (lab/leaders)")
+    leaders(new_sa)
     day = os.path.join(FD, f"day_{new_sa}.json")
     if new_sa in stored("days"): notes.append(f"Saudi: days/{new_sa} already exists: kept as it is")
     elif os.path.exists(day): last.append(write("days", new_sa, day))
@@ -158,7 +162,13 @@ od = os.path.join(W, "fable", "upload"); os.makedirs(od, exist_ok=True)
 for f in glob.glob(os.path.join(od, "batch_*.json")): os.remove(f)
 for n in notes: print(n)
 if not batches: print("Nothing to upload."); sys.exit(0)
-print(f"{len(batches)} batch(es), in this order (charts first, the 'latest' documents last):")
+print(f"{len(batches)} call(s) of db_write_files, in this order (charts first, the 'latest' documents last); each line holds the files of one call:")
+gone = []
 for k, b in enumerate(batches, 1):
-    p = os.path.join(od, f"batch_{k}.json"); json.dump(b, open(p, "w"))
-    print(f"BATCH {k} ({len(b)} writes, {sum(os.path.getsize(w['file_path']) for w in b if 'file_path' in w) // 1000} KB): " + json.dumps(b, separators=(",", ":")))
+    json.dump(b, open(os.path.join(od, f"batch_{k}.json"), "w")); files = []
+    for w in b:
+        path = f"{w['collection']}/{w['doc_id']}"
+        if w["op"] == "delete": gone.append(dict(op="delete", path=path, ifVersion=w["if_version"]))
+        else: files.append(dict(op="set", path=path, file_path=w["file_path"], **({"ifVersion": w["if_version"]} if "if_version" in w else {})))
+    if files: print(f"SEND {k}: " + json.dumps(files, separators=(",", ":")))
+if gone: print("THEN DELETE (the ops of one db_write call, after the last SEND): " + json.dumps(gone, separators=(",", ":")))

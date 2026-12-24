@@ -63,7 +63,7 @@ const MEAN = {
 const term = (k, label) => MEAN[k] ? `<button type="button" class="term" data-term="${k}">${esc(label || MEAN[k][0].toLowerCase())}</button>` : esc(label || k);
 
 /* ---------- state ---------- */
-const G = { db: null, dbok: false, D: null, U: null, plan: null, lab: null, log: [], M: { sa: null, us: null }, C: { sa: {}, us: {} }, err: {}, fin: null, finErr: null,
+const G = { db: null, dbok: false, D: null, U: null, plan: null, lab: null, log: [], M: { sa: null, us: null }, C: { sa: {}, us: {} }, err: {}, st: {}, fin: null, finErr: null,
   SI: { sa: null, us: null, short: null }, SDOC: {}, choice: { sa: null, us: null, short: null }, busy: {}, view: "today", mkt: store.get("mkt") === "us" ? "us" : "sa",
   sym: { sa: store.get("sym") || "", us: store.get("usym") || "" }, acct: Math.max(0, +(store.get("acct") || 0)) || 0, fav: (() => { try { return JSON.parse(store.get("fav") || "[]"); } catch (e) { return []; } })() };
 const X = (mk = G.mkt) => mk === "us" ? G.U : G.D;                          /* the latest document of a market */
