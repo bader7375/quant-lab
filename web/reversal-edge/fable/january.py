@@ -10,7 +10,7 @@ import os, sys, json, time, datetime as dt, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import discount as Q
 sys.path.insert(0, os.path.join(Q.RS, "r123")); import turn123 as T
 L = Q.L; OUT = os.path.join(Q.WORK, "fable", "lab_january.json"); PROOF = os.path.join(HERE, "january_proof.json"); START = None                    # the year whose window is followed on paper: set on the day the user says yes (2026)
-N, SIDE, TWO = 40, .002, {"PCEF": "Invesco CEF Income Composite ETF", "XMPT": "VanEck CEF Muni Income ETF"}; SHUT = Q.SHUT | {"2028-01-17"}; KNOWN = 2027      # the last year whose window this calendar covers
+N, SIDE, TWO = 40, .002, {"PCEF": "Invesco CEF Income Composite ETF", "XMPT": "VanEck CEF Municipal Income ETF"}; SHUT = Q.SHUT | {"2028-01-17"}; KNOWN = 2027      # the last year whose window this calendar covers
 R = Q.R
 
 

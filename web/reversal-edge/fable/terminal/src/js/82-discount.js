@@ -43,15 +43,26 @@ ${fig("dsbox", "A box with 100 inside, and what people pay for it")}<div id="dsb
 <section class="wrap sec"><div class="cols two"><div><h2>Its last ${n} trades, one by one</h2><p class="sub">The newest finished trades of the tested account, none left out. Tap a bar, or step through them.</p>${fig("dsstrip", "The result of each of the last trades")}<div id="dstsay"></div></div><div>${fig("dstrade", "Price and worth of the fund around the trade")}${legend([["var(--plum)", "price"], ["var(--ink2)", "worth"], ["var(--ochbg)", "the gap", "bx"], ["var(--och)", "bought", "dt"], ["var(--ink)", "sold", "dt"]])}</div></div></section>
 <section class="wrap sec"><h2>In your whole account</h2><p class="sub">What different shares of your money would have done. Each part keeps its own pot, set back to its share every January.</p><div class="tools" style="margin-top:14px">${seg("dsper", ["2013-19", "2020-26", "2023-26", "2005-26"].map(q => [q, yrs(q)]), DS.per, "Years", true)}</div><div id="dsacct">${dsAcct()}</div></section>
 <section class="wrap sec"><div class="cols two"><div><h2>If you say yes</h2><ul class="list limits"><li><b>It starts on paper.</b> Its own account with no real money. A new list for New York appears here every morning, with the others.</li><li><b>The rule stays frozen.</b> Its daily list already gives the same 4,864 trades as the test, evening by evening.</li><li><b>It keeps its own pot.</b> That is what the failed line teaches.</li><li><b>Then we wait.</b> Late December and January are often its best weeks, so a good start proves little. Judge it after about 200 trades.</li></ul></div>
-<div><h2>What failed the same night</h2><ul class="gates exam">${[
-    ["A trend rule for the waiting money", `Bonds, gold, oil and shares, each held only while rising: ${pct(.039)} a year since 2020, with a fall of 13%. Bills did ${pct(.027)} without any fall.`],
-    ["US sectors by trend", `${pct(.055)} a year with a fall of 55%.`],
-    ["The S&P 500 only in calm weather", `${pct(.043)} a year with a fall of 49%.`],
-    ["A Saudi stock score taught by 39 countries", "No better than the one you have."],
-    ["Prices alone, without the worth", "Not enough left after costs. So it cannot be copied to shares that publish no worth."]].map(g => `<li><i class="mk no">×</i><span><b>${g[0]}</b><small>${g[1]}</small></span></li>`).join("")}</ul></div></div>
+<div><h2>What failed the same night</h2><ul class="gates exam">${DSFAIL.slice(0, 5).map(dsFailRow).join("")}</ul><details><summary>${DSFAIL.length - 5} more that failed</summary><ul class="gates exam">${DSFAIL.slice(5).map(dsFailRow).join("")}</ul></details></div></div>
 <details><summary>The exact rule</summary><ul class="list limits"><li><b>The funds.</b> US closed-end funds of bonds, city bonds and preferred shares, with a worth on at least 230 of the last 270 days, a price of $2 or more and at least $0.5 million traded on a middle day.</li><li><b>The score.</b> The average place of two models (a straight line and 1,000 small decision trees), which guess the next 5, 10, 20 and 40 days. They learn again each January.</li><li><b>Buying.</b> The best 5 in 100 of all scored funds, best first, at most 4 a day and 20 at once. Each gets 2.5% of the money.</li><li><b>Selling.</b> At the next open after the score drops below the middle. No stop-loss.</li></ul></details>
 <details><summary>All years in numbers</summary><table><thead><tr><th></th><th>This rule</th><th>All these funds</th><th>S&P 500</th></tr></thead><tbody>${Object.entries(D.years).reverse().map(([y, v]) => `<tr><td>${y}</td><td><b class="${tone(v[0])}">${pct(v[0])}</b></td><td>${pct(v[2])}</td><td>${pct(v[1])}</td></tr>`).join("")}</tbody></table></details></section>`;
 }
+const dsFailRow = g => `<li><i class="mk no">×</i><span><b>${g[0]}</b><small>${g[1]}</small></span></li>`;
+const DSFAIL = [
+  ["A trend rule for the waiting money", `Bonds, gold, oil and shares, each held only while rising: ${pct(.039)} a year since 2020, with a fall of 13%. Bills did ${pct(.027)} without any fall.`],
+  ["The twins", `Preferred shares and small bonds of the same company, bought when one falls behind the others: ${pct(.130)} a year since 2020, but with a fall of 22.7%. Two of its nine lines failed.`],
+  ["A brake for the discount rebound", `Past years alone would have picked a weak brake with bigger places. It fell 19.2% in 2020–26; without it the fall was 14.8%.`],
+  ["Insurance against crashes", `A fund that rises when US shares fall, held in storms: ${pct(.073)} a year instead of ${pct(.091)} in 2013–19.`],
+  ["A book of the best Gulf shares", `The Saudi score's recipe in Kuwait, Qatar and Dubai: ${pct(.049)} a year since 2020. Random picks did just as well.`],
+  ["Your own plan in the Gulf", "In Kuwait, Qatar and Dubai it chose better shares than chance, but it lost money in 2006–12. So it stopped before the exam."],
+  ["The Saudi score, taught by the Gulf too", "Its order became a little better in every window, but not for fallen stocks, the ones your plan buys. The score stays as it is."],
+  ["The Saudi score, taught by 24 other countries", "No better than the one you have, on the practice years."],
+  ["Another kind of learner for the Saudi score", "Neural networks and straight lines beside the decision trees: no better in both windows."],
+  ["Is the storm over?", "A learned score for the end of a storm was right in 6 of 10 tests. Seven were needed."],
+  ["Sudden big moves in US shares", "The learned score could tell what to avoid, not what to buy."],
+  ["US sectors by trend", `${pct(.055)} a year with a fall of 55%.`],
+  ["The S&P 500 only in calm weather", `${pct(.043)} a year with a fall of 49%.`],
+  ["Prices alone, without the worth", "Not enough left after costs. So the discount rebound cannot be copied to shares that publish no worth."]];
 const DSLINES = () => { const p = G.disc.per; return [
   ["It cannot share one pot with Rebound 100", `Together they earned more, ${pct(.215)} against ${pct(.157)} a year. But the worst fall became 23.2% instead of 13.9%, and only 3 points more were allowed. Both fall in the same weeks.`, 0],
   ["It made money, and more than bills", `${pct(p.rule["2020-26"][0])} a year in 2020–26 and ${pct(p.rule["2023-26"][0])} in 2023–26. Bills: ${pct(p.bill["2020-26"][0])} and ${pct(p.bill["2023-26"][0])}.`, 1],
