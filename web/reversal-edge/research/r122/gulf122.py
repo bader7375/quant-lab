@@ -5,8 +5,8 @@ import lib121 as L, judge121 as J, exam121 as X
 OPEN = L.OPEN; PER = [("06-12", "2006-01-01", "2012-12-31"), ("13-16", "2013-01-01", "2016-12-31"), ("17-19", "2017-01-01", "2019-12-31"), ("13-19", "2013-01-01", "2019-12-31")] + ([("20-26", "2020-01-01", "2026-12-23"), ("23-26", "2023-01-01", "2026-12-23")] if OPEN else [])
 
 
-def eng(P, B, s, z=-2.22, w=-1.87, ml=.5):
-    B.PCT = pd.DataFrame(np.where(B.EL, s, np.nan)).rank(axis=1, pct=True).values; a = L.LE.strategy_a(B, gated=False, zl=z, wl=w); return B, dict(cand=a["cand"], rank=a["rank"], exit=np.zeros((B.T, B.N), bool), out=None)
+def eng(P, B, s, z=-2.22, wl=-1.87):
+    B.PCT = pd.DataFrame(np.where(B.EL, s, np.nan)).rank(axis=1, pct=True).values; a = L.LE.strategy_a(B, gated=False, zl=z, wl=wl); return B, dict(cand=a["cand"], rank=a["rank"], exit=np.zeros((B.T, B.N), bool), out=None)
 
 
 def account(d, side=.004, late=0, a="2006-01-01", b=None, cap=40, slots=10, w=.025, per_day=2, **k):
@@ -28,7 +28,7 @@ if __name__ == "__main__":
     t0 = time.time(); Q = pickle.load(open(os.path.join(L.ROOT, f"scores{L.TAG}.pkl"), "rb")); d = {mk: (Q["P"][mk], X.book(Q["P"][mk]), X.score(Q["P"][mk], Q["D"][Q["D"].mk == mk])) for mk in L.MK}; (e, inv, tr, miss), P, E = account(d); ix = P["dates"]; tr["buy"] = ix[tr.d1.values]; O = {}
     pf = lambda e: [J.perf(e, a, b) for _, a, b in PER]; print(f"{'growth a year / worst fall, 0.8% costs, idle money earns nothing':66s}" + "".join(f"{p:>13s}" for p, *_ in PER))
     def show(nm, e, t=""): q = pf(e); O[nm] = {p[0]: [float(v["g"]), float(v["dd"])] for p, v in zip(PER, q)}; print(f"  {nm:64s}" + "".join(f"{100*v['g']:+7.2f}/{100*v['dd']:4.1f} " for v in q) + t); return {p[0]: v for p, v in zip(PER, q)}
-    m = show("Strategy A in three Gulf markets", e); [show("  only " + mk, account({mk: d[mk]})[0][0]) for mk in L.MK]; show("  costs 1.2%", account(d, side=.006)[0][0]); show("  a day late", account(d, late=1)[0][0]); both = show("  costs 1.2% and a day late", account(d, side=.006, late=1)[0][0]); show("  line -2.0 / -1.7", account(d, z=-2., w=-1.7)[0][0]); show("  line -2.5 / -2.1", account(d, z=-2.5, w=-2.1)[0][0]); show("  held 20 sessions", account(d, cap=20)[0][0]); show("  held 60 sessions", account(d, cap=60)[0][0])
+    m = show("Strategy A in three Gulf markets", e); [show("  only " + mk, account({mk: d[mk]})[0][0]) for mk in L.MK]; show("  costs 1.2%", account(d, side=.006)[0][0]); show("  a day late", account(d, late=1)[0][0]); both = show("  costs 1.2% and a day late", account(d, side=.006, late=1)[0][0]); show("  line -2.0 / -1.7", account(d, z=-2., wl=-1.7)[0][0]); show("  line -2.5 / -2.1", account(d, z=-2.5, wl=-2.1)[0][0]); show("  held 20 sessions", account(d, cap=20)[0][0]); show("  held 60 sessions", account(d, cap=60)[0][0])
     R = twins(d, tr, ix); tr["twin"] = np.nanmean(R, axis=1); print(f"\n  trades: {'':28s}" + "".join(f"{p:>13s}" for p, *_ in PER)); rows = {"how many": lambda z: f"{len(z)}", "won": lambda z: f"{100*(z.net > 0).mean():.0f}%", "average after costs": lambda z: f"{100*z.net.mean():+.2f}%", "random twins, average": lambda z: f"{100*z.twin.mean():+.2f}%", "better than the twins by (points)": lambda z: f"{100*(z.net - z.twin).mean():+.2f}"}
     for nm, f in rows.items(): print(f"  {nm:36s}" + "".join(f"{f(tr[(tr.buy >= a) & (tr.buy <= b)]):>13s}" if ((tr.buy >= a) & (tr.buy <= b)).any() else f"{'':>13s}" for _, a, b in PER))
     g = np.random.default_rng(5); w = tr.w.values; pick = R[np.arange(len(tr))[:, None], g.integers(0, R.shape[1], (len(tr), 200))]; beat = {}
