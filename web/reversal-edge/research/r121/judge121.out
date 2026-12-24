@@ -1,0 +1,32 @@
+rank link x 100 with the next 40 sessions, weekly (t) / best fifth minus average share, %                06-12             13-16             17-19             13-19
+  school S, kuwait                                                                               +5.0 (+2.1)/+0.9   +6.9 (+2.2)/+0.7   +5.9 (+2.0)/+0.4   +6.5 (+2.9)/+0.6
+  school S, qatar                                                                                +2.3 (+0.6)/+0.5   +9.1 (+3.6)/+1.3   +2.9 (+1.2)/+0.2   +6.6 (+3.5)/+0.9
+  school S, dubai                                                                                -2.4 (-0.4)/-0.1   +3.0 (+0.9)/+0.1   +0.1 (+0.0)/-0.2   +1.8 (+0.7)/-0.0
+  school S, the three markets, equal weight                                                      +3.8 (+1.8)        +6.2 (+3.8)        +2.7 (+1.3)        +4.8 (+3.5)     
+  school G, kuwait                                                                               +3.5 (+1.3)/+0.1   +7.2 (+1.6)/+0.8  +14.5 (+4.6)/+1.3  +10.3 (+3.5)/+1.0
+  school G, qatar                                                                                +2.1 (+0.4)/-0.2   +8.1 (+3.0)/+0.5  +11.6 (+3.4)/+1.2   +9.5 (+4.5)/+0.8
+  school G, dubai                                                                                +8.1 (+1.5)/+0.3   +1.6 (+0.4)/+0.0  +12.6 (+5.1)/+1.5   +6.1 (+2.1)/+0.6
+  school G, the three markets, equal weight                                                      +3.9 (+1.7)        +5.9 (+2.3)       +12.7 (+6.4)        +8.8 (+4.8)     
+  school B, kuwait                                                                               +8.6 (+3.2)/+1.8  +10.0 (+2.1)/+0.7  +16.4 (+4.4)/+2.0  +12.7 (+3.9)/+1.2
+  school B, qatar                                                                                +4.4 (+1.2)/-0.1  +14.0 (+6.3)/+1.2  +12.7 (+3.0)/+1.9  +13.5 (+6.2)/+1.5
+  school B, dubai                                                                                +1.6 (+0.2)/-0.2   +6.8 (+1.9)/+0.7  +11.0 (+3.5)/+1.6   +8.5 (+3.4)/+1.1
+  school B, the three markets, equal weight                                                      +8.1 (+4.0)       +10.5 (+4.8)       +13.2 (+6.8)       +11.6 (+7.6)     
+
+schools: {'S': {'mean': 0.047, 't': 3.549, 'windows': 6}, 'G': {'mean': 0.093, 't': 4.789, 'windows': 6}, 'B': {'mean': 0.118, 't': 7.562, 'windows': 6}} | taken: B | line a HOLDS
+
+the book, growth a year / worst fall, 0.8% costs                     13-16         17-19         13-19
+  Gulf Leaders                                                 +2.0/ 27.5    +1.3/ 17.1    +1.7/ 30.5 | 1057 trades, won 31%, average +0.19%, held 13 sessions, money at work 58%
+  only kuwait                                                  -4.9/ 27.2    +2.7/ 13.9    -1.7/ 29.9 
+  only qatar                                                   +0.6/ 24.5    -0.3/ 13.6    +0.2/ 33.2 
+  only dubai                                                   +4.5/ 17.2    -2.3/ 14.6    +1.6/ 17.6 
+  no costs                                                    +12.3/ 13.0    +9.8/  9.4   +11.2/ 13.0 
+  0.4% costs                                                   +7.0/ 18.4    +5.4/ 12.3    +6.3/ 18.4 
+  school S (not taken)                                         -1.5/ 32.1    -7.8/ 32.0    -4.1/ 44.0 
+  school G (not taken)                                         -3.9/ 35.1    +3.7/ 16.6    -0.6/ 35.1 
+  all shares of the list, always held (no costs)               +9.9/ 42.7    +2.2/ 19.8    +6.7/ 42.7 
+  all shares of the list, held only in calm weather (no costs)  +14.5/ 19.9    +1.7/ 12.5    +8.9/ 19.9 
+  200 random books: middle one                                 -4.4          -6.0          -5.1       
+  share of them the book beats                                  98%           99%          100%       
+
+line b HOLDS | step 2: yes, with school B
+25s

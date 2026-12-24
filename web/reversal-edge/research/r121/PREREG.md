@@ -36,3 +36,15 @@ Otherwise the round ends and 2020-26 is not computed.
 All hold: proposed as a paper book. One fails: not passed, reported as it is.
 
 My guess: 2 chances in 5 to reach step 2, 1 in 5 to pass everything.
+
+## Addendum (written and pushed before anything after 2019 was computed)
+**Step 1 as planned:** school B (Saudi and Gulf shares together) is taken: link +0.118 on average, +0.116 with t 7.6 in 2013-19, above 0 in all six windows (S +0.047, G +0.093). The book made +1.7% a year in 2013-19 (fall 30.5%) and beat all 200 random books. Both lines hold by the letter.
+**But the frozen form does not fit these markets:** it sold a share whenever it slipped under the money line of $100,000 a day, 151 trades a year, and costs took ten points a year. I looked for calmer forms on the years up to 2019 only (`explore121.out`, `explore121b.out`, 60 variants, all printed).
+**The form that goes to the exam** (the middle of a flat area, not the best number):
+- a share is not sold because it left the list; it is sold at the weekly close when its score is **below 30%** (costs are double the Saudi ones, so the band is wider), or when its market's weather turns;
+- everything else as frozen: buy from the best tenth, weekly at the fifth session, 10 places of 7.5%, own weather for each market;
+- an order for a share that does not trade that day waits for its next trade.
+On the years up to 2019, mean of the five weekdays: 2006-12 -0.6% / 21.0 (nearly only Kuwait, through 2008), 2013-16 +9.5% / 13.5, 2017-19 +7.2% / 10.2, 2013-19 +8.6% / 13.6; at 1.2% costs +7.1%, a day late +7.8%, at the next close instead of the open +7.6%.
+**Lines of step 2 unchanged.** For line 7 the neighbours are: buy from 85 / 90 / 95%, sell below 20 / 30 / 40 / 50%, 8 / 10 / 15 places, five weekdays, and the score averaged over 10 sessions.
+**Known before opening:** a rehearsal of the exam script on closed years only showed that line 6 already fails on its first half: in 2013-19 the whole account had 1.30 points of growth per point of fall without the Gulf book and 1.23 with it. The line stays as
+written, so this book can hold at most seven of the eight lines. I still open 2020-26 once, because the score is the strongest learned thing of the night and the answer is useful either way.

@@ -11,19 +11,36 @@ def read(f):
     d = pd.read_csv(f, index_col=0, parse_dates=True); d = d[~d.index.duplicated(keep="last")].sort_index().loc[:END]; return d[(d.close > 0) & d.adjclose.notna() & (d.adjclose > 0)]
 
 
+def clean(d):
+    """Yahoo's Gulf files hold wrong units: rows of days without trades in dinars instead of fils (1000 times too small), some weeks 10 or 1000 times too large. All three exchanges have daily limits, so a one-day move above 60% is never the market.
+    1. days without trades go; 2. a jump that is undone within six rows: those rows go; 3. a jump that stays and is close to a power of ten: the history before it is brought to the new unit;
+    4. any other jump that stays (a split or capital cut Yahoo did not repair): the history before it is scaled to it and a new life starts (250 sessions of waiting)."""
+    d = d[d.volume > 0].copy(); k = d.adjclose / d.close; d["c"] = d.adjclose; [d.__setitem__(a, d[b] * k) for a, b in (("o", "open"), ("h", "high"), ("l", "low"))]; n = [0, 0, 0]; c = d.c.values.copy(); keep = np.ones(len(d), bool); i = 1; last = 0
+    while i < len(c):                                                                     # 2: spikes
+        if abs(np.log(c[i] / c[last])) > JUMP:
+            b = next((j for j in range(i + 1, min(i + 7, len(c))) if abs(np.log(c[j] / c[last])) < .4), None)
+            if b is not None: keep[i:b] = False; n[0] += b - i; last = b; i = b + 1; continue
+        last = i; i += 1
+    d = d[keep]; r = np.log(d.c).diff(); seg = pd.Series(0, d.index)
+    big = r.index[r.abs() > JUMP]; g = pd.Series(0., d.index)
+    for t in big: q = r[t] / np.log(10); ten = round(q) != 0 and abs(q - round(q)) < .13; g.loc[t] = round(q) * np.log(10) if ten else r[t]; n[1 if ten else 2] += 1; seg.loc[t:] += 0 if ten else 1
+    f = np.exp(g[::-1].cumsum()[::-1] - g)                                               # the factor of a day is the product of all later jumps; the day of a jump is already in the new unit
+    for a in "ohlc": d[a] = d[a] * f
+    d["seg"] = seg; return d, n
+
+
 def panel(mk):
     """clean tables of one market: prices with dividends, a day without trades is empty, days on which almost nobody traded are left out (looking back only)."""
-    D = {}; cut = 0
-    for f in sorted(glob.glob(os.path.join(ROOT, "raw", mk, "*.csv"))):
-        s = os.path.basename(f)[:-4]; d = read(f)
-        if s in FUND or len(d) < 60: continue
-        big = np.log(d.adjclose).diff().abs(); big = big[big > JUMP]                         # a one-day move above 60%: a split Yahoo did not repair. Only the history after it is used, from the day after the jump on
-        k = d.adjclose / d.close; q = pd.DataFrame(dict(o=d.open * k, h=d.high * k, l=d.low * k, c=d.adjclose, v=d.volume, val=d.volume * d.close * FX[mk])); q["seg"] = (np.log(d.adjclose).diff().abs() > JUMP).cumsum(); cut += len(big) > 0; D[s] = q
+    D = {}; cut = np.zeros(3, int)
+    for p in sorted(glob.glob(os.path.join(ROOT, "raw", mk, "*.csv"))):
+        s = os.path.basename(p)[:-4]; d = read(p)
+        if s in FUND or (d.volume > 0).sum() < 60: continue
+        d, n = clean(d); d["v"] = d.volume; d["val"] = d.volume * d.close * FX[mk]; cut += n; D[s] = d
     idx = sorted(set().union(*[x.index for x in D.values()])); al = lambda c: pd.DataFrame({s: D[s][c] for s in D}).reindex(idx); C, O, H, L, V, VAL, SEG = (al(c) for c in ("c", "o", "h", "l", "v", "val", "seg"))
-    bad = (V <= 0) | V.isna() | C.isna(); cnt = (~bad).sum(1); med = cnt.rolling(21, min_periods=1).median().shift(1).fillna(cnt); keep = ~((cnt < .3 * med) & (med >= 5)); C, O, H, L, V, VAL, SEG, bad = (x.loc[keep] for x in (C, O, H, L, V, VAL, SEG, bad))
-    C, O, H, L, V = (x.mask(bad) for x in (C, O, H, L, V)); O = O.where((O / C - 1).abs() <= .25, C); H = H.where(H >= np.maximum(O, C), np.maximum(O, C)); L = L.where(L <= np.minimum(O, C), np.minimum(O, C)); seg = SEG.ffill().fillna(0); age = C.notna().cumsum(); start = age.where(seg.diff().fillna(0) > 0).ffill().fillna(0)
-    val = VAL.mask(bad).fillna(0).rolling(60, min_periods=40).median(); el = C.notna() & (age - start >= 250) & ((~bad).astype(float).rolling(60, min_periods=40).mean() >= .8) & (val >= 1e5); el = el & (el.sum(1) >= 10).values[:, None]
-    return dict(C=C, O=O, H=H, L=L, V=V, VAL=VAL.mask(bad), el=el, cut=cut, n=len(D))
+    bad = C.isna(); cnt = (~bad).sum(1); med = cnt.rolling(21, min_periods=1).median().shift(1).fillna(cnt); keep = ~((cnt < .3 * med) & (med >= 5)); C, O, H, L, V, VAL, SEG, bad = (x.loc[keep] for x in (C, O, H, L, V, VAL, SEG, bad))
+    O = O.where((O / C - 1).abs() <= .25, C); H = H.where(H >= np.maximum(O, C), np.maximum(O, C)); L = L.where(L <= np.minimum(O, C), np.minimum(O, C)); seg = SEG.ffill().fillna(0); age = C.notna().cumsum(); start = age.where(seg.diff().fillna(0) > 0).ffill().fillna(0)
+    val = VAL.fillna(0).rolling(60, min_periods=40).median(); el = C.notna() & (age - start >= 250) & ((~bad).astype(float).rolling(60, min_periods=40).mean() >= .8) & (val >= 1e5); el = el & (el.sum(1) >= 10).values[:, None]
+    return dict(C=C, O=O, H=H, L=L, V=V, VAL=VAL, el=el, cut=cut.tolist(), n=len(D), seg=seg)
 
 
 def table(mk):
