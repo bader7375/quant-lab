@@ -1,0 +1,104 @@
+== us: rebuilt holdings against the engine: biggest difference 5.6e-16
+                                                               04-12      13-19      20-26      04-26
+THE RULE, no hedge                                         +9.2/20.5 +12.2/17.3 +19.9/27.3 +13.3/27.3 | Sharpe 0.98 g@15  +7.1 fall avg 21.7 | 302/y 64% +1.11% use 51%
+calm half against own market's average, h = 0.25           +7.6/20.5 +10.0/16.3 +18.0/24.2 +11.4/24.2 | Sharpe 0.93 g@15  +7.0 fall avg 20.3 | inverse held 11% on average, stocks + inverse at most 124%
+calm half against own market's average, h = 0.5            +5.3/20.5  +6.9/16.3 +15.7/20.8  +8.9/23.7 | Sharpe 0.81 g@15  +5.7 fall avg 19.2 | inverse held 22% on average, stocks + inverse at most 149%
+calm half against own market's average, h = 0.75           +2.9/20.5  +3.4/19.9 +13.2/20.9  +6.1/25.7 | Sharpe 0.60 g@15  +3.6 fall avg 20.4 | inverse held 34% on average, stocks + inverse at most 174%
+calm half against own market's average, h = 1.0            +0.7/20.5  +0.4/23.5 +10.5/22.5  +3.4/28.6 | Sharpe 0.35 g@15  +1.9 fall avg 22.1 | inverse held 45% on average, stocks + inverse at most 199%
+calm half against own market's average, h = 1.25           -1.8/28.1  -2.8/32.1  +7.8/25.2  +0.7/47.4 | Sharpe 0.07 g@15  +0.3 fall avg 28.5 | inverse held 57% on average, stocks + inverse at most 224%
+calm half against S&P 500, h = 0.25                        +8.2/20.5 +10.0/16.6 +17.8/25.1 +11.6/25.6 | Sharpe 0.93 g@15  +6.8 fall avg 20.7 | inverse held 11% on average, stocks + inverse at most 124%
+calm half against S&P 500, h = 0.5                         +6.7/20.5  +7.0/17.3 +15.0/23.0  +9.2/27.0 | Sharpe 0.81 g@15  +5.1 fall avg 20.3 | inverse held 22% on average, stocks + inverse at most 149%
+calm half against S&P 500, h = 0.75                        +5.0/20.5  +3.6/21.2 +12.4/24.2  +6.8/30.0 | Sharpe 0.63 g@15  +3.3 fall avg 22.0 | inverse held 34% on average, stocks + inverse at most 174%
+calm half against S&P 500, h = 1.0                         +3.4/20.5  +0.8/23.3  +9.4/25.4  +4.4/32.4 | Sharpe 0.42 g@15  +2.0 fall avg 23.1 | inverse held 45% on average, stocks + inverse at most 199%
+calm half against S&P 500, h = 1.25                        +1.6/20.5  -2.3/30.5  +6.7/28.2  +1.9/38.9 | Sharpe 0.18 g@15  +0.8 fall avg 26.4 | inverse held 57% on average, stocks + inverse at most 224%
+both halves against own market's average, h = 0.25         +7.6/17.8 +10.0/15.8 +17.4/21.5 +11.3/21.5 | Sharpe 0.94 g@15  +7.8 fall avg 18.4 | inverse held 12% on average, stocks + inverse at most 124%
+both halves against own market's average, h = 0.5          +4.7/14.9  +6.9/16.4 +13.6/20.3  +8.0/22.3 | Sharpe 0.76 g@15  +5.4 fall avg 17.2 | inverse held 25% on average, stocks + inverse at most 149%
+both halves against own market's average, h = 0.75         +2.9/12.1  +3.3/19.0 +10.6/20.9  +5.3/21.4 | Sharpe 0.55 g@15  +3.8 fall avg 17.4 | inverse held 37% on average, stocks + inverse at most 175%
+both halves against own market's average, h = 1.0          -0.2/20.7  -0.4/23.5  +7.1/22.5  +1.9/27.6 | Sharpe 0.21 g@15  +1.2 fall avg 22.2 | inverse held 50% on average, stocks + inverse at most 199%
+both halves against own market's average, h = 1.25         -2.7/30.7  -3.7/33.4  +3.4/24.8  -1.3/50.0 | Sharpe -0.14 g@15  -0.2 fall avg 29.6 | inverse held 62% on average, stocks + inverse at most 224%
+both halves against S&P 500, h = 0.25                      +8.3/18.4  +9.9/16.2 +17.4/23.3 +11.5/23.4 | Sharpe 0.94 g@15  +7.3 fall avg 19.3 | inverse held 12% on average, stocks + inverse at most 124%
+both halves against S&P 500, h = 0.5                       +6.4/15.7  +7.0/16.9 +13.5/23.0  +8.7/25.6 | Sharpe 0.78 g@15  +5.1 fall avg 18.5 | inverse held 25% on average, stocks + inverse at most 149%
+both halves against S&P 500, h = 0.75                      +5.3/13.0  +3.7/19.7 +10.3/24.2  +6.3/27.0 | Sharpe 0.61 g@15  +3.5 fall avg 19.0 | inverse held 37% on average, stocks + inverse at most 175%
+both halves against S&P 500, h = 1.0                       +3.1/14.2  +0.3/22.6  +6.9/25.1  +3.3/28.6 | Sharpe 0.34 g@15  +1.8 fall avg 20.6 | inverse held 50% on average, stocks + inverse at most 199%
+both halves against S&P 500, h = 1.25                      +1.3/18.8  -2.9/30.7  +3.3/27.3  +0.5/39.4 | Sharpe 0.05 g@15  +0.3 fall avg 25.6 | inverse held 62% on average, stocks + inverse at most 224%
+calm half alone, no hedge                                  +6.1/21.2 +11.7/13.4 +13.5/22.1 +10.0/22.1 | Sharpe 0.79 g@15  +6.8 fall avg 18.9 | 245/y 63% +0.84% use 47%
+calm half alone, own average, h = 1                        -2.4/23.6  -0.2/20.4  +4.3/22.4  +0.3/29.5 | Sharpe 0.03 g@15  +0.3 fall avg 22.2
+calm half alone, S&P 500, h = 1                            +0.4/17.2  +0.2/20.3  +3.4/25.0  +1.2/25.0 | Sharpe 0.13 g@15  +0.8 fall avg 20.8
+bad half alone, no hedge                                   +3.0/20.5  +0.5/ 9.5  +6.2/17.5  +3.2/21.5 | Sharpe 0.65 g@15  +2.2 fall avg 15.8 |  59/y 67% +2.28% use  5%
+bad half alone, own average, h = 1                         +1.8/ 9.8  -0.2/ 5.6  +2.8/10.6  +1.5/15.0 | Sharpe 0.44 g@15  +1.5 fall avg  8.6
+bad half alone, S&P 500, h = 1                             +2.4/11.3  +0.1/ 4.7  +3.6/13.4  +2.0/16.9 | Sharpe 0.53 g@15  +1.8 fall avg  9.8
+how much the bought shares move for 1% of their market (middle of the trades): calm 1.17, bad 1.11
+== new: rebuilt holdings against the engine: biggest difference 4.4e-16
+                                                               04-12      13-19      20-26      04-26
+THE RULE, no hedge                                        +13.7/27.0 +17.3/13.8 +10.6/33.1 +13.9/33.1 | Sharpe 1.09 g@15  +5.7 fall avg 24.6 | 390/y 64% +0.90% use 63%
+calm half against own market's average, h = 0.25          +11.4/22.4 +14.6/13.3  +9.5/28.8 +11.9/28.8 | Sharpe 1.05 g@15  +5.8 fall avg 21.5 | inverse held 13% on average, stocks + inverse at most 124%
+calm half against own market's average, h = 0.5            +8.5/18.4 +10.8/13.7  +7.9/23.2  +9.1/25.8 | Sharpe 0.92 g@15  +5.1 fall avg 18.4 | inverse held 26% on average, stocks + inverse at most 150%
+calm half against own market's average, h = 0.75           +6.0/13.5  +6.6/14.8  +5.3/20.7  +6.0/26.0 | Sharpe 0.68 g@15  +3.4 fall avg 16.3 | inverse held 39% on average, stocks + inverse at most 175%
+calm half against own market's average, h = 1.0            +3.3/13.6  +2.9/16.4  +2.4/19.3  +2.9/24.0 | Sharpe 0.35 g@15  +1.8 fall avg 16.5 | inverse held 52% on average, stocks + inverse at most 200%
+calm half against own market's average, h = 1.25           +0.7/19.7  -0.8/19.5  -0.3/23.6  -0.1/26.1 | Sharpe -0.00 g@15  +0.1 fall avg 20.9 | inverse held 66% on average, stocks + inverse at most 224%
+calm half against S&P 500, h = 0.25                       +12.1/24.7 +14.0/13.7  +8.8/30.0 +11.7/30.0 | Sharpe 1.01 g@15  +5.5 fall avg 22.8 | inverse held 13% on average, stocks + inverse at most 124%
+calm half against S&P 500, h = 0.5                         +9.3/23.4 +10.1/15.2  +6.9/26.3  +8.8/29.6 | Sharpe 0.84 g@15  +4.3 fall avg 21.6 | inverse held 26% on average, stocks + inverse at most 150%
+calm half against S&P 500, h = 0.75                        +7.1/20.2  +5.7/18.3  +3.4/25.2  +5.6/32.8 | Sharpe 0.56 g@15  +2.5 fall avg 21.2 | inverse held 39% on average, stocks + inverse at most 175%
+calm half against S&P 500, h = 1.0                         +4.4/20.0  +1.7/21.1  +0.2/25.0  +2.3/36.4 | Sharpe 0.23 g@15  +1.0 fall avg 22.0 | inverse held 52% on average, stocks + inverse at most 200%
+calm half against S&P 500, h = 1.25                        +1.9/28.4  -2.6/27.9  -3.0/37.8  -0.9/45.1 | Sharpe -0.09 g@15  -0.1 fall avg 31.4 | inverse held 66% on average, stocks + inverse at most 224%
+both halves against own market's average, h = 0.25        +11.8/19.1 +14.1/13.1  +9.3/26.5 +11.8/26.5 | Sharpe 1.07 g@15  +6.3 fall avg 19.5 | inverse held 15% on average, stocks + inverse at most 125%
+both halves against own market's average, h = 0.5          +8.8/12.6  +9.5/14.5  +6.3/20.8  +8.3/23.8 | Sharpe 0.89 g@15  +5.1 fall avg 16.0 | inverse held 30% on average, stocks + inverse at most 150%
+both halves against own market's average, h = 0.75         +5.1/10.9  +4.6/16.2  +2.6/17.8  +4.2/22.5 | Sharpe 0.51 g@15  +2.8 fall avg 14.9 | inverse held 45% on average, stocks + inverse at most 175%
+both halves against own market's average, h = 1.0          +2.3/17.1  -0.2/21.8  -0.7/23.8  +0.6/26.4 | Sharpe 0.09 g@15  +0.4 fall avg 20.9 | inverse held 61% on average, stocks + inverse at most 200%
+both halves against own market's average, h = 1.25         -0.1/26.5  -4.5/37.8  -3.8/36.5  -2.6/58.2 | Sharpe -0.33 g@15  -0.5 fall avg 33.6 | inverse held 76% on average, stocks + inverse at most 225%
+both halves against S&P 500, h = 0.25                     +12.4/21.7 +13.7/13.9  +8.6/27.9 +11.7/27.9 | Sharpe 1.03 g@15  +5.9 fall avg 21.2 | inverse held 15% on average, stocks + inverse at most 125%
+both halves against S&P 500, h = 0.5                       +9.1/18.1  +9.6/16.8  +4.8/24.4  +7.9/26.8 | Sharpe 0.78 g@15  +4.3 fall avg 19.7 | inverse held 30% on average, stocks + inverse at most 150%
+both halves against S&P 500, h = 0.75                      +5.9/17.2  +4.6/19.2  +1.7/20.2  +4.3/29.2 | Sharpe 0.44 g@15  +2.2 fall avg 18.9 | inverse held 45% on average, stocks + inverse at most 175%
+both halves against S&P 500, h = 1.0                       +2.7/27.4  +0.1/22.7  -2.4/33.6  +0.4/35.4 | Sharpe 0.04 g@15  +0.4 fall avg 27.9 | inverse held 61% on average, stocks + inverse at most 200%
+both halves against S&P 500, h = 1.25                      +0.3/38.1  -4.2/33.7  -6.4/47.9  -3.1/68.0 | Sharpe -0.30 g@15  -0.4 fall avg 39.9 | inverse held 76% on average, stocks + inverse at most 225%
+calm half alone, no hedge                                 +11.2/26.0 +13.7/15.8  +5.2/22.6 +10.1/26.0 | Sharpe 0.88 g@15  +5.6 fall avg 21.5 | 290/y 64% +0.71% use 56%
+calm half alone, own average, h = 1                        +0.5/17.9  -1.1/25.4  -2.7/22.1  -1.0/37.6 | Sharpe -0.14 g@15  -0.3 fall avg 21.8
+calm half alone, S&P 500, h = 1                            +1.6/28.1  -2.1/33.0  -5.0/34.1  -1.5/53.7 | Sharpe -0.17 g@15  -0.2 fall avg 31.7
+bad half alone, no hedge                                   +2.5/12.6  +4.9/ 8.5  +5.5/17.3  +4.1/17.3 | Sharpe 0.89 g@15  +3.6 fall avg 12.8 | 126/y 64% +1.36% use 10%
+bad half alone, own average, h = 1                         +1.9/ 5.2  +0.5/10.0  +1.6/ 9.5  +1.4/12.0 | Sharpe 0.39 g@15  +1.7 fall avg  8.2
+bad half alone, S&P 500, h = 1                             +1.2/ 7.7  +2.6/ 8.7  +1.3/11.4  +1.6/11.4 | Sharpe 0.44 g@15  +2.1 fall avg  9.3
+how much the bought shares move for 1% of their market (middle of the trades): calm 1.10, bad 1.16
+== old: rebuilt holdings against the engine: biggest difference 4.4e-16
+                                                               04-12      13-19      20-26      04-26
+THE RULE, no hedge                                        +30.1/17.9 +25.1/10.3  +9.6/27.8 +22.0/27.8 | Sharpe 1.67 g@15 +10.9 fall avg 18.7 | 428/y 65% +1.17% use 64%
+calm half against own market's average, h = 0.25          +26.1/16.9 +22.7/ 9.8  +7.7/26.1 +19.2/26.1 | Sharpe 1.59 g@15 +10.3 fall avg 17.6 | inverse held 13% on average, stocks + inverse at most 125%
+calm half against own market's average, h = 0.5           +21.9/16.1 +18.6/ 9.8  +4.3/25.0 +15.3/25.0 | Sharpe 1.41 g@15  +8.7 fall avg 17.0 | inverse held 27% on average, stocks + inverse at most 150%
+calm half against own market's average, h = 0.75          +16.2/16.1 +13.9/ 9.7  +1.0/28.7 +10.7/28.7 | Sharpe 1.09 g@15  +5.2 fall avg 18.2 | inverse held 41% on average, stocks + inverse at most 175%
+calm half against own market's average, h = 1.0           +11.6/16.1  +9.6/ 9.4  -2.7/35.0  +6.4/35.0 | Sharpe 0.69 g@15  +2.6 fall avg 20.2 | inverse held 55% on average, stocks + inverse at most 200%
+calm half against own market's average, h = 1.25           +6.0/16.8  +5.9/ 9.5  -5.4/42.1  +2.4/42.1 | Sharpe 0.25 g@15  +0.8 fall avg 22.8 | inverse held 68% on average, stocks + inverse at most 225%
+calm half against S&P 500, h = 0.25                       +27.4/17.9 +22.5/10.5  +7.7/23.6 +19.6/23.6 | Sharpe 1.64 g@15 +11.8 fall avg 17.3 | inverse held 13% on average, stocks + inverse at most 125%
+calm half against S&P 500, h = 0.5                        +24.3/17.8 +17.6/10.5  +4.5/22.1 +16.0/22.1 | Sharpe 1.44 g@15 +10.4 fall avg 16.8 | inverse held 27% on average, stocks + inverse at most 150%
+calm half against S&P 500, h = 0.75                       +20.5/17.7 +13.1/10.8  +1.0/28.1 +12.1/28.1 | Sharpe 1.13 g@15  +6.2 fall avg 18.9 | inverse held 41% on average, stocks + inverse at most 175%
+calm half against S&P 500, h = 1.0                        +16.7/17.7  +8.3/11.0  -2.1/37.2  +8.1/37.2 | Sharpe 0.77 g@15  +3.2 fall avg 22.0 | inverse held 55% on average, stocks + inverse at most 200%
+calm half against S&P 500, h = 1.25                       +13.5/17.6  +4.1/13.2  -5.2/48.7  +4.6/48.7 | Sharpe 0.43 g@15  +1.4 fall avg 26.5 | inverse held 68% on average, stocks + inverse at most 225%
+both halves against own market's average, h = 0.25        +26.4/16.3 +22.6/ 9.8  +7.3/25.6 +19.1/25.6 | Sharpe 1.60 g@15 +10.5 fall avg 17.2 | inverse held 16% on average, stocks + inverse at most 125%
+both halves against own market's average, h = 0.5         +21.5/15.9 +17.4/ 9.3  +3.4/24.4 +14.5/24.4 | Sharpe 1.36 g@15  +8.5 fall avg 16.5 | inverse held 31% on average, stocks + inverse at most 150%
+both halves against own market's average, h = 0.75        +15.5/13.8 +11.4/ 9.3  -1.1/30.5  +9.0/30.5 | Sharpe 0.95 g@15  +4.1 fall avg 17.8 | inverse held 47% on average, stocks + inverse at most 175%
+both halves against own market's average, h = 1.0          +9.8/12.4  +5.9/10.3  -5.5/40.9  +3.8/40.9 | Sharpe 0.42 g@15  +1.3 fall avg 21.2 | inverse held 62% on average, stocks + inverse at most 200%
+both halves against own market's average, h = 1.25         +4.0/19.1  +1.6/12.4  -9.2/52.4  -0.9/55.3 | Sharpe -0.12 g@15  -0.1 fall avg 28.0 | inverse held 78% on average, stocks + inverse at most 225%
+both halves against S&P 500, h = 0.25                     +27.6/18.0 +21.7/ 9.9  +7.6/22.1 +19.4/22.1 | Sharpe 1.65 g@15 +12.6 fall avg 16.7 | inverse held 16% on average, stocks + inverse at most 125%
+both halves against S&P 500, h = 0.5                      +24.3/17.8 +16.6/ 9.5  +3.7/21.7 +15.4/21.7 | Sharpe 1.42 g@15 +10.4 fall avg 16.3 | inverse held 31% on average, stocks + inverse at most 150%
+both halves against S&P 500, h = 0.75                     +19.9/17.7 +11.1/ 9.2  -0.2/29.4 +10.8/29.4 | Sharpe 1.05 g@15  +5.3 fall avg 18.8 | inverse held 47% on average, stocks + inverse at most 175%
+both halves against S&P 500, h = 1.0                      +15.8/17.7  +6.0/11.3  -4.4/41.9  +6.4/41.9 | Sharpe 0.61 g@15  +2.2 fall avg 23.6 | inverse held 62% on average, stocks + inverse at most 200%
+both halves against S&P 500, h = 1.25                     +12.2/18.4  +1.2/15.8  -8.4/56.0  +2.2/56.0 | Sharpe 0.20 g@15  +0.7 fall avg 30.1 | inverse held 78% on average, stocks + inverse at most 225%
+calm half alone, no hedge                                 +26.0/17.8 +20.1/ 9.9  +3.0/23.4 +16.8/23.4 | Sharpe 1.32 g@15 +10.2 fall avg 17.0 | 326/y 65% +1.00% use 57%
+calm half alone, own average, h = 1                        +8.1/12.6  +4.7/12.2  -8.1/46.7  +1.9/51.0 | Sharpe 0.21 g@15  +0.5 fall avg 23.8
+calm half alone, S&P 500, h = 1                           +13.0/17.5  +3.5/17.7  -8.0/47.1  +3.4/53.8 | Sharpe 0.34 g@15  +0.9 fall avg 27.4
+bad half alone, no hedge                                   +4.1/16.1  +4.5/ 7.5  +5.9/13.0  +4.8/16.1 | Sharpe 1.07 g@15  +4.4 fall avg 12.2 | 125/y 67% +1.54% use  9%
+bad half alone, own average, h = 1                         +2.4/ 6.2  +0.3/ 6.5  +2.3/ 9.4  +1.8/ 9.5 | Sharpe 0.53 g@15  +2.8 fall avg  7.4
+bad half alone, S&P 500, h = 1                             +3.0/10.0  +1.9/ 5.5  +2.3/ 8.6  +2.4/10.0 | Sharpe 0.66 g@15  +3.6 fall avg  8.1
+Traceback (most recent call last):
+  File "/home/user/quant-lab/web/reversal-edge/research/r108/hedge108.py", line 34, in <module>
+    b = np.array([np.polyfit(own[a.d1 + 1:max(a.xo, a.d1 + 3), W.mk[a.j]], W.r[a.d1 + 1:max(a.xo, a.d1 + 3), a.j], 1)[0] if a.xo > a.d1 + 5 else np.nan for a in tr.itertuples()]); print(f"how much the bought shares move for 1% of their market (middle of the trades): calm {np.nanmedian(b[k0]):.2f}, bad {np.nanmedian(b[~k0]):.2f}")
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/806278474136/scratchpad/venv/lib/python3.13/site-packages/numpy/lib/_polynomial_impl.py", line 677, in polyfit
+    c, resids, rank, s = lstsq(lhs, rhs, rcond)
+                         ~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/806278474136/scratchpad/venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 2556, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+                                             signature=signature)
+                                             ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/806278474136/scratchpad/venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares

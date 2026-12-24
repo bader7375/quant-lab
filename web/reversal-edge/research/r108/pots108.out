@@ -1,0 +1,67 @@
+                                                               04-12      13-19      20-26      04-26
+US pot: 100 most traded, 20 x 5% + 20 x 2.5%               +4.3/10.7  +7.0/ 6.0 +11.5/ 9.8  +7.3/10.7 | Sharpe 1.34 g@15 +10.3 fall avg  8.8 | 109/y 67% +1.73% use 16% | in use: middle day 11%, 9 of 10 days below 39%, 99 of 100 below 63%, most 94%
+US pot: 100 most traded, 13 x 7.5% + 13 x 3.75%            +5.1/14.7 +10.5/ 8.2 +16.4/14.6 +10.1/14.7 | Sharpe 1.22 g@15 +10.2 fall avg 12.5 | 107/y 67% +1.58% use 24% | in use: middle day 16%, 9 of 10 days below 57%, 99 of 100 below 94%, most 99%
+US pot: 100 most traded, 10 x 10% + 10 x 5%                +5.4/17.0 +12.7/12.7 +20.5/18.2 +12.0/18.2 | Sharpe 1.10 g@15  +9.9 fall avg 16.0 | 100/y 67% +1.48% use 30% | in use: middle day 21%, 9 of 10 days below 70%, 99 of 100 below 99%, most 100%
+US pot: 150 most traded, 20 x 5% + 20 x 2.5%               +6.4/12.9  +8.0/ 6.8 +11.4/18.4  +8.4/18.4 | Sharpe 1.25 g@15  +6.9 fall avg 12.7 | 144/y 67% +1.51% use 22% | in use: middle day 17%, 9 of 10 days below 48%, 99 of 100 below 78%, most 99%
+US pot: 150 most traded, 13 x 7.5% + 13 x 3.75%            +8.2/15.9 +11.2/ 9.0 +16.6/20.6 +11.6/20.6 | Sharpe 1.16 g@15  +8.5 fall avg 15.2 | 136/y 67% +1.47% use 31% | in use: middle day 25%, 9 of 10 days below 69%, 99 of 100 below 96%, most 100%
+US pot: 150 most traded, 10 x 10% + 10 x 5%                +8.9/17.0 +12.8/11.3 +20.8/22.2 +13.6/22.2 | Sharpe 1.08 g@15  +9.1 fall avg 16.9 | 124/y 66% +1.43% use 39% | in use: middle day 30%, 9 of 10 days below 88%, 99 of 100 below 99%, most 100%
+US pot: 200 most traded, 20 x 5% + 20 x 2.5%               +9.1/14.5  +9.2/ 9.9 +12.6/23.4 +10.2/23.4 | Sharpe 1.28 g@15  +6.4 fall avg 15.9 | 171/y 67% +1.52% use 26% | in use: middle day 21%, 9 of 10 days below 54%, 99 of 100 below 89%, most 100%
+US pot: 200 most traded, 13 x 7.5% + 13 x 3.75%           +11.7/15.8 +12.0/12.8 +17.7/25.4 +13.6/25.4 | Sharpe 1.22 g@15  +7.9 fall avg 18.0 | 157/y 67% +1.49% use 37% | in use: middle day 30%, 9 of 10 days below 80%, 99 of 100 below 97%, most 100%
+US pot: 200 most traded, 10 x 10% + 10 x 5%               +12.1/16.4 +13.4/17.2 +17.8/30.0 +14.2/31.9 | Sharpe 1.02 g@15  +6.7 fall avg 21.2 | 140/y 66% +1.29% use 45% | in use: middle day 40%, 9 of 10 days below 94%, 99 of 100 below 99%, most 100%
+
+Saudi pot alone and both pots:
+                                                                       13-19      20-26      23-26      13-26
+Saudi pot: A alone                                                 +2.6/ 5.9  +1.1/ 3.8  +0.9/ 3.4  +1.8/ 5.9 | growth for 1% of fall 0.31 | months won 24%, worst  -2.5% | Sharpe 0.64
+Saudi pot: A + Leaders 25%                                         +5.5/ 7.9  +4.7/ 4.5  +2.6/ 3.6  +5.1/ 7.9 | growth for 1% of fall 0.65 | months won 57%, worst  -2.5% | Sharpe 1.18
+Saudi pot: A + Leaders 50%                                         +8.4/ 9.9  +8.3/ 7.1  +4.2/ 7.1  +8.4/ 9.9 | growth for 1% of fall 0.85 | months won 56%, worst  -3.3% | Sharpe 1.18
+Saudi pot: A + Leaders 75%                                        +11.2/12.9 +11.8/10.5  +5.7/10.5 +11.5/12.9 | growth for 1% of fall 0.89 | months won 55%, worst  -4.9% | Sharpe 1.15
+50% A alone + 50% US 100 (20 x 5% + 20 x 2.5%)                     +4.9/ 3.0  +6.4/ 5.4  +6.1/ 5.0  +5.6/ 5.4 | growth for 1% of fall 1.04 | months won 70%, worst  -1.6% | Sharpe 1.69
+60% A alone + 40% US 100 (10 x 10% + 10 x 5%)                      +6.8/ 4.4  +9.1/ 8.5  +9.8/ 7.1  +7.9/ 8.5 | growth for 1% of fall 0.93 | months won 69%, worst  -2.3% | Sharpe 1.56
+50% A alone + 50% US 100 (10 x 10% + 10 x 5%)                      +7.8/ 5.5 +11.0/10.1 +12.0/ 8.8  +9.4/10.1 | growth for 1% of fall 0.93 | months won 69%, worst  -3.1% | Sharpe 1.54
+40% A alone + 60% US 100 (10 x 10% + 10 x 5%)                      +8.8/ 6.6 +13.0/11.7 +14.2/10.5 +10.9/11.7 | growth for 1% of fall 0.93 | months won 69%, worst  -4.0% | Sharpe 1.51
+50% A alone + 50% US 150 (20 x 5% + 20 x 2.5%)                     +5.4/ 3.6  +6.3/10.2  +6.1/ 6.6  +5.9/10.2 | growth for 1% of fall 0.58 | months won 68%, worst  -2.3% | Sharpe 1.42
+60% A alone + 40% US 150 (10 x 10% + 10 x 5%)                      +6.8/ 4.9  +9.3/ 9.5  +9.4/ 9.0  +8.1/ 9.5 | growth for 1% of fall 0.85 | months won 66%, worst  -3.2% | Sharpe 1.31
+50% A alone + 50% US 150 (10 x 10% + 10 x 5%)                      +7.9/ 4.8 +11.3/11.7 +11.5/11.1  +9.6/11.7 | growth for 1% of fall 0.82 | months won 66%, worst  -4.0% | Sharpe 1.28
+40% A alone + 60% US 150 (10 x 10% + 10 x 5%)                      +8.9/ 5.8 +13.2/13.9 +13.6/13.2 +11.0/13.9 | growth for 1% of fall 0.79 | months won 66%, worst  -4.8% | Sharpe 1.26
+50% A alone + 50% US 200 (20 x 5% + 20 x 2.5%)                     +6.0/ 4.1  +6.9/12.7  +6.1/ 7.3  +6.4/12.7 | growth for 1% of fall 0.50 | months won 72%, worst  -4.1% | Sharpe 1.32
+60% A alone + 40% US 200 (10 x 10% + 10 x 5%)                      +7.1/ 5.4  +7.9/13.3  +7.7/ 9.0  +7.5/13.3 | growth for 1% of fall 0.56 | months won 66%, worst  -4.5% | Sharpe 1.10
+50% A alone + 50% US 200 (10 x 10% + 10 x 5%)                      +8.2/ 7.4  +9.5/16.2  +9.5/11.2  +8.9/16.2 | growth for 1% of fall 0.55 | months won 66%, worst  -5.3% | Sharpe 1.07
+40% A alone + 60% US 200 (10 x 10% + 10 x 5%)                      +9.3/ 9.4 +11.2/19.0 +11.2/13.3 +10.2/19.0 | growth for 1% of fall 0.54 | months won 66%, worst  -6.3% | Sharpe 1.04
+50% A + Leaders 25% + 50% US 100 (20 x 5% + 20 x 2.5%)             +6.3/ 4.0  +8.2/ 5.8  +7.0/ 4.9  +7.3/ 5.8 | growth for 1% of fall 1.26 | months won 71%, worst  -1.6% | Sharpe 1.86
+60% A + Leaders 25% + 40% US 100 (10 x 10% + 10 x 5%)              +8.6/ 4.7 +11.3/ 9.0 +10.9/ 7.0  +9.9/ 9.0 | growth for 1% of fall 1.11 | months won 69%, worst  -2.4% | Sharpe 1.73
+50% A + Leaders 25% + 50% US 100 (10 x 10% + 10 x 5%)              +9.3/ 4.7 +12.9/10.5 +12.9/ 8.6 +11.1/10.5 | growth for 1% of fall 1.06 | months won 69%, worst  -3.1% | Sharpe 1.68
+40% A + Leaders 25% + 60% US 100 (10 x 10% + 10 x 5%)             +10.0/ 5.6 +14.4/12.0 +14.9/10.3 +12.2/12.0 | growth for 1% of fall 1.02 | months won 70%, worst  -4.0% | Sharpe 1.62
+50% A + Leaders 25% + 50% US 150 (20 x 5% + 20 x 2.5%)             +6.9/ 4.7  +8.2/10.5  +7.0/ 6.5  +7.5/10.5 | growth for 1% of fall 0.71 | months won 66%, worst  -2.6% | Sharpe 1.59
+60% A + Leaders 25% + 40% US 150 (10 x 10% + 10 x 5%)              +8.6/ 6.1 +11.5/ 9.9 +10.5/ 8.7 +10.1/ 9.9 | growth for 1% of fall 1.01 | months won 68%, worst  -3.7% | Sharpe 1.48
+50% A + Leaders 25% + 50% US 150 (10 x 10% + 10 x 5%)              +9.4/ 5.7 +13.1/11.8 +12.4/10.9 +11.2/11.8 | growth for 1% of fall 0.95 | months won 66%, worst  -4.5% | Sharpe 1.42
+40% A + Leaders 25% + 60% US 150 (10 x 10% + 10 x 5%)             +10.1/ 5.7 +14.7/13.6 +14.3/13.0 +12.4/13.6 | growth for 1% of fall 0.91 | months won 65%, worst  -5.2% | Sharpe 1.36
+50% A + Leaders 25% + 50% US 200 (20 x 5% + 20 x 2.5%)             +7.5/ 4.7  +8.7/13.1  +7.0/ 7.1  +8.1/13.1 | growth for 1% of fall 0.62 | months won 74%, worst  -4.1% | Sharpe 1.50
+60% A + Leaders 25% + 40% US 200 (10 x 10% + 10 x 5%)              +8.9/ 6.0 +10.1/13.8  +8.8/ 8.8  +9.5/13.8 | growth for 1% of fall 0.69 | months won 69%, worst  -4.5% | Sharpe 1.28
+50% A + Leaders 25% + 50% US 200 (10 x 10% + 10 x 5%)              +9.7/ 5.5 +11.4/16.5 +10.3/11.0 +10.6/16.5 | growth for 1% of fall 0.64 | months won 68%, worst  -5.3% | Sharpe 1.21
+40% A + Leaders 25% + 60% US 200 (10 x 10% + 10 x 5%)             +10.5/ 6.5 +12.7/19.3 +11.9/13.1 +11.6/19.3 | growth for 1% of fall 0.60 | months won 67%, worst  -6.3% | Sharpe 1.15
+50% A + Leaders 50% + 50% US 100 (20 x 5% + 20 x 2.5%)             +7.8/ 5.2 +10.0/ 6.3  +7.8/ 4.9  +8.9/ 6.3 | growth for 1% of fall 1.42 | months won 69%, worst  -2.0% | Sharpe 1.80
+60% A + Leaders 50% + 40% US 100 (10 x 10% + 10 x 5%)             +10.3/ 6.0 +13.5/ 9.5 +11.9/ 6.9 +11.9/ 9.5 | growth for 1% of fall 1.26 | months won 70%, worst  -2.9% | Sharpe 1.73
+50% A + Leaders 50% + 50% US 100 (10 x 10% + 10 x 5%)             +10.8/ 5.1 +14.7/10.8 +13.7/ 8.6 +12.7/10.8 | growth for 1% of fall 1.17 | months won 71%, worst  -3.2% | Sharpe 1.73
+40% A + Leaders 50% + 60% US 100 (10 x 10% + 10 x 5%)             +11.2/ 5.8 +15.9/12.3 +15.6/10.2 +13.5/12.3 | growth for 1% of fall 1.10 | months won 71%, worst  -4.1% | Sharpe 1.69
+50% A + Leaders 50% + 50% US 150 (20 x 5% + 20 x 2.5%)             +8.3/ 5.8 +10.0/11.0  +7.8/ 6.6  +9.1/11.0 | growth for 1% of fall 0.83 | months won 67%, worst  -2.9% | Sharpe 1.60
+60% A + Leaders 50% + 40% US 150 (10 x 10% + 10 x 5%)             +10.4/ 7.3 +13.7/10.4 +11.5/ 8.5 +12.0/10.4 | growth for 1% of fall 1.16 | months won 69%, worst  -4.3% | Sharpe 1.53
+50% A + Leaders 50% + 50% US 150 (10 x 10% + 10 x 5%)             +10.9/ 6.7 +14.9/12.1 +13.3/10.7 +12.9/12.1 | growth for 1% of fall 1.06 | months won 68%, worst  -4.9% | Sharpe 1.49
+40% A + Leaders 50% + 60% US 150 (10 x 10% + 10 x 5%)             +11.3/ 6.1 +16.2/13.8 +15.0/12.8 +13.7/13.8 | growth for 1% of fall 0.99 | months won 66%, worst  -5.6% | Sharpe 1.43
+50% A + Leaders 50% + 50% US 200 (20 x 5% + 20 x 2.5%)             +9.0/ 5.9 +10.5/13.6  +7.8/ 6.9  +9.7/13.6 | growth for 1% of fall 0.72 | months won 72%, worst  -4.1% | Sharpe 1.55
+60% A + Leaders 50% + 40% US 200 (10 x 10% + 10 x 5%)             +10.7/ 7.3 +12.2/14.2  +9.8/ 8.6 +11.5/14.2 | growth for 1% of fall 0.81 | months won 68%, worst  -4.7% | Sharpe 1.37
+50% A + Leaders 50% + 50% US 200 (10 x 10% + 10 x 5%)             +11.3/ 6.6 +13.2/16.9 +11.2/10.8 +12.2/16.9 | growth for 1% of fall 0.72 | months won 70%, worst  -5.4% | Sharpe 1.30
+40% A + Leaders 50% + 60% US 200 (10 x 10% + 10 x 5%)             +11.8/ 6.6 +14.1/19.5 +12.5/12.9 +12.9/19.5 | growth for 1% of fall 0.66 | months won 69%, worst  -6.3% | Sharpe 1.22
+50% A + Leaders 75% + 50% US 100 (20 x 5% + 20 x 2.5%)             +9.3/ 6.5 +11.8/ 6.9  +8.6/ 5.9 +10.5/ 6.9 | growth for 1% of fall 1.52 | months won 69%, worst  -2.6% | Sharpe 1.68
+60% A + Leaders 75% + 40% US 100 (10 x 10% + 10 x 5%)             +12.1/ 7.4 +15.6/10.2 +12.8/ 7.9 +13.8/10.2 | growth for 1% of fall 1.36 | months won 68%, worst  -3.4% | Sharpe 1.67
+50% A + Leaders 75% + 50% US 100 (10 x 10% + 10 x 5%)             +12.3/ 6.3 +16.5/11.2 +14.6/ 8.5 +14.4/11.2 | growth for 1% of fall 1.28 | months won 69%, worst  -3.6% | Sharpe 1.71
+40% A + Leaders 75% + 60% US 100 (10 x 10% + 10 x 5%)             +12.4/ 6.1 +17.3/12.5 +16.3/10.1 +14.8/12.5 | growth for 1% of fall 1.18 | months won 69%, worst  -4.1% | Sharpe 1.71
+50% A + Leaders 75% + 50% US 150 (20 x 5% + 20 x 2.5%)             +9.8/ 7.1 +11.8/11.6  +8.6/ 7.4 +10.8/11.6 | growth for 1% of fall 0.93 | months won 66%, worst  -3.2% | Sharpe 1.55
+60% A + Leaders 75% + 40% US 150 (10 x 10% + 10 x 5%)             +12.2/ 8.7 +15.8/11.1 +12.5/ 8.8 +14.0/11.1 | growth for 1% of fall 1.26 | months won 67%, worst  -4.8% | Sharpe 1.52
+50% A + Leaders 75% + 50% US 150 (10 x 10% + 10 x 5%)             +12.3/ 7.8 +16.7/12.5 +14.1/10.5 +14.5/12.5 | growth for 1% of fall 1.16 | months won 69%, worst  -5.4% | Sharpe 1.51
+40% A + Leaders 75% + 60% US 150 (10 x 10% + 10 x 5%)             +12.5/ 7.0 +17.6/14.1 +15.7/12.7 +15.0/14.1 | growth for 1% of fall 1.06 | months won 68%, worst  -5.9% | Sharpe 1.47
+50% A + Leaders 75% + 50% US 200 (20 x 5% + 20 x 2.5%)            +10.5/ 7.1 +12.3/14.1  +8.6/ 7.1 +11.4/14.1 | growth for 1% of fall 0.80 | months won 71%, worst  -4.1% | Sharpe 1.52
+60% A + Leaders 75% + 40% US 200 (10 x 10% + 10 x 5%)             +12.5/ 8.6 +14.4/14.9 +10.7/ 9.0 +13.4/14.9 | growth for 1% of fall 0.90 | months won 67%, worst  -5.0% | Sharpe 1.38
+50% A + Leaders 75% + 50% US 200 (10 x 10% + 10 x 5%)             +12.8/ 7.8 +15.0/17.2 +12.0/10.6 +13.9/17.2 | growth for 1% of fall 0.81 | months won 68%, worst  -5.7% | Sharpe 1.34
+40% A + Leaders 75% + 60% US 200 (10 x 10% + 10 x 5%)             +13.0/ 7.0 +15.6/19.8 +13.2/12.8 +14.3/19.8 | growth for 1% of fall 0.72 | months won 69%, worst  -6.4% | Sharpe 1.28
+
+real	0m12.328s

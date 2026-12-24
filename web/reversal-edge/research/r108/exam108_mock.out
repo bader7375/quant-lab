@@ -1,0 +1,28 @@
+== mock: 807 shares in the files, 1 market(s) ; allowed on a middle day: 2004: 100, 2008: 100, 2012: 100 | trades at the next close, own weather gauge, 0.4% a round trip, idle money earns nothing | growth a year / worst fall
+                                         04-06      07-09      10-12      04-12
+THE RULE                             +0.8/ 8.5  +7.6/10.2  +2.4/ 6.9  +3.6/10.2 | buys a year  109  114  106  110 | won  63  62  63  63 | mean trade +0.33 +2.19 +0.62 +1.06 | in use 16%
+calm half alone                      -0.0/ 8.2  +3.0/ 7.4  +1.5/ 6.4  +1.5/ 8.5 | buys a year   94   64   79   79 | won  61  61  61  61 | mean trade +0.01 +0.97 +0.40 +0.40 | in use 14%
+bad-weather half alone               +0.9/ 0.5  +4.5/10.2  +0.8/ 2.4  +2.0/10.2 | buys a year   14   49   28   30 | won  79  64  66  67 | mean trade +2.44 +3.78 +1.24 +2.80 | in use 2%
+10 places of 10% and 10 of 5%        +2.4/12.4  +9.5/17.6  +1.7/15.7  +4.4/17.6 | buys a year  103   99   93   98 | won  64  62  61  62 | mean trade +0.44 +1.46 +0.31 +0.74 | in use 29%
+leaders by 12-1 months               +2.1/ 8.0  +9.1/10.2  +2.1/10.6  +4.4/10.6 | buys a year  130  131  126  129 | won  65  65  63  64 | mean trade +0.50 +2.09 +0.49 +1.04 | in use 20%
+longest hold 40                      -0.1/10.4  +8.5/10.2  +2.1/ 7.8  +3.4/10.4 | buys a year  108  113  106  109 | won  64  63  63  63 | mean trade +0.18 +2.26 +0.61 +1.04 | in use 17%
+THE RULE at 0.8% costs               -1.2/ 8.9  +5.7/10.3  +0.5/ 7.9  +1.6/10.5 | buys a year  109  114  106  110 | won  60  59  59  59 | mean trade -0.07 +1.78 +0.21 +0.66 | in use 16%
+THE RULE one more day late           -2.0/10.1  +4.8/14.1  +2.7/ 6.2  +1.8/14.1 | buys a year  109  113  106  109 | won  56  57  62  58 | mean trade -0.26 +1.18 +0.70 +0.54 | in use 16%
+THE RULE at 1.5% costs               -4.6/16.3  +2.5/11.8  -2.7/12.2  -1.7/23.6 | buys a year  109  114  106  110 | won  53  57  53  55 | mean trade -0.77 +1.07 -0.48 -0.04 | in use 16%
+the 75 most traded                   +1.0/ 5.3  +8.2/ 8.5  +0.6/ 6.0  +3.2/ 8.5 | buys a year   81   94   88   88 | won  66  64  60  63 | mean trade +0.49 +2.68 +0.26 +1.19
+the 150 most traded                  +1.8/ 8.5  +8.5/12.8  +5.1/ 7.3  +5.1/12.8 | buys a year  143  144  136  141 | won  63  63  62  63 | mean trade +0.50 +1.66 +0.93 +1.03
+the 200 most traded                  +5.7/ 7.7  +9.4/13.6  +6.3/ 9.4  +7.1/13.6 | buys a year  176  175  158  170 | won  66  62  64  64 | mean trade +0.87 +1.66 +0.91 +1.15
+every allowed share                  +2.6/17.4 +10.9/26.5  +5.3/13.9  +6.3/26.5 | buys a year  258  272  252  260 | won  62  62  61  61 | mean trade +0.41 +1.12 +0.55 +0.70
+the list's average, always held     +13.7/11.6  -2.2/58.8  +7.8/23.0  +6.4/58.8
+S&P 500 fund, always held           +10.4/ 7.5  -5.6/55.3 +10.2/18.7  +4.9/55.3
+against luck, any share        (same days, same holding time): money made, rule | middle draw | best of 200  04-06: +3 | +1 | +12 beats 70.0%  07-09: +23 | +2 | +11 beats 100.0%  10-12: +7 | -1 | +8 beats 99.5%  04-12: +33 | +2 | +21 beats 100.0%
+against luck, any strong share (same days, same holding time): money made, rule | middle draw | best of 200  04-06: +3 | -2 | +12 beats 82.0%  07-09: +23 | -1 | +11 beats 100.0%  10-12: +7 | +3 | +12 beats 90.5%  04-12: +33 | -0 | +21 beats 100.0%
+54 neighbours at 0.4%: 04-06: 56% above 0, -1.5 to +4.9, middle +0.2/7.4  07-09: 100% above 0, +3.4 to +11.4, middle +6.8/9.8  10-12: 78% above 0, -1.4 to +3.5, middle +0.6/6.2  04-12: 100% above 0, +1.4 to +6.2, middle +2.5/10.2
+54 neighbours at 0.8%: 04-06: 9% above 0, -3.4 to +1.6, middle -1.3/9.6  07-09: 100% above 0, +1.6 to +8.0, middle +5.1/10.0  10-12: 24% above 0, -4.4 to +1.9, middle -0.8/7.4  04-12: 85% above 0, -1.0 to +3.5, middle +0.8/11.4
+best trades: us:C 2008-11-21 +119%; us:MBI 2008-01-17 +56%; us:BAC 2008-07-15 +48%; us:MET 2008-11-20 +45%; us:FNMA 2008-07-14 +37%; us:MET 2008-10-09 +35%; us:FNMA 2008-08-19 +32%; us:PRU 2008-11-28 +31%
+worst trades: us:NBR 2008-09-24 -40%; us:CLF 2008-10-03 -38%; us:AA 2008-10-06 -37%; us:HAL 2008-10-02 -36%; us:FCX 2008-10-02 -34%; us:MS 2008-09-25 -33%; us:AXON 2005-01-05 -32%; us:NFLX 2011-10-10 -31%
+mean trade +1.06%, without the best 1%: +0.60%, middle +1.59%
+by year: 2004:+3 2005:+0 2006:-0 2007:+4 2008:+9 2009:+10 2010:+4 2011:+3 2012:-0
+worst falls: 2008-09-25 to 2008-10-10 -10.2%, back 2008-11-26; 2006-05-09 to 2006-06-13 -8.5%, back 2007-10-18; 2011-05-10 to 2011-08-10 -6.9%, back 2011-11-30; 2011-02-25 to 2011-03-16 -6.1%, back 2011-05-10; 2004-12-15 to 2005-01-24 -5.8%, back 2005-12-22
+
+real	1m6.068s

@@ -1,0 +1,25 @@
+                                                               04-12      13-19      20-26      04-26
+THE RULE                                                   +9.2/20.5 +12.2/17.3 +19.9/27.3 +13.3/27.3 | Sharpe 0.98 g@15  +7.1 fall avg 21.7 | 302/y 64% +1.11% use 51%
+half the size                                              +4.7/10.3  +6.1/ 8.8 +10.1/14.1  +6.8/14.1 | Sharpe 1.03 g@15  +7.3 fall avg 11.1 | 304/y 64% +1.12% use 26%
+with the 12 failed companies put back                      +9.4/20.5 +12.3/17.2 +20.2/27.3 +13.5/27.3 | Sharpe 0.99 g@15  +7.2 fall avg 21.6 | 303/y 64% +1.12% use 52%
+half the size, failed companies put back                   +4.8/10.3  +6.2/ 8.7 +10.2/14.1  +6.9/14.1 | Sharpe 1.05 g@15  +7.3 fall avg 11.0 | 304/y 64% +1.13% use 26%
+only the 200 most traded shares                            +9.1/14.5  +9.2/ 9.9 +12.6/23.4 +10.2/23.4 | Sharpe 1.28 g@15  +6.4 fall avg 15.9 | 171/y 67% +1.52% use 26%
+only the 400 most traded shares                            +9.4/16.5 +11.1/14.3 +15.4/27.6 +11.8/27.6 | Sharpe 1.05 g@15  +6.2 fall avg 19.5 | 247/y 65% +1.21% use 41%
+half the size, 200 most traded                             +4.5/ 7.3  +4.5/ 5.0  +6.4/12.0  +5.1/12.0 | Sharpe 1.32 g@15  +6.4 fall avg  8.1 | 171/y 67% +1.53% use 13%
+own market as the only gauge                               +9.2/22.1 +12.3/17.3 +18.9/32.4 +13.0/32.4 | Sharpe 0.94 g@15  +5.8 fall avg 23.9 | 308/y 64% +1.08% use 52%
+trades at the next close                                   +6.6/24.6 +11.3/18.2 +16.6/26.1 +11.0/26.1 | Sharpe 0.84 g@15  +6.3 fall avg 23.0 | 302/y 62% +0.94% use 52%
+next close, own gauge                                      +6.3/26.5 +11.8/16.7 +15.6/31.3 +10.8/31.3 | Sharpe 0.80 g@15  +5.1 fall avg 24.9 | 308/y 62% +0.92% use 53%
+half the size, next close, own gauge                       +3.3/13.7  +5.9/ 8.5  +8.2/16.1  +5.6/16.1 | Sharpe 0.85 g@15  +5.2 fall avg 12.8 | 310/y 62% +0.92% use 26%
+trades in the failed companies: BIGGQ 2006-09-19 +5% (calm half); BIGGQ 2007-06-04 -5% (calm half); BIGGQ 2008-06-25 -7% (calm half); FMCC 2008-07-11 +119% (bad half); FNMA 2008-07-14 -3% (bad half); FMCC 2008-07-21 -20% (bad half); FMCC 2008-07-23 +4% (bad half); FMCC 2008-08-19 -0% (bad half); FNMA 2008-08-19 +14% (bad half); BIGGQ 2009-05-08 -7% (calm half); BIGGQ 2009-06-19 +1% (calm half); FNMA 2010-01-26 +6% (calm half); BIGGQ 2010-04-30 -6% (calm half); BIGGQ 2011-11-25 +10% (calm half); BIGGQ 2011-12-05 +3% (calm half); FRCB 2013-11-14 +2% (calm half); BIGGQ 2014-09-02 -4% (calm half); FNMA 2014-10-03 +8% (bad half); FNMA 2014-10-10 +8% (bad half); FNMA 2017-02-22 -1% (calm half); BIGGQ 2018-12-11 -2% (bad half); BIGGQ 2020-09-01 +1% (calm half); BIGGQ 2020-11-03 +14% (calm half); LKNCY 2022-10-10 -0% (calm half); FRCB 2022-10-21 +15% (bad half); LKNCY 2022-11-28 +12% (calm half); LKNCY 2023-03-08 -3% (calm half); LKNCY 2023-09-13 +4% (calm half); LKNCY 2023-12-14 +3% (calm half); LKNCY 2024-11-06 +2% (calm half); FNMA 2025-06-05 +8% (calm half); FNMA 2025-07-29 +42% (calm half); FMCC 2025-09-23 -3% (calm half); FNMA 2025-10-16 +18% (calm half)
+THE RULE, bad half: 0.5% of the trades end at zero (40 draws): growth 2004-26 middle +12.6% (worst draw +11.9%), worst fall middle 27.3% (worst draw 30.9%)
+THE RULE, bad half: 1.0% of the trades end at zero (40 draws): growth 2004-26 middle +11.7% (worst draw +11.1%), worst fall middle 27.3% (worst draw 36.1%)
+THE RULE, bad half: 2.0% of the trades end at zero (40 draws): growth 2004-26 middle +10.1% (worst draw +9.2%), worst fall middle 29.9% (worst draw 37.7%)
+THE RULE, calm half: 0.1% of the trades end at zero (40 draws): growth 2004-26 middle +11.9% (worst draw +10.3%), worst fall middle 27.6% (worst draw 35.9%)
+THE RULE, calm half: 0.2% of the trades end at zero (40 draws): growth 2004-26 middle +10.6% (worst draw +8.3%), worst fall middle 28.7% (worst draw 39.2%)
+half the size, bad half: 0.5% of the trades end at zero (40 draws): growth 2004-26 middle +6.4% (worst draw +6.0%), worst fall middle 14.1% (worst draw 15.1%)
+half the size, bad half: 1.0% of the trades end at zero (40 draws): growth 2004-26 middle +6.0% (worst draw +5.5%), worst fall middle 14.1% (worst draw 17.7%)
+half the size, bad half: 2.0% of the trades end at zero (40 draws): growth 2004-26 middle +5.3% (worst draw +4.4%), worst fall middle 15.3% (worst draw 19.4%)
+half the size, calm half: 0.1% of the trades end at zero (40 draws): growth 2004-26 middle +6.1% (worst draw +5.5%), worst fall middle 14.3% (worst draw 18.8%)
+half the size, calm half: 0.2% of the trades end at zero (40 draws): growth 2004-26 middle +5.5% (worst draw +4.6%), worst fall middle 14.6% (worst draw 20.2%)
+
+real	1m21.723s
