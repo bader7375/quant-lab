@@ -4,7 +4,8 @@
 as good as the stock model, not better. So the height of the map stays the stock model, and no trading rule changes. What did hold is where a stock *stands*: the
 patches of the map that were good or bad in 2004-12, 2013-19 and 2020-26 alike. That is the ground now painted under the map.
 
-**Attempt 2 (a stock model that also reads dividends and look-alikes) is still training while this is written.** ATTEMPT2_SHORT
+Attempt 2 let the stock model itself learn from nine more facts (dividends, look-alikes, sector, season, new shares). **It did not pass either: 2 of 5 lines held.** It was better in 2020-26 in both
+markets, but not in 2013-19, and it was worse at judging fallen stocks in 2017-19. Two attempts were allowed, both are used.
 
 Words used here. **Rank link**: do the stocks that score higher also do better over the next 40 sessions? 0 = no link, shown x 100. **Heavy minus light**: the third of stocks that
 scores highest minus the third that scores lowest, in points over 40 sessions. **t**: how far from luck; about 2 or more is good. **Storm**: the market fell hard (momentum -1.18 or lower).
@@ -77,8 +78,34 @@ Strategy A 2004-12 (price facts only): +2.8 / 14.0 today, +3.1 / 14.1 heaviest f
 With 0.8% costs and a day late the picture is the same (`uses112_exam_saudi.out`). A fresh choice every January between old and new: Strategy A +1.0 / 3.9, Leaders +10.2 / 11.1 (it kept the old
 order every year), Trend +10.4 / 22.1. **Nothing changes in any rule.**
 
-## Attempt 2 of 2
-ATTEMPT2_BODY
+## Attempt 2 of 2: a stock model that reads nine more facts (judged once, `model112.out`)
+The same recipe, trained again every quarter (Saudi) or year (US) on the past only, once as it is today and once with: pays, raised, yield, steady, new shares, look-alikes over 3 months and over 5 days,
+sector, season. 448 fits for Saudi, 264 for the US. The bigger model did lean on the new facts: they made up 31% (Saudi) and 35% (US) of what it used, dividends first.
+
+| link x 100 / heavy minus light | 2013-16 | 2017-19 | 2020-26 | 2023-26 |
+|---|---|---|---|---|
+| Saudi, the recipe today | +14.0 / +2.86 | +16.1 / +2.23 | +13.2 / +2.55 | +10.9 / +1.80 |
+| Saudi, with nine more facts | +13.9 / +2.88 | +14.6 / +1.99 | **+14.4 / +3.03** | +11.6 / +2.00 |
+| difference in link (t) | -0.1 (-0.1) | -1.5 (-1.2) | +1.3 (+1.9) | +0.7 (+0.9) |
+| Saudi fallen stocks, the recipe today | +15.4 / +4.16 | +5.8 / +0.81 | +7.5 / +1.84 | +9.3 / +1.80 |
+| Saudi fallen stocks, nine more facts | +16.7 / +3.96 | +0.6 / -0.60 | +7.7 / +1.73 | +9.3 / +1.36 |
+
+| US | 1994-2003 | 2004-12 | 2013-19 | 2020-26 | 2023-26 |
+|---|---|---|---|---|---|
+| the recipe today | +3.2 / +0.89 | +4.3 / +0.91 | +1.8 / +0.37 | +3.9 / +1.20 | +6.9 / +2.03 |
+| with nine more facts | +3.0 / +0.45 | +4.0 / +0.84 | +2.1 / +0.39 | +8.5 / +2.72 | +7.5 / +2.79 |
+| difference in link (t) | -0.1 (-0.1) | -0.4 (-0.4) | +0.3 (+0.4) | +4.6 (+1.9) | +0.6 (+0.3) |
+
+| | The registered line | |
+|---|---|---|
+| 1 | Saudi: above in 2013-16 and in 2017-19 | **FAILS** (-0.1 and -1.5) |
+| 2 | Saudi: above in 2020-26 with t 1.65 or more, and above in 2023-26 | holds (+1.3, t 1.9; +0.7) |
+| 3 | Saudi: heavy minus light not smaller in 2020-26 and 2023-26 | holds |
+| 4 | Saudi, stocks that fell: not below in both | **FAILS** (+0.25 and -0.02) |
+| 5 | US: above in 2 of 3 old windows and in 2020-26 | **FAILS** (1 of 3 old windows) |
+
+**It did not pass.** Someone who looked only at 2020-26 would have called it a success in two markets. The older years are there to stop that. My guess before looking was 1 chance in 4.
+A side result: the same price recipe, never tried on the US before, has a link there as well (+3.2, +4.3, +1.8, +3.9 in four separate periods), about a quarter of the Saudi one.
 
 ## The ground, as registered (made from 2004-19 only, then compared with the exam years)
 25 of 42 patches had 200 stock-weeks and the same sign in 2004-12 and 2013-19. **In 2020-26, 21 of the 25 kept their sign**, and the link between the old and the new patch results was +0.69.
@@ -104,11 +131,14 @@ So it is not used to choose anything. The page seals it on 24 December 2026 and 
 ## Checks
 - No look-ahead: data cut at three dates in each of the three data sets, every fact, list and weather identical (`trunc112.py`).
 - The page works out its facts by itself from the daily documents. On 23 December 2026, 143 stocks: the same list; near-high, sector, raised, calm, pays: exactly the same places. The stock model's
-  score comes from the daily system's own training of the same recipe: link .98 to .99 with the research copy, the same third for 90 to 94 of 100 stocks.
-- The map's way back in time: the same weather, stretch within .005 and results within .0005 at seven past days. The report card: the colours within 0.1 point of the research code in all 52 weeks.
+  score comes from the daily system's own training of the same recipe: link .997 with the research copy that day (.98 to .99 on past days), the same third for 97 of 100 stocks (90 to 94 on past days).
+- The map's way back in time: the same weather, stretch within .005 and results within .0005 at seven past days. The report card: the colours and the stock model within 0.005 points of the research code in all 52 weeks.
   The scale differs by up to 1.1 points in a week, because the page knows only today's list of stocks when it works out a sector's strength on a past day.
+- **A small flaw the page check found in the research code.** When a stock did not trade on a day, the code carried its last opening price forward, not its last close. That is 0.3% of buying days and 0.6% of
+  selling days on the judged list. With the last close, and also when a stock without trade cannot be bought, nothing changes: the same verdicts, the same 22 patches, no painted number moves by more than
+  0.07 points (`halts112.out`).
 - Dead companies are missing from both markets, which flatters fallen stocks. Every comparison is between stocks of the same list on the same day.
 
 ## Files
 `PREREG.md` (plan, committed before any result) - `lib112.py` (facts and measures), `trunc112.py`, `design112.*`, `ground112.*`, `uses112.*`, `health112.*`, `exam112.*` - `model112.*` (attempt 2) -
-`after112.*`, `luck112.*` (made after the exam) - `page112.py` (writes the page's numbers from these files), `accounts_doc.py`, `check_page.py`.
+`after112.*`, `luck112.*`, `halts112.*` (made after the exam) - `page112.py` (writes the page's numbers from these files), `accounts_doc.py`, `check_page.py`.

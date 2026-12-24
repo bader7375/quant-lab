@@ -1,0 +1,25 @@
+
+== sa: link x 100 / heavy third minus light third over 40 sessions          13-16          17-19          20-26          23-26
+  all stocks        M0 the recipe today                    +14.0/+2.86   +16.1/+2.23   +13.2/+2.55   +10.9/+1.80
+  all stocks        M1 with nine more facts                +13.9/+2.88   +14.6/+1.99   +14.4/+3.03   +11.6/+2.00
+  all stocks        the live stock model                   +13.8/+2.65   +15.0/+1.92   +13.4/+2.70   +11.2/+1.91
+  all stocks        M1 minus M0, link x 100 (t)            -0.10 t-0.1   -1.53 t-1.2   +1.27 t+1.9   +0.67 t+0.9
+  stocks that fell  M0 the recipe today                    +15.4/+4.16    +5.8/+0.81    +7.5/+1.84    +9.3/+1.80
+  stocks that fell  M1 with nine more facts                +16.7/+3.96    +0.6/-0.60    +7.7/+1.73    +9.3/+1.36
+  stocks that fell  the live stock model                   +15.1/+3.69    +4.1/+0.85    +7.8/+1.85    +9.9/+1.88
+  stocks that fell  M1 minus M0, link x 100 (t)            +1.35 t+0.6   -5.22 t-2.8   +0.25 t+0.2   -0.02 t-0.0
+
+== us: link x 100 / heavy third minus light third over 40 sessions          94-03          04-12          13-19          20-26          23-26
+  all stocks        M0 the recipe today                     +3.2/+0.89    +4.3/+0.91    +1.8/+0.37    +3.9/+1.20    +6.9/+2.03
+  all stocks        M1 with nine more facts                 +3.0/+0.45    +4.0/+0.84    +2.1/+0.39    +8.5/+2.72    +7.5/+2.79
+  all stocks        M1 minus M0, link x 100 (t)            -0.12 t-0.1   -0.36 t-0.4   +0.28 t+0.4   +4.58 t+1.9   +0.63 t+0.3
+  stocks that fell  M0 the recipe today                     +5.3/+1.46    +6.8/+1.77    +1.3/+0.92    +2.2/+0.43    +5.5/+1.59
+  stocks that fell  M1 with nine more facts                 +4.2/+1.53    +8.9/+2.47    +1.9/+0.30    +9.9/+3.03    +8.8/+2.90
+  stocks that fell  M1 minus M0, link x 100 (t)            -1.12 t-0.8   +2.12 t+1.4   +0.59 t+0.4   +7.67 t+3.0   +3.23 t+1.2
+
+  FAILS  1 Saudi design: above in 2013-16 and 2017-19
+  HOLDS  2 Saudi: above in 2020-26 with t 1.65 or more, and in 2023-26
+  HOLDS  3 Saudi: heavy minus light not smaller in 2020-26 and 2023-26
+  FAILS  4 Saudi, stocks that fell: link not below in both
+  FAILS  5 US: above in 2 of 3 old windows and in 2020-26
+  => DID NOT PASS

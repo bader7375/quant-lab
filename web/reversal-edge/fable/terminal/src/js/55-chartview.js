@@ -59,7 +59,7 @@ function readout(k) {
   if (CT.on.has("trA") || CT.on.has("trP")) CT.marks.sig.forEach(s => { if (s.k === i) ev.push("Signal not bought: " + (s.gb != null ? gbSay(s.gb) : NOTBUY[s.act] || "not bought")); });
   if (G.fin && CT.mk === "sa") { const dv = G.fin.divs[CT.sym] || []; for (let j = 0; j + 1 < dv.length; j += 2) if (M.ix[dv[j]] === i) ev.push(`Dividend ${px(dv[j + 1])} left the price`); }
   const f = (l, v, t) => `<span><small>${l}</small><b class="tn ${t || ""}">${v}</b></span>`;
-  el.innerHTML = `<p class="roday"><b>${dfull(barDate(i))}</b><span>${WX[w] ? WX[w] : ""}</span></p>${c == null ? '<p class="mut">No trade that day.</p>' : `<div class="ohlc">${f("Open", px(S.o[i] == null ? c : S.o[i]))}${f("High", px(S.h[i]))}${f("Low", px(S.l[i]))}${f("Close", px(c))}${f("Change", p ? pct(c / p - 1) : "n/a", p ? tone(c / p - 1) : "")}</div>`}<p class="roev">${ev.length ? ev.join(" · ") : k == null ? '<span class="mut">Drag to move, pinch to zoom, tap a day to read it.</span>' : "&nbsp;"}</p>`;
+  el.innerHTML = `<p class="roday"><b>${dfull(barDate(i))}</b><span>${WX[w] ? WX[w] : ""}</span></p>${c == null ? '<p class="mut">No trade that day.</p>' : `<div class="ohlc">${f("Open", px(S.o[i] == null ? c : S.o[i]))}${f("High", px(S.h[i]))}${f("Low", px(S.l[i]))}${f("Close", px(c))}${f("Change", p ? pct(c / p - 1) : "n/a", p ? tone(c / p - 1) : "")}</div>`}<p class="roev">${ev.length ? ev.join(" · ") : k == null ? '<span class="mut">Drag, pinch to zoom, tap a day to read it.</span>' : "&nbsp;"}</p>`;
 }
 
 /* ---- try tomorrow's close ---- */

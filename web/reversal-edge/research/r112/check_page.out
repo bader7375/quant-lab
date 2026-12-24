@@ -1,0 +1,25 @@
+day 2026-12-23 | stocks on the page 143 | stocks in the research list 143 | the same list: True
+  model        known on both sides 100.0%   largest difference of place 0.0734   [('1030', np.float64(0.846), 0.871), ('1111', np.float64(0.395), 0.416), ('1202', np.float64(0.479), 0.458), ('1212', np.float64(0.629), 0.591)]
+      the daily system trains the same recipe by itself, so this one is judged by its link with the research copy: 0.997, the same third for 97 of 100 stocks
+  high         known on both sides 100.0%   largest difference of place 0.0000   []
+  family       known on both sides 100.0%   largest difference of place 0.0000   []
+  raised       known on both sides 100.0%   largest difference of place 0.0000   []
+  steadyprice  known on both sides 100.0%   largest difference of place 0.0000   []
+  pays         known on both sides 100.0%   largest difference of place 0.0000   []
+   20 sessions back: day 20261125 = 20261125 | weather -4.54 against -4.54 | stretch gap 0.005 | score gap 0.257 | result gap (not finished)
+       Wed 25 Nov 2026 deep storm, 20 sessions ago Since then, 19 sessions: the average stock made −2.6% after costs. Good ground (39): −2.5% , 20 of 39 beat the average. Poor ground (70): −2.9% , 27 of 70 beat the average. A replay, not a test: these months helped to make the colours.
+   45 sessions back: day 20261020 = 20261020 | weather -2.9 against -2.90 | stretch gap 0.005 | score gap 0.115 | result gap 0.0001
+       Tue 20 Oct 2026 deep storm, 45 sessions ago The 8 weeks after it: the average stock made −5.9% after costs. Good ground (52): −5.1% , 28 of 52 beat the average. Poor ground (41): −8.1% , 17 of 41 beat the average. A replay, not a test: these months helped to make the colours.
+   60 sessions back: day 20260929 = 20260929 | weather -1.45 against -1.45 | stretch gap 0.005 | score gap 0.132 | result gap 0.0001
+       Tue 29 Sep 2026 storm, 60 sessions ago The 8 weeks after it: the average stock made −9.4% after costs. Good ground (39): −7.0% , 22 of 39 beat the average. Poor ground (56): −11.6% , 21 of 56 beat the average. A replay, not a test: these months helped to make the colours.
+   90 sessions back: day 20260817 = 20260817 | weather -0.24 against -0.24 | stretch gap 0.005 | score gap 0.146 | result gap 0.0002
+       Mon 17 Aug 2026 calm, 90 sessions ago The 8 weeks after it: the average stock made −6.4% after costs. Good ground (58): −5.3% , 31 of 58 beat the average. Poor ground (60): −7.8% , 23 of 60 beat the average. A replay, not a test: these months helped to make the colours.
+  150 sessions back: day 20260517 = 20260517 | weather -0.31 against -0.31 | stretch gap 0.005 | score gap 0.141 | result gap 0.0003
+       Sun 17 May 2026 calm, 150 sessions ago The 8 weeks after it: the average stock made −1.7% after costs. Good ground (48): −1.0% , 27 of 48 beat the average. Poor ground (60): −1.6% , 30 of 60 beat the average. A replay, not a test: these months helped to make the colours.
+  200 sessions back: day 20260226 = 20260226 | weather -1.25 against -1.25 | stretch gap 0.005 | score gap 0.192 | result gap 0.0005
+       Thu 26 Feb 2026 storm, 200 sessions ago The 8 weeks after it: the average stock made +16.6% after costs. Good ground (40): +14.9% , 14 of 40 beat the average. Poor ground (45): +19.4% , 19 of 45 beat the average. A replay, not a test: these months helped to make the colours.
+  249 sessions back: day 20251218 = 20251218 | weather -2.35 against -2.35 | stretch gap 0.005 | score gap 0.154 | result gap 0.0003
+       Thu 18 Dec 2025 storm, 249 sessions ago The 8 weeks after it: the average stock made +1.8% after costs. Good ground (41): +4.2% , 25 of 41 beat the average. Poor ground (46): −0.5% , 18 of 46 beat the average. A replay, not a test: these months helped to make the colours.
+the report card: 52 weeks; largest gap for the colours 0.004 points, for the stock model alone 0.005, for the scale 1.095 (18 weeks)
+   colours, page: [0.6, 4.1, 5.7, 8.4, 5.8, 5.4, 5.9, 4.9, 2.8, 2.5, 2.3, -0.9] | scale, page: [6.9, 7.7, 9.4, 9.0, 10.5, 8.6, 7.4, 6.8, 3.5, 2.0, 2.5, -1.1]
+ALL THE SAME

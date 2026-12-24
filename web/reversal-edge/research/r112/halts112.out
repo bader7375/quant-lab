@@ -1,0 +1,22 @@
+sa_old  days on which the two prices differ: 1.24% of all; on the judged list: no trade on the buying day 0.07%, on the selling day 0.19%
+sa      days on which the two prices differ: 1.30% of all; on the judged list: no trade on the buying day 0.29%, on the selling day 0.63%
+us      days on which the two prices differ: 0.00% of all; on the judged list: no trade on the buying day 0.00%, on the selling day 0.00%
+
+link x 100 / heavy third minus light third in points
+  sa the model alone A   13-19 +14.34/+2.33   20-26 +13.42/+2.70   23-26 +11.23/+1.91
+  sa the model alone B   13-19 +14.31/+2.32   20-26 +13.41/+2.70   23-26 +11.20/+1.91
+  sa the model alone C   13-19 +14.30/+2.33   20-26 +13.41/+2.70   23-26 +11.20/+1.92
+  sa the weight      A   13-19 +15.25/+2.65   20-26 +13.42/+2.56   23-26 +10.81/+1.74
+  sa the weight      B   13-19 +15.23/+2.64   20-26 +13.41/+2.56   23-26 +10.79/+1.74
+  sa the weight      C   13-19 +15.21/+2.67   20-26 +13.41/+2.56   23-26 +10.80/+1.75
+  us the model alone A   13-19  +1.94/+0.43   20-26  +1.57/+1.27   23-26  +2.22/+1.63
+  us the model alone B   13-19  +1.94/+0.43   20-26  +1.57/+1.27   23-26  +2.22/+1.63
+  us the model alone C   13-19  +1.94/+0.43   20-26  +1.57/+1.27   23-26  +2.22/+1.63
+  us the weight      A   13-19  +2.20/+0.48   20-26  +2.82/+1.59   23-26  +3.45/+1.86
+  us the weight      B   13-19  +2.20/+0.48   20-26  +2.82/+1.59   23-26  +3.45/+1.86
+  us the weight      C   13-19  +2.20/+0.48   20-26  +2.82/+1.59   23-26  +3.45/+1.86
+
+the ground, Saudi:
+  A: 22 of 42 patches agree in all three periods; the same patches as judged: 22 of 22; largest change of any painted period 0.00 points
+  B: 22 of 42 patches agree in all three periods; the same patches as judged: 22 of 22; largest change of any painted period 0.07 points
+  C: 22 of 42 patches agree in all three periods; the same patches as judged: 22 of 22; largest change of any painted period 0.07 points
