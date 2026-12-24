@@ -2,7 +2,7 @@
 Data: <RE_WORK>/../r114/cef (fetch114.py, fetch114b.py, events114.py)."""
 import os, sys, json, pickle, numpy as np, pandas as pd, warnings; warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.dirname(os.environ.get("RE_WORK", ".").rstrip("/")); DATA = os.path.join(BASE, "r114", "cef"); OPEN = os.environ.get("R114_OPEN") == "1"; CUT = "2019-12-31"
-WRONG = {"BMEZ", "BSTZ", "FXBY"}                              # Yahoo's worth ticker belongs to another fund (BME, BST); FXBY is not on an exchange
+WRONG = {"BMEZ", "BSTZ", "FXBY", "RFMZ", "RMMZ"}              # Yahoo's worth ticker belongs to another fund (BME, BST, RFM, RMM; the last two were found after the exam, see RESULTS.md); FXBY is not on an exchange
 REAL = {("PFD", "2008-10-13"), ("TYG", "2020-03-19"), ("SRV", "2009-04-09")}; FROM = {"SRV": "2011-07-01"}      # checked by hand: two real one-day moves, one stretch of broken worth prints
 sys.path.insert(0, HERE); import fetch114 as F
 GROUP = {s: g for g, v in list(F.L.items())[::-1] for s in v.split()}

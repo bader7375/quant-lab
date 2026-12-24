@@ -1,0 +1,6 @@
+633172 rows, 28 indicators without the worth 91s
+line    | 05-07 link +0.087, best tenth +0.44%, best twentieth +0.51%, worst tenth -0.29% | 08-12 link +0.043, best tenth +0.34%, best twentieth +0.35%, worst tenth -0.07% | 13-19 link +0.073, best tenth +0.16%, best twentieth +0.16%, worst tenth -0.26%
+tree    | 05-07 link +0.104, best tenth +0.63%, best twentieth +0.65%, worst tenth -0.44% | 08-12 link +0.045, best tenth +0.36%, best twentieth +0.37%, worst tenth -0.26% | 13-19 link +0.112, best tenth +0.37%, best twentieth +0.45%, worst tenth -0.40%
+both    | 05-07 link +0.101, best tenth +0.50%, best twentieth +0.49%, worst tenth -0.41% | 08-12 link +0.048, best tenth +0.36%, best twentieth +0.42%, worst tenth -0.19% | 13-19 link +0.099, best tenth +0.28%, best twentieth +0.32%, worst tenth -0.36%
+what the trees use most (share of the learning, %): {'kind_lev': 13.2, 'kind_z': 7.5, 'payout': 6.5, 'worth60': 4.9, 'usvol': 4.4, 'price250': 4.2, 'worth250': 4.0, 'month': 3.4, 'kind_ch20': 3.3, 'gaprank3y': 3.3, 'gapz60': 3.2, 'link_worth': 3.2, 'gap': 3.0, 'us60': 2.7, 'worth20': 2.5, 'gapz20': 2.5, 'volp': 2.0, 'allgap': 1.7, 'own_ch5': 1.6, 'worth5': 1.6, 'shock': 1.5, 'volratio': 1.5, 'gapz120': 1.5, 'kind': 1.5}
+139s

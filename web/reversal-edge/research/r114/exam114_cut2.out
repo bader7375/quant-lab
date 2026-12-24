@@ -1,2 +1,6 @@
 cut 2024-06-28, 2022-01-01 to 2024-06-28: largest score difference 0.00e+00; days 625; places filled the same True
-   trades bought 2022-01-01 to 2024-06-28: full data 804, cut data 804, the same buys 804, the same sales 804  129s
+   trades bought 2022-01-01 to 2024-06-28: full data 795, cut data 795, the same buys 795, the same sales 795  158s
+
+real	2m39.961s
+user	4m52.636s
+sys	0m3.780s

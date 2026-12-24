@@ -1,2 +1,6 @@
 cut 2021-06-30, 2020-01-01 to 2021-06-30: largest score difference 0.00e+00; days 377; places filled the same True
-   trades bought 2020-01-01 to 2021-06-30: full data 409, cut data 409, the same buys 409, the same sales 409  104s
+   trades bought 2020-01-01 to 2021-06-30: full data 409, cut data 409, the same buys 409, the same sales 409  92s
+
+real	1m33.630s
+user	2m57.645s
+sys	0m3.209s
