@@ -1,6 +1,6 @@
 """The Rebound 100 picture book for the terminal (research/r109): one document made once from the tested accounts. It changes only when the research changes; the evening list is rebound100.py.
 Usage: RE_WORK=<work folder> R107_OPEN=1 R108_OPEN=1 R109_OPEN=1 python3 reboundbook.py   -> <work>/fable/lab_rebound.json (the terminal's lab/rebound)
-Needs the round's own files (risk109.py make and show, saudi_accounts of round 108) and the prices of rebound100.py fetch."""
+Needs the round's own files (risk109.py make and show, saudi_accounts of round 108, crash109.json, walkmix109.json) and the prices of rebound100.py fetch."""
 import os, sys, json, pickle, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); RS = os.path.join(HERE, "..", "research")
 for p in ("r109", "r108", "r107"): sys.path.insert(0, os.path.join(RS, p))
@@ -40,6 +40,11 @@ def main():
             for h in range(0, 11):
                 e = sa[a] if h == 0 else us[k] if h == 10 else T.mix([(1 - h / 10, sa[a]), (h / 10, us[k])]); x = two(e, P13); mix[f"{a}|{k}|{h}"] = [z for p, _, _ in P13 for z in x[p]]
     doc["mix"] = mix; doc["mixp"] = [p[0] for p in P13]; f13 = two(fund, P13); doc["sp13"] = [z for p, _, _ in P13 for z in f13[p]]; t2 = acc["1"][2]; doc["say"] = dict(trades=len(t2), stocks=int(t2.stock.nunique()))
+    # hard times: the mix's own worst fall since 2004 with its year, and what an October 1987 took from the US pot with the unluckiest of 40 lists (research/r109: crash109.py, third109.py)
+    hard = json.load(open(os.path.join(RS, "r109", "crash109.json"))); assert set(hard["mix"]) == set(mix); doc["hard"] = {k: [v[9], v[12]] for k, v in hard["mix"].items()}; doc["crash"] = {"us": {k: R4(v) for k, v in hard["us"].items()}, "sa": {k: R4(v) for k, v in hard["sa"].items()}}; doc["sp04"] = R4(S.perf(fund, "2004-01-01", END)["dd"])
+    doc["same"] = json.load(open(os.path.join(RS, "r109", "walkmix109.json")))      # slider positions where the choice made each January since 2009 from the past only was always this same mix (walkmix109.py)
+    # an S&P 500 fund with only part of the money in it (0, 10 ... 100%), set back each January: growth 2013-26 and the worst fall since 2004
+    sp_ = [T.mix([(max(z, 1) / 100, fund.loc["2003-12-31":])]) for z in range(0, 101, 10)]; doc["sppart"] = [[0., 0.]] + [[R4(S.perf(e, "2013-01-01", END)["g"]), R4(S.perf(e, "2004-01-01", END)["dd"])] for e in sp_[1:]]
     # the last 60 finished trades with their price path (prices without splits, 45 sessions before the buy to 8 after the sale)
     C, O, X, raw = Q.panel(); D = [str(d.date()) for d in C.index]; pos = {d: i for i, d in enumerate(D)}; names = json.load(open(Q.SYM)); nm = list(C.columns); t = t2[t2.out.notna()].sort_values(["out", "buy"]).tail(60); tr = []; seen = {}
     for r in t.itertuples():

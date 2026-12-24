@@ -63,11 +63,53 @@ What it feels like (`risk109.out`): 97 trades a year, 68% won, winners +5.4% and
 The Saudi and the US pot hardly move together (0.01 to 0.18 on a scale to 1). That is why the mix falls less than its parts.
 
 ## Cautions
-- **A crash like October 1987 would cost the "twice the size" pot about 28%**, so about 14% of all the money when it holds half, plus whatever the Saudi half loses. The years 2013-26 had no such day.
+- **A crash like October 1987 would cost the "twice the size" pot 28% with the list as it is, and up to 39% with other companies in the list** (next section). That is 14% to 20% of all the money when it holds half, plus whatever the Saudi half loses. The years 2013-26 had no such day.
 - The US list was written from memory in 2026: companies that died are missing, and that flatters the growth. The comparison with random strong shares of the same list on the same days is the fair one, and the rule beat all of them in every set.
 - Set A is a small list, and trading in the 1970s cost far more than 0.4%. It tests the pattern, not what a person could have earned.
 - The rule does not work on Saudi shares (round 107). It needs an account that can trade US shares at low cost.
 - Nothing here has been traded. The forward test on paper starts now, with the rule frozen in this folder (`rebound109.py`).
+
+## Harder questions after the exam (24 December; opened data; nothing in the rule was changed or chosen from this)
+**1. Does it hang on which companies are in the list?** (`third109.py`) The list was written from memory in 2026. So a random third of all companies was taken away, 40 times; the 100 most traded were chosen again from the rest.
+
+| Growth a year: middle (lowest to highest) | 1980-89 | 1990-99 | 2000-03 | 2004-12 | 2013-19 | 2020-26 |
+|---|---|---|---|---|---|---|
+| Normal size | +4.3 (+3.2 to +5.6) | +8.4 (+6.4 to +9.8) | +10.7 (+6.9 to +14.7) | +4.6 (+3.0 to +6.3) | +4.8 (+2.9 to +6.6) | +7.4 (+4.4 to +10.1) |
+| The list as it is | +4.8 | +8.2 | +10.5 | +3.8 | +5.6 | +10.3 |
+| Normal size, worst fall | 16.6 (13.6 to 20.2) | 8.9 (7.2 to 13.4) | 7.6 (5.8 to 12.8) | 10.5 (6.6 to 12.6) | 6.0 (4.0 to 8.0) | 16.0 (11.1 to 19.5) |
+| Twice the size, worst fall | 32.5 (26.6 to 39.2) | 17.0 (14.1 to 24.3) | 14.8 (11.4 to 24.5) | 20.6 (13.0 to 24.7) | 11.8 (7.9 to 15.7) | 30.8 (21.7 to 37.2) |
+
+- **It made money in all 40 draws, in all six periods.** The edge does not come from a few names. Without the 100 shares that rose most it still made +4.4 / +4.2 / +6.0 a year (2004-12, 2013-19, 2020-26). Only companies that ended lower than they began: +1.5 / +2.4 / +3.1.
+- **The falls were too kind.** In 2020-26 the list as it is fell 9.4% at normal size; all 40 draws fell more. The reason is the depth of the list, not the names: the 100th of a shorter list is a smaller company, and small companies fell harder in March 2020. With the 67 most traded of what is left (the same depth), 2020-26 fell 9.2% in the middle (6.8 to 11.7).
+- So 2020-26 should be read as about +7% to +10% a year at normal size, not +10.3%.
+
+**2. Does it hang on the length of the list?** With the 40, 50, 67, 80, 100, 120, 150, 200 and 300 most traded shares it made money in all six periods, every time. Lists of up to 100 shares fell 7.7% to 9.4% in 2020-26, longer ones 13.6% to 22.4%. Shorter lists trade less (53 to 88 times a year).
+
+**3. The fall to be ready for.** The deepest October 1987 in the 40 draws: **20% at normal size, 30% at 1.5 times, 39% at twice the size.** The terminal and the plans below use these, not the 14.5 / 21.6 / 28.0 of the list as it is.
+
+**4. The two pots through real crashes, 2004-26** (`crash109.py`). The Saudi side of 2004-12 comes from round 106's library (Strategy A by its price rules and ranker; its other two filters have no data that old). 2004-05 was a bubble whose gains will not come back.
+
+| Growth a year / worst fall | 2004-08 | 2009-12 | 2013-19 | 2020-26 | 2004-26 | Ready for |
+|---|---|---|---|---|---|---|
+| Strategy A alone | +2.0 / 14.0 | +3.3 / 4.2 | +2.6 / 5.9 | +1.1 / 3.8 | +2.2 / 14.0 | 14 |
+| Half A, half US 1.5 times | +4.5 / 12.0 | +4.1 / 5.5 | +5.6 / 5.1 | +8.5 / 7.8 | +6.0 / 12.0 | 15 |
+| **Careful: half A with Leaders (50%), half US 1.5 times** | +15.8 / 13.3 | +10.6 / 7.7 | +8.6 / 6.3 | +12.1 / 8.6 | +11.6 / 13.3 | **15** |
+| **Bold: half A with Leaders (75%), half US twice the size** | +22.9 / 18.3 | +14.2 / 10.8 | +11.5 / 7.9 | +16.5 / 11.2 | +15.9 / 18.3 | **20** |
+| S&P 500 fund | -2.2 / 50.7 | +13.6 / 27.2 | +14.2 / 19.4 | +13.9 / 33.8 | +10.5 / 55.3 | 55 |
+
+"Ready for" is the deeper of the plan's own worst fall since 2004 and what October 1987 would take through the US part with the unluckiest list. If New York 1987 and Riyadh 2006 came at the same moment: 27% (careful), 35% (bold).
+
+**5. Is the mix chosen with hindsight?** (`walkmix109.py`) Each January from 2009 to 2026 the mix was chosen again among 99, from the past only. At a limit of 15% the choice was the careful mix all 18 times; at 20% it was the bold mix all 18 times. So the walk-forward result is the same as the table: 2009-26 +10.4 / 8.6 and +14.0 / 11.2. At some other limits (11%, 18-19%, 22% and above) the January choice was a different mix from today's.
+
+**6. The waiting money** (`idle109.py`, `idlemix109.py`; arithmetic). On an average day only 14% of the US pot is in shares (28% at twice the size). Had the rest earned the 13-week US government rate less 0.25%:
+
+| Growth a year / worst fall | 1972-2026 | 2013-19 | 2020-26 | 2023-26 |
+|---|---|---|---|---|
+| US pot, normal size | +6.2 / 14.5 becomes +10.1 / 14.2 | +5.6 becomes +6.1 | +10.3 becomes +12.8 | +10.7 becomes +14.7 |
+| Careful mix | | +8.6 becomes +9.1 | +12.0 becomes +14.3 | +10.1 becomes +13.6 |
+| Bold mix | | +11.5 becomes +12.0 | +16.3 becomes +18.4 | +13.7 becomes +16.8 |
+
+(The Saudi accounts were rebuilt with today's ranker for this table; they differ from the stored ones by up to 2.8% in level.)
 
 ## The paper record (started 24 December 2026)
 The rule is frozen. `fable/rebound100.py` writes each evening's list from fresh prices (3.5 years are enough) and follows two paper accounts from empty, one with the tested size and one with twice the size.
@@ -76,4 +118,4 @@ The rule is frozen. `fable/rebound100.py` writes each evening's list from fresh 
 - Nothing runs by itself. A daily paper list needs the user's yes.
 
 ## Files
-`PREREG.md` (plan, committed before the exam) · `exam109.py`, `exam109_us70.out`, `exam109_w90.out` (every variant) · `rebound109.py` (the daily form) · `replay109.py/.out` (line 7) · `risk109.py/.out` · `together109.py/.out` · `checkpaper109.py` · `paper.json` (evening by evening, as first written)
+`PREREG.md` (plan, committed before the exam) · `exam109.py`, `exam109_us70.out`, `exam109_w90.out` (every variant) · `rebound109.py` (the daily form) · `replay109.py/.out` (line 7) · `risk109.py/.out` · `together109.py/.out` · `third109.py`, `third109_*.out` · `crash109.py/.out/.json` · `walkmix109.py/.out/.json` · `idle109.py/.out` · `idlemix109.py/.out` · `checkpaper109.py` · `paper.json` (evening by evening, as first written)

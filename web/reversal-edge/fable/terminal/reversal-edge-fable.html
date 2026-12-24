@@ -166,6 +166,7 @@ tr.sm td{padding-top:0;color:var(--mut);font-size:14px}tr:has(+tr.sm) td{border-
 button.hrow{width:100%;text-align:left}
 @media(min-width:700px){.stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}.names{min-height:3em}}
 /* ---- Rebound 100 ---- */
+.list.bad>li{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:baseline;padding:10px 0;font-size:15px;line-height:1.4}.list.bad i{grid-column:1/-1;height:6px;border-radius:3px;display:block}
 .mixbar{display:flex;gap:2px;height:16px;margin-top:14px}.mixbar i{border-radius:4px}.mixwho{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;font-size:14px;line-height:1.4;color:var(--ink2)}.mixwho b{display:block;color:var(--ink);font-size:16px}
 .gauge{position:relative;height:14px;margin:20px 0 8px}.gauge i{position:absolute;top:0;bottom:0}.gauge i:first-child{border-radius:0 7px 7px 0}.gauge i:nth-child(2){border-radius:7px 0 0 7px;border-right:2px solid var(--bg)}.gauge b{position:absolute;top:-5px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#ffd27a;border:3px solid var(--ink)}
 /* ---- the proof ---- */
@@ -1390,7 +1391,7 @@ function pfRecord() {
 }
 
 /* ---------- Rebound 100 (research round 109): US reversals, on paper. One screen: what it is, how much of it suits your nerves, its list for the next open, its trades, its exam ---------- */
-const RB = { size: ["1", "1.5", "2"].includes(store.get("rbsize")) ? store.get("rbsize") : "1", fall: clamp(+(store.get("rbfall") || 15), 5, 30), lead: store.get("rblead") !== "no", pick: null, t: 0, all: false, pot: Math.max(0, +(store.get("rbpot") || 0)) || 0, fee: Math.max(0, +(store.get("rbfee") || 0)) || 0 };
+const RB = { size: ["1", "1.5", "2"].includes(store.get("rbsize")) ? store.get("rbsize") : "1", fall: clamp(+(store.get("rbfall") || 15), 10, 40), lead: store.get("rblead") !== "no", pick: null, t: 0, all: false, pot: Math.max(0, +(store.get("rbpot") || 0)) || 0, fee: Math.max(0, +(store.get("rbfee") || 0)) || 0 };
 const RSIZE = { "1": ["Normal size", "normal size", 5, 2.5], "1.5": ["1.5 times", "1.5 times the size", 7.5, 3.75], "2": ["Twice the size", "twice the size", 10, 5] };
 Object.assign(MEAN, {
   reversal: ["Reversal", "Buying a share after a sharp fall because such falls often come back part of the way in the next days."],
@@ -1398,6 +1399,7 @@ Object.assign(MEAN, {
   pot: ["Pot", "A part of your money that follows its own rule with its own cash. Here one pot trades Saudi stocks and one trades US shares."],
   wobble: ["Normal swing", "How much this share usually moves in that many days. Counting in normal swings makes a quiet share and a wild one comparable."],
   crash87: ["October 1987", "On 19 October 1987 the S&P 500 fell about 20% in one day, the worst day in its history. It was then a third below its high of that August."],
+  crash06: ["The Saudi crash of 2006", "Saudi stocks reached their high in February 2006 and lost more than half of their value by the end of that year."],
   bankrupt: ["Random accounts", "200 made-up accounts that bought random shares from the same list on the same days, with the same sizes and the same way of selling. A rule must beat them to show that its choice matters."]
 });
 const loadReb = () => !G.db || G.reb ? Promise.resolve(G.reb) : once("reb", () => Promise.all([readDoc("lab/rebound"), readDoc("lab/rebpaper")]).then(d => { G.rebp = d[1]; if (d[0]) G.reb = d[0]; else G.err.reb = "it has not been written yet"; return G.reb; }));
@@ -1407,18 +1409,19 @@ const rbTimes = v => { const x = Math.exp(v / 1000) * 1000; return "SAR " + (x >
 /* ---- the mixes: a Saudi pot and a US pot, set back to their shares each January. Growth and falls are stored day by day; the drawn line is weekly ---- */
 const rbMix = (s, k, h) => { const v = G.reb.mix[`${s}|${k}|${h}`], o = {}; if (!v) return null; G.reb.mixp.forEach((p, i) => { o[p] = { g: v[2 * i], dd: v[2 * i + 1] }; }); return o; };
 let rbList = null;
-function rbMixes() {                                                         /* need: the worst fall of 2013-26, or what an October 1987 would take from the US pot, whichever is deeper */
-  if (rbList) return rbList; const L = [], c = k => G.reb.per[k]["1980-89"][1];
-  for (const s of ["A", "L50", "L75"]) for (const k of ["1", "1.5", "2"]) for (let h = 0; h <= 10; h++) { if ((h === 0 && k !== "1") || (h === 10 && s !== "A")) continue; const m = rbMix(s, k, h); if (m) L.push({ s, k, h, m, g: m["2013-26"].g, crash: h / 10 * c(k), need: Math.max(m["2013-26"].dd, h / 10 * c(k)) }); }
+function rbMixes() {                                                         /* need: the mix's own worst fall since 2004 (Saudi crash of 2006 and world crash of 2008 included), or what an October 1987 took from the US pot with the unluckiest of 40 lists of companies, whichever is deeper */
+  if (rbList) return rbList; const L = [], C = G.reb.crash;
+  for (const s of ["A", "L50", "L75"]) for (const k of ["1", "1.5", "2"]) for (let h = 0; h <= 10; h++) { if ((h === 0 && k !== "1") || (h === 10 && s !== "A")) continue; const m = rbMix(s, k, h); const q = G.reb.hard[`${s}|${k}|${h}`]; if (m) L.push({ s, k, h, m, g: m["2013-26"].g, was: q[0], in: q[1], crash: h / 10 * C.us[k], both: h / 10 * C.us[k] + (1 - h / 10) * C.sa[s], need: Math.max(q[0], h / 10 * C.us[k]) }); }
   return rbList = L;
 }
 const rbOpen = () => rbMixes().filter(o => RB.lead || o.s === "A");
-const rbBest = () => { const L = rbOpen(), a = L.filter(o => o.need <= RB.fall / 100 + .0005); return a.length ? a.sort((x, y) => y.g - x.g || x.need - y.need)[0] : L.slice().sort((x, y) => x.need - y.need)[0]; };
+const rbBest = () => { const L = rbOpen(), a = L.filter(o => o.need <= RB.fall / 100 + .001); return a.length ? a.sort((x, y) => y.g - x.g || x.need - y.need)[0] : L.slice().sort((x, y) => x.need - y.need)[0]; };
 const rbNow = () => RB.pick && rbOpen().find(o => `${o.s}|${o.k}|${o.h}` === RB.pick) || rbBest();
 function rbPath(o) {
   const R = G.reb, A = R.sa[o.s], U = R.us[o.k], i0 = Math.round((utc(R.sa0) - utc(R.first)) / 6048e5), y = i => rbDay(i0 + i).slice(0, 4), w = o.h / 10; let a = 1 - w, b = w; const v = [1];
   for (let i = 1; i < A.length; i++) { a *= Math.exp((A[i] - A[i - 1]) / 1e4); b *= Math.exp((U[i0 + i] - U[i0 + i - 1]) / 1e3); const t = a + b; v.push(t); if (y(i + 1) !== y(i)) { a = t * (1 - w); b = t * w; } } return { i0, v };
 }
+const rbWhen = y => y < 2008 ? ["2006", term("crash06", "the Saudi crash of 2006")] : y < 2010 ? ["2008", "the world crash of 2008"] : [String(y), String(y)];
 const saWords = s => s === "A" ? "your plan, as it is" : `your plan with the Leaders (${s === "L50" ? 50 : 75}%)`;
 
 /* ---- the screen ---- */
@@ -1430,9 +1433,9 @@ function vRebound() {
 <div class="tools">${seg("rbsize", ["1", "1.5", "2"].map(k => [k, RSIZE[k][0]]), RB.size, "How big each trade is", true)}</div><div id="rbstats">${rbStats()}</div></div>
 <div>${fig("fifty", "What SAR 1,000 became since 1972: Rebound 100 against the S&P 500")}<div id="rbkey">${rbKey()}</div></div></div></section>
 <section class="wrap sec" id="rbmix"><h2>How deep a fall could you sit through?</h2><p class="sub">Every plan falls now and then. Choose the deepest fall you could watch without selling. You get the tested mix of your Saudi plan and Rebound 100 that grew the most within it.</p>
-<div class="cols two" style="margin-top:4px"><div><div class="slide"><label for="rbfall" id="rbfsay"></label><input type="range" id="rbfall" min="5" max="30" step="1" value="${RB.fall}"></div>
+<div class="cols two" style="margin-top:4px"><div><div class="slide"><label for="rbfall" id="rbfsay"></label><input type="range" id="rbfall" min="10" max="40" step="1" value="${RB.fall}"></div>
 <label class="tick"><input type="checkbox" id="rblead"${RB.lead ? " checked" : ""}> May use ${term("leaders", "the Leaders")} in the Saudi part</label><div id="rbout"></div></div>
-<div>${fig("rbmap", "Every mix: growth a year against the fall to be ready for")}<p class="note" style="margin-top:8px">Each dot is one mix. Tap one to look at it.</p></div></div>
+<div>${fig("rbmap", "Every mix: growth a year against the fall to be ready for")}<p class="note" style="margin-top:8px">Each dot is one mix. Tap one to look at it. The grey line is an ${term("sp500", "S&P 500")} fund with only a part of your money in it. With all of it, the fall was ${pct(R.sp04, 0, false)}, in 2008.</p></div></div>
 <div style="margin-top:26px">${fig("rbgrow", "SAR 100,000 since 2013: the mix, your plan alone and the S&P 500")}<div id="rbgkey"></div></div></section>
 <section class="wrap sec" id="rbtonight">${rbTonight()}</section>
 <section class="wrap sec"><div class="cols two"><div><h2>Its last ${R.trades.length} trades, one by one</h2><p class="sub">The newest finished trades of the tested account, none left out. Tap a bar, or step through them.</p>${fig("rbstrip", "The result of each of the last trades")}<div id="rbtsay"></div></div><div>${fig("rbtrade", "The price of the share around the trade")}${legend([["var(--och)", "bought", "dt"], ["var(--ink)", "sold", "dt"]])}</div></div></section>
@@ -1443,7 +1446,8 @@ function vRebound() {
     [`Better than ${esc("luck")}`, `It beat all 400 ${"random accounts"} in each test.`],
     ["Survives bad conditions", "Still made money with double costs, and when every trade came one day late."],
     ["Not a lucky setting", "All 54 neighbour settings made money too."],
-    ["Can be followed by hand", "Read evening by evening since 2004, it gave the same 2,298 trades."]].map(g => `<li><i class="mk y">✓</i><span><b>${g[0]}</b><small>${g[1]}</small></span></li>`).join("")}</ul></div>
+    ["Can be followed by hand", "Read evening by evening since 2004, it gave the same 2,298 trades."],
+    ["Checked afterwards: not a lucky list of companies", "A third of the companies was taken away at random, 40 times. It made money every time, in every period since 1980."]].map(g => `<li><i class="mk y">✓</i><span><b>${g[0]}</b><small>${g[1]}</small></span></li>`).join("")}</ul></div>
 <div><h2>What failed before it</h2><ul class="gates exam">${[
     ["Round 107: 700 US shares and 39 countries", "Its average trade made money in 32 of the 39 countries, but the account fell 27% in the US and 33% abroad. That is too deep."],
     ["Round 108: the 100 most traded shares", "In October 1987 it fell 26%, because it could hold 20 shares when the crash came."],
@@ -1452,8 +1456,10 @@ function vRebound() {
 <details><summary>All years in numbers</summary><div id="rbper">${rbPer()}</div></details></div></div></section>
 <section class="wrap sec"><div class="cols two"><div><h2>Before any real money</h2><ul class="list limits">
 <li><b>You need a cheap US account.</b> The test takes 0.4% for each trade. With 1.5% almost nothing is left (${pct(.014)} a year at normal size).</li>
-<li><b>A crash can come in one day.</b> In ${term("crash87", "October 1987")} it fell 14.5% at normal size and 28% at twice the size. There is no stop-loss, because stops made it worse.</li>
+<li><b>A crash can come in one day.</b> In ${term("crash87", "October 1987")} it fell 14.5% at normal size and 28% at twice the size. With other companies in the list it was up to 20% and 39%. Be ready for the deeper one. There is no stop-loss, because stops made it worse.</li>
+<li><b>Most of the money waits.</b> On average only 14% is in shares at normal size, and 28% at twice the size. The test gives the waiting money nothing. In a low-risk money market fund, normal size would have made ${pct(.101)} a year since 1972 instead of ${pct(.062)}.</li>
 <li><b>Dead companies are missing.</b> The list was made in 2026, so firms that went bankrupt are not in it. If 1 in 100 bad-weather buys had gone to zero, growth would have been ${pct(.055)} a year instead of ${pct(.062)}.</li>
+<li><b>US tax.</b> When the owner dies, US law can tax US shares worth more than $60,000. Ask your broker or a tax adviser before the US part grows that large.</li>
 <li><b>It is new.</b> Its paper record starts on 24 December 2026. No real money has followed it.</li></ul></div>
 <div><h2>Can your account carry it?</h2><p class="sub">A fixed fee eats small trades. Type what your broker takes.</p>
 <div class="pair" style="margin-top:14px"><label><span class="mut" style="font-size:14px">US pot, in riyals</span><input id="rbpot" class="fld" inputmode="numeric" autocomplete="off" placeholder="like 50000" value="${RB.pot || ""}"></label><label><span class="mut" style="font-size:14px">Fee per order, in $</span><input id="rbfee" class="fld" inputmode="decimal" autocomplete="off" placeholder="0 or 1.99" value="${RB.fee || ""}"></label></div><div id="rbcost">${rbCost()}</div></div></div></section>`;
@@ -1464,7 +1470,7 @@ const rbKey = () => legend([["var(--och)", "Rebound 100, " + RSIZE[RB.size][1]],
 function rbStats() {
   const R = G.reb, p = R.per[RB.size]["1972-2026"], s = R.per.sp["1972-2026"], f = R.feel[RB.size], z = RSIZE[RB.size];
   return `<div class="stats four" style="grid-template-columns:repeat(2,minmax(0,1fr))">${stat(`<span class="up">${pct(p[0])}</span>`, term("growth", "growth a year"), `S&P 500: ${pct(s[0])}`)}${stat(pct(p[1], 1, false), term("fall", "worst fall"), `S&P 500: ${pct(s[1], 1, false)}`)}${stat(num(f.py, 0), "trades a year", `from ${f.fewest[1]} to ${f.most[1]}`)}${stat(pct(f.win, 0, false), "of its trades won", `average trade ${pct(f.avg)}`)}</div>
-<p class="note">US prices from 1972 to 2026, after costs. In calm weather each trade takes ${num(z[2], z[2] % 1 ? 1 : 0)}% of the money, in bad weather ${num(z[3], z[3] % 1 ? 2 : 0).replace(/0$/, "")}%.${RB.size === "1" ? " This is the size that passed the exam." : " A bigger size is the same rule with bigger trades: more growth, deeper falls."}</p>`;
+<p class="note">US prices from 1972 to 2026, after costs. In calm weather each trade takes ${num(z[2], z[2] % 1 ? 1 : 0)}% of the money, in bad weather ${num(z[3], z[3] % 1 ? 2 : 0).replace(/0$/, "")}%.${RB.size === "1" ? " This is the size that passed the exam." : " A bigger size is the same rule with bigger trades: more growth, deeper falls."} With other companies in the list the worst fall was up to ${pct(R.crash.us[RB.size], 0, false)}.</p>`;
 }
 function rbPer() {
   const R = G.reb, P = Object.keys(R.per.sp), cell = q => `<td><b class="${tone(q[0])}">${pct(q[0])}</b><br><small class="mut">fell ${pct(q[1], 1, false)}</small></td>`;
@@ -1489,21 +1495,23 @@ function rbOut() {
   const o = rbNow(), R = G.reb, el = $("#rbout"); if (!el || !o) return; const P = ["2013-19", "2020-26", "2023-26"], z = rbMix("A", "1", 0), sp = {}; R.mixp.forEach((p, i) => { sp[p] = { g: R.sp13[2 * i], dd: R.sp13[2 * i + 1] }; }); const all = o.m["2013-26"], us = o.h * 10, base = G.acct || 1e5;
   $("#rbfsay").innerHTML = `<b>A fall of ${RB.fall}%</b><span class="mut">: ${sar(base)} shows ${sar(base * (1 - RB.fall / 100))} for a while</span>`; $("#rbfall").setAttribute("aria-valuetext", RB.fall + " percent");
   const nA = o.s === "A" ? 9 : 59, per = (us < 100 ? nA : 0) + (us ? 102 : 0);
-  el.innerHTML = `<div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px">${stat(`<span class="up">${pct(all.g)}</span>`, term("growth", "growth a year"), "2013 to 2026")}${stat(pct(o.need, 0, false), "fall to be ready for", o.crash > all.dd + .0005 ? "a crash like 1987" : "worst since 2013")}${stat((per > 20 ? "~" : "") + (per > 20 ? Math.round(per / 10) * 10 : per), "trades a year", us && us < 100 ? "both parts" : us ? "US" : "Saudi")}</div>
+  el.innerHTML = `<div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px">${stat(`<span class="up">${pct(all.g)}</span>`, term("growth", "growth a year"), "2013 to 2026")}${stat(pct(o.need, 0, false), "fall to be ready for", o.crash >= o.was ? "a crash like 1987" : "as in " + rbWhen(o.in)[0])}${stat((per > 20 ? "~" : "") + (per > 20 ? Math.round(per / 10) * 10 : per), "trades a year", us && us < 100 ? "both parts" : us ? "US" : "Saudi")}</div>
 <div class="mixbar" role="img" aria-label="${100 - us}% Saudi, ${us}% US">${us < 100 ? `<i style="flex:${100 - us};background:var(--pet)"></i>` : ""}${us ? `<i style="flex:${us};background:var(--och)"></i>` : ""}</div>
 <div class="mixwho">${us < 100 ? `<span><b>${100 - us}% Saudi</b> ${saWords(o.s)}</span>` : "<span></span>"}${us ? `<span style="text-align:right"><b>${us}% US</b> Rebound 100, ${RSIZE[o.k][1]}</span>` : ""}</div>
 <table style="margin-top:12px"><thead><tr><th></th>${P.map(p => `<th>${yrs(p)}</th>`).join("")}</tr></thead><tbody><tr><td>${term("growth", "Growth a year")}</td>${P.map(p => `<td><b class="${tone(o.m[p].g)}">${pct(o.m[p].g)}</b></td>`).join("")}</tr><tr class="sm"><td>your plan alone</td>${P.map(p => `<td>${pct(z[p].g)}</td>`).join("")}</tr><tr class="sm"><td>S&P 500</td>${P.map(p => `<td>${pct(sp[p].g)}</td>`).join("")}</tr>
 <tr><td>${term("fall", "Worst fall")}</td>${P.map(p => `<td><b>${pct(o.m[p].dd, 1, false)}</b></td>`).join("")}</tr><tr class="sm"><td>your plan alone</td>${P.map(p => `<td>${pct(z[p].dd, 1, false)}</td>`).join("")}</tr><tr class="sm"><td>S&P 500</td>${P.map(p => `<td>${pct(sp[p].dd, 1, false)}</td>`).join("")}</tr></tbody></table>
-<p class="note">${us ? `The years since 2013 had no crash like ${term("crash87", "October 1987")}. One would take about ${pct(o.crash, 0, false)} of all your money through the US part, and more if Saudi stocks fall with it. ` : ""}${us ? `The US part also did better lately than over 55 years (${pct(R.per[o.k]["2020-26"][0])} against ${pct(R.per[o.k]["1972-2026"][0])} a year), so expect less than this table. ` : ""}The parts are set back to their shares each January. Tested on past prices, after costs. Nothing changes without your yes.</p>`;
+<h3 style="margin-top:22px">Bad times to be ready for</h3><ul class="list bad">${[[`Its deepest fall since 2004, in ${rbWhen(o.in)[1]}`, o.was, "plum"], us ? [`New York crashes as in ${term("crash87", "October 1987")}`, o.crash, "plum"] : 0, us && us < 100 ? ["Both crashes at the same time", o.both, "plum"] : 0, ["All your money in an S&P 500 fund, in 2008", R.sp04, "mut"]].filter(Boolean).map(q => `<li><span>${q[0]}</span><b>${pct(q[1], 0, false)}</b><i style="width:${(100 * q[1] / .6).toFixed(1)}%;background:var(--${q[2]})"></i></li>`).join("")}</ul>
+<p class="note">${us ? `The US part also did better lately than over 55 years (${pct(R.per[o.k]["2020-26"][0])} against ${pct(R.per[o.k]["1972-2026"][0])} a year), so expect less than this table. ` : ""}${!RB.pick && (R.same[RB.lead ? "1" : "0"] || []).includes(RB.fall) ? "Choosing again each January with only the past in hand gave this same mix every year since 2009. " : ""}The parts are set back to their shares each January. Tested on past prices, after costs. Nothing changes without your yes.</p>`;
   $("#rbgkey").innerHTML = legend([["var(--plum)", "this mix"], ["var(--pet)", "your plan alone"], ["var(--mut)", "S&P 500"]]); redraw("rbmap", "rbgrow");
 }
 FIG.rbmap = (el, W) => {
-  const L_ = rbOpen(), o = rbNow(), R = G.reb, H = Math.round(clamp(W * .82, 290, 400)), L = 38, Q = 8, T = 16, B = 40, mx = .37, hi = Math.max(...L_.map(q => q.g), R.sp13[6]) * 1.14, x = v => L + (W - L - Q) * v / mx, y = v => T + (H - T - B) * (1 - v / hi), lim = RB.fall / 100, plan = rbMixes().find(q => q.s === "A" && q.h === 0);
+  const L_ = rbOpen(), o = rbNow(), R = G.reb, H = Math.round(clamp(W * .82, 290, 400)), L = 38, Q = 8, T = 16, B = 40, mx = .42, hi = Math.max(...L_.map(q => q.g)) * 1.14, x = v => L + (W - L - Q) * v / mx, y = v => T + (H - T - B) * (1 - v / hi), lim = RB.fall / 100, plan = rbMixes().find(q => q.s === "A" && q.h === 0);
   let g = `<rect x="${f1(x(lim))}" y="${T - 8}" width="${f1(W - Q - x(lim))}" height="${H - T - B + 8}" fill="var(--dnbg)" opacity=".55"/>`;
-  steps(0, hi, 4).forEach(v => { g += `<line class="grid" x1="${L}" x2="${W - Q}" y1="${f1(y(v))}" y2="${f1(y(v))}"/>` + txt(L - 6, y(v) + 4.5, pct(v, 0, false), { a: "end" }); }); [0, .1, .2, .3].forEach(v => { g += txt(x(v), H - B + 19, pct(v, 0, false), { a: v ? "middle" : "start" }); });
+  steps(0, hi, 4).forEach(v => { g += `<line class="grid" x1="${L}" x2="${W - Q}" y1="${f1(y(v))}" y2="${f1(y(v))}"/>` + txt(L - 6, y(v) + 4.5, pct(v, 0, false), { a: "end" }); }); [0, .1, .2, .3, .4].forEach(v => { g += txt(x(v), H - B + 19, pct(v, 0, false), { a: v ? "middle" : "start" }); });
   g += txt(W - Q, H - 4, "the fall to be ready for", { a: "end", c: "ink2" }) + `<line x1="${f1(x(lim))}" x2="${f1(x(lim))}" y1="${T - 8}" y2="${H - B}" stroke="var(--dn)" stroke-width="2"/>` + (x(lim) < W - 120 ? txt(W - Q - 6, H - B - 10, "too deep for you", { a: "end", f: "var(--dnink)" }) : "");
-  L_.forEach(q => { const on = q.need <= lim + .0005; g += `<circle cx="${f1(x(q.need))}" cy="${f1(y(q.g))}" r="4" fill="var(--plum)" opacity="${on ? .55 : .2}"/>`; });
-  const X0 = x(plan.need), Y0 = y(plan.g), XS = x(R.sp13[7]), YS = y(R.sp13[6]); g += `<circle cx="${f1(X0)}" cy="${f1(Y0)}" r="7" fill="var(--pet)" stroke="var(--bg)" stroke-width="2"/>` + txt(X0 + 12, Y0 + 5, "your plan", { c: "halo strong" }) + `<circle cx="${f1(XS)}" cy="${f1(YS)}" r="7" fill="var(--mut)" stroke="var(--bg)" stroke-width="2"/>` + txt(Math.min(XS, W - Q - 28), YS + 24, "S&P 500", { a: "middle", c: "halo strong" });
+  const sp = R.sppart.map(q => [q[1], q[0]]), cut = sp.findIndex(q => q[0] > mx), e_ = sp[cut], d_ = sp[cut - 1], f_ = (mx - d_[0]) / (e_[0] - d_[0]), sl = sp.slice(0, cut).concat([[mx, d_[1] + f_ * (e_[1] - d_[1])]]); g += `<path d="${path(sl.map(q => [x(q[0]), y(q[1])]))}" fill="none" stroke="var(--mut)" stroke-width="2"/>` + txt(W - Q, y(sl[sl.length - 1][1]) + 52, "S&P 500 fund", { a: "end", c: "halo strong" });
+  L_.forEach(q => { const on = q.need <= lim + .001; g += `<circle cx="${f1(x(q.need))}" cy="${f1(y(q.g))}" r="4" fill="var(--plum)" opacity="${on ? .55 : .2}"/>`; });
+  const X0 = x(plan.need), Y0 = y(plan.g); g += `<circle cx="${f1(X0)}" cy="${f1(Y0)}" r="7" fill="var(--pet)" stroke="var(--bg)" stroke-width="2"/>` + txt(X0 - 12, Y0 + 5, "your plan", { a: "end", c: "halo strong" });
   const cx = x(o.need), cy = y(o.g); g += `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="9" fill="var(--plum)" stroke="var(--bg)" stroke-width="2"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="13" fill="none" stroke="var(--plum)" stroke-width="2"/>` + txt(clamp(cx, L + 34, W - 40), cy - 20 < 12 ? cy + 32 : cy - 20, pct(o.g), { a: "middle", c: "strong halo" });
   el.innerHTML = svg(W, H, g, "Every mix as a dot: growth a year against the fall to be ready for"); const s = $("svg", el); s.style.cursor = "pointer";
   s.addEventListener("click", e => { const r = s.getBoundingClientRect(), k = W / r.width, ex = (e.clientX - r.left) * k, ey = (e.clientY - r.top) * k; let b = 34, m = null; L_.forEach(q => { const d = Math.hypot(x(q.need) - ex, y(q.g) - ey); if (d < b) { b = d; m = q; } }); if (m) { RB.pick = `${m.s}|${m.k}|${m.h}`; rbOut(); } });

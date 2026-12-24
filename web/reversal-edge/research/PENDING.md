@@ -2,6 +2,26 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+28. OPEN since 2026-12-24 (the user: "I am not deciding yet. Just I want to reach to the best strategy. That has low risk, high reward, and a lot
+   of trading opportunities. I like reversals"): rounds 107-109. **"Rebound 100" (r109/RESULTS.md) PASSED all seven registered tests on two sets of
+   closed years** (US 1972-79, eleven other countries 1997-2000): the 100 most traded US shares, bought after a sharp 3-day dip when they are strong
+   and the US weather is calm, or after a very deep fall when it is not; sold at the bounce or after 20 sessions. Two rounds before it failed on
+   their worst falls and are kept in the records (107: about 700 US shares and 39 countries; 108: the same 100 shares with 20 places in calm weather).
+   Nothing traded changed. The rule is frozen, and its paper record starts with the list of 2026-12-23 (no orders; r109/paper.json).
+   One account in two pots, half Saudi and half US, set back to halves each January; 0.4% costs, waiting money earns nothing:
+   | Growth a year / worst fall | 2004-08 | 2009-12 | 2013-19 | 2020-26 | 2023-26 | Be ready for | Trades a year |
+   |---|---|---|---|---|---|---|---|
+   | Strategy A alone (live) | +2.0 / 14.0 | +3.3 / 4.2 | +2.6 / 5.9 | +1.1 / 3.8 | +0.9 / 3.4 | 14% | 9 |
+   | half A, half Rebound at 1.5 times | +4.5 / 12.0 | +4.1 / 5.5 | +5.6 / 5.1 | +8.5 / 7.8 | +8.6 / 6.1 | 15% | about 110 |
+   | CAREFUL: half A with the Leaders (50%), half Rebound at 1.5 times | +15.8 / 13.3 | +10.6 / 7.7 | +8.6 / 6.3 | +12.1 / 8.6 | +10.3 / 5.9 | 15% | about 160 |
+   | BOLD: half A with the Leaders (75%), half Rebound at twice the size | +22.9 / 18.3 | +14.2 / 10.8 | +11.5 / 7.9 | +16.5 / 11.2 | +14.0 / 7.9 | 20% | about 160 |
+   | S&P 500 fund | -2.2 / 50.7 | +13.6 / 27.2 | +14.2 / 19.4 | +13.9 / 33.8 | +19.4 / 18.8 | 55% | - |
+   "Be ready for" is the deeper of the plan's own worst fall since 2004 and an October 1987 in New York with the unluckiest of 40 lists of companies.
+   Both crashes at the same moment: 27% (careful), 35% (bold). Choosing the mix again every January since 2009 from the past only gave the same two
+   mixes every time. The 2004-08 row holds the Saudi bubble of 2005, whose gains will not come back.
+   DECISIONS for the user, when they want to decide: (a) one small new daily task that writes the Rebound 100 paper list before each New York open
+   (fable/schedule_prompt_rebound.txt; no existing task changes); (b) can their broker trade US shares, and at what fee; (c) careful, bold or neither,
+   which includes the calm engine of item 27. The advice: paper first, at least until about 50 trades are finished (roughly half a year).
 27. OPEN since 2026-12-23 (the user: "I have system I want to upgrde it ... like everything inside. from the chart and visuals until the
    strategy by itself"): round 106 (r106/RESULTS.md). A second engine for calm weather next to Strategy A. The Leaders (the ten stocks the
    ranker likes most, checked once a week, sold when the weather turns) PASSED all seven registered tests, but by the registered order the

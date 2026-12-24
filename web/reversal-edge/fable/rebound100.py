@@ -12,7 +12,7 @@ for p in ("r107", "r109", "edge26"): sys.path.insert(0, os.path.join(RS, p))
 import clean107 as CL, rebound109 as RB, yf
 WORK = os.environ["RE_WORK"]; DIR = os.path.join(WORK, "us100"); OUT = os.path.join(WORK, "fable", "lab_rebpaper.json"); SYM = os.path.join(HERE, "us100_symbols.json")
 FIRST = "2026-12-23"                                                                       # the first evening of the paper account: orders for the open of 24 December 2026
-SIZES = {"1": (.05, .025), "2": (.10, .05)}
+SIZES = {"1": (.05, .025), "2": (.10, .05), "1.5": (.075, .0375)}
 SHUT = {"2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"}      # New York holidays
 R = lambda x, n=2: None if x is None or not np.isfinite(x) else round(float(x), n)
 
@@ -70,13 +70,13 @@ def run(folder=DIR, keep_trades=60):
     keep = [said.get(q["d"], {k: q[k] for k in ("d", "w", "buy", "sell")}) for q in days]
     return dict(v=1, asof=D[-1], next=next_session(D[-1]), first=FIRST, weather=R(e["weather"]), calm=calm, line=RB.RB.R["calm"], dip=RB.RB.R["dip"], deep=RB.RB.R["deep"], lead=RB.RB.R["lead"], shares=[row(j) for j in el],
                 buys=[dict(sym=nm[j], name=info(j), kind=h, close=R(raw.values[last, j]), z3=R(e["z3"][j]), S=R(e["S"][j]), up=R(e["up"][j], 3)) for h in (0, 1) for j in d.buys[h]], sells=[p for p in pos if p["sell"]], pos=pos, trades=trades[-keep_trades:], count=len(trades),
-                eq=[[q["d"], q["eq"]["1"], q["eq"]["2"]] for q in days], said=keep, changed=changed)
+                eq=[[q["d"], q["eq"]["1"], q["eq"]["2"], q["eq"]["1.5"]] for q in days], said=keep, changed=changed)
 
 
 def words(z):
     w = f"the US weather is {z['weather']:+.2f} ({'calm' if z['calm'] else 'not calm'}; calm is above {z['line']})"; o = [f"Rebound 100 on paper, close of {z['asof']}: {w}."]
     b = "; ".join(f"{p['sym']} ({'calm-weather dip, 5%' if p['kind'] == 0 else 'deep fall, 2.5%'})" for p in z["buys"]); s = "; ".join(f"{p['sym']} ({100 * p['now']:+.1f}%)" for p in z["sells"]); o.append(f"For the New York open of {z['next']}: buy {b or 'nothing'}; sell {s or 'nothing'}.")
-    o.append(f"Holding {len(z['pos'])}. Finished trades since {z['first']}: {z['count']}. Paper account {100 * (z['eq'][-1][1] - 1):+.2f}% (twice the size {100 * (z['eq'][-1][2] - 1):+.2f}%).")
+    o.append(f"Holding {len(z['pos'])}. Finished trades since {z['first']}: {z['count']}. Paper account {100 * (z['eq'][-1][1] - 1):+.2f}% (1.5 times {100 * (z['eq'][-1][3] - 1):+.2f}%, twice the size {100 * (z['eq'][-1][2] - 1):+.2f}%).")
     if z["changed"]: o.append("Yahoo changed prices afterwards; these evenings would read differently today: " + ", ".join(z["changed"]) + ".")
     return "\n".join(o)
 

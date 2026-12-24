@@ -1,4 +1,4 @@
-# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated the same evening after round 106 and the new terminal)
+# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated 2026-12-24 after rounds 107-109, "Rebound 100")
 
 For a new conversation. It holds what is needed to carry on the work, not the story of how we got here. Every fact comes from
 the repo files or from the two 2026-12-23 sessions. Repo `bader7375/quant-lab`, branch **`claude/cool-franklin-k81mby`** (not merged
@@ -108,6 +108,11 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   2020-26. In one real account it is +12.5% / 18.1%, because the full-size book runs out of cash and skips signals. Use
   `research/r106/mix106.py`.
 - **A rule that decides once a week carries luck from its weekday.** Always report all five weekdays and their average.
+- **Rebound (rounds 107-108, before round 109 passed).** The same dip rule on about 700 US shares and in 39 countries makes money on average (32 of 39
+  countries) but falls too deep: 27% in the US, 33% abroad. On the 100 most traded US shares with 20 calm places it fell 26% in October 1987. On Saudi
+  shares it lost 2.5% a year. Stops of any kind made it worse; shorting and index hedges did not help (r107, r108: `tails107`, `short108`, `hedge108`).
+- **A backtest's worst fall depends on the list of companies far more than its growth does.** With a third of the companies removed at random, growth
+  stayed close, but October 1987 at twice the size cost 27% to 39% instead of 28%. Use the deep end when you tell the user what to be ready for.
 
 ---
 
@@ -127,16 +132,19 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 ### The Fable product (this branch)
 - **Code and records:**
   - `fable/README.md` lists every file.
-  - Rounds `research/r71` to `r106` each have a PREREG.md and a RESULTS.md.
-  - The open decisions are in `research/PENDING.md` (items 22-27 are the newest).
-  - The report is `fable/REPORT.md`; round 106's own report is `research/r106/RESULTS.md`.
+  - Rounds `research/r71` to `r109` each have a PREREG.md and a RESULTS.md.
+  - The open decisions are in `research/PENDING.md` (items 22-28 are the newest).
+  - The report is `fable/REPORT.md`; the newest results are `research/r106/RESULTS.md` (the Leaders) and `research/r109/RESULTS.md` (Rebound 100).
 - **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
-  - Its page is version `1798052632-1145`, built from `fable/terminal/src/` by `python3 build.py` (never edit
+  - Its page is version `1798114603-c777`, built from `fable/terminal/src/` by `python3 build.py` (never edit
     `fable/terminal/reversal-edge-fable.html` by hand). Update it with the claude-artifacts publish tools and that version as the base.
   - Screens: **Today**, **Stocks** (Map | List | Companies), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
-    rule, the mixer), **Proof** (Tests | Storms | Leaders | Choices | Record). The page before it is in git at commit `5e0b868`.
+    rule, the mixer), **Proof** (Tests | Storms | Leaders | Choices | Record), and **Rebound 100** (`#rebound`, opened from a card on Strategies). The page before it is in git at commit `5e0b868`.
 - **Its database:** Saudi to the Wed 23 Dec close; US 200 to the Mon 21 Dec New York close (nothing of these was rewritten by the second
-  session). Two documents are new:
+  session). Four documents are new:
+  - `lab/rebound` (version 3): the picture book of Rebound 100 (55 years, 99 mixes, crash numbers, the last 60 trades), made by `fable/reboundbook.py`.
+    It changes only when the research changes.
+  - `lab/rebpaper` (version 2): its paper list for the next New York open, made by `fable/rebound100.py fetch` and `list`. Nothing renews it by itself yet.
   - `plan/now` (version 1): the user's real positions, copied from the live decision log (read only).
   - `lab/leaders` (version 2): the Leaders' paper book, the mixer's numbers and the words of the exam screen.
   - Always re-read the versions from a listing before writing. `prefs/*` are the user's own bookmarks: leave them.
@@ -199,8 +207,17 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   `research/r106/r106_trades.json` (the Leaders with Strategy A) and `research/r106/r106_equity.csv`.
 - **Round 106's scripts, in order:** `prep106.py`, `rank106.py` (library, design years), `r106.py design | d2 | confirm`, `mix106.py`,
   `both106.py`, `years106.py`, `world106.py data | fit | report`, `tables106.py`, `labtext106.py`, then `fable/leadersbook.py`.
+- **Rounds 107-109's data** is not in the repo (Yahoo prices; the repo is public). `r107/stocks107.py` holds the list of US shares and downloads them,
+  `r107/funds107.py` the funds; the foreign lists are round 72's. Every script reads and writes `<work>/../r107`, and needs `RE_WORK` plus
+  `R107_OPEN=1 R108_OPEN=1 R109_OPEN=1` (guards that kept the exam years closed). In order: `r107/exam107.py`, `r108/exam108.py`, `r108/final108.py`,
+  `r109/exam109.py`, `r109/replay109.py`, `r109/risk109.py make`, `r109/together109.py`, `r109/third109.py old | new [100 | 67 | sizes]`,
+  `r109/crash109.py`, `r109/walkmix109.py`, `r109/idle109.py`, `r109/idlemix109.py`, then `fable/rebound100.py fetch | list` and `fable/reboundbook.py`.
+  The daily paper list alone needs only the last-but-one: `fable/rebound100.py` fetches its own prices.
 
 ### Open decisions (each needs the user's yes; nothing changes without it)
+0. **Rebound 100** (PENDING 28, 2026-12-24; the user is "not deciding yet"): one small new daily task for its paper list
+   (`fable/schedule_prompt_rebound.txt`, a draft, tested by hand from an empty folder); whether their broker trades US shares and at what fee;
+   and, later, careful / bold / neither for real money. The advice: paper first, until about 50 trades are finished.
 1. **A calm-weather engine next to Strategy A** (PENDING 25-27): none, the trend book with the ranker, the Leaders, or half of each; and which
    share of the account (0, 25, 50 or 75%). No calm engine can buy before the storm ends, so there is time.
 2. **The scheduled task's new text** (`fable/schedule_prompt_new.txt`): new branch, new tools, no dead folder; it adds the Leaders' paper book
@@ -216,15 +233,18 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
    - options 1, 7 and 8, saved on 2026-11-07.
 
 ### The next step
-**For the user:** answer decisions 1 and 2, then 3-5, with a plain yes or no.
+**For the user:** nothing is urgent. When they want to decide: 0, then 1 and 2, then 3-5, with a plain yes or no.
 
 **For a new session, in this order:**
-1. **Read** this file, then `FABLE_PROMPT.md` (the brief), `fable/README.md`, `research/PENDING.md` and `research/r106/RESULTS.md`.
+1. **Read** this file, then `FABLE_PROMPT.md` (the brief), `fable/README.md`, `research/PENDING.md`, `research/r106/RESULTS.md`
+   and `research/r109/RESULTS.md`.
 2. **Work on branch `claude/cool-franklin-k81mby`.** The daily task still takes its code from `claude/bold-hamilton-txnvqu` until decision 2.
-   New research goes in `research/r107` onward.
+   New research goes in `research/r110` onward.
 3. **Rebuild a work folder and reproduce first:** `planbook.py`'s live numbers, round 104's 704 trades (expect the June 2019 difference),
    and `fable/leadersbook.py check` (following the daily orders must give exactly the tested trades).
 4. **Write PREREG.md before any new rule.**
+   - The rebound family (dips and deep falls in US shares and 39 countries) has no closed data left: US 1972-2026 and 1997-2026 abroad are all
+     opened. Changes to it can be judged only by its paper record (`lab/rebpaper`, `research/r109/paper.json`) from 24 December 2026 on.
    - 2020-26 has been opened for the trend family (104-105), the stock-model leaders (27, 45, 106), the short and relief-day family (100-103),
      and the swing's exit. New versions of those can be judged only on 2004-19 and on the forward record: the `days/` documents and the paper books.
 5. **Leads in the records** (notes, not orders):
