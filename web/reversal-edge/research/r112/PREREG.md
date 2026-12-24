@@ -102,3 +102,22 @@ All facts are rebuilt with the data cut at three dates and must be identical up 
 ## My guess, written before looking
 The stock model alone will be hard to beat. I expect `raised`, `shares` and `nojump` to hold, `alike` to hold for short falls only, `quiet` and `month` to fail in Saudi. I give
 the new height 1 chance in 3 of passing the exam, and each trading use less than 1 in 5.
+
+---
+# Frozen after the design years, before 2020-26 was opened (2026-12-24)
+
+**What the design years gave** (`design112_things.out`, `design112_builds.out`, `design112_nonsense.out`, `ground112_design.out`, `uses112_design_*.out`):
+- Weights, not storm: `raised` 2, `alike5` 2, `model` 2, `high` 2, `family` 2, `month` 2, `pays` 1, `yield` 1, `steady` 1, `steadyprice` 1, `nojump` 1; `shares`, `alike`, `mom`, `quiet` 0.
+  In storms: `alike5` 2, `model` 2, `steadyprice` 1 turned round (the wilder stock is the heavier one); everything else 0.
+- Build: **B2**, half the stock model, half the average of the other groups (Saudi t 6.9 against 5.7 for the model alone and 6.7 for equal groups).
+- Of 200 made-up scores 14% would pass the Saudi gate and 5% both gates. So of the five "Saudi only" facts about two may be luck, and of the five "both markets" facts about one.
+- Money uses: only U1 (Strategy A buys the heaviest signal first) was better in both halves, by 0.02 and 0.03 in the ratio. U2, U3, U4, U5 were not; they are reported for 2020-26 as information.
+- The ground: 25 of 42 patches have 200 stock-weeks and the same sign in both halves. Those are compared with 2020-26 and 2023-26.
+
+**Repairs made while building, all before any 2020-26 number existed:** US and Saudi share counts: a date with counts that disagree by more than 3% is dropped (Yahoo files later counts
+under older dates), a stock's count is known only from its second count on, and a split is known only from its own day. The truncation test had caught the second one. With that, Saudi share counts are
+known for 7% of the stocks in 2016 and 82% in 2018: too short for the design gate, so `shares` has weight 0 and is reported only.
+
+**Details fixed now for section 6** (`health112.py`): a year's accounts are used from 91 days after its end until 18 months after it; sector middles need four known stocks; the 7 half-years start on
+1 April 2023; `cheap` = profit / (price x share count), only where the accounts are in the market's own currency. All weathers together.
+**Details for the exam** (`exam112.py`): all weathers together, each week with that week's weather's weights. For U1 (`uses112.py exam`): the same line as in design, in 2020-26 and in 2023-26.
