@@ -33,7 +33,7 @@ def panel(end=None, tax=0.):
     spy = pd.read_csv(os.path.join(BASE, "r113", "funds", "etf", "SPY.csv"), index_col=0, parse_dates=True).adjclose.loc[:last(end)]; idx = spy.index[spy.index >= "2004-06-01"]; D = {}
     for s in symbols():
         d, pay = one(s, end); d = d.reindex(idx)
-        if d.close.notna().sum() < 120: continue
+        if d.close.notna().sum() < 2: continue                     # young papers stay in: they are not bought before 120 sessions, but they count in the average of the twins, today as in the test
         x = pd.Series(0., idx)
         for t, v in pay.items():                                   # a payment on a day without a row counts on the paper's next row
             j = idx.searchsorted(t); k = np.flatnonzero(d.close.notna().values[j:j + 10]) if j < len(idx) else []

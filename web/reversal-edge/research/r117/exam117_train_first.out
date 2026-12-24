@@ -1,0 +1,8 @@
+463170 rows 16s
+2019 learned again from the open data against the design run: largest difference 0.17889904975891113 | same places filled: 1
+simple  | 20-26 link +0.135, best tenth +0.75%, best fifth +0.60%, worst tenth -0.78% | 23-26 link +0.106, best tenth +0.54%, best fifth +0.43%, worst tenth -0.68% | by year 2020:+0.17 2021:+0.21 2022:+0.14 2023:+0.16 2024:+0.07 2025:+0.12 2026:+0.06
+line    | 20-26 link +0.198, best tenth +1.12%, best fifth +0.88%, worst tenth -0.87% | 23-26 link +0.183, best tenth +1.01%, best fifth +0.80%, worst tenth -0.80% | by year 2020:+0.27 2021:+0.34 2022:+0.05 2023:+0.24 2024:+0.22 2025:+0.16 2026:+0.10
+tree    | 20-26 link +0.217, best tenth +1.22%, best fifth +1.00%, worst tenth -1.05% | 23-26 link +0.205, best tenth +1.11%, best fifth +0.91%, worst tenth -0.98% | by year 2020:+0.29 2021:+0.34 2022:+0.07 2023:+0.24 2024:+0.23 2025:+0.19 2026:+0.16
+both    | 20-26 link +0.214, best tenth +1.22%, best fifth +0.98%, worst tenth -1.01% | 23-26 link +0.200, best tenth +1.09%, best fifth +0.86%, worst tenth -0.94% | by year 2020:+0.28 2021:+0.35 2022:+0.06 2023:+0.25 2024:+0.23 2025:+0.18 2026:+0.14
+what the trees read in 2026: yield 12%, nbz60 10%, sincepay 9%, par 8%, high 5%, vol 5%, usvol 4%, nbz250 3%, own120 3%, age 3%, month 3%, tw120 2%, own20 2%, allvol 2%, us60 2%, all20 2%
+75s
