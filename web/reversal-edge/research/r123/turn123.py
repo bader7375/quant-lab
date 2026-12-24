@@ -11,12 +11,16 @@ class Data:
         s.O = Z["O"].bfill(limit=5).ffill().values; s.A = Z["A"].ffill().values; m = s.d.to_period("M"); s.ends = np.flatnonzero(np.r_[m[1:] != m[:-1], False]); s.m = m                       # last session of each month (the last, unfinished one is left out)
 
 
+def choose(D, t, p0, n=40, fell=True, score=None):
+    """what the evening of session t knows: all usable income funds, and the n that fell since session p0 and stand furthest below their own usual gap."""
+    ok = D.el[t] & np.isfinite(D.z[t]); allf = np.flatnonzero(ok); c = np.flatnonzero(ok & (D.P[t] < D.P[p0])) if fell else allf; s = np.nan_to_num(D.z[t] if score is None else -score[t], nan=9e9); return allf, c[np.argsort(s[c], kind="stable")][:n]
+
+
 def event(D, i, back=4, n=40, fell=True, score=None, late=0, side=.002, sell="end", rng=None):
     """i = number of the month end (index in D.ends). Signal `back` sessions before that month's last session."""
     e = D.ends[i]; t = e - back; ye = D.m[e].month == 12; p0 = D.ends[i - 12] if ye else t - 247; x = {"mid": D.ends[i] + 10, "end": D.ends[i + 1], "feb": D.ends[i + 2] if i + 2 < len(D.ends) else -9}[sell]; a, b = t + 1 + late, x + 1 + late
     if p0 < 0 or x < 0 or b >= len(D.d): return None
-    ok = D.el[t] & np.isfinite(D.z[t]) & np.isfinite(D.O[a]) & np.isfinite(D.O[b]); allf = np.flatnonzero(ok); c = np.flatnonzero(ok & (D.P[t] < D.P[p0])) if fell else allf; s = (D.z[t] if score is None else -score[t]); s = np.nan_to_num(s, nan=9e9)
-    pick = rng.choice(allf, min(n, len(allf)), replace=False) if rng is not None else c[np.argsort(s[c], kind="stable")][:n]
+    allf, pick = choose(D, t, p0, n, fell, score); pick = rng.choice(allf, min(n, len(allf)), replace=False) if rng is not None else pick; assert np.isfinite(D.O[a, allf]).all() and np.isfinite(D.O[b, allf]).all()
     r = lambda q: D.O[b, q] / D.O[a, q] * (1 - side) / (1 + side) - 1; g = lambda q: np.log1p(D.Gf[x, q]) - np.log1p(D.G[t, q])
     if not len(pick): return dict(t=t, a=a, b=b, x=x, n=0, can=len(allf), net=0., gap=np.nan, allnet=float(r(allf).mean()) if len(allf) else np.nan, allgap=np.nan, pot=0., pick=pick)
     return dict(t=t, a=a, b=b, x=x, n=len(pick), can=len(allf), net=float(r(pick).mean()), gap=float(np.nanmean(g(pick))), allnet=float(r(allf).mean()), allgap=float(np.nanmean(g(allf))), pot=float(r(pick).sum() / n), pick=pick)

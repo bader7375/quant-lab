@@ -22,3 +22,7 @@ late together; 5. all 21 turns: after costs and after what bills paid, t 2 or mo
 It is the eleventh question of the night, so one lucky yes among them would not be strange. That is why there are six lines.
 
 My guess: 1 in 2 to reach step 2, 1 in 3 to pass.
+
+## Addendum (written and pushed before the 7 late turns were computed)
+Step 1 holds: 14 turns, +4.38% on average after costs, above 0 in 11 of 14, gap part +2.97 points (t 3.1), 2.68 points more than the same choice in the other months (t 2.7) (`design123.out`). The exam script `exam123.py` was tried on closed years only (with 2012/13-2018/19 in the place of the exam).
+What I saw there and what stays: line 6 will be tight, because January 2016 cost the pot 8% on the way; the lines, the rule and the script are not changed. "Data cut on the evening of the signal gives the same funds" is checked as well.
