@@ -1,4 +1,4 @@
-# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated 2026-12-24 after rounds 107-111, "Rebound 100")
+# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated 2026-12-24 after rounds 107-112 and the silent daily updates)
 
 For a new conversation. It holds what is needed to carry on the work, not the story of how we got here. Every fact comes from
 the repo files or from the two 2026-12-23 sessions. Repo `bader7375/quant-lab`, branch **`claude/cool-franklin-k81mby`** (not merged
@@ -143,16 +143,17 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
     `research/r111/RESULTS.md` (Rebound 100 on the complete list: the numbers to quote), and `research/r112/RESULTS.md` (weighing a stock: nothing beat the
     stock model alone; what the map's colours rest on).
 - **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
-  - Its page is version `1798136467-17da` (24 Dec 2026, the new map), built from `fable/terminal/src/` by `python3 build.py` (never edit
+  - Its page is version `1798139902-00a6` (24 Dec 2026, the new map and "The daily update"), built from `fable/terminal/src/` by `python3 build.py` (never edit
     `fable/terminal/reversal-edge-fable.html` by hand). Update it with the claude-artifacts publish tools and that version as the base.
   - Screens: **Today**, **Stocks** (Map | Blocks | List | Companies), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
     rule, the mixer), **Proof** (Tests | Storms | Leaders | Choices | Record), and **Rebound 100** (`#rebound`, opened from a card on Strategies). The page before it is in git at commit `5e0b868`.
-- **Its database:** Saudi to the Thu 24 Dec close; US 200 to the Wed 23 Dec New York close (nothing of these was rewritten by the second
-  session). Five documents are new:
+- **Its database:** Saudi to the Thu 24 Dec close; US 200 to the Wed 23 Dec New York close (written only by the 16:55 task). The documents outside that task:
   - `lab/rebound` (version 5): the picture book of Rebound 100 (55 years, 99 mixes, crash numbers, the last 60 trades), made by `fable/reboundbook.py`.
     It changes only when the research changes.
-  - `lab/rebpaper` (version 3): its paper list for the next New York open, made by `fable/rebound100.py fetch` and `list`. Nothing renews it by itself yet.
-  - `plan/now` (version 1): the user's real positions, copied from the live decision log (read only).
+  - `lab/rebpaper` (version 4, the 24 Dec close: buy nothing, sell nothing at the Mon 28 Dec open): its paper list for the next New York open. The morning update renews it.
+  - `plan/now` (version 2, the live list of 24 Dec): the user's real positions, copied from the live list (read only). The morning update renews it.
+  - `lab/st_rebound` (version 2): when the morning update ran and what went wrong. `lab/st_refresh` is the same for the 16:55 task; it exists only once that task
+    has its new text.
   - `lab/accounts` (version 1): four yearly accounts and eight plain checks for 270 Saudi companies, for the map's "The company behind it". Made by
     `research/r112/fetch112.py`, `accounts112.py` and `accounts_doc.py`. Nothing renews it; make it again when the 2026 accounts are out (about April 2027).
   - `lab/leaders` (version 2): the Leaders' paper book, the mixer's numbers and the words of the exam screen.
@@ -173,17 +174,19 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   704 trades (all June 2019, one extra storm day); trend + ranker differs from round 105 in 11 of 598; the live list check says DIFFERENT
   (live 4001, 6010; Fable view 4001, 4031, 6004).
 
-### The daily refresh
-- **The task:** "Fable terminal daily refresh", `trig_0185ZmQTugceaDDzcWC8kdoH`, `CRON_TZ=Asia/Riyadh 55 16 * * *`, enabled.
-  - It fires into **the older Fable session** (`session_011MmfTempytdeRhvZDjssPo`); the next run is 2026-12-24 13:55 UTC.
-  - Its text is in `fable/schedule_prompt.txt` and `fable/SCHEDULE.md`.
-- **Its stored text is out of date in three ways:**
-  - It names a scratch folder that no longer exists (`/tmp/claude-0/-home-user-quant-lab/f0f8c79e-26db-59ba-95a3-dfe439cc86ad/scratchpad`).
-    The runs use `/tmp/claude-0/s/196168043375/scratchpad` instead.
-  - It names the `ArtifactData` tool, which is gone.
-  - It takes its code from the older branch, so it does not refresh the Leaders' paper book or the copy of the real positions.
-  - Changing the text needs the user's yes. The proposed text is ready: `fable/schedule_prompt_new.txt`, explained at the end of
-    `fable/SCHEDULE.md`.
+### The daily updates (silent since 2026-12-24: "Update the data daily on artifact only no need to write anything in the chat")
+- **The morning update:** "Fable terminal morning update (silent)", `trig_014Vp39wChydD5qAw5uoRxDw`, `CRON_TZ=Asia/Riyadh 20 7 * * 1-6`, enabled, made on
+  2026-12-24. A new background session each time; it takes its code from this branch of the public repo, needs no connector, and its whole reply is "Done."
+  - It writes `lab/rebpaper`, `plan/now` and `lab/st_rebound`, and reads the live terminal's `ml/latest` at view level.
+  - Text `fable/schedule_prompt_morning.txt` (stored word for word), script `fable/morning.py`. Two proof runs on 2026-12-24 worked.
+  - **It runs the code of this branch.** Test (`python3 fable/test_daily.py`) before every push that touches `morning.py`, `plan_now.py`, `rebound100.py`, `updatelog.py` or
+    `store_from_list.py`, and change the stored text when a file it names is renamed.
+- **The afternoon refresh:** "Fable terminal daily refresh", `trig_0185ZmQTugceaDDzcWC8kdoH`, `CRON_TZ=Asia/Riyadh 55 16 * * *`, enabled.
+  - It fires into **the older Fable session** (`session_011MmfTempytdeRhvZDjssPo`) and still has its **old text** (`fable/schedule_prompt_old.txt`): it writes a
+    short report in that chat, does not refresh the Leaders' paper book, and names a dead folder and a tool that is gone (its session works around both).
+  - The new silent text is ready and rehearsed: `fable/schedule_prompt.txt`. It can be put in place only in that older chat, or by the user in the Claude app
+    (refused from here on 2026-12-24). The sentence for the user to paste is in `fable/SCHEDULE.md`. Do not make a second 16:55 task, and do not delete this one.
+- **How a problem shows:** on the page. "The daily update" at the bottom of Today, and a yellow card above the positions when something needs the user's eye.
 - **How a run works with the new tools** (as done on 2026-12-23; `$S` is the scratch folder):
   1. Get the code: a `git archive` of the branch into `$S/code`.
   2. Run `sh $S/work/daily/run.sh`, then `sh fable/run.sh $S/work`, then `sh fable/run_us.sh $S/work`.
@@ -230,13 +233,13 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   The daily paper list needs none of this: `fable/rebound100.py` fetches its own prices.
 
 ### Open decisions (each needs the user's yes; nothing changes without it)
-0. **Rebound 100** (PENDING 28, 2026-12-24; the user is "not deciding yet"): one small new daily task for its paper list
-   (`fable/schedule_prompt_rebound.txt`, a draft, tested by hand from an empty folder); whether their broker trades US shares and at what fee;
+0. **Rebound 100** (PENDING 28, 2026-12-24; the user is "not deciding yet"): its daily paper list
+   (done on 2026-12-24, the morning update above); whether their broker trades US shares and at what fee;
    and, later, careful / bold / neither for real money. The advice: paper first, until about 50 trades are finished.
 1. **A calm-weather engine next to Strategy A** (PENDING 25-27): none, the trend book with the ranker, the Leaders, or half of each; and which
    share of the account (0, 25, 50 or 75%). No calm engine can buy before the storm ends, so there is time.
-2. **The scheduled task's new text** (`fable/schedule_prompt_new.txt`): new branch, new tools, no dead folder; it adds the Leaders' paper book
-   and the read-only copy of the real positions. Same time, same session.
+2. **The 16:55 task's new text** (`fable/schedule_prompt.txt`): the user wants the updates silent, so only the paste in the older chat is left (`fable/SCHEDULE.md`).
+   It brings the new branch and tools, the Leaders' paper book and the status document. Same time, same session.
 3. **The ledger:** show a past signal that appears late in the replay as a note, not as a holding. This removes the extra 6004
    and 4031 from the Fable view's copy.
 4. **The Fable view's copy of the live plan:** switch it from the Bader settings to Strategy A. The work folder's

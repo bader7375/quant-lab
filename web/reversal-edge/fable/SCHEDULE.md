@@ -1,4 +1,40 @@
-# The Fable terminal's daily refresh (scheduled task)
+# The Fable terminal's daily updates (two scheduled tasks)
+
+**Now (since 2026-12-24, the user: "Update the data daily on artifact only no need to write anything in the chat").**
+
+| | Morning update | Afternoon refresh |
+|---|---|---|
+| Name | Fable terminal morning update (silent) | Fable terminal daily refresh |
+| Task id | `trig_014Vp39wChydD5qAw5uoRxDw` | `trig_0185ZmQTugceaDDzcWC8kdoH` |
+| When (Riyadh) | Monday to Saturday, 07:20 | every day, 16:55 |
+| Where it runs | a new background session each time (nothing to keep) | the older Fable session, with its work folder |
+| Text | `schedule_prompt_morning.txt` (stored word for word) | stored now: `schedule_prompt_old.txt`; ready to replace it: `schedule_prompt.txt` |
+| Script | `morning.py` | `run.sh`, `run_us.sh`, `upload_plan.py`, and `daily_end.py` with the new text |
+| Writes | `lab/rebpaper` (Rebound 100's paper list, when New York has closed since the last one), `plan/now` (your positions, copied from the live list, when they changed), `lab/st_rebound` (when it ran and what went wrong) | the Saudi and US documents; with the new text also `lab/leaders`, `plan/now` and `lab/st_refresh` |
+| In the chat | the one word "Done." | the old text still writes a short report there; the new text writes "Done." |
+| Time it takes | under 2 minutes | 10-15 minutes |
+
+- **How a problem shows, now that nobody writes in a chat:** each run leaves one small status document (`updatelog.py`), and the page (`terminal/src/js/85-update.js`)
+  reads it: "The daily update" at the bottom of Today says when each part ran and what went wrong; a yellow card above the positions appears when something
+  needs the user's eye (an update that did not come, orders that differ from the live list, a position that could not be read). The page notices a missing run
+  by the clock, so a run that never started shows too. Until the 16:55 task has its new text it leaves no status; the page then reads the time from the data
+  and warns only when no newer Saudi price has come for more than 4 days.
+- **What is never written:** a Rebound list from incomplete prices (under 90% of the shares, or one of the 100 missing), a list that would change what an earlier
+  evening said, a first account in place of a list that could not be read, a position with a missing price or date.
+- **The live system:** the morning update reads `ml/latest` of the live terminal at view level. It never writes there, and no live task was changed.
+- **Tests:** `python3 test_daily.py` (36 checks), `node terminal/src/test_update.cjs` (13 checks). Two proof runs on 2026-12-24 (19:12 and 19:18 UTC): 92 and 25 seconds, all
+  1,078 US shares, whole reply "Done."
+- **Changing the 16:55 task's text:** it can only be done in the older session's own chat, or by the user in the Claude app (it was refused from the session that wrote this,
+  2026-12-24). The user pastes there: "Change the text of my daily 16:55 scheduled task "Fable terminal daily refresh" to the text in
+  web/reversal-edge/fable/schedule_prompt.txt on the branch claude/cool-franklin-k81mby. Keep the same time. From now on, write nothing in this chat."
+  Do not make a second 16:55 task: both would write the same documents. A full rehearsal of the new text on 2026-12-24 ended without an error (nothing was sent).
+- **Going back:** the 16:55 task: `schedule_prompt_old.txt`. The morning update: turn it off; the page then says that it did not come.
+
+The rest of this file is the history, oldest first. It describes the 16:55 task as it was stored on each date.
+
+---
+
+## The 16:55 task (2026-12-04)
 
 Created 2026-12-04 after the user's yes ("Yes refresh by themselves each day"). An earlier proposal (Sunday to Thursday, inside the
 live session, Saudi only) was declined on 2026-11-13 and was never created.
@@ -23,7 +59,7 @@ Task id `trig_0185ZmQTugceaDDzcWC8kdoH`; it fires into the Fable research sessio
 Saturday 2026-12-05. A practice run of every step on 2026-12-04 (Friday) skipped the Saudi part (no new close) and uploaded the
 US 200 to the Thursday 3 Dec New York close; the live list check matched.
 
-The exact stored task text is in `schedule_prompt.txt`.
+The exact stored task text is in `schedule_prompt_old.txt` (until 2026-12-24 this file was called `schedule_prompt.txt`).
 
 Once the branch is merged, replace `claude/bold-hamilton-txnvqu` in the task with the branch that holds `web/reversal-edge/fable`
 (a change to the task: ask the user first).
@@ -82,14 +118,14 @@ instead, with the same steps and the same checks:
   into `<livedb>` (collection `ml`) and `check_live.py` as before.
 The stored task text still names the old tool and an old scratch folder; changing it is the user's decision.
 
-## A new task text, waiting for the user's yes (2026-12-23)
-The stored text (`schedule_prompt.txt`) still works around three things that changed: it names a scratch folder that no longer exists, a
-tool that is gone (`ArtifactData`), and the older branch. `schedule_prompt_new.txt` is the proposed replacement. Same time (16:55 Riyadh),
-same session, same rules. What would change:
+## A new task text (2026-12-23, made silent on 2026-12-24)
+The stored text (now `schedule_prompt_old.txt`) still works around three things that changed: it names a scratch folder that no longer exists, a
+tool that is gone (`ArtifactData`), and the older branch. The replacement is `schedule_prompt.txt` (first written as `schedule_prompt_new.txt`). Same time
+(16:55 Riyadh), same session, same rules, and no report in the chat. What it changes:
 - the code comes from `claude/cool-franklin-k81mby`, which holds everything of `claude/bold-hamilton-txnvqu` plus round 106 and the new terminal;
 - the folder is "the session's own scratchpad", so a machine reset cannot leave a dead path in the text;
 - the database is read and written with the claude-artifacts tools, as the 2026-12-23 run did by hand;
 - the Leaders' paper book (`lab/leaders`) is refreshed with the Saudi part (`leadersbook.py`, about 10 seconds);
 - your real positions are copied from your live list, read only, into `plan/now` for the Today screen (`plan_now.py`).
-Until the yes: the old text goes on as it is. The new terminal reads the same documents, so it stays correct; the Leaders' book and the
-copy of your positions keep the date they were made, and the terminal says so.
+Until it is in place the old text goes on as it is. The new terminal reads the same documents, so it stays correct; the Leaders' paper book keeps the date it was
+made, and the terminal says so (it can hold nothing while the storm lasts). The copy of your positions no longer waits for it: the morning update makes it.

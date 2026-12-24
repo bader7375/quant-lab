@@ -27,8 +27,10 @@ scheduled tasks are untouched.
 | `leadersbook.py` | the Leaders as a book you can follow: the orders for the next open, the test's trades and the terminal's `lab/leaders` document. `python3 leadersbook.py check` proves that following the daily orders gives exactly the tested trades |
 | `rebound100.py`, `us100_symbols.json` | **Rebound 100** (rounds 109 and 111, 2026-12-24), US reversals on paper: `fetch` (asks Yahoo's public lists for newly heavily traded shares, then prices of about 1,080 US-listed shares, half a minute), `list` (tonight's weather, the 100 most traded shares, the orders for the next New York open, the paper account at three sizes; carried forward from the stored document, so what was said stays said), `show` (the same in plain words) and `replay` (from scratch, to check). Run evening by evening it gives exactly the tested trades (`research/r111/checkpaper111.py`) |
 | `reboundbook.py` | the Rebound screen's picture book, made once from the tested accounts: 55 years, 99 mixes with the Saudi plan, crash numbers, the last 60 trades with their price paths (`lab/rebound`) |
-| `schedule_prompt_rebound.txt` | a draft, not scheduled: one small daily task that would write the paper list before each New York open |
-| `plan_now.py` | builds `plan/now` (your real positions on Today) from a saved copy of the live list, read only |
+| `morning.py`, `schedule_prompt_morning.txt` | **the morning update** (2026-12-24; Monday to Saturday 07:20 Riyadh, silent): Rebound 100's paper list, the copy of your positions, and the status the page shows |
+| `daily_end.py`, `schedule_prompt.txt`, `schedule_prompt_old.txt` | the 16:55 refresh: its last step (positions, check against the live list, status), its new silent text, and the text that is stored until you have it changed |
+| `updatelog.py`, `test_daily.py` | the small status document each run leaves for the page, and the checks of both daily updates (`python3 test_daily.py`) |
+| `plan_now.py` | builds `plan/now` (your real positions on Today) from a saved copy of the live list, read only, and compares the orders; used by both daily updates |
 | `fundamentals.py` | **company figures** (2026-12-17): Yahoo's accounts for every Saudi stock (last 4 years, last 5 quarters, last 12 months), with prices and dividends; builds `fin_table.json` (the terminal's `fable/fin`: Scanner, Company figures, and the company card on the Chart) and `financials.xlsx` (inputs in blue, ratios as formulas). Accounts are fetched again when older than 6 days |
 | `bookparts.py` | the parts both strategy books share: numbers by period, the flat signal list, the pick evidence, the weekly curve, the calendar years |
 | `run.sh` | export + brief + strategy book, after the live pipeline has refreshed the data |
@@ -133,6 +135,8 @@ of candles, lines and trades for 12 stocks each), and `days/<close date>` (a sma
 and `fable/s_<strategy>` (`fable/s_<strategy>_old` for 2004-2012), written as one set with the Saudi upload; your choice is `prefs/choice`.
 The US view reads `us/latest`, `uschart/market` and `uschart/c0` ... `uschart/c19` (10 stocks each); the US strategy book is
 `us/s_index`, `us/s_<rule>` and `us/s_<rule>_old`, written as one set with the US upload (`strategies_us.py`).
+- **Morning update** (since 2026-12-24, your words: "on artifact only no need to write anything in the chat"): one scheduled task, Monday to
+  Saturday at 07:20 Riyadh, before the Saudi open. It writes `lab/rebpaper`, `plan/now` and `lab/st_rebound`, and says nothing in the chat.
 - **Daily refresh** (since 2026-12-04, your yes: "Yes refresh by themselves each day"): one scheduled task, every day at 16:55
   Riyadh, in the Fable research session with its own work folder (not the live session). It takes this folder from the branch,
   runs its own copy of the live pipeline, `run.sh` and `run_us.sh`, uploads only a market whose close moved (`upload_plan.py`),
