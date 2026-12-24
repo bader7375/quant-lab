@@ -28,5 +28,5 @@ if __name__ == "__main__":
     print(f"{'growth a year / worst fall, %':62s}" + "".join(f"{n:>13s}" for n, _, _ in P) + "   growth per point of fall, 2005-26"); out = {}
     for r in rows:
         if r is None: print(); continue
-        q = [perf(r[1], a, b) for _, a, b in P]; out[r[0]] = [[round(x["g"], 4), round(x["dd"], 4)] for x in q]; print(f"{r[0]:62s}" + "".join(f"{100*x['g']:+7.1f}/{100*x['dd']:4.1f} " for x in q) + f"     {q[-1]['g']/q[-1]['dd']:.2f}")
+        q = [perf(r[1], a, b) for _, a, b in P]; out[r[0]] = [[round(x["g"], 6), round(x["dd"], 6)] for x in q]; print(f"{r[0]:62s}" + "".join(f"{100*x['g']:+7.1f}/{100*x['dd']:4.1f} " for x in q) + f"     {q[-1]['g']/q[-1]['dd']:.2f}")
     wk = pd.DataFrame({"A": SA["A"], "Leaders 50": SA["L50"], "Rebound": rb[1.5], "discount": d5, "S&P 500": spy}).ffill().loc["2005":].resample("W-FRI").last().pct_change().dropna(); print("\nweekly links 2005-26\n" + wk.corr().round(2).to_string()); json.dump(out, open(os.path.join(HERE, "whole115.json"), "w"), indent=1)

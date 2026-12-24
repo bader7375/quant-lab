@@ -18,7 +18,7 @@ says which funds are most likely to beat the others in the next weeks. Buy the b
 | S&P 500 fund | +8.5 / 9.9 | +1.7 / 52.3 | +14.6 / 19.3 | +14.1 / 33.7 | +19.3 / 18.8 |
 | Strategy A alone (live) | | | +2.6 / 5.9 | +1.1 / 3.8 | +0.9 / 3.4 |
 
-2020-26: 1,701 trades (244 a year), 69% won, +1.51% a trade after costs, held 14 sessions. Every year since 2006 ended above zero, 2008 (+6%) and 2022 (+5%) included.
+2020-26: 1,701 trades (244 a year), 69% won, +1.51% a trade after costs, held 13 sessions on average (half of them 8 or fewer). Every year since 2006 ended above zero, 2008 (+6%) and 2022 (+5%) included.
 The score's link with the next 20 sessions was **higher** in the years it had never seen: +0.21 in 2020-26 and +0.19 in 2023-26, against +0.165 in 2013-19 (the Saudi stock ranker: 0.11-0.12).
 
 | | The registered line | Result | |
@@ -62,8 +62,9 @@ Every neighbour worked in every period. The learned score added about 3 to 4 poi
   other fund's worth was compared with the fund's name: all right.
 
 ## What the score reads
-The trees of 2026, share of the learning: the gap of similar funds and of the fund against them, its own gap against its own past, what the worth did, what the price did, payouts, the mood of the US market, money
-traded and the month (the exact shares are on the terminal's page). **The worth is what makes it work** (priceonly114.out, design years only): with prices alone the link falls from +0.137 / +0.159 / +0.165 to
+The trees of 2026, share of the learning: its own gap against its own past 30%, the gap of similar funds and of the fund against them 27%, what the worth did 14%, payouts 11%, money traded and the month 7%,
+what the price did 5.5%, the mood of the US market 5.5%. Ten equal groups by score, next 20 sessions against the average fund, worst to best: -1.25, -0.72, -0.47, -0.25, -0.09, +0.11, +0.29, +0.48, +0.69, +1.16% in
+2020-26 (never seen) and -0.93 to +0.80% in 2005-19; the best group beat the worst in all 22 years (doc114.py). **The worth is what makes it work** (priceonly114.out, design years only): with prices alone the link falls from +0.137 / +0.159 / +0.165 to
 +0.101 / +0.048 / +0.099 and the best twentieth beats its peers by only 0.3 to 0.5% in 20 sessions, about what the costs take. So the same idea on preferred shares or small bonds, which have no published
 worth, is not worth building. 22 more indicators did not help either (learn114b.out).
 
@@ -75,7 +76,7 @@ no list, no paper account and no scheduled task until the owner says yes.
 - **March 2020.** From 20 February to 18 March 2020 it lost 14.8% with half its money invested; 5% places would have lost 28%. It was back at its high on 8 May 2020. The worst single trade lost 36%.
 - **It is not a hedge.** Its weeks move with US shares (link 0.8 in 2020-26, 0.67 since 2005): several "bond-type" funds hold convertible bonds or preferred shares, many use borrowed money.
 - **Costs decide.** At 0.8% a round trip the skill is used up in 2013-19 and 2023-26 (trades equal to their peers); what is left is the funds' own income. It needs a broker with about $1 an order or less.
-- **Work.** About 250 buys and 250 sales a year: one or two orders on most evenings.
+- **Work.** About 250 buys and 250 sales a year: 78 of 100 evenings had something to do, two or three orders each.
 - **Missing funds.** Yahoo has dropped funds that were merged or closed. Most paid out their worth (good for a buyer), a few collapsed in 2008 (bad). The comparison with peers is fair either way; the
   growth numbers may be somewhat too high or too low.
 - These funds earn interest from bonds and many borrow. Anyone who avoids interest should skip this.

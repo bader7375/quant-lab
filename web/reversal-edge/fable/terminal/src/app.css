@@ -160,6 +160,9 @@ button.hrow{width:100%;text-align:left}
 .list.bad>li{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:baseline;padding:10px 0;font-size:15px;line-height:1.4}.list.bad i{grid-column:1/-1;height:6px;border-radius:3px;display:block}
 .mixbar{display:flex;gap:2px;height:16px;margin-top:14px}.mixbar i{border-radius:4px}.mixwho{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;font-size:14px;line-height:1.4;color:var(--ink2)}.mixwho b{display:block;color:var(--ink);font-size:16px}
 .gauge{position:relative;height:14px;margin:20px 0 8px}.gauge i{position:absolute;top:0;bottom:0}.gauge i:first-child{border-radius:0 7px 7px 0}.gauge i:nth-child(2){border-radius:7px 0 0 7px;border-right:2px solid var(--bg)}.gauge b{position:absolute;top:-5px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#ffd27a;border:3px solid var(--ink)}
+/* ---- the discount rebound ---- */
+.acct{margin-top:16px}.acct li{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px solid var(--line)}.acct li:last-child{border-bottom:1px solid var(--line)}.acct .mixbar{margin-top:8px;height:12px}.acct .who2 b{font-weight:500}.two2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two2 span{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center;font-variant-numeric:tabular-nums}.two2 i{display:block;height:10px;border-radius:4px}
+@media(min-width:760px){.acct li{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px;align-items:center}}
 /* ---- the proof ---- */
 .key i.ho{background:none;border:2px solid var(--c)}.limits li{padding:12px 0;line-height:1.5;color:var(--ink2);max-width:72ch}.limits b{color:var(--ink)}
 .words div{padding:12px 0;border-top:1px solid var(--line)}.words dt{font-weight:600}.words dd{color:var(--ink2);margin-top:2px}
