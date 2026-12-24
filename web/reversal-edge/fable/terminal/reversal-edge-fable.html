@@ -213,6 +213,10 @@ body.onsky #tabs a{color:rgb(255 255 255/.86)}body.onsky #tabs a[aria-current=pa
 .ramp{display:flex;align-items:center;gap:3px;margin-top:10px;font-size:14px;color:var(--ink2)}.ramp i{width:28px;height:12px;border-radius:3px}.ramp span:first-child{margin-right:5px}.ramp span:last-child{margin-left:5px}
 .ideas{margin-top:30px;border-top:1px solid var(--line2);padding-top:8px}
 @media(min-width:900px){.mapgrid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:48px}.mapgrid>.pick{margin-top:0;border-top:0;padding-top:0}#mstrip{display:none}.mtsay.past{min-height:98px}}
+/* ---- the account, part by part ---- */
+.acbar{position:sticky;top:var(--notch);z-index:15;display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:0 10px;margin:14px calc(-1*var(--gut)) 0;padding:10px var(--gut) 12px;background:var(--bg);border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.acbar small{display:block;font-size:13px;color:var(--mut);line-height:1.35}.acbar b{display:block;font-size:22px;line-height:1.2;letter-spacing:-.012em}.acbar b i,.acbar b u{font-style:normal;text-decoration:none}.acbar b u{display:block;font-size:16px;font-weight:500;color:var(--dnink);letter-spacing:0}.acbar .o b{font-size:17px;font-weight:500;color:var(--ink2)}.acbar .o b u{font-size:15px}.achead{grid-column:1/-1;margin-bottom:4px}.achead u{text-decoration:none;color:var(--dnink)}
+.aclays .lay{grid-template-columns:28px minmax(0,1fr) 46px;align-items:start;padding:13px 0}.aclays .lay u{margin-top:2px}.lay>i.aci{width:28px;height:28px;border-radius:0;background:none;color:var(--petink)}.aci svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.aclays .lay[aria-checked=false] .aci{color:var(--mut)}.aclays .chip{font-size:13px;padding:1px 8px;vertical-align:1px}.aclays .lay small{margin-top:2px}.aclays .acd{color:var(--ink2)}
+@media(min-width:900px){.acbar{margin-inline:0;padding-inline:0;grid-template-columns:repeat(3,minmax(0,190px))}.acbar b{font-size:28px}.acbar b u{display:inline;font-size:20px;margin-left:6px}.acbar .o b{font-size:21px}.acbar .o b u{font-size:17px}}
 </style>
 </head>
 <body>
@@ -526,7 +530,7 @@ function vToday() {
   h += `</div></div></section>`;
   /* the US and the account */
   h += `<section class="sec"><div class="wrap cols two"><div><h2>US market</h2><p class="sub">For watching only. Nothing US is traded.</p>${u && !u.error ? `<ul class="list">${Object.keys(u.etf || {}).map(k => { const e = u.etf[k]; return `<li class="item"><span><span class="t">${k === "SPY" ? "The 500 biggest companies" : k === "QQQ" ? "The big technology companies" : esc(k)}</span><br><span class="s">${esc(k)} · ${e.above ? "above" : "below"} its ${term("avg200", "200-day average")}: the dip rule is ${e.above ? "ready" : "off"}</span></span><span class="v">${px(e.close)}<br><span class="s">avg ${px(e.s200)}</span></span></li>`; }).join("")}${G.U && G.U.weather ? `<li><button type="button" class="item" data-mk="us" data-goto="stocks"><span><span class="t">200 busiest US stocks</span><br><span class="s">${WX[wxOf(G.U.weather.ms)]}, momentum ${num(G.U.weather.ms, 2)}</span></span><span class="v">${(G.U.swing.book.held || []).length}<br><span class="s">held on paper</span></span></button></li>` : ""}</ul><p class="note">New York prices to ${day(u.date)}.</p>` : `<p class="note">No US figures in today's file.</p>`}</div>
-    <div><h2>Your account size</h2><p class="sub">Type it once to see riyals beside the percentages. It stays on this device.</p><label class="mut" for="acct" style="display:block;margin:16px 0 6px;font-size:14px">Account in riyals</label><input id="acct" class="fld" inputmode="numeric" autocomplete="off" placeholder="for example 100000" value="${G.acct || ""}">${G.acct ? `<p class="note">One Strategy A position is 2.5%: ${sar(G.acct * .025)}. All ten together: ${sar(G.acct * .25)}.</p>` : ""}</div></div></section><section class="sec" id="updbox"></section>`;
+    <div><h2>Your account size</h2><p class="sub">Type it once to see riyals beside the percentages. It stays on this device.</p><label class="mut" for="acct" style="display:block;margin:16px 0 6px;font-size:14px">Account in riyals</label><input id="acct" class="fld" inputmode="numeric" autocomplete="off" placeholder="for example 100000" value="${G.acct || ""}">${G.acct ? `<p class="note">One Strategy A position is 2.5%: ${sar(G.acct * .025)}. All ten together: ${sar(G.acct * .25)}.</p>` : ""}<a class="link" href="#account" style="margin-top:8px">See your account with the new parts</a></div></div></section><section class="sec" id="updbox"></section>`;
   return h;
 }
 function normalSay(H) {
@@ -1426,7 +1430,7 @@ function vMapOf(I) {
   const fams = [...new Set(L.map(s => s.fam))];
   return `<section class="wrap sec"><h1>Strategies</h1><p class="sub">${lead}</p>
 <div class="tools">${seg("smkt", [["sa", "Saudi"], ["short", "Saudi short"], ["us", "US 200"]], SB.m, "Which rules")}</div>
-${SB.m === "short" ? "" : jnCard() + rbCard() + dsCard()}
+${SB.m === "short" ? "" : partCards()}
 <div class="cols side" style="margin-top:18px"><div>
 <h3>Growth against the worst fall</h3><p class="note" style="margin-top:4px">${PSAY[P] || ""}</p>
 <div class="tools" style="margin-top:10px">${seg("per", PERS[SB.m].map(p => [p, yrs(p)]), P, "Years")}</div>
@@ -2255,6 +2259,106 @@ const jnCard = () => { const L = G.jan ? jnLeft() : null, D = G.jan; return `<a 
 /* a line on Today, only in the days around the window */
 const jnFlag = () => { if (!G.jan) return ""; const L = jnLeft(), D = G.jan; if (L[0] === "over" || L[0] === "before" && L[1] > 12 * 864e5) return ""; const p = D.paper && D.paper.eq.length ? D.paper.eq[D.paper.eq.length - 1] : null; return `<section class="sec" style="padding-bottom:0;border-top:0"><div class="wrap"><a class="mcard" href="#january" style="margin:0"><span class="row wrapx" style="gap:6px 10px"><b class="t">${L[0] === "before" ? "Opens " + day(D.win.buy) + ": the January rebound" : "The January rebound is running"}</b><span class="chip">${D.paper ? "on paper" : "not started"}</span></span><span class="d">${p ? `The 40 funds stand at ${pct(p[1] - 1)} since ${dshort(D.win.buy)}, the S&P 500 at ${pct(p[3] - 1)}.` : "Tested on 21 winters, all six lines of its exam held. It comes once a year and waits for your yes. Nothing is bought without it."}</span><span class="link">Look at it</span></a></div></section>`; };
 
+/* ---------- your account, part by part (research round 124, information only): every tested part on or off, in one account. All numbers come from lab/whole (research/r124/account124.py): growth and falls day by day, the drawn line weekly ---------- */
+const ACP = String(store.get("acparts") || "11110"), AC = { s: +ACP[0], j: +ACP[1], l: +ACP[2], r: +ACP[3], d: +(ACP[4] || 0), h: clamp(+(store.get("ach") || 50), 10, 70), per: ["2013-19", "2020-26", "2023-26", "2005-26"].includes(store.get("acper")) ? store.get("acper") : "2020-26", y: -1 };
+Object.assign(MEAN, {
+  safefund: ["Safe fund", "A money-market fund from your bank or broker. It lends for days or weeks, pays about what the central bank pays, and you can take the money out within a day or two. Here it earns the short US government rate less 0.25% a year, because the riyal is fixed to the dollar."],
+  uspot: ["The US part", "The share of your account that a broker for US shares would hold. It is set back to this share every January."]
+});
+const loadWhole = () => !G.db || G.whole ? Promise.resolve(G.whole) : once("whole", () => readDoc("lab/whole").then(d => { if (d) G.whole = d; else G.err.whole = "it has not been written yet"; return G.whole; }));
+const acKey = o => { const us = (o.r ? "R" : "") + (o.d ? "D" : ""); return `${o.l}${o.s}${o.j}|${us}|${us ? o.h : 0}`; }, acTab = (o, p = AC.per) => G.whole.tab[acKey(o)][G.whole.pers.indexOf(p)], ACNOW = { s: 0, j: 0, l: 0, r: 0, d: 0, h: 50 }, ACALL = { s: 1, j: 1, l: 1, r: 1, d: 0, h: 50 };
+const acSave = () => { store.set("acparts", `${AC.s}${AC.j}${AC.l}${AC.r}${AC.d}`); store.set("ach", AC.h); store.set("acper", AC.per); };
+const ACI = { p: '<path d="M7 17a4 4 0 0 1 .3-8 5.5 5.5 0 0 1 10.6 1.3A3.4 3.4 0 0 1 17.5 17M12 12l-2.2 4h3.6L11.4 20"/>', s: '<path d="M12 3l7 3v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6zM9 12l2.2 2.2L15.2 10"/>', j: '<path d="M4 6.5h16V20H4zM4 10.5h16M8 4v4M16 4v4M9 15.5l2 2 4-4"/>', l: '<path d="M4 20L10 8l3.4 6 2-3L20 20zM10 8V3.5h5l-1.4 1.8L15 7h-5"/>', r: '<path d="M3 6l6 9 3-4 3 4 6-9M21 6h-4.5M21 6v4.5"/>', d: '<path d="M4 4h8l8.5 8.5-8 8L4 12zM8.2 8.2h.01M10.5 14.5l4-4"/>' };
+/* key, name, chip, one line, short name under the stairs */
+const ACL = [
+  ["s", "Safe fund for the waiting riyals", ["", "no exam needed"], "About 96% of your plan's money waits. In a safe fund it earns what the central bank pays.", "safe fund"],
+  ["j", "The January rebound", ["good", "passed its exam"], "Half of the waiting riyals, five weeks a year, in US funds that savers dump in December.", "January"],
+  ["l", "The Leaders", ["look", "on paper"], "In calm weather, up to ten Saudi stocks with the best score. Out when a storm starts.", "Leaders"],
+  ["r", "Rebound 100", ["look", "passed, on paper"], "Buys big US shares after a sharp drop, sells after the bounce. Needs a US broker.", "Rebound"],
+  ["d", "The discount rebound", ["bad", "one line failed"], "US funds far below their worth, picked by a learned score. Needs a US broker.", "discount"]];
+const acPts = v => `${v >= 0 ? "+" : "−"}${num(Math.abs(100 * v), 1)}`;
+
+function vAccount() {
+  const D = G.whole; if (!D) return `<section class="wrap" style="padding-top:26px"><h1>Build your account</h1><p class="sub">${G.err.whole ? "It could not be opened (" + esc(G.err.whole) + "). Reload the page to try again." : "Putting the parts together…"}</p></section>`;
+  return `<section class="wrap sec" style="padding-top:8px"><a class="link" href="#strategies">${BACK}All strategies</a><h1 style="margin-top:4px">Build your account</h1><p class="sub">Your plan and five tested parts. Switch each one on or off. The numbers show what the past would have given, after costs.</p>
+<div class="tools" style="margin-top:14px">${seg("acper", D.pers.map(p => [p, p === "2005-26" ? "Since 2005" : yrs(p)]), AC.per, "Which years", true)}</div><div class="acbar" id="acbar" role="status"></div>
+<div class="cols two" style="margin-top:6px"><div><ul class="lays aclays" id="aclays"></ul><div class="slide" id="acshare"></div><div class="row wrapx" style="margin-top:12px;gap:8px"><button type="button" class="btn quiet" data-acset="now">Only your plan</button><button type="button" class="btn quiet" data-acset="all">Everything that passed</button></div></div>
+<div><h3>How it builds up</h3>${fig("acstairs", "Growth a year and worst fall as each part is added")}${legend([["var(--up)", "growth a year", "bx"], ["var(--dn)", "worst fall", "bx"]])}<p class="note" id="acpersay"></p><h3 id="acsum" style="margin-top:30px"></h3>${fig("acpath", "The money week after week: this account, your plan alone and the S&P 500")}<div id="ackey">${legend([["var(--plum)", "this account"], ["var(--pet)", "your plan alone"], ["var(--mut)", "S&P 500 fund"]])}</div></div></div></section>
+<section class="wrap sec"><div class="cols two"><div><h2>Year by year</h2><p class="sub" id="acysay"></p>${fig("acyears", "Each year's result: this account and your plan alone")}${legend([["var(--up)", "a year that grew", "bx"], ["var(--dn)", "a year that fell", "bx"], ["var(--ink)", "your plan alone"]])}</div>
+<div><h2>What you would have to do</h2><div id="acdo"></div></div></div></section>
+<section class="wrap sec"><div class="cols two"><div><h2>Read this before you believe it</h2><ul class="list limits" id="aclim"></ul></div><div><h2>Does choosing by the past work?</h2><p class="sub">A test: every January since 2010 the best mix of the past was chosen, but only among mixes that had never fallen more than your limit. Then the next year was opened.</p>${fig("acprom", "The limit that was asked for and the worst fall that came")}<div class="mut" style="font-size:14px;margin-top:2px">Grey: the most you would accept. Red: the worst that came, 2010 to 2026.</div><p class="note">This is for your Saudi plan and Rebound 100. With the discount rebound as a third part the promise broke in March 2020: asked for 15%, got 20%.</p></div></div>
+<details><summary>Under harder conditions</summary><div id="achard"></div></details></section>`;
+}
+function mAccount() { if (!G.whole) { if (!G.err.whole) loadWhole().then(() => { if (G.view === "account") paint(true); }); return; } acOut(); }
+
+function acOut() {
+  const D = G.whole, v = acTab(AC), n = acTab(ACNOW), sp = D.sp[D.pers.indexOf(AC.per)], us = AC.r || AC.d; if (!$("#acbar")) return; const cell = (a, b, t, c = "") => `<span class="${c}"><b class="tn"><i class="${c ? "" : tone(a)}">${pct(a)}</i> <u>${pct(b, 1, false)}</u></b><small>${t}</small></span>`;
+  $("#acbar").innerHTML = `<div class="achead"><span></span><small>growth a year, <u>worst fall</u></small></div>` + cell(v[0], v[1], "this account") + cell(n[0], n[1], "your plan now", "o") + cell(sp[0], sp[1], "S&P 500 fund", "o");
+  $("#aclays").innerHTML = `<li><div class="lay" style="cursor:default"><i class="aci"><svg viewBox="0 0 24 24" aria-hidden="true">${ACI.p}</svg></i><span><b>Your plan</b> <span class="chip pet">live</span><small>Buys Saudi stocks that fall far in a storm. Always on.</small></span></div></li>` + ACL.map(([k, t, c, d]) => {
+    const on = AC[k], a = acTab(Object.assign({}, AC, { [k]: 1 })), b = acTab(Object.assign({}, AC, { [k]: 0 })), g = a[0] - b[0], f = a[1] - b[1]; return `<li><button type="button" class="lay" role="switch" aria-checked="${!!on}" data-acp="${k}"><i class="aci"><svg viewBox="0 0 24 24" aria-hidden="true">${ACI[k]}</svg></i><span><b>${t}</b> <span class="chip ${c[0]}">${c[1]}</span><small>${d}</small><small class="acd"><span class="${on ? tone(g) : ""}">${on ? "Gives" : "Would give"} ${acPts(g)} points a year</span>, fall ${Math.abs(f) < .0005 ? "the same" : `${num(Math.abs(100 * f), 1)} ${f > 0 ? "deeper" : "smaller"}`}</small></span><u></u></button></li>`; }).join("");
+  $("#acshare").innerHTML = us ? `<label for="acshr"><b>${AC.h}% of the account</b><span class="mut"> in the ${term("uspot", "US part")}${AC.r && AC.d ? ", half in each" : ""}</span></label><input type="range" id="acshr" min="10" max="70" step="10" value="${AC.h}" aria-valuetext="${AC.h} percent in the US part">` : "";
+  acText(); redraw("acstairs", "acpath", "acyears");
+}
+function acText() {
+  const D = G.whole, v = acTab(AC), n = acTab(ACNOW), P = acPath(), base = G.acct || 1e5, end = P.v[P.v.length - 1], e0 = P.now[P.now.length - 1], Y = D.years[acKey(AC)], Y0 = D.years[acKey(ACNOW)], safe = acTab(Object.assign({}, ACNOW, { s: AC.s })), half = safe[0] + (v[0] - safe[0]) / 2, us = AC.r || AC.d;
+  $("#acsum").innerHTML = `${sar(base)} became ${sar(Math.round(base * end / 100) * 100)}`; $("#acpersay").textContent = AC.per === "2013-19" ? "2013–19 are practice years: most parts were designed on them, so they flatter." : AC.per === "2005-26" ? "Practice and exam years together. Before 2013 the Saudi prices come without dividends." : AC.per === "2023-26" ? "The closest to today, but few years." : "The exam years: most parts were tested on them only after they were chosen.";
+  if (AC.y < 0) AC.y = Y.length - 1; const y = D.y0 + AC.y, lost = Y.filter(q => q < 0).length, l0 = Y0.filter(q => q < 0).length;
+  $("#acysay").innerHTML = `${lost ? `${lost} of ${Y.length} years` : "No year"} ended lower. With your plan alone it was ${l0}.<br><b>${y}: ${pct(Y[AC.y] / 1000)}</b><span class="mut">, your plan alone ${pct(Y0[AC.y] / 1000)}, S&P 500 ${pct(D.spy[AC.y] / 1000)}</span>`;
+  const ous = (AC.j ? 4 : 0) + (AC.r ? 200 : 0) + (AC.d ? 490 : 0), row = (t, w, o) => `<tr><td>${t}<br><small class="mut" style="white-space:normal">${w}</small></td><td>${o}</td></tr>`, O = D.orders;
+  $("#acdo").innerHTML = `<table><thead><tr><th></th><th>orders a year</th></tr></thead><tbody>${row("Your plan", "your Saudi broker, as now", "about " + Math.round(O.A))}${AC.s ? row("Safe fund", "a riyal money-market fund at your bank or broker; take money out when the plan buys", "a few") : ""}${AC.j ? row("The January rebound", "a US broker, in the last days of December", "4, or 80") : ""}${AC.l ? row("The Leaders", "your Saudi broker, only in calm weather", "about " + Math.round(O.L / 10) * 10) : ""}${AC.r ? row("Rebound 100", "a US broker, a new list every evening", "about 200") : ""}${AC.d ? row("The discount rebound", "a US broker, a new list every evening", "about 490") : ""}</tbody></table><p class="note">${ous ? `At $1 an order the US orders cost about $${ous} a year. That is ${pct(ous / 1e4, ous < 100 ? 2 : 0, false)} of $10,000.` : "Nothing here needs a US broker."} Only Strategy A trades your money today. Everything else waits for your yes.</p>`;
+  $("#aclim").innerHTML = [["Half may be luck.", `It took more than 120 rounds of tests to find these few. If only half of the extra growth stays, this account makes ${pct(half)} a year instead of ${pct(v[0])}.`], ["Not all years were unseen.", "Up to 2019 the parts were designed. The Leaders' exam years had been used for a similar idea before."], ["A fall can be deeper than any here.", AC.r ? `In October 1987 Rebound 100 at this size would have lost up to ${pct(D.crash, 0, false)}. That is ${pct(D.crash * AC.h / 100 / (AC.d ? 2 : 1), 0, false)} of this account.` : us ? "The discount rebound fell 14.8% in March 2020, far more than in 2008. Nobody could see that before." : "In the Saudi crash of 2006 your plan fell 14%. It can happen again."], ["Nothing starts by itself.", "Switches on this page change the picture, not your money."]].map(q => `<li><b>${q[0]}</b> ${q[1]}</li>`).join("");
+  const k = acKey(AC), hk = D.hard["as tested"][k] ? k : "111|R|50", i = D.pers.indexOf(AC.per); $("#achard").innerHTML = `<table class="wrap3"><thead><tr><th></th><th>growth a year</th><th>worst fall</th></tr></thead><tbody>${Object.keys(D.hard).map(q => `<tr><td>${esc(q.charAt(0).toUpperCase() + q.slice(1))}</td><td><b class="${tone(D.hard[q][hk][i][0])}">${pct(D.hard[q][hk][i][0])}</b></td><td>${pct(D.hard[q][hk][i][1], 1, false)}</td></tr>`).join("")}</tbody></table><p class="note">${yrs(AC.per)}, for ${hk === "011||0" ? "your plan with the safe fund and the January rebound" : "everything that passed, half of it in the US part"}.</p>`;
+}
+
+/* ---- the path of the chosen account inside the chosen years; shares are set back every January, as in the test ---- */
+const acDay = i => iso(new Date(utc(G.whole.first).getTime() + 6048e5 * i));
+function acPath() {
+  const D = G.whole, y0 = AC.per === "2005-26" ? 2005 : +AC.per.slice(0, 4), y1 = AC.per === "2013-19" ? 2019 : 2026, n = D.path.SP.length; let a = 0, b = n - 1; for (let i = 0; i < n; i++) { const y = +acDay(i).slice(0, 4); if (y < y0) a = i; if (y <= y1) b = i; }
+  const sa = `${AC.l ? "L50" : "A"}${AC.s}${AC.j}`, us = (AC.r ? "R" : "") + (AC.d ? "D" : ""), sh = us ? [[sa, 1 - AC.h / 100]].concat([...us].map(u => [u, AC.h / 100 / us.length])) : [[sa, 1]], go = S => { let w = S.map(q => q[1]); const v = [1]; for (let i = a + 1; i <= b; i++) { w = w.map((q, k) => q * Math.exp((D.path[S[k][0]][i] - D.path[S[k][0]][i - 1]) / 1000)); const t = w.reduce((x, y) => x + y, 0); v.push(t); if (i < b && acDay(i + 1).slice(0, 4) !== acDay(i).slice(0, 4)) w = S.map(q => t * q[1]); } return v; };
+  return { a, b, v: go(sh), now: go([["A00", 1]]), sp: go([["SP", 1]]) };
+}
+FIG.acpath = (el, W) => {
+  const P = acPath(), n = P.v.length, H = W < 560 ? 330 : 360, L = 2, Q = 48, T = 12, A1 = H - 112, F0 = H - 82, F1 = H - 24, fall = v => { let p = 0; return v.map(q => { p = Math.max(p, q); return q / p - 1; }); }, fM = fall(P.v), fZ = fall(P.now), fS = fall(P.sp), all = P.v.concat(P.now, P.sp), hi = Math.log(Math.max(...all) * 1.03), lo = Math.log(Math.min(...all) * .98), x = i => L + (W - L - Q) * i / (n - 1), y = v => A1 - (A1 - T) * (Math.log(v) - lo) / (hi - lo), fl = Math.min(-.05, ...fM, ...fZ, ...fS) * 1.04, yf = v => F0 + (F1 - F0) * v / fl, B = (G.acct || 1e5), kk = v => v * B >= 1e6 ? num(v * B / 1e6, 1) + "m" : Math.round(v * B / 1000) + "k";
+  let g = "", last = ""; const rng = Math.exp(hi - lo), T_ = (rng > 6 ? [.5, 1, 2, 4, 8, 16] : rng > 2.6 ? [.5, 1, 1.5, 2, 3, 4, 6] : rng > 1.5 ? [.6, .8, 1, 1.25, 1.5, 1.75, 2, 2.5] : [.8, .9, 1, 1.1, 1.2, 1.3, 1.4]).filter(v => Math.log(v) < hi && Math.log(v) > lo); T_.forEach(v => { g += `<line class="grid" x1="${L}" x2="${W - Q}" y1="${f1(y(v))}" y2="${f1(y(v))}"/>` + txt(W - Q + 6, y(v) + 4.5, kk(v)); });
+  const every = n > 700 ? (W < 560 ? 5 : 3) : n > 250 ? 1 + (W < 560) : 1; P.v.forEach((_, i) => { const Y = acDay(P.a + i).slice(0, 4); if (Y !== last) { if (last && +Y % every === 0 && x(i) < W - Q - 14) g += txt(x(i), H - 5, Y, { a: "middle" }); last = Y; } });
+  g += txt(L, F0 - 8, "below its last high", { c: "ink2" }) + `<line class="grid" x1="${L}" x2="${W - Q}" y1="${F0}" y2="${F0}"/>` + steps(fl, 0, 3).filter(v => v < -1e-9).map(v => txt(W - Q + 6, yf(v) + 4.5, pct(v, 0))).join(""); const line = (v, c, f, wd) => `<path d="${path(v.map((q, i) => [x(i), f(q)]))}" fill="none" stroke="var(--${c})" stroke-width="${wd}" stroke-linejoin="round"/>`, ar = (v, c, op) => `<path d="${path(v.map((q, i) => [x(i), yf(q)]))}L${f1(x(n - 1))} ${F0}L${L} ${F0}Z" fill="var(--${c})" opacity="${op}"/>`;
+  g += ar(fS, "mut", .25) + ar(fM, "plum", .55) + line(fZ, "pet", yf, 1.5) + line(P.sp, "mut", y, 1.6) + line(P.now, "pet", y, 2) + line(P.v, "plum", y, 2.8) + `<circle cx="${f1(x(n - 1))}" cy="${f1(y(P.v[n - 1]))}" r="5" fill="var(--plum)" stroke="var(--bg)" stroke-width="2"/>`;
+  el.innerHTML = svg(W, H, g, `${sar(B)} over ${yrs(AC.per)}: this account ended at ${sar(B * P.v[n - 1])}, your plan alone at ${sar(B * P.now[n - 1])}, an S&P 500 fund at ${sar(B * P.sp[n - 1])}. Below: how far each stood under its last high`);
+  cross(el, n, x, T, F1, i => ({ y: y(P.v[i]), dots: [[y(P.v[i]), "var(--plum)"], [y(P.now[i]), "var(--pet)"], [y(P.sp[i]), "var(--mut)"]], html: `<b>${dfull(acDay(P.a + i))}</b><br>this account ${sar(B * P.v[i])}${fM[i] < -.001 ? ` (${pct(fM[i])})` : ""}<br>your plan ${sar(B * P.now[i])}<br>S&P 500 ${sar(B * P.sp[i])}${fS[i] < -.001 ? ` (${pct(fS[i])})` : ""}` }));
+};
+
+/* ---- the stairs: each part that is on, added in a fixed order ---- */
+FIG.acstairs = (el, W) => {
+  const D = G.whole, i = D.pers.indexOf(AC.per), S = [["now", acTab(ACNOW)]], o = Object.assign({}, ACNOW, { h: AC.h }); ACL.forEach(([k, , , , s]) => { if (AC[k]) { o[k] = 1; S.push([s, acTab(o)]); } }); S.push(["S&P 500", D.sp[i]]);
+  const n = S.length, H = 322, T = 22, B = 40, top = Math.max(.02, ...S.map(q => q[1][0])), cap = .22, bot = Math.min(cap, Math.max(...S.map(q => q[1][1]))), u = (H - T - B - 30) / (top + bot), mid = T + top * u, sw = W / n, bw = Math.min(52, sw - 8), x = k => sw * (k + .5); let g = `<line x1="0" x2="${W}" y1="${f1(mid)}" y2="${f1(mid)}" stroke="var(--ink2)" stroke-width="1.4"/>`;
+  S.forEach(([t, v], k) => { const sp = k === n - 1, c = Math.min(v[1], cap), h = Math.max(2, u * Math.max(0, v[0])), d = Math.max(2, u * c); if (k < n - 2) { const v2 = S[k + 1][1]; g += `<line x1="${f1(x(k) + bw / 2)}" x2="${f1(x(k + 1) + bw / 2)}" y1="${f1(mid - h)}" y2="${f1(mid - h)}" stroke="var(--line2)" stroke-dasharray="3 3"/>`; } g += `<rect x="${f1(x(k) - bw / 2)}" y="${f1(mid - h - 1)}" width="${f1(bw)}" height="${f1(h)}" rx="3" fill="var(--${sp ? "mut" : "up"})"/><rect x="${f1(x(k) - bw / 2)}" y="${f1(mid + 1)}" width="${f1(bw)}" height="${f1(d)}" rx="3" fill="var(--${sp ? "mut" : "dn"})" opacity="${sp ? .55 : 1}"/>` + txt(x(k), mid - h - 7, num(100 * v[0], 1), { a: "middle", c: k === n - 2 ? "strong halo" : "halo" }) + (v[1] > cap ? `<path d="M${f1(x(k) - bw / 2 - 2)} ${f1(mid + d - 14)}l${f1(bw / 4 + 1)} -5l${f1(bw / 4)} 6l${f1(bw / 4)} -6l${f1(bw / 4 + 1)} 5" fill="none" stroke="var(--bg)" stroke-width="4"/>` : "") + txt(x(k), mid + d + 16, num(100 * v[1], 1), { a: "middle", c: k === n - 2 ? "strong halo" : "halo" }) + (sw < 64 && t.includes(" ") ? t.split(" ").map((w, q) => txt(x(k), H - 18 + 13 * q, w, { a: "middle", c: "ink2" })).join("") : txt(x(k), H - 5, t, { a: "middle", c: "ink2" })); });
+  el.innerHTML = svg(W, H, g, `Percent a year above the line, worst fall below it, for ${yrs(AC.per)}: ` + S.map(q => `${q[0]} ${pct(q[1][0])} and ${pct(q[1][1], 1, false)}`).join("; "));
+};
+
+/* ---- the years ---- */
+FIG.acyears = (el, W) => {
+  const D = G.whole, v = D.years[acKey(AC)].map(q => q / 1000), z = D.years[acKey(ACNOW)].map(q => q / 1000), n = v.length, H = 210, T = 12, B = 24, all = v.concat(z), hi = Math.max(...all, .02), lo = Math.min(...all, -.02), y = q => T + (H - T - B) * (hi - q) / (hi - lo), sw = W / n, bw = Math.max(5, Math.min(22, sw - 4)); let g = `<rect x="${f1(sw * AC.y + .5)}" y="0" width="${f1(sw - 1)}" height="${H - B + 6}" rx="5" fill="var(--surf2)"/><line x1="0" x2="${W}" y1="${f1(y(0))}" y2="${f1(y(0))}" stroke="var(--line2)"/>`;
+  v.forEach((q, i) => { const a = y(Math.max(q, 0)), h = Math.max(1.5, Math.abs(y(q) - y(0))); g += `<rect x="${f1(sw * (i + .5) - bw / 2)}" y="${f1(a)}" width="${f1(bw)}" height="${f1(h)}" rx="2.5" fill="var(--${q >= 0 ? "up" : "dn"})"/><line x1="${f1(sw * (i + .5) - bw / 2 - 1)}" x2="${f1(sw * (i + .5) + bw / 2 + 1)}" y1="${f1(y(z[i]))}" y2="${f1(y(z[i]))}" stroke="var(--bg)" stroke-width="4.5"/><line x1="${f1(sw * (i + .5) - bw / 2 - 1)}" x2="${f1(sw * (i + .5) + bw / 2 + 1)}" y1="${f1(y(z[i]))}" y2="${f1(y(z[i]))}" stroke="var(--ink)" stroke-width="2"/>`; if ((D.y0 + i) % 5 === 0) g += txt(clamp(sw * (i + .5), 16, W - 16), H - 5, D.y0 + i, { a: "middle" }); });
+  el.innerHTML = svg(W, H, g, "The result of every year since 2005 for this account, with your plan alone as a line across each bar"); const s = $("svg", el); s.style.cursor = "pointer"; s.addEventListener("click", e => { const r = s.getBoundingClientRect(); AC.y = clamp(Math.floor((e.clientX - r.left) / r.width * n), 0, n - 1); acText(); redraw("acyears"); });
+};
+
+/* ---- asked for, and got (research round 120) ---- */
+const ACPR = [[10, 4.8, 4.3], [12, 7.7, 8.8], [15, 9.9, 11.1], [20, 11.2, 12.7], [25, 9.7, 12.4]];
+FIG.acprom = (el, W) => {
+  const n = ACPR.length, rh = 40, H = n * rh + 6, L = 84, Q = 98, m = 25, x = v => L + (W - L - Q) * v / m; let g = "";
+  ACPR.forEach(([a, b, c], i) => { const y = i * rh + 8; g += txt(0, y + 15, `at most ${a}%`) + `<rect x="${L}" y="${y}" width="${f1(x(a) - L)}" height="22" rx="4" fill="var(--surf2)"/><rect x="${L}" y="${y + 6}" width="${f1(x(b) - L)}" height="10" rx="3" fill="var(--dn)"/>` + txt(x(b) + 7, y + 15, `${num(b, 1)}%`, { c: "strong" }) + txt(W, y + 15, "+" + num(c, 1) + "% a year", { a: "end", f: "var(--upink)" }); });
+  el.innerHTML = svg(W, H, g, ACPR.map(q => `Asked for at most ${q[0]} percent, the worst fall was ${q[1]} percent with ${q[2]} percent growth a year`).join(". "));
+};
+const ACTAP = { acp: k => { AC[k] = AC[k] ? 0 : 1; acSave(); const s = document.activeElement && document.activeElement.dataset.acp; acOut(); if (s) { const b = $(`[data-acp="${s}"]`); if (b) b.focus({ preventScroll: true }); } }, acset: v => { Object.assign(AC, v === "all" ? ACALL : ACNOW); acSave(); acOut(); }, acper: (v, el) => { AC.per = v; acSave(); press(el); acOut(); } };
+Object.assign(INPUT, { acshr: v => { AC.h = +v; acSave(); const D = $("#acshr"); acOut(); const e = $("#acshr"); if (e && D !== e) e.focus({ preventScroll: true }); } });
+
+/* the cards on the Strategies page: the whole first, then its parts in one line each */
+const partCards = () => {
+  const D = G.whole, a = D && acTab(ACALL, "2020-26"), b = D && acTab(ACNOW, "2020-26"), J = G.jan, L = J ? jnLeft() : null, row = (h, t, d, c) => `<li><a class="srow two" href="#${h}"><span><span class="t wrapok">${t}</span><span class="s">${d}</span></span><span class="chip ${c[0]}">${c[1]}</span></a></li>`;
+  return `<a class="mcard" href="#account" style="margin:18px 0 0"><b class="t">Build your account</b><span class="d">${D ? `Everything that passed its exam, together: ${pct(a[0])} a year since 2020 with a worst fall of ${pct(a[1], 1, false)}. Your plan alone: ${pct(b[0])} and ${pct(b[1], 1, false)}.` : "Your plan and five tested parts in one account."} Switch each part on or off.</span><span class="link">Open it</span></a>
+<ul class="list" style="margin-top:14px">${row("january", "The January rebound", L && L[0] === "before" && L[1] < 20 * 864e5 ? `Once a year, five weeks. Opens ${day(J.win.buy)}, not started` : J && J.paper ? "Once a year, five weeks. On paper" : "Once a year, five weeks. Not started", ["good", "new, passed"])}${row("rebound", "Rebound 100", "Big US shares after a sharp drop. On paper", ["good", "passed"])}${row("discount", "The discount rebound", "US funds below their worth. Not started", ["look", "6 of 7 lines"])}</ul>`;
+};
+
 /* ---------- the daily update: the page itself says when it ran, what it brought and what went wrong (the user, 24 December 2026: "on artifact only, no need to write anything in the chat").
    Each run leaves one small document (fable/updatelog.py); a run that did not come is noticed here, from the clock.
    Until the 16:55 task has its new text it leaves none: then its time is read from the prices it brought, and only prices that stopped coming are told ---------- */
@@ -2304,16 +2408,16 @@ function updListen() {
 }
 
 /* ---------- the shell: views, routes, taps and data ---------- */
-const VIEW = { today: [vToday, mToday], stocks: [vStocks, mStocks], chart: [vChart, mChart], strategies: [vStrategies, mStrategies], proof: [vProof, mProof], rebound: [vRebound, mRebound], discount: [vDiscount, mDiscount], january: [vJanuary, mJanuary] };
+const VIEW = { today: [vToday, mToday], stocks: [vStocks, mStocks], chart: [vChart, mChart], strategies: [vStrategies, mStrategies], proof: [vProof, mProof], rebound: [vRebound, mRebound], discount: [vDiscount, mDiscount], january: [vJanuary, mJanuary], account: [vAccount, mAccount] };
 const ALIAS = { scanner: "stocks", books: "strategies", research: "proof" };
 const main = $("#main");
 function paint(keep) {
   if (!G.D) return;
   const y = scrollY, v = VIEW[G.view]; untip();
   document.body.classList.toggle("onsky", G.view === "today"); main.dataset.v = G.view;
-  $$("#tabs a").forEach(a => a.dataset.v === (["rebound", "discount", "january"].includes(G.view) ? "strategies" : G.view) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  $$("#tabs a").forEach(a => a.dataset.v === (["rebound", "discount", "january", "account"].includes(G.view) ? "strategies" : G.view) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   const d = G.mkt === "us" && (G.view === "stocks" || G.view === "chart") && G.U ? G.U : G.D;
-  $("#dayline").dataset.t = "Prices to " + day(G.view === "rebound" && G.rebp ? G.rebp.asof : G.view === "discount" && G.disc ? G.disc.asof : G.view === "january" && G.jan ? G.jan.priced : d.asof); updDraw();
+  $("#dayline").dataset.t = "Prices to " + day(G.view === "rebound" && G.rebp ? G.rebp.asof : G.view === "discount" && G.disc ? G.disc.asof : G.view === "january" && G.jan ? G.jan.priced : G.view === "account" && G.whole ? G.whole.asof : d.asof); updDraw();
   try { main.innerHTML = v[0](); mountFigs(main); v[1](); } catch (e) { console.error("view " + G.view, e); main.innerHTML = `<div class="wrap sec"><h2>This screen could not be drawn</h2><p class="sub">The other screens still work. ${esc(why(e))}</p></div>`; }
   scrollTo(0, keep ? y : 0);
 }
@@ -2362,7 +2466,7 @@ const TAP = {                                                                /* 
   kind: (v, el) => { CT.kind = v; store.set("kind", v); press(el); chartRepaint(); },
   layer: (v, el) => { CT.on.has(v) ? CT.on.delete(v) : CT.on.add(v); el.setAttribute("aria-checked", CT.on.has(v)); CT.pre = "own"; store.set("preset", "own"); store.set("layers", JSON.stringify([...CT.on])); chartLayers(true); }
 };
-Object.assign(TAP, RBTAP, DSTAP, JNTAP, MPTAP);
+Object.assign(TAP, RBTAP, DSTAP, JNTAP, ACTAP, MPTAP);
 const chartLayers = keep => { if (!keep) CT.on = layersNow(); $("#ctpre").innerHTML = presetSeg(); $("#ctkey").innerHTML = chartKey(); $("#ro")._k = null; setRange(rangeNow()); };
 main.addEventListener("click", tapped); $("#sheetin").addEventListener("click", tapped); $("#fullin").addEventListener("click", tapped);
 function tapped(e) {
@@ -2407,6 +2511,7 @@ const say = t => { const w = $("#wait"); if (w) w.textContent = t; };
     G.db.doc("us/latest").onSnapshot(s => { if (!s.exists) return; const first = !G.U; G.U = s.data(); if (!first) { G.M.us = null; G.C.us = {}; } if (G.D && (G.view === "today" || G.mkt === "us")) paint(true); }, e => { G.err.us = why(e); });
     updListen();
     loadJan().then(() => { if (G.jan && G.D && ["today", "strategies", "january"].includes(G.view)) paint(true); });
+    loadWhole().then(() => { if (G.whole && G.D && ["strategies", "account"].includes(G.view)) paint(true); });
     readDoc("lab/leaders").then(setLab).catch(e => { G.err.lab = why(e); }).then(() => { G.labDone = true; if (G.D && (G.view === "proof" || G.view === "strategies")) paint(true); });
     G.db.collection("days").orderBy("asof", "desc").limit(30).get().then(q => { G.log = q.docs.map(d => d.data()); }).catch(e => { G.err.log = why(e); });
     for (const [k, p] of [["sa", "prefs/choice"], ["us", "prefs/choice_us"], ["short", "prefs/choice_short"]]) readDoc(p).then(d => { G.choice[k] = d; }).catch(e => { G.err[p] = why(e); });
