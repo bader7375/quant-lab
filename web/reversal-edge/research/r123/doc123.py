@@ -1,0 +1,11 @@
+"""Round 123: the numbers the terminal's page shows, results only -> ../../fable/january_proof.json   (R114_OPEN=1 python3 doc123.py; after exam123, harder123, third123, account123)"""
+import turn123 as T, lib114 as L, os, json, numpy as np, pandas as pd
+H = T.HERE; J = lambda f: json.load(open(os.path.join(H, f))); r = lambda x, n=5: None if x is None or not np.isfinite(x) else round(float(x), n); S = .002
+D = T.Data(); Y = T.years(D); E, X, C, A = J("exam123.json"), J("harder123.json"), J("third123.json"), J("account123.json"); spy = D.Z["spy"].ffill().values; turns, paths = [], {}
+for y, v in Y.iterrows():
+    p = v.pick; q = [1.] + [float((D.A[u, p] / D.O[v.a, p]).mean() / (1 + S)) for u in range(v.a, v.b)] + [1 + v.net]; paths[str(y)] = [round(1e4 * (z - 1)) for z in q]; g, z, f = X["start"][str(y)]
+    turns.append(dict(y=int(y), a=str(D.d[v.a].date()), b=str(D.d[v.b].date()), n=int(v.n), can=int(v.can), net=r(v.net), gap=r(v.gap), low=r(min(q) - 1), all=r(v.allnet), two=r(X["lazy"].get(str(y), np.nan)), sp=r(spy[v.b - 1] / spy[v.a - 1] - 1), bills=r(E["turns"][str(y)]["bills"]), g0=r(g / 100, 4), z0=r(z, 2), f0=r(f / 100, 3)))
+rule = E["variants"]["the rule"]; V = {k: [r(q[0]["net"]), q[0]["up"], r(q[1]["net"]), q[1]["up"]] for k, q in E["variants"].items() if k != "all funds"}; o = dict(made="2026-12-25", turns=turns, paths=paths, sum={k: {a: r(b) if isinstance(b, float) else b for a, b in E["s"][k].items()} for k in ("old", "new", "all")}, t=r(E["t"], 2), beat=E["beat"], random=r(E["random"]), variants=V,
+    others=dict(old=.0064, new=.0073), tax=[r(x) for x in X["tax"]], close=[r(x) for x in X["close"]], worstprices=[r(x) for x in X["worstprices"]], share={k: [r(q["old"]), r(q["new"]), r(q["gap_old"]), r(q["gap_new"]), r(q["t_gap"], 1)] for k, q in X.items() if k.startswith("B1")}, pref=dict(all=r(C["C1"]["all"]), others=r(C["C1"]["others"]), t=r(C["C1"]["t"], 1), n=len(C["C1"]["turns"])), lines=E["lines"],
+    acct=dict(per=["2005-12", "2013-19", "2020-26", "2023-26", "2005-26"], rows={k: A[k] for k in A}))
+o["share"] = list(o["share"].values())[0]; p = os.path.join(H, "../../fable/january_proof.json"); json.dump(o, open(p, "w"), separators=(",", ":"), allow_nan=False); print(os.path.getsize(p), "bytes;", len(turns), "turns; lowest points:", {t["y"]: round(100 * t["low"], 1) for t in turns})
