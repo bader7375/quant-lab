@@ -1,0 +1,72 @@
+after costs % (above 0) / gap part                              14 turns     gap            last 7     gap   t, all   t gap
+  the rule (bond, municipal, preferred funds)              +4.38 (11/14)   +2.97     +2.30 ( 6/ 7)   +1.29     +3.3    +3.6
+  B1 second market: funds that hold shares equity          +2.67 ( 9/14)   +2.38     +1.42 ( 5/ 7)   +1.62     +1.8    +3.7
+     the same, all of them, fallen or not                  +2.17 ( 9/14)   +1.44     +1.34 ( 5/ 7)   +0.52     +1.5    +2.1
+     only type bond (up to 78 funds)                       +4.17 (11/14)   +2.64     +2.22 ( 6/ 7)   +1.31     +3.3    +3.4
+     only type equity (up to 80 funds)                     +2.67 ( 9/14)   +2.38     +1.42 ( 5/ 7)   +1.62     +1.8    +3.7
+     only type muni (up to 50 funds)                       +4.55 ( 9/10)   +3.08     +2.22 ( 5/ 6)   +1.32     +2.8    +3.5
+     only type preferred (up to 12 funds)                  +7.80 ( 9/ 9)   +4.53     +2.23 ( 3/ 5)   +0.45     +3.8    +2.9
+
+B2 the lazy version: funds that hold closed-end funds, after 0.4% costs
+       PCEF  XMPT    YYY   CEFS   FCEF  PCEF and XMPT, half each  the 40 funds  all funds
+2010   1.74   NaN    NaN    NaN    NaN                       NaN          0.72       1.78
+2011   5.26  5.06    NaN    NaN    NaN                      5.16          7.38       5.59
+2012   4.11  0.11   4.06    NaN    NaN                      2.11          8.58       3.21
+2013  -0.77  5.55  -2.87    NaN    NaN                      2.39          1.44       1.81
+2014   0.16  5.03  -5.52    NaN    NaN                      2.59          0.87       2.47
+2015  -3.56  4.08  -6.65    NaN    NaN                      0.26         -3.34      -1.21
+2016   3.73  3.89   1.74    NaN   2.72                      3.81          3.68       3.86
+2017  -0.23 -4.06  -1.13   0.29   1.20                     -2.14         -0.98      -1.88
+2018  11.65  5.24  12.52  13.97  15.96                      8.44         13.32      10.34
+2019   1.22  2.80   0.12   1.74   0.08                      2.01          2.08       2.08
+2020   0.58  3.09   0.91   1.21   0.75                      1.84          2.06       1.38
+2021  -5.38 -7.38  -4.33   1.01  -5.43                     -6.38         -3.94      -5.29
+2022   7.97  7.48   8.39   9.88   6.89                      7.73          8.16       8.18
+2023   2.06  1.42   2.52   1.03   1.47                      1.74          2.69       2.19
+2024   1.07  2.89   1.05   2.20   1.38                      1.98          3.33       2.04
+2025   1.10  1.94   1.15   1.69   1.84                      1.52          1.71       1.88
+average since 2019/20: {'PCEF': 1.23, 'XMPT': 1.75, 'YYY': 1.4, 'CEFS': 2.68, 'FCEF': 1.0, 'PCEF and XMPT, half each': 1.49, 'the 40 funds': 2.3, 'all funds': 1.78} | all their turns: {'PCEF': (1.92, 12, 16, 1.9), 'XMPT': (2.48, 13, 15, 2.5), 'YYY': (0.85, 9, 14, 0.6), 'CEFS': (3.67, 9, 9, 2.3), 'FCEF': (2.69, 9, 10, 1.5), 'PCEF and XMPT, half each': (2.2, 13, 15, 2.4), 'the 40 funds': (2.98, 13, 16, 2.7), 'all funds': (2.4, 13, 16, 2.6)}
+same turns as the lazy version: 40 funds 3.14 lazy 2.2
+
+B1 HOLDS | B2 HOLDS
+
+Information
+  without the two best turns: +2.46% a turn; median turn +2.08%
+  costs 1.2%                                               +3.54 (10/14)   +2.97     +1.48 ( 6/ 7)   +1.29     +2.6    +3.6
+  orders at the close of the same days instead of the open: +4.14% and +2.49%
+  the worst prices of both days (bought at the day's high, sold at the day's low): +2.78% and +1.17%
+
+  the average income fund on the evening of the signal: gap %, its distance from the usual (z), share of funds that fell in the year, and what came
+        gap     z    fell    net  gappart
+2005  -8.52 -0.91   83.93   5.25     4.12
+2006  -2.83  1.01   17.54   1.91     2.27
+2007 -10.36 -1.42   95.77   5.98     7.09
+2008  -8.99  0.05   95.83  17.33    10.50
+2009  -0.75  0.69    1.28  -0.88    -1.38
+2010  -2.10 -0.93   37.37   0.72     2.37
+2011   2.51  1.00   39.56   7.38     2.08
+2012   0.83 -0.40    6.48   8.58     5.41
+2013  -4.70 -0.54   91.06   1.44     0.11
+2014  -6.36 -0.46   44.35   0.87     1.07
+2015  -7.14  0.55   71.43  -3.34    -1.00
+2016  -5.04 -0.14   41.22   3.68     2.72
+2017  -3.68 -0.41   21.43  -0.98    -1.21
+2018 -10.87 -2.17   99.28  13.32     7.39
+2019  -2.26  1.03    5.17   2.08     0.77
+2020  -5.13  0.32   61.82   2.06     0.77
+2021  -0.61  0.30   30.51  -3.94    -1.41
+2022  -7.76 -0.89  100.00   8.16     3.10
+2023  -8.11 -0.13   38.89   2.69     1.86
+2024  -4.19  0.01   32.06   3.33     2.32
+2025  -4.66 -0.46   58.96   1.71     1.59
+  link with what came (rank): gap -0.39, z -0.24, fell +0.43
+  turns that began with gaps clearly wider than usual (z -0.5 or lower): 6, after costs +5.81%, above 0 in 6; the others +2.83%, above 0 in 11 of 15
+
+  30% of every payout lost to tax: +4.15% and +2.09%
+
+  one turn by hand, from the raw files: 2024/25, first five of the 40 funds
+    MMD   close 2023 16.25, signal 2024-12-24 close 14.87 worth 16.61 gap -10.5% | bought 2024-12-26 open 14.80, sold 2025-02-03 open 15.65, payouts x1.0041 -> +5.75% | engine +5.75%
+    BTT   close 2023 20.80, signal 2024-12-24 close 20.41 worth 23.76 gap -14.1% | bought 2024-12-26 open 20.38, sold 2025-02-03 open 21.09, payouts x1.0022 -> +3.30% | engine +3.30%
+    ACP   close 2023 27.20, signal 2024-12-24 close 23.96 worth 6.44 gap +272.0% | bought 2024-12-26 open 23.96, sold 2025-02-03 open 24.12, payouts x1.0262 -> +2.89% | engine +2.89%
+    NCA   close 2023 8.96, signal 2024-12-24 close 8.44 worth 9.27 gap -9.0% | bought 2024-12-26 open 8.43, sold 2025-02-03 open 8.58, payouts x1.0035 -> +1.72% | engine +1.72%
+    GDO   close 2023 12.77, signal 2024-12-24 close 11.19 worth 11.84 gap -5.5% | bought 2024-12-26 open 11.19, sold 2025-02-03 open 11.25, payouts x1.0109 -> +1.22% | engine +1.22%

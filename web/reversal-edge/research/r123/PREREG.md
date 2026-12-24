@@ -32,3 +32,9 @@ The exam: all six lines hold (`exam123.out`). Now a second market and a simpler 
 - **B1, second market.** The same rule and dates for the closed-end funds that hold **shares** (every other type in round 114's list). Holds if the gap part is above 0 with t 2 or more over all 21 turns and above 0 on average in the last 7.
 - **B2, the lazy version.** One or two orders instead of 40: funds that themselves hold closed-end funds, PCEF (income funds, since 2010) and XMPT (municipal funds, since 2011), half each, same evenings, 0.2% a side. Holds if the last 7 turns make 1.0% or more on average after costs and at least 5 of 7 are above 0.
 - Information only: by type of fund, 30% tax on payouts, orders at the close, costs of 1.2%, without the two best turns, starting gap against result, one turn checked by hand against the raw files.
+
+## Addendum C: a third market, and the rule as it can be followed (written and pushed after addendum B's run, before this run)
+B1 and B2 hold (`harder123.out`). Two last checks, then no more questions to this idea:
+- **C1, third market.** The preferred shares and small bonds of round 117 (no fund, no worth inside; also held by private savers). Same evenings, price lower than at the last close of the year before, the 40 furthest below their own average price of the last 250 sessions (in units of their own swing), sold at the first
+  open of February, 0.4% costs. Holds if the average of all turns is above the same choice in the other eleven months with t 2 or more, and the last 7 turns make 1.0% or more on average.
+- **C2, worths one day old.** The worth of the evening is often published only the next morning. The same rule with the gaps of the session before. Holds if the result differs by less than 0.3 points a turn in both periods.
