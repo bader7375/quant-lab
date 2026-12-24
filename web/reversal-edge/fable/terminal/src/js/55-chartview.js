@@ -132,7 +132,7 @@ function history(rows, what) {
 }
 function cardsSA() {
   const s = stand(), v = verdict(s), A = book("sa", "A"), T = book("sa", "trendR"), hA = A ? history(A.rows.filter(r => String(r[1]) === CT.sym), "Strategy A in this stock") : "", hT = T ? history(T.rows.filter(r => String(r[1]) === CT.sym), "The trend book in this stock") : "", side = (CT.edge && !CT.own ? edgeCard(CT.edge) : "") + restCard();
-  return `<section class="sec"><div class="wrap cols two"><div><h2 class="v-${v[1]}">${esc(v[0])}</h2><p class="sub">${v[2]}</p><h3 style="margin-top:26px">What matters most, in order</h3>${matters(s)}${trendGates(s)}</div><div class="stackr">${side}<div><h3>The company</h3>${G.fin ? facts(CT.sym) : `<p class="note">${esc(G.finErr || "Loading the accounts…")}</p>`}</div></div></div></section>${hA || hT ? `<section class="sec"><div class="wrap cols two">${hA}${hT}</div></section>` : ""}`;
+  return `<section class="sec"><div class="wrap cols two"><div><h2 class="v-${v[1]}">${esc(v[0])}</h2><p class="sub">${v[2]}</p><h3 style="margin-top:26px">What matters most, in order</h3>${matters(s)}${s.r ? `<p style="margin-top:4px"><button type="button" class="link" data-weigh="${esc(CT.sym)}">Put it on the scale ›</button></p>` : ""}${trendGates(s)}</div><div class="stackr">${side}<div><h3>The company</h3>${G.fin ? facts(CT.sym) : `<p class="note">${esc(G.finErr || "Loading the accounts…")}</p>`}</div></div></div></section>${hA || hT ? `<section class="sec"><div class="wrap cols two">${hA}${hT}</div></section>` : ""}`;
 }
 function cardsUS() {
   const r = scanRow(CT.sym, "us"), W = G.U.weather, S = CT.S, h = paperUS(CT.sym), storm = wxOf(W.ms) >= 2; if (!r) return "";

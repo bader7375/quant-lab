@@ -12,21 +12,27 @@ def _ohlc(a):
     k, _ = W1.CL.fix(d); return s, pd.DataFrame(dict(H=d.high * k, L=d.low * k, VAL=d.volume * d.close)).astype("float64")
 
 
+def table_us():
+    """r106's data106.dataset, line for line, but only for each week's 200 most traded shares (the full table would not fit in memory)."""
+    import world111 as W1; B = L.load("us"); M = L.us(); C = M["C"]; assert list(C.columns) == B["cols"]; a, b = W1.files(); F = [(s, f) for s, f in sorted({**a, **b}.items()) if s in set(C.columns)]
+    with ProcessPoolExecutor(4) as ex: R = dict(x for x in ex.map(_ohlc, F, chunksize=16) if x)
+    g = lambda q: pd.DataFrame({s: R[s][q] for s in C.columns}).reindex(C.index); nm = lambda x: x.set_axis(["00" + c for c in C.columns], axis=1)      # no sector codes in US names: the group facts read the whole market
+    O = M["O"].fillna(C); F, _ = DA.base_features(nm(O), nm(np.maximum(g("H"), C)), nm(np.minimum(g("L"), C)), nm(C), nm(M["V"].where(M["V"] > 0)), nm(g("VAL").where(lambda x: x > 0)))
+    wk = np.arange(260, len(C), 5); m = np.zeros(C.shape, bool); m[wk] = B["el"][wk]; ei, ej = np.where(m); D = pd.DataFrame(dict(date=C.index.values[ei], ti=ei, si=ej))
+    for k, v in F.items(): D[k] = v.values[ei, ej].astype("float32")
+    for k in EXTRA: D["x_" + k] = B["F"][k][ei, ej]
+    feats = list(F) + ["x_" + k for k in EXTRA]; Of = O.where(C.notna()); g = D.groupby("date"); D[feats] = (g[feats].rank(pct=True) - .5).astype("float32")
+    for h in HZ: D[f"y{h}"] = np.log(Of.shift(-(h + 1)) / Of.shift(-1)).values[ei, ej]; D[f"q{h}"] = (D.groupby("date")[f"y{h}"].rank(pct=True) - .5).astype("float32")
+    return D[D.date >= "1988-01-01"], feats
+
+
+def table_sa():
+    B = L.load("sa"); S = pickle.load(open(f"{L.WORK}/r100_snapshot.pkl", "rb")); P = {k: S[k].loc[:L.END].astype(float) for k in ("O", "H", "L", "C", "V", "VAL")}; C = P["C"]; assert list(C.columns) == B["cols"]
+    D, feats = DA.dataset(P, minval=1e6, extra={"x_" + k: pd.DataFrame(B["F"][k], C.index, C.columns) for k in EXTRA}); D["ti"] = np.searchsorted(C.index.values, D.date.values); D["si"] = pd.Index(C.columns).get_indexer(D.sym.values); return D[D.date >= "2011-01-01"].drop(columns="sym"), feats
+
+
 def data(mk):
-    os.makedirs(OUT, exist_ok=True); B = L.load(mk)
-    if mk == "sa":
-        S = pickle.load(open(f"{L.WORK}/r100_snapshot.pkl", "rb")); P = {k: S[k].loc[:L.END].astype(float) for k in ("O", "H", "L", "C", "V", "VAL")}; mv = 1e6; start, step = "2011-01-01", 1
-    else:
-        import world111 as W1; M = L.us(); C = M["C"]; k0 = set(C.columns); a, b = W1.files(); F = [(s, f) for s, f in sorted({**a, **b}.items()) if s in k0]
-        with ProcessPoolExecutor(4) as ex: R = dict(x for x in ex.map(_ohlc, F, chunksize=16) if x)
-        g = lambda q: pd.DataFrame({s: R[s][q] for s in C.columns}).reindex(C.index); P = dict(C=C, O=M["O"], V=M["V"], H=np.maximum(g("H"), C), L=np.minimum(g("L"), C), VAL=g("VAL")); P = {k: v.rename(columns={c: "00" + c for c in C.columns}) for k, v in P.items()}; mv = 1e6; start, step = "1988-01-01", 5      # no sector codes in the names: the group facts read the whole market
-    C = P["C"]; ex = {"x_" + k: pd.DataFrame(B["F"][k], C.index, C.columns) for k in EXTRA}; el = pd.DataFrame(B["el"], C.index, C.columns)
-    if mk == "us": P = {k: v.where(el.rolling(260, min_periods=1).max() > 0) if False else v for k, v in P.items()}
-    D, feats = DA.dataset(P, minval=mv, extra=ex)
-    ti = np.searchsorted(C.index.values, D.date.values); si = pd.Index(C.columns).get_indexer(D.sym.values); D["ti"] = ti; D["si"] = si; D["liq"] = el.values[ti, si]
-    if mk == "us": D = D[D.liq]                                                       # the US recipe learns from and speaks about the 200 only
-    wk = np.arange(260, len(C), 5); D["week"] = np.isin(ti, wk); D = D[(D.date >= start) & ((ti[D.index] % step == (260 % step)) if step > 1 else True)] if step == 1 else D[(D.date >= start) & D.week]
-    D.reset_index(drop=True).to_parquet(f"{OUT}/{mk}.parquet"); json.dump(feats, open(f"{OUT}/{mk}_feats.json", "w")); print(mk, len(D), "rows", len(feats), "facts", D.date.min().date(), D.date.max().date())
+    os.makedirs(OUT, exist_ok=True); D, feats = dict(sa=table_sa, us=table_us)[mk](); D.reset_index(drop=True).to_parquet(f"{OUT}/{mk}.parquet"); json.dump(feats, open(f"{OUT}/{mk}_feats.json", "w")); print(mk, len(D), "rows", len(feats), "facts", D.date.min().date(), D.date.max().date(), "| known share of the new facts:", {k[2:]: round(float(D[k].notna().mean()), 2) for k in feats if k.startswith("x_")})
 
 
 def fit(a):

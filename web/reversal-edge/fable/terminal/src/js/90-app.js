@@ -12,7 +12,7 @@ function paint(keep) {
   try { main.innerHTML = v[0](); mountFigs(main); v[1](); } catch (e) { console.error("view " + G.view, e); main.innerHTML = `<div class="wrap sec"><h2>This screen could not be drawn</h2><p class="sub">The other screens still work. ${esc(why(e))}</p></div>`; }
   scrollTo(0, keep ? y : 0);
 }
-function route() { if (CT.full) fullChart(false); const p = location.hash.replace("#", "").split("-"), h = ALIAS[p[0]] || p[0]; if (FM.play) filmStop(); G.view = VIEW[h] ? h : "today"; G.arg = p.slice(1).join("-");
+function route() { if (CT.full) fullChart(false); const p = location.hash.replace("#", "").split("-"), h = ALIAS[p[0]] || p[0]; if (FM.play) filmStop(); mapStop(); G.view = VIEW[h] ? h : "today"; G.arg = p.slice(1).join("-");
   if (G.view === "chart" && G.arg && G.D) { if (G.D.chart.index[G.arg] != null) pick(G.arg, "sa"); else if (((G.U || {}).chart || {}).index && G.U.chart.index[G.arg] != null) pick(G.arg, "us"); }
   if (G.view === "proof" && ["works", "storms", "leaders", "choices", "record"].includes(G.arg)) { PF.tab = G.arg; store.set("prooftab", G.arg); }
   closeSheet(); paint(); }                                                     /* #chart-2222 opens one stock, #proof-storms one part, #strategies-trendR one rule */
@@ -22,7 +22,7 @@ function toggleFav(sym) { const k = G.fav.indexOf(sym); if (k >= 0) G.fav.splice
 
 const press = el => $$("button", el.parentElement).forEach(b => b.setAttribute("aria-pressed", b === el));
 const TAP = {                                                                /* what a tap on a data-<name> button does; the later views add theirs */
-  mkt: v => { if (G.mkt === v) return; G.mkt = v === "us" ? "us" : "sa"; store.set("mkt", G.mkt); ST.sec = ""; ST.q = ""; ST.filt = "all"; paint(true); },
+  mkt: v => { if (G.mkt === v) return; G.mkt = v === "us" ? "us" : "sa"; store.set("mkt", G.mkt); mapStop(); MP.k = 0; MP.wx = MP.patch = null; ST.sec = ""; ST.q = ""; ST.filt = "all"; paint(true); },
   stmode: v => { ST.mode = v; ST.n = 40; ST.sec = ""; ST.q = ""; store.set("stmode", v); paint(true); },
   stfilt: (v, el) => { ST.filt = v; ST.n = 40; press(el); refill(); },
   met: v => { ST.met = v; ST.n = 40; paint(true); },
@@ -57,7 +57,7 @@ const TAP = {                                                                /* 
   kind: (v, el) => { CT.kind = v; store.set("kind", v); press(el); chartRepaint(); },
   layer: (v, el) => { CT.on.has(v) ? CT.on.delete(v) : CT.on.add(v); el.setAttribute("aria-checked", CT.on.has(v)); CT.pre = "own"; store.set("preset", "own"); store.set("layers", JSON.stringify([...CT.on])); chartLayers(true); }
 };
-Object.assign(TAP, RBTAP);
+Object.assign(TAP, RBTAP, MPTAP);
 const chartLayers = keep => { if (!keep) CT.on = layersNow(); $("#ctpre").innerHTML = presetSeg(); $("#ctkey").innerHTML = chartKey(); $("#ro")._k = null; setRange(rangeNow()); };
 main.addEventListener("click", tapped); $("#sheetin").addEventListener("click", tapped); $("#fullin").addEventListener("click", tapped);
 function tapped(e) {

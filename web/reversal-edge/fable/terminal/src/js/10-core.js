@@ -39,6 +39,7 @@ const MEAN = {
   growth: ["Growth a year", "How much the whole account grew in an average year, after trading costs, with idle money earning nothing."],
   session: ["Session", "One trading day of the exchange. 40 sessions are about 8 weeks."],
   market: ["The market line", "All liquid Saudi stocks counted equally, so one giant company cannot hide what most stocks do."],
+  ground: ["The ground", ""],                                                  /* written in 42-ground.js, with the measured numbers */
   gate: ["Condition", "Something that must be true before your plan may buy: storm weather, a positive market model, a stock model score of 50 or more, and a company that is not losing money."],
   paper: ["On paper", "Followed day by day with no real money, to see whether it keeps working before anyone trusts it."],
   replay: ["Tested on past prices", "The rule is followed day by day on old prices, using only what was known on each day. A good past is not a promise."],

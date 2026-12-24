@@ -1,0 +1,92 @@
+{
+ "Saudi, all|13": {
+  "real": 22,
+  "valid": 38,
+  "luck": 9.5,
+  "p95": 15,
+  "share": 0.0003
+ },
+ "Saudi, all|26": {
+  "real": 22,
+  "valid": 38,
+  "luck": 9.5,
+  "p95": 15,
+  "share": 0.0005
+ },
+ "Saudi, normal days|13": {
+  "real": 12,
+  "valid": 21,
+  "luck": 5.3,
+  "p95": 9,
+  "share": 0.0067
+ },
+ "Saudi, normal days|26": {
+  "real": 12,
+  "valid": 21,
+  "luck": 5.3,
+  "p95": 9,
+  "share": 0.0073
+ },
+ "Saudi, storms|13": {
+  "real": 10,
+  "valid": 17,
+  "luck": 4.3,
+  "p95": 8,
+  "share": 0.0155
+ },
+ "Saudi, storms|26": {
+  "real": 10,
+  "valid": 17,
+  "luck": 4.2,
+  "p95": 8,
+  "share": 0.0132
+ },
+ "Saudi, all|swap": {
+  "real": 22,
+  "luck": 9.4,
+  "p95": 14,
+  "share": 0.0
+ },
+ "US, all|13": {
+  "real": 9,
+  "valid": 14,
+  "luck": 3.5,
+  "p95": 7,
+  "share": 0.0163
+ },
+ "US, all|26": {
+  "real": 9,
+  "valid": 14,
+  "luck": 3.5,
+  "p95": 7,
+  "share": 0.0115
+ },
+ "US, normal days|13": {
+  "real": 3,
+  "valid": 7,
+  "luck": 1.7,
+  "p95": 4,
+  "share": 0.2687
+ },
+ "US, normal days|26": {
+  "real": 3,
+  "valid": 7,
+  "luck": 1.8,
+  "p95": 4,
+  "share": 0.2727
+ },
+ "US, storms|13": {
+  "real": 6,
+  "valid": 7,
+  "luck": 1.7,
+  "p95": 5,
+  "share": 0.0123
+ },
+ "US, storms|26": {
+  "real": 6,
+  "valid": 7,
+  "luck": 1.8,
+  "p95": 4,
+  "share": 0.009
+ }
+}
