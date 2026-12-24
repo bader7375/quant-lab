@@ -113,6 +113,9 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   shares it lost 2.5% a year. A small world pot next to the Saudi and the US pot made the plan worse (r110). Stops of any kind made it worse; shorting and index hedges did not help (r107, r108: `tails107`, `short108`, `hedge108`).
 - **A backtest's worst fall depends on the list of companies far more than its growth does.** With a third of the companies removed at random, growth
   stayed close, but October 1987 at twice the size cost 27% to 39% instead of 28%. Use the deep end when you tell the user what to be ready for.
+- **A stock map fools the eye.** Cut any past into 42 patches and about 10 will agree in three periods by pure luck; 22 did (round 112). Count what luck gives before painting anything:
+  the US on normal days had 3 of 7, no better than luck, so the page paints nothing there.
+- **When a stock does not trade on a day, carry its last close, not its last opening price.** Round 112's code did the second; it changed no answer (`r112/halts112.out`), but it was wrong.
 - **A list of companies written from memory has holes.** Mine missed 14 of the 100 most traded US shares of 2026 (round 111 repaired it; growth since 2004
   went from +6.3% to +5.8% a year). Compare a list with a public one before testing on it.
 
@@ -134,23 +137,28 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 ### The Fable product (this branch)
 - **Code and records:**
   - `fable/README.md` lists every file.
-  - Rounds `research/r71` to `r111` each have a PREREG.md and a RESULTS.md.
-  - The open decisions are in `research/PENDING.md` (items 22-28 are the newest).
+  - Rounds `research/r71` to `r112` each have a PREREG.md and a RESULTS.md.
+  - The open decisions are in `research/PENDING.md` (items 22-29 are the newest).
   - The report is `fable/REPORT.md`; the newest results are `research/r106/RESULTS.md` (the Leaders), `research/r109/RESULTS.md` (Rebound 100, its exam) and
-    `research/r111/RESULTS.md` (Rebound 100 on the complete list: the numbers to quote).
+    `research/r111/RESULTS.md` (Rebound 100 on the complete list: the numbers to quote), and `research/r112/RESULTS.md` (weighing a stock: nothing beat the
+    stock model alone; what the map's colours rest on).
 - **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
-  - Its page is version `1798118299-fc70`, built from `fable/terminal/src/` by `python3 build.py` (never edit
+  - Its page is version `1798136467-17da` (24 Dec 2026, the new map), built from `fable/terminal/src/` by `python3 build.py` (never edit
     `fable/terminal/reversal-edge-fable.html` by hand). Update it with the claude-artifacts publish tools and that version as the base.
-  - Screens: **Today**, **Stocks** (Map | List | Companies), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
+  - Screens: **Today**, **Stocks** (Map | Blocks | List | Companies), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
     rule, the mixer), **Proof** (Tests | Storms | Leaders | Choices | Record), and **Rebound 100** (`#rebound`, opened from a card on Strategies). The page before it is in git at commit `5e0b868`.
-- **Its database:** Saudi to the Wed 23 Dec close; US 200 to the Mon 21 Dec New York close (nothing of these was rewritten by the second
-  session). Four documents are new:
+- **Its database:** Saudi to the Thu 24 Dec close; US 200 to the Wed 23 Dec New York close (nothing of these was rewritten by the second
+  session). Five documents are new:
   - `lab/rebound` (version 5): the picture book of Rebound 100 (55 years, 99 mixes, crash numbers, the last 60 trades), made by `fable/reboundbook.py`.
     It changes only when the research changes.
   - `lab/rebpaper` (version 3): its paper list for the next New York open, made by `fable/rebound100.py fetch` and `list`. Nothing renews it by itself yet.
   - `plan/now` (version 1): the user's real positions, copied from the live decision log (read only).
+  - `lab/accounts` (version 1): four yearly accounts and eight plain checks for 270 Saudi companies, for the map's "The company behind it". Made by
+    `research/r112/fetch112.py`, `accounts112.py` and `accounts_doc.py`. Nothing renews it; make it again when the 2026 accounts are out (about April 2027).
   - `lab/leaders` (version 2): the Leaders' paper book, the mixer's numbers and the words of the exam screen.
   - Always re-read the versions from a listing before writing. `prefs/*` are the user's own bookmarks: leave them.
+- **The 24 Dec close** (read from `fable/latest`): deep storm, market momentum -2.59, the 63rd session. **The market model turned negative** (-0.016), so the plan
+  waits even if a stock reaches its buy price. No signal. Nearest to the line: 1030 (stretch -2.20).
 - **The 23 Dec close:**
   - Weather: deep storm (market momentum -2.75), the 62nd session after it began on 27 September; the last calm close was 10 September.
     The market model is positive, and the market is 24.6% below its high.
@@ -244,15 +252,18 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 
 **For a new session, in this order:**
 1. **Read** this file, then `FABLE_PROMPT.md` (the brief), `fable/README.md`, `research/PENDING.md`, `research/r106/RESULTS.md`,
-   `research/r109/RESULTS.md` and `research/r111/RESULTS.md`.
+   `research/r109/RESULTS.md`, `research/r111/RESULTS.md` and `research/r112/RESULTS.md`.
 2. **Work on branch `claude/cool-franklin-k81mby`.** The daily task still takes its code from `claude/bold-hamilton-txnvqu` until decision 2.
-   New research goes in `research/r112` onward.
+   New research goes in `research/r113` onward.
 3. **Rebuild a work folder and reproduce first:** `planbook.py`'s live numbers, round 104's 704 trades (expect the June 2019 difference),
    and `fable/leadersbook.py check` (following the daily orders must give exactly the tested trades).
 4. **Write PREREG.md before any new rule.**
    - The rebound family (dips and deep falls in US shares and 39 countries) has no closed data left: US 1972-2026 and 1997-2026 abroad are all
      opened. Changes to it can be judged only by its paper record (`lab/rebpaper`, `research/r111/paper.json`) from 24 December 2026 on.
      One small box is still closed: US shares 1962-70 on Yahoo (a few dozen companies). Keep it for the day someone wants to change the rule.
+   - Weighing a stock (round 112): 2020-26 is opened for all 17 ideas and for the stock model with nine more facts, and both attempts are used. Do not mix the
+     same facts again on the same years. The judge is the report card on the map: recipe sealed on 24 December 2026 (`SEAL` in `42-ground.js`), first mark at the
+     end of February 2027. Never change the painted numbers (`41-weights.js`) or the sizes after that date without moving the seal.
    - 2020-26 has been opened for the trend family (104-105), the stock-model leaders (27, 45, 106), the short and relief-day family (100-103),
      and the swing's exit. New versions of those can be judged only on 2004-19 and on the forward record: the `days/` documents and the paper books.
 5. **Leads in the records** (notes, not orders):

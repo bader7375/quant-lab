@@ -81,15 +81,21 @@ the Saudi design gate), `r78` (the Fable swing: confirmed against the live rule)
 
 ## The terminal
 Rebuilt on 2026-12-23 (your request: "upgrade it, like everything inside, from the chart and visuals until the strategy").
-One page, five screens, made for the phone, light and dark. The source is in `terminal/src/` (one style sheet, nine script parts);
+One page, five screens, made for the phone, light and dark. The source is in `terminal/src/` (one style sheet, one script part per screen);
 `python3 terminal/src/build.py` writes the page that is published, `terminal/reversal-edge-fable.html`. The page of before is in git
 (commit `5e0b868`).
 - **Today**: one sentence for tomorrow's open from your live plan (Strategy A), over a picture of the market's last 380 sessions as
   a dune under its weather. Then your real positions (from `plan/now`, see below) with the day of 40 each one is on, how they
   compare with 483 past storm buys, the prices that would make a stock a buy at the next close, which engine works in this weather,
   this storm so far, the US in three lines, and your account size (kept on the device only).
-- **Stocks**: a map of every stock (stretch against the stock model's score, your plan's buy corner shaded), a list, and the
-  companies with one figure at a time as a strip per sector. Saudi or US 200.
+- **Stocks**: a map of every stock (stretch against the stock model's score, your plan's buy corner marked), blocks by size, a list, and the
+  companies with one figure at a time as a strip per sector. Saudi or US 200. The map was rebuilt on 2026-12-24 (round 112):
+  - **the ground**: the colour under a stock is what stocks in the same place did next, against the average stock, over 8 weeks. Painted only where 2004-12, 2013-19 and
+    2020-26 agree, and only in a weather that beats luck. A question mark means it has not worked since 2023;
+  - **the way back**: a slider to any day of the last year, with what came next (a replay until 24 December 2026, a real test after it);
+  - under the stock you tap: the ground it stands on, its ten look-alikes, a scale with the six facts that held, and a check-up of the company's last four yearly accounts;
+  - **the report card** marks the colours and the scale week by week. Grey bars are weeks that helped to make the recipe; blue bars, from the end of February 2027, are the real test;
+  - everything that was tested and what fell off. Source: `41-weights.js` (written by `research/r112/page112.py`, never by hand), `42-ground.js`, `43-scale.js`, `44-blocks.js`, `45-card.js`.
 - **Chart**: candles on a canvas: drag, pinch, tap a day. Four ready views (Simple, Storm plan, Trend, All) and 16 layers you can
   switch by hand. A slider tries a close for tomorrow and says what your plan would do. Below: the verdict, what matters most in
   order, the rest of the trade, the company, and what each rule did in this stock. Full screen, also sideways.
@@ -106,8 +112,9 @@ One page, five screens, made for the phone, light and dark. The source is in `te
   for the next New York open, its last 60 trades one by one, every year, its exam and the two rounds that failed before it, and a fee check for
   your own broker. Source: `terminal/src/js/80-rebound.js`.
 
-Four documents are new in the terminal's database. All are optional; the page says so when one is missing:
+Five documents are new in the terminal's database. All are optional; the page says so when one is missing:
 - `lab/rebound` (made by `reboundbook.py`, changes only with the research) and `lab/rebpaper` (made by `rebound100.py`, nothing renews it by itself yet).
+- `lab/accounts` (made by `research/r112/accounts_doc.py`): four yearly accounts and eight checks per company for the map. It changes once a year, when new yearly accounts are out.
 - `plan/now`: your real positions and the day they were checked, copied by hand from your decision log. Today shows them, and says
   how old the copy is. The daily refresh does not write it yet (a decision for you).
 - `lab/leaders`: the Leaders' paper book and round 106's results, for the Strategies screen (its film, its signals, the mixer) and the
@@ -155,6 +162,8 @@ RE_WORK=<work folder> python3 research/r83/trunc83.py            # the 40-sessio
 RE_WORK=<work folder> python3 pine/check_hold_edge.py            # the Hold Edge script's arithmetic against the product
 RE_WORK=<work folder> python3 research/r84/r84_nocut.py          # the US 200 tests the US view replays (export_us.py checks it reproduces them)
 RE_WORK=<work folder> python3 fable/rebound100.py fetch && RE_WORK=<work folder> python3 fable/rebound100.py list      # Rebound 100's list for the next New York open
+RE_WORK=<work folder> R112_OPEN=1 python3 research/r112/trunc112.py sa 2022-06-30      # the map's facts use no future data (any cut date; also: us, sa_old)
+RE_WORK=<work folder> R112_OPEN=1 python3 research/r112/luck112.py          # how many painted patches luck alone would give
 RE_WORK=<work folder> python3 research/r98/r98.py after           # the four US rules: calendar years, stress, and the cut-data check (no future data)
 ```
 

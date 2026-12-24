@@ -2,6 +2,14 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+29. CLOSED 2026-12-24, no decision needed (the user: "I like the map idea. Let us improve it and things to weight the stock. Try things to weight it better
+   without overfitting"): round 112 (r112/RESULTS.md). Seventeen ideas for weighing a stock (dividends, sector, look-alikes, season, new shares, yearly accounts).
+   Six held in old and new years outside storms; in storms only the stock model did. **Neither attempt passed:** the hand-made weight was as good as the stock model
+   alone, not better (2020-26 +2.56 against +2.70 points between the heavy and the light third), and the stock model with nine more facts was better in 2020-26 in both
+   markets but not before 2020 (2 of 5 lines). As an order or a gate inside Strategy A, the Leaders, the trend book and Rebound 100 it did not make more money. Nothing traded
+   changed. New on the map: the ground (22 of 42 patches agree in 2004-12, 2013-19 and 2020-26; luck gives about 10), the way back in time, look-alikes, the scale,
+   the company check-up, and a report card that marks the map by itself from the end of February 2027.
+   Young, to look at again when more accounts exist: healthy accounts (+0.6 points, t 1.9) and a low price for its profit (+0.9, t 3.1) in Saudi since April 2023; not in the US.
 28. OPEN since 2026-12-24 (the user: "I am not deciding yet. Just I want to reach to the best strategy. That has low risk, high reward, and a lot
    of trading opportunities. I like reversals"): rounds 107-111. **"Rebound 100" (r109/RESULTS.md) PASSED all seven registered tests on two sets of
    closed years** (US 1972-79, eleven other countries 1997-2000): the 100 most traded US shares, bought after a sharp 3-day dip when they are strong

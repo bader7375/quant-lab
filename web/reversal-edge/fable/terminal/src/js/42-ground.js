@@ -150,7 +150,10 @@ function sayAgain() { const t = $("#mtsay"); if (t) { t.innerHTML = timeSay(); t
 /* ---------- the way back in time ---------- */
 const wxSeg = () => { const st = stormThen(), when = MP.k ? "that day" : "today"; return seg("mwx", [["1", st ? "Storm, " + when : "In a storm"], ["0", st ? "On normal days" : "Normal, " + when]], stormOn() ? "1" : "0", "The ground in which weather", true) + (bareSay() ? `<p class="note" style="margin:0 0 10px">${bareSay()}</p>` : ""); };
 const sw = (c, w) => `<span class="sw"><i style="background:color-mix(in oklab,var(--${c}) 38%,var(--bg))"></i>${w}</span>`, GKEY = `${sw("up", "better")}, ${sw("dn", "worse")} or <span class="sw"><i style="background:var(--surf2)"></i>no steady answer</span>`;
-const mapKey = () => fadeSay() + legend(MP.k ? [["var(--up)", "beat the average stock after that day", "dt"], ["var(--dn)", "did not", "dt ho"]] : [["var(--pet)", G.mkt === "us" ? "held on paper" : "you hold it", "dt"], ["var(--och)", "near its buy price", "dt"]].concat(G.mkt === "us" ? [] : [["var(--mut)", "losing money", "dt ho"]]));
+/* the last gate of the live plan: in a storm it also needs a positive market model */
+const waits = () => G.mkt === "sa" && !MP.k && wxOf(X().weather.ms) >= 2 && !X().weather.pm_ok;
+const waitSay = () => waits() ? `<p class="note" style="margin:0 0 8px"><b>The market model is negative today, so your plan waits, even in the buy corner.</b></p>` : "";
+const mapKey = () => waitSay() + fadeSay() + legend(MP.k ? [["var(--up)", "beat the average stock after that day", "dt"], ["var(--dn)", "did not", "dt ho"]] : [["var(--pet)", G.mkt === "us" ? "held on paper" : "you hold it", "dt"], ["var(--och)", "near its buy price", "dt"]].concat(G.mkt === "us" ? [] : [["var(--mut)", "losing money", "dt ho"]]));
 function timeSay() {
   const us = G.mkt === "us"; if (MP.want && !allIn(G.mkt)) return `<b>Loading the last year…</b><span>Every price of ${us ? "200" : "143"} stocks. A few seconds.</span>`;
   if (!MP.k) return `<b>Today</b><span>Pull the handle to the left to see any day of the last year, and what came next.</span>`;
