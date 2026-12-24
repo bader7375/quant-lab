@@ -1,0 +1,7 @@
+980131 rows 51s
+2019 learned again from the open data against the design run: largest difference 0.0 | same places filled: 1
+simple  | 20-26 link +0.140, best tenth +0.60%, best twentieth +0.59%, worst tenth -0.80% | 23-26 link +0.111, best tenth +0.39%, best twentieth +0.35%, worst tenth -0.60% | by year 2020:+0.17 2021:+0.19 2022:+0.17 2023:+0.10 2024:+0.14 2025:+0.07 2026:+0.13
+line    | 20-26 link +0.202, best tenth +1.16%, best twentieth +1.36%, worst tenth -1.11% | 23-26 link +0.178, best tenth +0.89%, best twentieth +1.07%, worst tenth -0.89% | by year 2020:+0.24 2021:+0.25 2022:+0.20 2023:+0.15 2024:+0.18 2025:+0.17 2026:+0.21
+tree    | 20-26 link +0.214, best tenth +1.09%, best twentieth +1.28%, worst tenth -1.28% | 23-26 link +0.192, best tenth +0.94%, best twentieth +1.11%, worst tenth -0.97% | by year 2020:+0.23 2021:+0.28 2022:+0.21 2023:+0.20 2024:+0.20 2025:+0.18 2026:+0.20
+both    | 20-26 link +0.213, best tenth +1.15%, best twentieth +1.34%, worst tenth -1.23% | 23-26 link +0.189, best tenth +0.94%, best twentieth +1.12%, worst tenth -0.93% | by year 2020:+0.25 2021:+0.27 2022:+0.21 2023:+0.18 2024:+0.19 2025:+0.18 2026:+0.21
+187s

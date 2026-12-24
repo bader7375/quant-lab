@@ -1,0 +1,11 @@
+"""Round 114, design years only: how much of the score comes from the worth? The same models without any fact that uses it (price, volume, distributions, and the price move against the funds of the same kind).  Also: which indicators matter most.
+python3 priceonly114.py"""
+import lib114 as L, learn114 as T4, learn114b as T5, numpy as np, pandas as pd, time, lightgbm as lgb
+if __name__ == "__main__":
+    assert not L.OPEN; t0 = time.time(); Z = L.panel(); el = L.usable(Z); F = T4.facts(Z, el); lp = np.log(Z["A"].ffill(limit=5)); grp = pd.Series({s: L.GROUP.get(s) for s in lp.columns})
+    use = ["price1", "price5", "price20", "price60", "price250", "volp", "volch", "shock", "shock1", "dollars", "range", "close_in_range", "amihud", "payout", "since_payout", "us60", "us5", "usvol", "month", "kind"]; Q = {k: F[k] for k in use}
+    for n in (1, 3, 5, 10, 20, 60):
+        q = lp - lp.shift(n); m = pd.DataFrame({s: q.where(el).loc[:, grp[grp == x].index].median(axis=1) for x in grp.unique() for s in grp[grp == x].index})[lp.columns]; Q[f"kindrel{n}"] = q - m
+    s = (lp.diff() - pd.DataFrame({c: lp.diff().where(el).loc[:, grp[grp == grp[c]].index].median(axis=1) for c in lp.columns})).cumsum(); Q["relz60"] = (s - s.rolling(60, min_periods=48).mean()) / s.rolling(60, min_periods=48).std(); Q["relz250"] = (s - s.rolling(250, min_periods=200).mean()) / s.rolling(250, min_periods=200).std()
+    D, FA, FR = T4.table(Z, el, Q); X = Z["P"].index.values; print(len(D), "rows,", len(Q), "indicators without the worth", f"{time.time()-t0:.0f}s", flush=True); T5.run(D, FA, FR, X, hz=(10, 20)); T5.report(D, ("line", "tree", "both"))
+    D, FA, FR = T4.table(Z, el, F); tr = D[(D.date < "2019-11-01") & (D.t % 3 == 0) & D.q20.notna()]; m = lgb.train(dict(objective="regression", learning_rate=.03, num_leaves=15, min_data_in_leaf=len(tr) // 100, feature_fraction=.5, bagging_fraction=.6, bagging_freq=1, lambda_l2=5, verbose=-1, num_threads=4, seed=114, deterministic=True), lgb.Dataset(tr[FA].values, tr.q20.values), 250); g = pd.Series(m.feature_importance("gain"), FA); g = 100 * g / g.sum(); g = g.groupby(lambda x: x[2:] if x.startswith("r_") else x).sum().sort_values(ascending=False); print("what the trees use most (share of the learning, %):", {k: round(v, 1) for k, v in g.head(24).items()}); print(f"{time.time()-t0:.0f}s")
