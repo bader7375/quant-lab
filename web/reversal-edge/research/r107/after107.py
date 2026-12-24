@@ -1,0 +1,20 @@
+"""Round 107, after the exam: line 14 (country by country), where the worst falls came from, the pass lines read off one by one. Reads the saved exam files; tests nothing new."""
+import pickle, os, sys, numpy as np, pandas as pd, lib107 as M, data107 as D
+R = {s: pickle.load(open(os.path.join(D.ROOT, f"exam_{s}.pkl"), "rb")) for s in ("us", "new", "old")}; o = {s: R[s]["O"] for s in R}
+c = {**{("new", m): v for m, v in o["new"]["markets"].items()}, **{("old", m): v for m, v in o["old"]["markets"].items()}}; x = [(k[1], v["20-26"]["n"], v["20-26"]["mean"]) for k, v in c.items()]; x.sort(key=lambda z: -z[2])
+print(f"country by country, 2020-26, mean trade after 0.4% costs (number): " + ", ".join(f"{a} {100*m:+.2f}% ({n})" for a, n, m in x)); up = sum(m > 0 for _, _, m in x); print(f"above 0: {up} of {len(x)} = {100*up/len(x):.0f}% (line 14 asks 67%)")
+for s in R:
+    eq = R[s]["eq"]["THE RULE"].dropna(); dd = eq / eq.cummax() - 1; d = dd.copy(); k = []
+    for _ in range(6):
+        lo = d.idxmin(); pk = eq.loc[:lo].idxmax(); rec = eq.loc[lo:][eq.loc[lo:] >= eq[pk]]; en = rec.index[0] if len(rec) else eq.index[-1]; k.append(f"{pk.date()} to {lo.date()}: {100*d[lo]:.1f}%, back {'on ' + str(en.date()) if len(rec) else 'not yet'}"); d.loc[pk:en] = 0
+    inv = R[s]["inv"]; a = pd.Timestamp("2020-02-19"); i = inv.loc[:a].iloc[-1] if a in inv.index or True else None; mm = eq.resample("ME").last().pct_change().dropna(); print(f"{s} worst falls: " + "; ".join(k) + f"\n   invested on 2020-02-19: {100*float(i):.0f}% | months won {100*(mm>0).mean():.0f}%, worst month {100*mm.min():.1f}% ({mm.idxmin().date()}) | days from the top to a new top, longest: " + str(max(np.diff(np.flatnonzero(dd.values > -1e-12)))) + " sessions")
+def line(n, ok, t): print(f"{n:>3s} {'YES' if ok else 'NO '} {t}")
+u = o["us"]; A = u["lines"]["THE RULE"]["acc"]; T = u["lines"]["THE RULE"]["trades"]; r = lambda q: q["g"] / q["dd"]; E = ("20-26", "04-26"); L = u["luck"]
+line("1", A["20-26"]["g"] >= .05, f"growth 2020-26 {100*A['20-26']['g']:+.1f}% a year (asked +5%)"); line("2", A["20-26"]["dd"] <= .20, f"worst fall 2020-26 {100*A['20-26']['dd']:.1f}% (limit 20%)")
+line("3", all(r(A[e]) > r(u["SPY"][e]) and r(A[e]) > r(u["held"][e]) for e in E), "growth for each 1% of fall: " + "; ".join(f"{e}: rule {r(A[e]):.2f}, S&P 500 fund {r(u['SPY'][e]):.2f}, list {r(u['held'][e]):.2f}" for e in E))
+line("4", T["20-26"]["per_year"] >= 100 and T["20-26"]["won"] >= .55, f"{T['20-26']['per_year']:.0f} trades a year, {100*T['20-26']['won']:.0f}% won"); line("5", min(L[k]["beats"]["20-26"] for k in L) >= .95, "beats " + ", ".join(f"{100*L[k]['beats']['20-26']:.0f}% of random accounts ({k})" for k in L))
+c8, la = u["lines"]["THE RULE at 0.8% costs"]["acc"]["20-26"]["g"], u["lines"]["THE RULE a day late"]["acc"]["20-26"]["g"]; line("6", c8 > 0 and la > 0, f"costs 0.8%: {100*c8:+.1f}%; a day late: {100*la:+.1f}%"); line("7", A["23-26"]["g"] > 0, f"2023-26 {100*A['23-26']['g']:+.1f}%")
+line("8", A["04-12"]["g"] > 0 and A["13-19"]["g"] > 0 and A["04-26"]["dd"] <= .25, f"2004-12 {100*A['04-12']['g']:+.1f}%, 2013-19 {100*A['13-19']['g']:+.1f}%, worst fall of all years {100*A['04-26']['dd']:.1f}% (limit 25%)"); n = u["neighbours"]["0.004"]["20-26"]; line("9", n["up"] >= .8, f"{100*n['up']:.0f}% of 54 neighbours above 0 ({100*n['lo']:+.1f} to {100*n['hi']:+.1f})"); w = u["rechoice"]["0.004"]["acc"]["20-26"]; line("10", w["g"] > 0, f"re-chosen every January {100*w['g']:+.1f}% / fall {100*w['dd']:.1f}%")
+for n, s, es in (("12", "new", ("04-12", "13-19", "20-26")), ("13", "old", ("20-26",))): a = o[s]["lines"]["THE RULE"]["acc"]; b = o[s]["luck"]["any leader"]["beats"]; line(n, all(a[e]["g"] > 0 and b[e] >= .95 for e in es), "; ".join(f"{e}: {100*a[e]['g']:+.1f}% / {100*a[e]['dd']:.1f}%, beats {100*b[e]:.0f}%" for e in es))
+line("14", up / len(x) >= 2 / 3, f"{up} of {len(x)} countries above 0")
+h = "half the size (2.5% and 1.25%)"; print("half the size, for information: " + "; ".join(f"{s} " + " ".join(f"{e} {100*v['g']:+.1f}/{100*v['dd']:.1f}" for e, v in o[s]["lines"][h]["acc"].items()) for s in R))
