@@ -24,31 +24,19 @@ def load(p):
     except (OSError, ValueError, TypeError): return None
 
 
-def orders(F, L):
-    """this terminal's copy of the plan against the live list for the same close: -> dict(asof, same, buys, sells) or None. Holdings are not compared: the page shows the live ones."""
-    bk = ((L or {}).get("opt7") or {}).get("book")
-    if not F or not bk or F.get("asof") != L.get("date"): return None
-    lv = F.get("live") or {}; mine = (sorted(b["sym"] for b in lv.get("buys", [])), sorted(p["sym"] for p in lv.get("due", []) if p["sym"] in {q["sym"] for q in list(bk.get("held", [])) + list(bk.get("due", []))}))
-    his = (sorted(t["sym"] for t in bk.get("today", []) if t.get("act") == "buy"), sorted(p["sym"] for p in bk.get("due", []))); return dict(asof=L["date"], same=mine == his, buys=his[0], sells=his[1])
-
-
 def main(run, work, store, live, said):
-    fd = os.path.join(work, "fable"); F, S_ = load(os.path.join(fd, "fable_latest.json")), load(os.path.join(store, "fable", "latest.json")); X, SU = load(os.path.join(fd, "us", "us_latest.json")), load(os.path.join(store, "us", "latest.json")); L = load(live) if live != "-" else None; ver = U.versions(store); problems, notes, files = list(said), [], []
+    fd = os.path.join(work, "fable"); F, S_ = load(os.path.join(fd, "fable_latest.json")), load(os.path.join(store, "fable", "latest.json")); X, SU = load(os.path.join(fd, "us", "us_latest.json")), load(os.path.join(store, "us", "latest.json")); L = load(live) if live != "-" else None; ver = U.versions(store); problems, notes = list(said), []
     for name, who in (("saudi_run.out", "The Saudi pages could not be renewed."), ("fable_run.out", None), ("us_run.out", None)):
-        for m in re.finditer(r"^FAILED at ([^(\n]+)", text(run, name), re.M): 
+        for m in re.finditer(r"^FAILED at ([^(\n]+)", text(run, name), re.M):
             k = m.group(1).strip()
             if name == "saudi_run.out" and k.startswith("us"): notes.append("The US index figures (SPY and QQQ) could not be renewed.")          # a side step of the Saudi pipeline: the rest of the page is new
             else: problems.append(SAY.get(k) or who or f"One step did not work ({k}).")
     if re.search(r"^NOT UPDATED", text(run, "saudi_run.out"), re.M): notes.append("No new Saudi close: the market was closed, or Yahoo was late.")
     m = re.search(r"behind \(Yahoo has no bar for the newest close\): ([^;\n]+)", text(run, "us_run.out"))
     if m: notes.append("Yahoo has no new New York price for " + ", ".join(f"{q.split()[0]} (its last one is of {U.day(q.split()[1])})" for q in m.group(1).split(", ") if len(q.split()) == 2) + ".")
-    chk = orders(F, L); doc = P.build(L, *[d for d in (F, load(os.path.join(fd, "fin_table.json"))) if d]) if L else None
-    if L and doc is None: problems.append("Your live list had no positions to copy; the page keeps the ones it has.")
-    if not L: problems.append("Your live list could not be read, so your positions were not copied again.")
-    if doc and doc != load(os.path.join(store, "plan", "now.json")):
-        f = os.path.join(run, "plan_now.json"); json.dump(doc, open(f, "w"), ensure_ascii=False); files.append(U.entry("plan/now", f, ver))
+    files, facts = P.copy(L, F, load(os.path.join(fd, "fin_table.json")), load(os.path.join(store, "plan", "now.json")), ver, os.path.join(run, "plan_now.json"), problems); chk = facts["live"]
     a = lambda new, old: max((d["asof"] for d in (new, old) if d and d.get("asof")), default=None)
-    st = os.path.join(run, "st_refresh.json"); U.status(st, "refresh", problems, notes, saudi=a(F, S_), us=a(X, SU), positions=(doc or {}).get("asof"), live=chk); files.append(U.entry("lab/st_refresh", st, ver))
+    st = os.path.join(run, "st_refresh.json"); U.status(st, "refresh", problems, notes, saudi=a(F, S_), us=a(X, SU), **facts); files.append(U.entry("lab/st_refresh", st, ver))
     print("problems:", problems or "none", "| notes:", notes or "none", "| orders as in the live list:", "not compared" if not chk else chk["same"]); U.send(files)
 
 

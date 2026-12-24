@@ -3,7 +3,7 @@
 Since 2026-12-23 the terminal's database is read with the claude-artifacts tools: db_list (fable, chart, us, uschart) and
 db_query (days) with as_file: true save one JSON object a line (notice, id, data, version, updatedAt) in a text file. This
 writes each document's data to <store>/<collection>/<id>.json, the layout upload_plan.py expects, and prints every id with its
-version. The versions are also kept in <store>/_versions.json, where upload_plan.py, daily_end.py and rebjob.py find them (since
+version. The versions are also kept in <store>/_versions.json, where upload_plan.py, daily_end.py and morning.py find them (since
 2026-12-24), so nobody has to copy them by hand. A collection listed in two pages takes both files.
 It only reads the listing and writes the store folder.
 

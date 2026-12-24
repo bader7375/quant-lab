@@ -27,6 +27,30 @@ def build(L, *names):
     return dict(v=1, asof=L["date"], through=L["date"], source="your live list", positions=sorted(pos, key=lambda p: p["bought"]))
 
 
+def orders(F, L):
+    """this terminal's copy of the plan against the live list for the same close: -> dict(asof, same, buys, sells) or None. Holdings are not compared: the page shows the live ones."""
+    bk = ((L or {}).get("opt7") or {}).get("book")
+    if not F or not bk or F.get("asof") != L.get("date"): return None
+    lv = F.get("live") or {}; mine = (sorted(b["sym"] for b in lv.get("buys", [])), sorted(p["sym"] for p in lv.get("due", []) if p["sym"] in {q["sym"] for q in list(bk.get("held", [])) + list(bk.get("due", []))}))
+    his = (sorted(t["sym"] for t in bk.get("today", []) if t.get("act") == "buy"), sorted(p["sym"] for p in bk.get("due", []))); return dict(asof=L["date"], same=mine == his, buys=his[0], sells=his[1])
+
+
+def copy(L, F, fin, old, ver, out, problems):
+    """the step both daily jobs share (daily_end.py, morning.py): L the live list, F and fin this terminal's own files (names), old the stored plan/now.
+    -> (the files to send: plan/now, only when something changed; the facts for the status document)"""
+    files, doc = [], None
+    if not L: problems.append("Your live list could not be read, so your positions were not copied again.")
+    else:
+        try: doc = build(L, *[d for d in (F, fin, old) if d]); why = "had no positions to copy"
+        except (SystemExit, Exception) as e: why = "had a position that could not be read"; print("positions:", e)
+        if doc is None: problems.append(f"Your live list {why}; the page keeps the ones it has.")
+        elif doc != old:
+            json.dump(doc, open(out, "w"), ensure_ascii=False); e = dict(op="set", path="plan/now", file_path=os.path.abspath(out))
+            if ver.get("plan/now"): e["ifVersion"] = ver["plan/now"]
+            files.append(e)
+    return files, dict(positions=(doc or {}).get("asof"), live=orders(F, L) if doc else None)
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 4: raise SystemExit(__doc__)
     fin = os.path.join(os.path.dirname(sys.argv[2]), "fin_table.json"); fin = fin if os.path.exists(fin) else os.path.join(os.path.dirname(sys.argv[2]), "fin.json")

@@ -2,7 +2,7 @@
 anything in the chat"). So whatever goes wrong has to be seen on the page: each of the two scheduled tasks ends by writing one small
 document, and the terminal shows it (src/js/85-update.js) and says so by itself when a run did not come.
   lab/st_refresh   the 16:55 refresh (daily_end.py)
-  lab/st_rebound   the 07:20 Rebound 100 list (rebjob.py)
+  lab/st_rebound   the 07:20 morning update: Rebound 100's paper list and the copy of the user's positions (morning.py)
 Shared by both: the clock, the document, and the line that tells the task what to write."""
 import os, json, datetime as dt
 from zoneinfo import ZoneInfo

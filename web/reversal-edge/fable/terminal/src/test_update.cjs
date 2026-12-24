@@ -13,8 +13,9 @@ T('refresh', '2026-12-24T17:09', '2026-12-28T09:00', 'Sun 27 Dec 16:55', 'days l
 T('refresh', '2026-12-25T17:49', '2026-12-25T19:30', null, 'a slow run after a machine reset');
 T('rebound', '2026-12-24T22:02', '2026-12-25T07:00', null, 'before the morning run');
 T('rebound', '2026-12-24T22:02', '2026-12-25T08:25', 'Fri 25 Dec 07:20', 'the morning run did not come');
-T('rebound', '2026-12-26T07:25', '2026-12-28T12:00', null, 'Sunday and Monday have no run');
-T('rebound', '2026-12-26T07:25', '2026-12-29T08:19', null, 'Tuesday, still in time');
-T('rebound', '2026-12-26T07:25', '2026-12-29T08:21', 'Tue 29 Dec 07:20', 'Tuesday, late');
+T('rebound', '2026-12-26T07:25', '2026-12-27T12:00', null, 'Sunday has no run');
+T('rebound', '2026-12-26T07:25', '2026-12-28T08:25', 'Mon 28 Dec 07:20', 'Monday has one: the positions');
+T('rebound', '2026-12-28T07:21', '2026-12-29T08:19', null, 'Tuesday, still in time');
+T('rebound', '2026-12-28T07:21', '2026-12-29T08:21', 'Tue 29 Dec 07:20', 'Tuesday, late');
 T('rebound', null, '2026-12-29T08:21', null, 'nothing written yet: no false alarm');
 console.log(bad ? bad + ' wrong' : n + ' clock checks right'); process.exit(bad ? 1 : 0);

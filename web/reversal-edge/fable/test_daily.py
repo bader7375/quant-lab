@@ -19,40 +19,51 @@ a, b, s = os.path.join(T, "a.txt"), os.path.join(T, "b.txt"), os.path.join(T, "s
 r = subprocess.run([sys.executable, os.path.join(H, "store_from_list.py"), s, f"chart={a}", f"chart={b}", f"us={a}"], capture_output=True, text=True); ok(r.returncode == 0, r.stderr); ok(json.load(open(os.path.join(s, "_versions.json"))) == {"chart/c0": 7, "chart/c1": 9, "us/c0": 7}, "versions")
 listing(b, {"../x": ({}, 1)}); r = subprocess.run([sys.executable, os.path.join(H, "store_from_list.py"), b, s, "chart"], capture_output=True, text=True); ok(r.returncode != 0 and "odd document id" in r.stderr, "an odd id must stop it")
 
-# ---- Rebound 100: the job around the rule
+# ---- the morning update: Rebound 100's list around the rule, and the positions
+import datetime as dt
+from zoneinfo import ZoneInfo
 import updatelog as U
 OLD = dict(asof="2026-12-23", next="2026-12-24", shares=[["AAA"], ["BBB"]], said=[dict(d="2026-12-23", buy=[], sell=[])], eq=[["2026-12-23", 1]], pos=[])
 NEW = {**OLD, "asof": "2026-12-24", "next": "2026-12-28", "said": OLD["said"] + [dict(d="2026-12-24", buy=[["AAA", 1]], sell=[])], "eq": OLD["eq"] + [["2026-12-24", 1]]}
+POS = dict(sym="9999", bought="2026-12-01", entry=10.0, w=.025, strat="Strategy A"); LIVE = lambda held=(POS,), **k: dict(date="2026-12-24", opt7=dict(book=dict(held=list(held), due=[], today=[], strategy="Strategy A", **k))); FAB = dict(asof="2026-12-24", live=dict(buys=[], due=[], held=[]), scan=[dict(sym="9999", name="Made Up Company")])
 
 
-def job(got=100, want=100, new=NEW, last="2026-12-24", docs=None, fail=None):
-    W = os.path.join(T, "w"); shutil.rmtree(W, ignore_errors=True); f = os.path.join(T, "lab.txt"); listing(f, {"rebpaper": (OLD, 3), "st_rebound": ({}, 5)} if docs is None else docs)
-    F = {s_: pd.DataFrame({"c": [1.]}, index=[pd.Timestamp(last)]) for s_ in ("AAA", "BBB")}
+def job(got=100, want=100, new=NEW, last="2026-12-24", lab=None, fail=None, live=LIVE(), plan=None, ny=dt.datetime(2026, 12, 24, 23, 20)):
+    W = os.path.join(T, "w"); shutil.rmtree(W, ignore_errors=True); a = []
+    for coll, docs in (("lab", {"rebpaper": (OLD, 3), "st_rebound": ({}, 5)} if lab is None else lab), ("plan", {"now": (plan or {}, 4)}), ("fable", {"latest": (FAB, 28)}), ("ml", {"latest": (live, 9)} if live else None)):
+        if docs is not None: f = os.path.join(T, coll + ".txt"); listing(f, docs); a.append(f"{coll}={f}")
+    F = {s_: pd.DataFrame({"c": [1.]}, index=[pd.Timestamp(last)]) for s_ in ("AAA", "BBB")}; calls = []
     def fetch():
+        calls.append(1)
         if fail: raise RuntimeError(fail)
         return got, want
-    sys.modules["rebound100"] = types.SimpleNamespace(fetch=fetch, raw=lambda: F, run=lambda F_, d: json.loads(json.dumps(new)), OUT=os.path.join(W, "fable", "lab_rebpaper.json"), words=lambda z: "words")
-    sys.argv = ["rebjob.py", W, f]; sys.modules.pop("rebjob", None); import rebjob
-    rebjob.time = types.SimpleNamespace(sleep=lambda s_: None); o = io.StringIO()
-    with contextlib.redirect_stdout(o): rebjob.main()
-    return sent(o.getvalue()), json.load(open(os.path.join(W, "fable", "st_rebound.json")))
+    sys.modules["rebound100"] = types.SimpleNamespace(fetch=fetch, raw=lambda: F, run=lambda F_, d: json.loads(json.dumps(new)), OUT=os.path.join(W, "fable", "lab_rebpaper.json"), words=lambda z: "words", day_over=lambda t: t.hour >= 16)
+    sys.argv = ["morning.py", W] + a; sys.modules.pop("morning", None); import morning
+    morning.time = types.SimpleNamespace(sleep=lambda s_: None); morning.ny_now = lambda: ny.replace(tzinfo=ZoneInfo("America/New_York")); o = io.StringIO()
+    with contextlib.redirect_stdout(o): morning.main()
+    x = sent(o.getvalue()); pn = json.load(open(x["plan/now"]["file_path"])) if "plan/now" in x else None; return x, json.load(open(os.path.join(W, "fable", "st_rebound.json"))), pn, len(calls)
 
 
-f, st = job(); ok(set(f) == {"lab/rebpaper", "lab/st_rebound"} and f["lab/rebpaper"]["ifVersion"] == 3 and f["lab/st_rebound"]["ifVersion"] == 5, "a normal evening writes both"); ok(st["asof"] == "2026-12-24" and not st["problems"], "a normal evening has no problem")
-f, st = job(got=60); ok(set(f) == {"lab/st_rebound"} and "Only 60 of 100" in st["problems"][0] and st["asof"] == "2026-12-23", "incomplete prices: no list")
-f, st = job(last="2026-12-23"); ok(set(f) == {"lab/st_rebound"} and "are not there yet" in st["problems"][0], "the 100 shares have no new price: no list")
-f, st = job(new=OLD); ok(set(f) == {"lab/st_rebound"} and not st["problems"] and "No new New York close" in st["notes"][0], "a holiday: only the status")
-f, st = job(new={**NEW, "said": [dict(d="2026-12-23", buy=[["AAA", 1]], sell=[])] + NEW["said"][1:]}); ok(set(f) == {"lab/st_rebound"} and "earlier evening" in st["problems"][0], "an earlier evening is never rewritten")
-f, st = job(docs={"leaders": ({}, 1)}); ok(set(f) == {"lab/st_rebound"} and "ifVersion" not in f["lab/st_rebound"] and "could not be made" in st["problems"][0], "no stored list: the account must not start again")
-f, st = job(fail="no network"); ok(set(f) == {"lab/st_rebound"} and "no network" in st["error"], "an error is written down")
-f, st = job(new={**NEW, "said": NEW["said"] + [dict(d="2026-12-28", buy=[], sell=[])]}); ok("2 evenings were added" in st["notes"][0], "a missed evening is mentioned")
+ALL = {"lab/rebpaper", "plan/now", "lab/st_rebound"}; REST = ALL - {"lab/rebpaper"}
+f, st, pn, _ = job(); ok(set(f) == ALL and f["lab/rebpaper"]["ifVersion"] == 3 and f["lab/st_rebound"]["ifVersion"] == 5 and f["plan/now"]["ifVersion"] == 4, "a normal morning writes all three"); ok(st["asof"] == st["positions"] == "2026-12-24" and st["live"]["same"] and not st["problems"] + st["notes"], f"a normal morning has nothing to tell: {st}"); ok(pn["positions"][0]["name"] == "Made Up" and pn["through"] == "2026-12-24", f"the copy: {pn}")
+ok(set(job(plan=pn)[0]) == ALL - {"plan/now"}, "unchanged positions are not written again")
+f, st, _, c = job(got=60); ok(set(f) == REST and "Only 60 of 100" in st["problems"][0] and st["asof"] == "2026-12-23" and c == 2, "incomplete prices: a second try, then no list")
+f, st, _, _ = job(last="2026-12-23"); ok(set(f) == REST and "are not there yet" in st["problems"][0], "the 100 shares have no new price: no list")
+f, st, _, _ = job(new=OLD); ok(set(f) == REST and not st["problems"] and "No new New York close" in st["notes"][0], "a holiday: a note")
+f, st, _, c = job(new=OLD, lab={"rebpaper": ({**OLD, "asof": "2026-12-25"}, 3)}, ny=dt.datetime(2026, 12, 27, 23, 20)); ok(set(f) == REST and c == 0 and not st["problems"] + st["notes"], "Monday morning: nothing to fetch, nothing to tell")
+f, st, _, c = job(new=OLD, lab={"rebpaper": ({**OLD, "asof": "2026-12-24"}, 3)}, ny=dt.datetime(2026, 12, 25, 15, 0)); ok(c == 0, "the session is not over yet: nothing to fetch")
+f, st, _, _ = job(new={**NEW, "said": [dict(d="2026-12-23", buy=[["AAA", 1]], sell=[])] + NEW["said"][1:]}); ok(set(f) == REST and "earlier evening" in st["problems"][0], "an earlier evening is never rewritten")
+f, st, _, c = job(lab={"leaders": ({}, 1)}); ok(set(f) == REST and "ifVersion" not in f["lab/st_rebound"] and "could not be made" in st["problems"][0] and c == 0, "no stored list: the account must not start again")
+f, st, _, _ = job(fail="no network"); ok(set(f) == REST and "no network" in st["error"], "an error is written down, and the positions still go")
+f, st, _, _ = job(new={**NEW, "said": NEW["said"] + [dict(d="2026-12-28", buy=[], sell=[])]}); ok("2 evenings were added" in st["notes"][0], "a missed evening is mentioned")
+f, st, _, _ = job(live=None); ok(set(f) == ALL - {"plan/now"} and "could not be read" in st["problems"][0], "no live list: the Rebound list still goes")
+f, st, _, _ = job(live=LIVE(held=[{**POS, "entry": None}])); ok(set(f) == ALL - {"plan/now"} and "a position that could not be read" in st["problems"][0], "a broken position is never copied")
 
 # ---- the refresh: the last step
 import daily_end as E
-pos = dict(sym="9999", bought="2026-12-01", entry=10.0, w=.025, strat="Strategy A"); live = lambda **k: dict(date="2026-12-24", opt7=dict(book=dict(held=[pos], due=[], today=[], strategy="Strategy A", **k))); fab = dict(asof="2026-12-24", live=dict(buys=[], due=[], held=[]))
 
 
-def end(F=fab, L=live(), outs=None, said=(), old=None):
+def end(F=FAB, L=LIVE(), outs=None, said=(), old=None):
     R = os.path.join(T, "r"); shutil.rmtree(R, ignore_errors=True); W, S = os.path.join(R, "work"), os.path.join(R, "store"); [os.makedirs(p) for p in (os.path.join(W, "fable", "us"), os.path.join(S, "plan"), os.path.join(S, "fable"))]
     if F: json.dump(F, open(os.path.join(W, "fable", "fable_latest.json"), "w"))
     json.dump(dict(asof="2026-12-23"), open(os.path.join(W, "fable", "us", "us_latest.json"), "w")); json.dump(dict(asof="2026-12-23"), open(os.path.join(S, "fable", "latest.json"), "w")); json.dump({"plan/now": 4}, open(os.path.join(S, "_versions.json"), "w"))
@@ -66,8 +77,8 @@ def end(F=fab, L=live(), outs=None, said=(), old=None):
 x, st, pn = end(); ok(set(x) == {"plan/now", "lab/st_refresh"} and x["plan/now"]["ifVersion"] == 4 and pn["positions"][0]["sym"] == "9999" and pn["source"] == "your live list", "positions are copied"); ok(st["saudi"] == "2026-12-24" and st["us"] == "2026-12-23" and st["live"]["same"] and not st["problems"], "a normal day")
 ok(set(end(old=pn)[0]) == {"lab/st_refresh"}, "unchanged positions are not written again")
 _, st, _ = end(L=None); ok("could not be read" in st["problems"][0] and st["live"] is None, "no live list")
-_, st, _ = end(F={**fab, "live": dict(buys=[dict(sym="1030")], due=[dict(sym="6004")], held=[])}); ok(st["live"]["same"] is False and st["live"]["buys"] == [], "other orders than the live list are told; a sale of something you do not hold is not")
-_, st, _ = end(F={**fab, "asof": "2026-12-23"}); ok(st["live"] is None and st["saudi"] == "2026-12-23", "another close is not compared")
+_, st, _ = end(F={**FAB, "live": dict(buys=[dict(sym="1030")], due=[dict(sym="6004")], held=[])}); ok(st["live"]["same"] is False and st["live"]["buys"] == [], "other orders than the live list are told; a sale of something you do not hold is not")
+_, st, _ = end(F={**FAB, "asof": "2026-12-23"}); ok(st["live"] is None and st["saudi"] == "2026-12-23", "another close is not compared")
 _, st, _ = end(outs={"saudi_run.out": "NOT UPDATED: Yahoo has not published today's close\n", "us_run.out": "US 200 prices: 199 of 200 stocks, newest close 2026-12-23; behind (Yahoo has no bar for the newest close): PSNL 2026-12-10\n"}); ok(not st["problems"] and len(st["notes"]) == 2 and st["notes"][1] == "Yahoo has no new New York price for PSNL (its last one is of Thu 10 Dec).", f"a holiday and a missing share are notes: {st['notes']}")
 _, st, _ = end(outs={"saudi_run.out": "FAILED at ranker\n", "fable_run.out": "FAILED at the company figures (the terminal keeps the ones it has)\n", "us_run.out": "FAILED at the US price refresh\n"}, said=["Not everything could be written today."]); ok(st["problems"] == ["Not everything could be written today.", "The Saudi pages could not be renewed.", "The company accounts could not be renewed.", "The New York prices could not be renewed."], str(st["problems"]))
 _, st, _ = end(F=None); ok(st["saudi"] == "2026-12-23", "without a new export the page's own close is told")
