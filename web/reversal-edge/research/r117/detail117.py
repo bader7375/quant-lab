@@ -1,0 +1,12 @@
+"""Round 117, design years only: where does the money come from, and how much of it could be the missing failed companies?  python3 detail117.py"""
+import books117 as B, lib117 as L, numpy as np, pandas as pd, os, sys, time, warnings; warnings.filterwarnings("ignore")
+assert not L.OPEN; W = B.World(); e, i, t = W.go([W.engine("both")]); t["s"] = W.names[t.j.astype(int)]; t["co"] = W.co[t.j.astype(int)]; d = W.dates[t.d1.astype(int)]; t["y"] = d.year; t["ab"] = W.above(t)
+print("by year: " + " ".join(f"{y}: {len(g)} trades {100*g.net.mean():+.2f}% above {100*g.ab.mean():+.2f}" for y, g in t.groupby("y"))); z = t[t.y >= 2016]; c = (z.net * z.w).groupby(z.co).sum().sort_values(ascending=False); print("share of the 2016-19 profit by company:", {k: f"{100*v/c.sum():.0f}%" for k, v in c.head(14).items()}, "| losers", {k: f"{100*v/c.sum():.0f}%" for k, v in c.tail(5).items()}, "|", len(c), "companies")
+lp = np.log(W.C.ffill()); vol = lp.diff().rolling(60, min_periods=40).std().values; hi = (lp - lp.rolling(250, min_periods=100).max()).values; t["dep"] = hi[t.i.astype(int), t.j.astype(int)]; t["vol"] = vol[t.i.astype(int), t.j.astype(int)]
+for nm, k, cuts in (("depth below the year's high when bought", "dep", [-9, -.3, -.15, -.07, -.03, .01]), ("daily swing when bought", "vol", [0, .004, .006, .009, .015, 1])):
+    q = pd.cut(t[k], cuts); print(nm + ": " + "  ".join(f"{a}: {len(g)} trades {100*g.net.mean():+.2f}% above {100*g.ab.mean():+.2f}, {100*(g.net > 0).mean():.0f}% won" for a, g in t.groupby(q)))
+print("worst trades:", [(r.s, str(W.dates[int(r.d1)].date()), f"{100*r.net:+.0f}%") for r in t.sort_values("net").head(8).itertuples()]); print("best trades:", [(r.s, str(W.dates[int(r.d1)].date()), f"{100*r.net:+.0f}%") for r in t.sort_values("net").tail(8).itertuples()])
+T, N = W.el.shape
+for nm, m in (("without PCG", W.co[None, :] != "PCG"), ("papers at most 15% below the year's high", hi > -.15), ("daily swing at most 0.9%", np.nan_to_num(vol, nan=9) < .009), ("both limits", (hi > -.15) & (np.nan_to_num(vol, nan=9) < .009)), ("only papers with a twin", np.array([(W.co == x).sum() > 1 for x in W.co])[None, :])): B.row(W, nm, [W.engine("both", mask=np.broadcast_to(m, (T, N)))])
+el0 = W.el; 
+for nm, m in (("score ranked among calm papers only (both limits)", (hi > -.15) & (np.nan_to_num(vol, nan=9) < .009)),): W.el = el0 & pd.DataFrame(m, el0.index, el0.columns); B.row(W, nm, [W.engine("both")]); B.row(W, nm + ", 0.8% costs", [W.engine("both")], side=.004)

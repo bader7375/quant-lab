@@ -1,0 +1,7 @@
+97240 rows, 48 facts 9s
+simple  | 12-15 link +0.059, best tenth -0.67%, best fifth -0.42%, worst tenth +0.06% | 16-19 link +0.121, best tenth +0.60%, best fifth +0.44%, worst tenth -0.62% | by year 2012:+0.06 2013:-0.02 2014:+0.14 2015:+0.06 2016:+0.14 2017:+0.14 2018:+0.10 2019:+0.10
+line    | 12-15 link +0.128, best tenth -0.10%, best fifth -0.05%, worst tenth -0.23% | 16-19 link +0.219, best tenth +0.92%, best fifth +0.80%, worst tenth -0.71% | by year 2012:+0.21 2013:+0.08 2014:+0.18 2015:+0.04 2016:+0.26 2017:+0.23 2018:+0.18 2019:+0.20
+tree    | 12-15 link +0.095, best tenth -0.78%, best fifth -0.34%, worst tenth -0.07% | 16-19 link +0.229, best tenth +1.12%, best fifth +0.86%, worst tenth -0.68% | by year 2012:+0.13 2013:+0.07 2014:+0.13 2015:+0.05 2016:+0.27 2017:+0.23 2018:+0.21 2019:+0.20
+both    | 12-15 link +0.121, best tenth -0.27%, best fifth -0.21%, worst tenth -0.08% | 16-19 link +0.235, best tenth +1.15%, best fifth +0.87%, worst tenth -0.72% | by year 2012:+0.18 2013:+0.08 2014:+0.17 2015:+0.05 2016:+0.28 2017:+0.25 2018:+0.21 2019:+0.21
+what the trees read in the last year: yield 8%, sincepay 8%, par 8%, age 6%, vol 5%, money 4%, nbz250 4%, yield_nb 4%, high 4%, volnb 3%, tw120 3%, month 3%, usvol 3%, nb120 3%, own60 2%, tw60 2%
+22s

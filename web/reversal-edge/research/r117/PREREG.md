@@ -42,3 +42,35 @@ Signals at the close, trades at the next open, 0.4% round trip, payments include
 
 ## What I expect
 Chance to reach the exam: 55 in 100. Chance to pass everything: 20 in 100. The likeliest failures: the thin learning years; costs (the gaps may be real but smaller than 0.4%); March 2020.
+
+---
+# Addendum: the exam rule (written after the design work, before any price after 2019 was loaded)
+
+**What the design years showed** (`explore117a.out`, `learn117.out`, `books117.out`, `detail117.out`: every line that was run). Free money in bills, growth a year / worst fall:
+
+| | 2012-15 | 2016-19 |
+|---|---|---|
+| average usable paper, always owned | +11.9 / 14.8 | +10.1 / 12.0 |
+| simple gap against the look-alikes (20 sessions) | +1.3 / 1.6 | +3.7 / 6.7 |
+| **learned score, 20 x 2.5% (the exam rule)** | +2.0 / 2.0 | +7.0 / 5.2 |
+| bills | 0.0 | 1.1 |
+
+Rank link with the next 20 sessions +0.121 and +0.235 (bar 0.05). The average trade after costs beats the average paper by +0.38 and +1.08 points (bar 0.3). Growth above bills +2.0 and +5.9 (bar 1). **All bars held, so the exam is opened.**
+
+**What worries me, said before the exam.**
+1. The average paper of my list earned 10-12% a year. A preferred-share index fund earned far less. That is the missing failed companies: the list flatters everything that buys fallen papers.
+2. 73 of 738 trades bought a paper 15% or more below its year's high, and they earned 3 to 10 points above the average paper; most were shipping companies in early 2016 that survived. With only papers at most 15% below their
+   high the trade is +0.03 above its peers in 2012-15 and +0.74 in 2016-19.
+
+**So one more line, harder than the plan's:**
+9. The same rule buying **only papers at most 15% below their year's high** (where a missing failed company can hardly hide): growth above bills, and trades 0.3 points above their peers after costs, in 2020-26 and in 2023-26.
+
+## The exam rule
+1. **Papers:** the 540 of `lib117.symbols()`, usable that day (120 sessions, $5, $0.2m a day, traded on 50 of 60 sessions, no 15% move that day) and paying: at least one payment in the last 130 sessions (papers younger than that are let in).
+2. **Score:** `learn117.py`, 48 facts, trees and a straight line, average of their ranks, four holding times, retrained each January on everything before it.
+3. **Buy** the best tenth of the usable papers, highest first, at most 4 a day, 20 places of 2.5%. **Sell** when the score falls below the middle. Next open, 0.2% a side, free money in bills. An order for a paper that does not trade that day waits for its next trade.
+
+## How the lines are measured
+2020-26 = 2020-01-01 to 2026-12-23, 2023-26 from 2023-01-01. Average paper = all usable paying papers in equal parts, each day anew, without costs. Line 4: 400 books, same days, sizes and holding times, random usable papers.
+Line 6: the discount book of round 114 first (20 x 2.5%), this book in the money it leaves, bills for the rest; money moved in or out of this book costs 0.2%. Line 7: 40 draws.
+Reported too, whatever they show: best 5% and 20%, out below 0.3, 0.4, 0.6, 0.7, 5% places, 2 buys a day, line only, tree only, simple gap, $0.5m a day, only papers with a twin, 30% of payments lost to tax, 0.8% and late together, both limits, the yearly choice among nine neighbours, by year, by company.

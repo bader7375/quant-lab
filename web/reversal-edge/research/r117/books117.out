@@ -1,0 +1,23 @@
+usable papers a day: {2010: 16, 2011: 17, 2012: 17, 2013: 23, 2014: 25, 2015: 26, 2016: 33, 2017: 39, 2018: 62, 2019: 87}
+bills                                         12-15  +0.0/ 0.0  16-19  +1.1/ 0.0
+average usable paper, always owned            12-15 +11.9/14.8  16-19 +10.1/12.0
+best tenth, out below the middle: simple      12-15  +1.3/ 1.6  16-19  +3.7/ 6.7 | 12-15:  92 a year, 58% won, +0.55%, above -0.02, in 15%; 16-19: 188 a year, 65% won, +0.64%, above +0.02, in 30% | held 16
+best tenth, out below the middle: line        12-15  +2.0/ 2.0  16-19  +7.2/ 5.4 | 12-15:  54 a year, 63% won, +1.27%, above +0.39, in 14%; 16-19: 133 a year, 74% won, +2.01%, above +1.14, in 31% | held 24
+best tenth, out below the middle: tree        12-15  +2.1/ 2.2  16-19  +7.1/ 4.4 | 12-15:  58 a year, 70% won, +1.57%, above +0.43, in 15%; 16-19: 135 a year, 73% won, +1.84%, above +1.00, in 33% | held 25
+best tenth, out below the middle: both        12-15  +2.0/ 2.0  16-19  +7.0/ 5.2 | 12-15:  56 a year, 69% won, +1.48%, above +0.38, in 15%; 16-19: 129 a year, 76% won, +1.91%, above +1.08, in 32% | held 25
+both, {'buy': 0.95}                           12-15  +1.8/ 2.1  16-19  +6.2/ 3.5 | 12-15:  42 a year, 72% won, +1.76%, above +0.68, in 11%; 16-19:  90 a year, 77% won, +2.37%, above +1.55, in 24% | held 27
+both, {'buy': 0.8}                            12-15  +2.7/ 2.5  16-19  +7.2/ 6.5 | 12-15:  88 a year, 69% won, +1.24%, above +0.28, in 20%; 16-19: 180 a year, 71% won, +1.42%, above +0.67, in 39% | held 22
+both, {'sell': 0.3}                           12-15  +2.3/ 2.7  16-19  +7.8/ 5.8 | 12-15:  43 a year, 71% won, +2.56%, above +0.67, in 19%; 16-19:  88 a year, 77% won, +3.07%, above +1.56, in 39% | held 43
+both, {'sell': 0.4}                           12-15  +2.1/ 2.2  16-19  +7.5/ 5.5 | 12-15:  49 a year, 72% won, +1.85%, above +0.40, in 16%; 16-19: 115 a year, 75% won, +2.27%, above +1.27, in 35% | held 31
+both, {'sell': 0.6}                           12-15  +1.8/ 1.9  16-19  +7.0/ 3.9 | 12-15:  64 a year, 65% won, +0.96%, above +0.18, in 13%; 16-19: 149 a year, 74% won, +1.72%, above +1.03, in 28% | held 19
+both, {'sell': 0.7}                           12-15  +1.4/ 1.8  16-19  +6.1/ 3.4 | 12-15:  79 a year, 59% won, +0.55%, above -0.02, in 11%; 16-19: 176 a year, 67% won, +1.25%, above +0.77, in 24% | held 14
+both, {'w': 0.05}                             12-15  +4.0/ 3.9  16-19 +13.1/10.9 | 12-15:  56 a year, 69% won, +1.48%, above +0.38, in 29%; 16-19: 129 a year, 76% won, +1.91%, above +1.08, in 63% | held 25
+both, {'per_day': 2}                          12-15  +2.0/ 2.0  16-19  +7.0/ 5.0 | 12-15:  56 a year, 69% won, +1.48%, above +0.38, in 15%; 16-19: 128 a year, 75% won, +1.94%, above +1.10, in 32% | held 25
+both, {'slots': 10, 'w': 0.05}                12-15  +4.0/ 3.9  16-19 +11.0/ 5.0 | 12-15:  56 a year, 69% won, +1.48%, above +0.38, in 29%; 16-19:  87 a year, 77% won, +2.31%, above +1.38, in 46% | held 26
+both, 0.8% costs                              12-15  +1.4/ 2.2  16-19  +5.6/ 5.9 | 12-15:  56 a year, 62% won, +1.08%, above -0.03, in 15%; 16-19: 129 a year, 68% won, +1.50%, above +0.68, in 32% | held 25
+both, a day late                              12-15  +1.9/ 2.1  16-19  +6.7/ 5.1 | 12-15:  55 a year, 70% won, +1.36%, above +0.34, in 15%; 16-19: 129 a year, 73% won, +1.86%, above +1.04, in 32% | held 25
+both, filled at the day's average price       12-15  +2.0/ 1.9  16-19  +6.9/ 5.2 | 12-15:  56 a year, 68% won, +1.46%, above +0.36, in 15%; 16-19: 129 a year, 75% won, +1.89%, above +1.06, in 32% | held 25
+both, filled at the next close                12-15  +2.0/ 1.9  16-19  +7.1/ 5.1 | 12-15:  56 a year, 69% won, +1.47%, above +0.36, in 15%; 16-19: 129 a year, 75% won, +1.94%, above +1.11, in 32% | held 25
+both, papers with $0.5m a day                 12-15  +1.5/ 1.6  16-19  +3.6/ 2.0 | 12-15:  43 a year, 68% won, +1.36%, above +0.35, in 10%; 16-19:  97 a year, 69% won, +1.12%, above +0.49, in 20% | held 21
+both, also papers that pay nothing            12-15  +1.3/ 3.9  16-19  +8.1/ 4.9 | 12-15:  55 a year, 68% won, +1.06%, above -0.09, in 16%; 16-19: 140 a year, 75% won, +2.06%, above +1.16, in 34% | held 25
+20s
