@@ -1,0 +1,8 @@
+THE RULE, 8 x 5% and 20 x 2.5%, 2004-01-02 to 2026-12-23: 5781 evenings; trades by hand 2298, in the test 2298, the same 2298; largest difference between the two accounts 3.9e-15
+twice the size, 8 x 10% and 20 x 5%, 2004-01-02 to 2026-12-23: 5781 evenings; trades by hand 2283, in the test 2283, the same 2283; largest difference between the two accounts 4.4e-15
+round 108, 20 x 5% and 20 x 2.5%, 2004-01-02 to 2026-12-23: 5781 evenings; trades by hand 2567, in the test 2567, the same 2567; largest difference between the two accounts 2.0e-15
+
+real	4m14.217s
+cut files: 18 random evenings (2004-08-03, 2004-09-09, 2007-10-29, 2008-10-16, 2008-12-24, 2011-10-31, 2011-11-14, 2013-05-01, 2013-07-11, 2015-10-09, 2016-08-19, 2016-08-22, 2016-08-25, 2016-11-22, 2017-11-27, 2021-04-19, 2023-05-05, 2024-12-18), 59646 readings, 0 different
+
+real	2m6.903s
