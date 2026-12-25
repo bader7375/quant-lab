@@ -12,10 +12,13 @@ def line(T): return f"n {len(T):4d}, after costs {100*T.r.mean():+.2f}% each ({1
 
 def random_choice(P, E, T, n=500):
     """the same days, another share that can be traded and has no payout within ten sessions"""
-    near = np.zeros(P["el"].shape, bool); [near.__setitem__((slice(max(0, i - 10), i + 11), j), True) for i, j in zip(E.i, E.j)]; m = np.zeros(n)
+    near = np.zeros(P["el"].shape, bool); [near.__setitem__((slice(max(0, i - 10), i + 11), j), True) for i, j in zip(E.i, E.j)]; m = np.zeros(n); skip = 0
     for a, b in zip(T.a.values, T.b.values):
-        q = np.flatnonzero(P["el"][a - 1] & ~near[(a + b) // 2]); r = P["O"][b, q] / P["O"][a, q] - 1; bad = P["jump"][a:b + 1, q].any(0); r = r[np.isfinite(r) & ~bad]; m += rng.choice(r, n)
-    return (1 + m / len(T)) * (1 - L.COST) - 1
+        q = np.flatnonzero(P["el"][a - 1] & ~near[(a + b) // 2]); r = P["O"][b, q] / P["O"][a, q] - 1; bad = P["jump"][a:b + 1, q].any(0); r = r[np.isfinite(r) & ~bad]
+        if len(r) < 5: skip += 1; continue                                                # (repair after the first run: on a few days nearly every share has a payout near; such a trade is left out of the comparison)
+        m += rng.choice(r, n)
+    if skip: print(f"   (random comparison without {skip} trades: no other share to choose from on those days)")
+    return (1 + m / (len(T) - skip)) * (1 - L.COST) - 1
 
 
 if __name__ == "__main__":
