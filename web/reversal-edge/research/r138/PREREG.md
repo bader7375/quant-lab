@@ -93,3 +93,32 @@ Sources: [Driessen, Maenhout, Vilkov 2009](https://ideas.repec.org/a/bla/jfinan/
 - If A7 or A8 is chosen, the neighbours of line 6 are: the time dial's line at 0.95 and 1.05, the middle of the VIX times 0.9 and times 1.1, the middle-term fear futures, the newer fund.
 - If B6 is chosen, the exam of B is on the Nasdaq 100 with its own fear index (VXN) and the Dow (VXD) beside the S&P 500, because the other countries' fear indexes cannot be reached; lines 1 and 2 must then hold in all three.
 - One more look for information: is A the insurance premium, or only the market's rebound after a storm? Shown as what is left after the S&P 500's part is taken out (a straight line on the same evenings).
+
+## Addition 2 (25 December 2026, about 19:50 UTC; practice years seen, nothing of 2020-26 opened)
+A7, A8 and B6 in the practice years: no better by the rule of choice (scores 0.06, 0.07, -0.42; the choice is still A2 and B2). The reason for A7 is the cost of going in and out 12 times a year: the lines are crossed back and forth. So two last versions with **two lines instead of one**, in between nothing is changed:
+| version | rule |
+|---|---|
+| A9 | in when the time dial falls below 0.95, out when it rises above 1 |
+| A10 | in when the time dial is below 0.95 and the VIX above its middle; out when the time dial rises above 1 or the VIX falls below 0.85 times its middle |
+
+The lines were not searched: 0.95 because between 0.95 and 1 the seller earned nothing in both windows, 0.85 as a round step. Same rule of choice (A9 after A2, A10 after A7 in the order of simplicity). No further version of A after this. Neighbours if A9 or A10 is chosen: both lines of the time dial 0.05 lower, both 0.05 higher; the middle of the VIX times 0.9, times 1.1 (A9: instead of these two the lines 0.90/1 and 0.95/1.05); the middle-term fear futures; the newer fund.
+
+**What the practice years said to A9 and A10.** A10 is the choice by the rule: score 0.34 against 0.17 of "always in"; both windows above bills (+18.0 and +6.2 at a full share); in the fund on 26 of 100 evenings, 3.6 round trips a year. The largest share that keeps rules (a) and (b) is **20% of the account**: 2006-19 +2.6% a year above bills (t 2.9), worst fall 5.9%, worst evening -1.6%. (Made on these very years, so flattered.) **Frozen: A10 with 20% of the account.**
+
+## Addition 3 (25 December 2026, about 20:00 UTC; practice years seen, nothing of 2020-26 opened)
+The steered market (B) loses its growth in one place: the forecast stays high for months after a storm, while the market already recovers. In the practice years the market did well when the forecast was high but the curve calm again (+9% and +31% a year for those days), and only the days with a high forecast *and* an upside-down curve were wild (swing 38 and 22). So one last version, the forecast says when to step back, the curve says when to come back:
+| version | rule |
+|---|---|
+| B7 | share 1 while the curve is calm (the two lines of A9: in below 0.95, out above 1); else m / forecast, at most 1 |
+
+VIX3M starts in July 2006, so B7 is judged on 17 July 2006-2012 and 2013-19, beside B2 on the same two windows. B7 replaces B2 if its smaller advantage of the two is larger. No further version of B after this. In the exam the countries use the American curve (no other can be reached) and their own forecast.
+
+**What the practice years said to B7.** Smaller advantage 0.02 against 0.04 of B2: B2 stays. **Frozen: B2.**
+
+## Frozen (25 December 2026, about 20:20 UTC; nothing of 2020-26 opened)
+- **A = A10 with 20% of the account** in the half fund (SVXY). **B = B2.** **C** as above with A10's dials.
+- One detail of C, found on 2019: the source seldom quotes the very same pair on the next evening. Then the nearest quoted pair is taken: end at most 7 days away, strikes at most 3% away, both with the same end (the rule of round 137).
+- One detail of B: the 1928-49 test is counted from 1930 (the forecast needs a year of prices, its middle another), with the line taught up to 2018, and waiting money earns nothing there (no bill rate that old is at hand). Index closes that jump by more than 15% and are back the next session are misprints and dropped.
+- *The machines were tried on the old years* (`exam138.py rehearsal`, `spread138.py rehearsal`; the lines have no meaning there). A10 with the real fund and next-open orders 2012-19: +2.3% a year above bills (t 2.5), worst fall 4.4%. But the S&P 500 with the same worst fall earned more (+4.2% against +2.8%). B2 on the countries 2006-19: smaller falls in 21 of 23, but 0.55% a year less growth.
+- *Cut-data test, old years:* 90 evenings, none different. *Second calculation of A, old years:* the same evenings in and out (286 of 2,013), the same forecast, +2.9% against +2.8% a year (it holds half of the old full-size fund, the first one a made-up half fund).
+- **My guess now:** A holds lines 1, 2, 4, 5, 6 three in ten, and line 3 one in four. B holds line 1, not line 2. C earns something with the dials on, too few evenings for a t of 2.

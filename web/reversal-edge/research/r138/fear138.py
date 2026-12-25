@@ -38,18 +38,30 @@ def dials(upto=None):
     past = f.dropna(); D["m"] = past.expanding(min_periods=250).median().shift(1); D["p80"] = past.expanding(min_periods=250).quantile(.8).shift(1); D["mid"] = D.vix.dropna().expanding(min_periods=250).median().shift(1).reindex(D.index); return D
 
 
-def wish(D, version, lp=1., lt=1., lm=1.):
+def two_lines(tm, vm, idx, lo, hi, leave=.85):
+    """in when the time dial is below `lo` (and the VIX above its middle), out when it is above `hi` (or the VIX below `leave` times its middle); in between nothing is changed."""
+    k = np.zeros(len(tm)); on = False
+    for i in range(len(tm)):
+        if np.isnan(tm[i]): on = False
+        elif on and (tm[i] >= hi or vm is not None and vm[i] < leave): on = False
+        elif not on and tm[i] < lo and (vm is None or vm[i] > 1): on = True
+        k[i] = on
+    return pd.Series(k, idx)
+
+
+def wish(D, version, lp=1., lt=1., lm=1., two=None):
     """the wanted share of the fund on every evening (1 = the full share); A6 returns minus for the opposite fund. lp, lt, lm = the lines of the price dial, the time dial and (times the middle) of the VIX."""
     p, t = D.price > lp, D.time < lt; k = pd.Series({"A0": 1., "A1": 0, "A2": 0}.get(version, 0), D.index, dtype=float)
     if version == "A1": k = t.astype(float)
     if version == "A2": k = p.astype(float)
-    if version[1] in "3456": k = (p & t).astype(float)
+    if version in ("A3", "A4", "A5", "A6"): k = (p & t).astype(float)
     if version == "A4": k = k * (D.m / D.f).clip(upper=1)
     if version == "A5": k = k * ((D.price - 1) / .25).clip(0, 1)
     if version == "A6": k = k - (~p & ~t).astype(float)
     dear = D.vix > lm * D.mid
     if version == "A7": k = (t & dear).astype(float)
     if version == "A8": k = t.astype(float) * np.where(dear, 1., .5)
+    if version in ("A9", "A10"): k = two_lines(D.time.values, (D.vix / D.mid / lm).values if version == "A10" else None, D.index, *(two or (.95, 1.)))
     return k.where(D.price.notna() & (D.time.notna() | (version in ("A0", "A2"))), 0.)
 
 
@@ -87,7 +99,7 @@ def judge(R, cash, a, b):
     return dict(growth=round(100 * g, 2), fall=round(100 * dd, 1), above=round(100 * (g - gb), 2), t=round(nw((r - i).values), 1), night=round(100 * float(r.min()), 1), ratio=round((g - gb) / max(dd, 1e-9), 2))
 
 
-VERS = ("A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"); SIMPLE = ("A1", "A2", "A7", "A3", "A8", "A5", "A4", "A6")      # A7 and A8 came with Addition 1
+VERS = ("A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10"); SIMPLE = ("A1", "A2", "A9", "A7", "A10", "A3", "A8", "A5", "A4", "A6")      # A7 and A8 came with Addition 1, A9 and A10 with Addition 2
 
 
 def stage(name):
@@ -101,6 +113,9 @@ def stage(name):
     for v in VERS:
         R, held, tr, turn = account(wish(D, v).reindex(idx), half, cash, opposite=opp); J = {n: judge(R, cash, *w) for n, w in P_A.items()}; J["score"] = round(min(J[n]["ratio"] for n in P_A), 2); J["trades a year"] = round(tr / 2 / (len(idx) / 252), 1); J["in"] = round(100 * float((held != 0).mean())); O["full"][v] = J
         print(v, "| " + " | ".join(f"{n}: {J[n]['growth']:+.1f} / {J[n]['fall']:.1f}, above bills {J[n]['above']:+.1f} (t {J[n]['t']}), ratio {J[n]['ratio']}, worst evening {J[n]['night']}" for n in P_A), f"| score {J['score']}, {J['trades a year']} round trips a year, in {J['in']} of 100")
+    print("\nfor information, with 10% of the account:")
+    for v in VERS:
+        R, held, tr, turn = account(.1 * wish(D, v).reindex(idx), half, cash, opposite=opp); J = {n: judge(R, cash, *w) for n, w in P_A.items()}; O.setdefault("tenth", {})[v] = J; print(" ", v, "| " + " | ".join(f"{n}: above bills {J[n]['above']:+.2f} (t {J[n]['t']}), worst fall {J[n]['fall']}, ratio {J[n]['ratio']}, worst evening {J[n]['night']}" for n in P_A))
     best = max(O["full"][v]["score"] for v in SIMPLE); pick = next(v for v in SIMPLE if O["full"][v]["score"] >= .9 * best); O["pick"] = pick; print("chosen:", pick, "| better than A0:", O["full"][pick]["score"] > O["full"]["A0"]["score"])
     for s in (.10, .15, .20, .25):
         R, *_ = account(s * wish(D, pick).reindex(idx), half, cash, opposite=opp); J = judge(R, cash, a0, b0) | {n: judge(R, cash, *w) for n, w in P_A.items()}; O["share"][str(s)] = J; print(f"share {s:.0%}: 2006-19 {J['growth']:+.2f} a year, worst fall {J['fall']}, above bills {J['above']:+.2f} (t {J['t']}), worst evening {J['night']} | " + " | ".join(f"{n} {J[n]['growth']:+.1f} / {J[n]['fall']}" for n in P_A))
