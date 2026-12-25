@@ -1,6 +1,36 @@
 # Reversal Edge, the Fable edition: report (2026-11-12)
 
-## Newest: US options, rounds 136-137 (2026-12-25)
+## Newest: how could the forecast of moves earn money? Rounds 138-143 (2026-12-25)
+You asked: "So you said it cannot generate money bu selling cal and put. How can make it generate money. Create strategies and find ways. As volatility is forcastable. With managing the tisk."
+
+**I tried nine ways in all. None passed. What earned was owning the share itself after a sharp fall.** Nothing you trade has changed, and none of the nine is started, not even on paper.
+
+Growth a year above waiting money (safe US bills), and the worst fall on the way. The last column is a piece of the S&P 500 that fell no deeper: a new strategy must beat that, otherwise it is only a complicated way to own the market.
+
+| | 2020-26 | fell | S&P piece | since 2023 | fell | S&P piece |
+|---|---|---|---|---|---|---|
+| 1 sell puts and calls on single shares | +0.2 | 15.5 | +5.6 | +1.6 | 6.0 | +5.3 |
+| 2 sell fear through a fund | +1.8 | 9.5 | +3.4 | +1.2 | 5.7 | +5.0 |
+| 3 own less of the market when it gets wild | +7.3 | 19.5 | +7.2 | +10.4 | 15.3 | +12.1 |
+| **4 insure the whole market, only while fear is high and easing** | **+2.6** | **4.4** | +1.7 | +1.7 | 4.4 | +3.8 |
+| 5 options where the rebound rule buys | +1.2 | 3.4 | +1.3 | +1.7 | 3.4 | +3.0 |
+| 6 buy cheap options, sell dear ones | -6.1 | 29.8 | +10.5 | -6.4 | 9.3 | +6.7 |
+| 7 sell the whole market's moves, buy those of single shares | +0.8 | 13.3 | +4.9 | +3.1 | 8.2 | +6.3 |
+| 8 more of the calm shares, less of the wild | no better than equal places in the older years, so 2020-26 stayed closed | | | | | |
+| 9 read option prices to choose shares | -0.01 points in two weeks | | | -0.10 points | | |
+| **beside them: the rebound rule, owning the shares** | **+7.8** | **9.9** | +3.5 | **+8.0** | **7.5** | +6.3 |
+
+Why, in plain words:
+- **The price knows it already.** Where the market asked 99 for a swing, the swing that came was worth 101; where it asked 76, it was worth 83. My forecast found almost nothing the price had missed (`r142`).
+- **The gap between the buying and the selling price** takes 6% to 12% of what an option costs. A right forecast brought less than that.
+- **An option gives away the big bounces.** After a sharp fall a few trades make all the money. The put made 0.43% a trade, the call 0.50%, the share itself 1.82% (`r140`).
+- **Nine tries.** The best of nine looks good even without any skill. So number 4 is the nearest miss, not a find: it brought nothing in 2013-19 (`r139`).
+
+**What the forecast is good for:** the risk, before you buy. The page now turns it into an amount: with 10,000 dollars and at most 1% to lose, 95 of 100 times, about 505 dollars of NVIDIA or about 1,552 dollars of Coca-Cola until 15 January (evening of 24 December). It does not earn more; it shows what you risk.
+
+The page: Stocks > US options > **What earns?**
+
+## US options, rounds 136-137 (2026-12-25)
 You asked: "I want to add third in stocks called Usoption. This class I want to pick to predict two things stocks will not fall/rise more by percentage (I chose the percentage) Here i could sell puts and sell calls. Volatility is predictable thing. So make stratey that works based on this concept."
 
 **The page is there: Stocks > US options. You were right that the size of the moves can be forecast. But selling puts and calls on it did not earn money.** Saudi and US 200 are unchanged. Nothing you trade has changed.

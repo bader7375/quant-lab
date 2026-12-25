@@ -2,6 +2,10 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+33. DONE 2026-12-25, nothing to decide (the user: "So you said it cannot generate money bu selling cal and put. How can make it generate money. Create strategies and find ways. As volatility is forcastable. With managing the tisk."): rounds 138-143.
+   Eight more ways after the sold puts and calls, each with its plan written first: the fear fund and the steered market (138), puts on the whole market with a light (139), options at the rebound's moments (140), sizes by the forecast (141), cheap against dear options and the market
+   against single shares (142), option prices as signs (143). **None passed.** The nearest miss is 139 (2020-26 +2.6% a year above bills, worst fall 4.4; but nothing in 2013-19, and since 2023 a small piece of the S&P 500 did better). What earned was owning the share after a sharp fall (Rebound 100).
+   The page shows it: Stocks > US options > What earns?. No forward record is started for any of the nine.
 32. DONE 2026-12-25, one decision left (the user: "I want to add third in stocks called Usoption. This class I want to pick to predict two things stocks will not fall/rise more by percentage (I chose the percentage) Here i could sell puts and sell calls. Volatility is
    predictable thing. So make stratey that works based on this concept. Keep saudi and us200 as it is."): rounds 136-137. The third class is on Stocks (`#stocks-options`); Saudi and US 200 are unchanged, dot for dot.
    The forecast works: in 2020-26 the 20 safest shares broke a floor of 10% in 3.5 of 100 cases, all shares in 16.0 (r136). **Earning with it does not** (r137, real option prices, one exam, all five lines for puts failed):

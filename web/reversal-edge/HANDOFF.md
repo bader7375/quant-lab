@@ -1,4 +1,4 @@
-# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated 2026-12-25 after rounds 131-137, the US side of the map and the US options class)
+# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated 2026-12-25 after rounds 131-143, the US side of the map, the US options class and nine ways to earn from it)
 
 For a new conversation. It holds what is needed to carry on the work, not the story of how we got here. Every fact comes from
 the repo files or from the two 2026-12-23 sessions. Repo `bader7375/quant-lab`, branch **`claude/cool-franklin-k81mby`** (not merged
@@ -46,6 +46,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 | 24 | **The January rebound is frozen** as tested in round 123 (40 US income funds, or PCEF and XMPT half each; end of December to the first open of February) | 2026-12-25 | It passed all six lines, and three more in 16 older winters. It starts, on paper, only with the user's yes |
 | 25 | **The US side of the map favours shares by the frozen rebound rule** (rounds 107-111, not changed by one number), and by nothing else. Five learned or hand-made US scores were tested and dropped | 2026-12-25, "Now I want to improve picking stocks like saudi for us market in the map. I want somthing to favor stock picks. Something very advanced but not overfitting" | No score for every US share passed its lines (rounds 131-135). The rule's zone passed all four on the map's own kind of list (round 135, part C). A favourite is on paper only |
 | 26 | **A third class on Stocks: "US options"** beside Saudi and US 200, which stay as they are. The user picks a percentage and a date; the page says which US shares will most likely not fall (sell puts) or not rise (sell calls) further | 2026-12-25, "I want to add third in stocks called Usoption. This class I want to pick to predict two things stocks will not fall/rise more by percentage (I chose the percentage) Here i could sell puts and sell calls. Volatility is predictable thing. So make stratey that works based on this concept. Keep saudi and us200 as it is." | The size of the moves can be forecast, the direction cannot (round 136). The formula promised a little too much, so the page prints the lowest figure that came true. **Selling them at real prices did not pay** (round 137: +0.2% a year in 2020-26, worst fall 15.5%), so the class shows how far shares are likely to move; it is not a way to earn |
+| 27 | **Nine ways to earn from the forecast of moves were tried, none is followed** (rounds 137-143). The class got a tab "What earns?": all nine on one map of growth against worst fall, what earned instead (Rebound 100, the shares themselves), and a tool that says how much of a share costs the same when it goes badly | 2026-12-25, "So you said it cannot generate money bu selling cal and put. How can make it generate money. Create strategies and find ways. As volatility is forcastable. With managing the tisk." | Every way had its lines written down before. Since 2023 a small piece of the S&P 500 with the same worst fall did better than all seven that have an account; the other two did no better than the plain way. The price of an option holds the forecast already |
 
 ---
 
@@ -120,6 +121,14 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 | Choosing among the rebound rule's own buys with that mark | 135 | Helped on the 1,000 most traded, not on the 200. Stopped before 2020-26 |
 | **Selling puts and calls on the shares with the best price against my forecast** (real end-of-day prices, 2,611 puts and 1,833 calls) | 137 | All five lines for puts failed: 2020-26 +0.2% a year / 15.5%, since 2023 +1.6% / 6.0%; the same shares owned +5.4% / 23.5%. Calls lost a little in every version |
 | Finding options that cost too much with the forecast of the size of moves | 137 | Buyers do pay for more movement than comes (32.8 against 30.0% a year in 2020-26, t 5.7), but the forecast does not find the overpriced ones (t 1.4; 2 was asked) |
+| **Selling fear through a fund** (SVXY, 20% of the account, only while the VIX is above its middle and easing) | 138 | +1.8% a year above bills in 2020-26 (t 1.0), worst fall 9.5; the S&P 500 of the same fall +3.4. Since 2023 +1.2 against +5.0 |
+| **Owning less of the market when the forecast says wild** | 138 | Smaller fall in 20 of 23 countries, less growth in 22 of 23 than simply always owning a little less: after a storm it comes back too late |
+| **Puts on the whole market, only while fear is dear and easing** (the nearest miss) | 139 | 2020-26 +2.6% a year above bills / 4.4, better than the S&P 500 of the same fall (+1.7); 2006-12 +3.7; but 2013-19 -0.1, and since 2023 +1.7 against +3.8. 1 of 5 lines |
+| Options instead of the share when the rebound rule buys (put sold, put spread, call bought) | 140 | A trade: put +0.43%, call +0.50%, share +1.82%. The share was better in every group of years: a few big bounces make the money, and an option gives them away |
+| The forecast as the size of each rebound place | 141 | Better in 3 of 6 groups of US years and in 0 of 3 abroad; 5 and 2 were asked. 2020-26 not opened |
+| **Cheap options against dear ones** (straddles, no direction) | 142 | Before costs +3.6 for each 100 of expected move (t 1.4); after them -8.9 (t -2.6), since 2023 -9.4 (t -3.7). The gap between bid and ask is 6% to 12% of the price |
+| The whole market's moves sold against single shares' moves bought | 142 | +1.9 (t 0.5), since 2023 +5.3 (t 1.2); one evening late it lost. Can be luck |
+| **Reading option prices to choose shares** (five published signs) | 143 | The favourites did -0.01 points against the average share in two weeks (t -0.2), since 2023 -0.10 (t -1.5). 1 of 6 lines |
 
 **Running mistakes not to repeat:**
 - **Yahoo can drop a stock's past.** A refresh overwrote PSNL's history on 2026-12-03, and there was no other copy. `fetch_us.py`
@@ -162,6 +171,9 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 - **A right forecast is not yet money.** The forecast of the size of moves is good (92 of 100 floors promised, 91 held), but the price of an option holds it already. A dear option is a warning, not a gift: on 21 February 2020 buyers paid 4.6 times my fair price, and they were right.
 - **Judge a seller of insurance by the worst month, not by the wins.** 92 of 100 sold puts earned a little; one evening in February 2020 took what six years brought.
 - **Check that an option quote belongs to the close of its day.** A call minus a put at the same strike gives the share price. In DoltHub's table 84 evenings of late 2025 and 2026 were taken during the day (`daytime()` in `r137/partb137.py`).
+- **Always put a piece of the S&P 500 with the same worst fall beside a new strategy.** Most of what looked like skill in rounds 138, 139 and 142 was simply owning some of the market.
+- **Count the tries.** Nine ways were tried on the same idea. The best of nine looks good even when none has any skill, so the nearest miss (round 139) is not a find.
+- **The gap between bid and ask decides.** It takes 6% to 12% of an option's price; the forecast's best sorting brought 3.6 for each 100 of expected move (round 142).
 - **One wrong price can make a year:** DHY +903% in a day (ten shares put together). Every new price file needs a jump check before the numbers are read.
 
 ---
@@ -182,16 +194,16 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 ### The Fable product (this branch)
 - **Code and records:**
   - `fable/README.md` lists every file.
-  - Rounds `research/r71` to `r137` each have a PREREG.md and a RESULTS.md (r115 holds only calculations).
-  - The open decisions are in `research/PENDING.md` (items 22-32 are the newest).
+  - Rounds `research/r71` to `r143` each have a PREREG.md and a RESULTS.md (r115 holds only calculations).
+  - The open decisions are in `research/PENDING.md` (items 22-33 are the newest).
   - The report is `fable/REPORT.md`; the newest results are `research/r106/RESULTS.md` (the Leaders), `research/r109/RESULTS.md` (Rebound 100, its exam) and
     `research/r111/RESULTS.md` (Rebound 100 on the complete list: the numbers to quote), and `research/r112/RESULTS.md` (weighing a stock: nothing beat the
     stock model alone; what the map's colours rest on). The night of 24 December: `research/r123/RESULTS.md` (the January rebound), `r124` (the whole account part by
-    part), `r114` (the discount rebound), `r129` (the yearly payout climb). The US side of the map: `research/r135/RESULTS.md` (what may be shown and why), `r131` to `r134` (what failed). US options: `research/r136/RESULTS.md` (the forecast), `research/r137/RESULTS.md` (why selling does not pay).
+    part), `r114` (the discount rebound), `r129` (the yearly payout climb). The US side of the map: `research/r135/RESULTS.md` (what may be shown and why), `r131` to `r134` (what failed). US options: `research/r136/RESULTS.md` (the forecast), `research/r137/RESULTS.md` (why selling does not pay), `r138` to `r143` (the other eight ways; `r139` is the nearest miss).
 - **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
-  - Its page is version `1798218487-dc67` (25 Dec 2026, US options with the verdict on selling), built from `fable/terminal/src/` by `python3 build.py` (never edit
+  - Its page is version `1798231926-442a` (25 Dec 2026, US options with the tab "What earns?"), built from `fable/terminal/src/` by `python3 build.py` (never edit
     `fable/terminal/reversal-edge-fable.html` by hand). Update it with the claude-artifacts publish tools and that version as the base.
-  - Screens: **Today**, **Stocks** (Saudi and US 200: Map | Blocks | List | Companies; US options: Find | List | Does it work? | How, link `#stocks-options`), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
+  - Screens: **Today**, **Stocks** (Saudi and US 200: Map | Blocks | List | Companies; US options: Find | List | Does it work? | What earns? | How, link `#stocks-options`), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
     rule, the mixer), **Proof** (Tests | Ideas | Storms | Leaders | Choices | Record), and four pages opened from Strategies: **Build your account** (`#account`), **The January rebound** (`#january`),
     **Rebound 100** (`#rebound`), **The discount rebound** (`#discount`). The page before the rebuild is in git at commit `5e0b868`.
 - **Its database:** Saudi to the Thu 24 Dec close; US 200 to the Wed 23 Dec New York close (written only by the 16:55 task). The documents outside that task:
@@ -207,7 +219,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   - `lab/january` (version 3, final for this winter): 21 winters, the exam, and the list of 40 funds for Mon 28 Dec. Made by `fable/january.py fetch | list` (proof numbers: `january_proof.json`, from
     `research/r123/doc123.py`). Its field `paper` is empty: nothing is started (`START = None` in `january.py`).
   - `lab/discount` (version 1): the discount rebound's exam and trades (`fable/discount.py`, `FIRST = None`: not started). `lab/whole` (version 1): 176 accounts for "Build your account"
-    (`research/r124/account124.py`). `lab/ideas` (version 3): the 35 ideas since 24 December and the payout climb (`fable/ideas.py`; it refuses to write a number that does not stand in its round's results).
+    (`research/r124/account124.py`). `lab/ideas` (version 4): the 43 ideas since 24 December and the payout climb (`fable/ideas.py`; it refuses to write a number that does not stand in its round's results).
   - Always re-read the versions from a listing before writing. `prefs/*` are the user's own bookmarks: leave them.
 - **The 24 Dec close** (read from `fable/latest`): deep storm, market momentum -2.59, the 63rd session. **The market model turned negative** (-0.016), so the plan
   waits even if a stock reaches its buy price. No signal. Nearest to the line: 1030 (stretch -2.20).
@@ -243,13 +255,13 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 - **Time:** the favourites of an evening appear with the 16:55 refresh, about half an hour before New York opens (17:30 Riyadh). **From 14 March 2027 New York opens at 16:30 Riyadh, before that refresh.** The cure is decision e below.
 - **`data.sec.gov`** (company accounts and report dates) answers a plain client; `www.sec.gov` refuses it with 403, so purchases by bosses were never tested. Do not go around it.
 
-### The US options class (rounds 136-137, 25 December 2026; paper only)
+### The US options class (rounds 136-143, 25 December 2026; paper only)
 - **What it shows:** for a percentage (3 to 30), a last day (the Fridays 1 to 8 weeks ahead) and a sureness (90, 95 or 98 of 100): how many of the 198 US shares hold, all of them in one picture with a line to pull, the best ones, and a card per share
-  (the fan to the last day, round prices with their figure and their fair pay, a box for the broker's bid, the result in dollars). Tabs: Find, List, Does it work?, How.
+  (the fan to the last day, round prices with their figure and their fair pay, a box for the broker's bid, the result in dollars). Tabs: Find, List, Does it work?, What earns?, How.
 - **The forecast (round 136, frozen, seal 25 December 2026):** a straight line in logarithms from the share's own swings of a week, month, quarter, half year and year, the market's swing, money traded and the chance that the next report falls inside; then a table of how often
   shares ended that many expected swings away. It failed four of six lines on 2020-26 by little; one repair, a fresh exam on 1994-2004: it sorts well and beats two simple ways, but promised 2 to 3 of 100 too much for floors. **So the page never prints the promise, only the
   lowest figure that came true in any group of years, with the worst single year beside it, and as "fair pay" the forecast cost times 1.23 (floors) or 1.37 (ceilings), the dearest group of years.**
-- **The code:** `49-usopt.js` (the engine, worked out in the page from `uschart`), `491-usonumbers.js` (written by `research/r136/page136.py` and `research/r137/page137.py`, never by hand), `492-usoview.js` (the screen), `493-usomoney.js` ("Does selling pay?"). `python3 fable/terminal/src/test_usopt.py [store]` compares
+- **The code:** `49-usopt.js` (the engine, worked out in the page from `uschart`), `491-usonumbers.js` (written by `research/r136/page136.py`, `research/r137/page137.py` and `research/r143/page143.py`, never by hand), `492-usoview.js` (the screen), `493-usomoney.js` ("Does selling pay?"), `494-usoearn.js` ("What earns?"). `python3 fable/terminal/src/test_usopt.py [store]` compares
   every number with the research code and the result files. Its one document is `lab/usopt` (version 1; made by `fable/usopt.py` from the frozen forecast and the report days of `data.sec.gov`). **Nothing renews it yet:** the page adds a year to the last known report by itself, so it stays usable, and says how old the list is. The cure is decision f below.
 - **Round 137, does selling pay?** Part A (five big shares, the volatility indices of Cboe): buyers paid for more movement than came (32.8% against 30.0% a year in 2020-26, t 5.7), but the forecast did not find the overpriced ones (t 1.4, needed 2). Selling puts on the S&P 500 every month
   earned less than owning it (2020-26: 9.2% against 14.3% a year; worst fall -30% against -34%).
@@ -262,6 +274,22 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   | the S&P 500, owned | +13.9% / 33.8% | +19.4% / 18.7% |
 
   All five lines for puts failed, sold calls lost a little. By the plan the class stays a tool, no forward record of a strategy is started, and **there is no second version on 2020-26**. The page says all this under "Does it work?".
+- **Rounds 138-143, nine ways in all (the user: "How can make it generate money. Create strategies and find ways").** Growth a year above waiting money / worst fall, and in brackets the piece of the S&P 500 with the same fall:
+
+  | way | 2020-26 | since 2023 | round |
+  |---|---|---|---|
+  | 1 sold puts on single shares | +0.2 / 15.5 (+5.6) | +1.6 / 6.0 (+5.3) | 137 |
+  | 2 the fear fund, held only while fear is dear and easing | +1.8 / 9.5 (+3.4) | +1.2 / 5.7 (+5.0) | 138 |
+  | 3 the market, less of it when the forecast says wild | +7.3 / 19.5 (+7.2) | +10.4 / 15.3 (+12.1) | 138 |
+  | **4 puts on the whole market, only while fear is dear and easing** | **+2.6 / 4.4 (+1.7)** | +1.7 / 4.4 (+3.8) | 139 |
+  | 5 puts instead of shares at the rebound's moments | +1.2 / 3.4 (+1.3) | +1.7 / 3.4 (+3.0) | 140 |
+  | 6 cheap options against dear ones | -6.1 / 29.8 (+10.5) | -6.4 / 9.3 (+6.7) | 142 |
+  | 7 the whole market's moves against single shares' | +0.8 / 13.3 (+4.9) | +3.1 / 8.2 (+6.3) | 142 |
+  | 8 rebound places sized by the forecast | not opened | | 141 |
+  | 9 option prices as signs for shares | -0.01 points in two weeks | -0.10 | 143 |
+  | *beside them: the rebound rule, owning the shares (r140's account, bought in the evening)* | *+7.8 / 9.9 (+3.5)* | *+8.0 / 7.5 (+6.3)* | 109, 140 |
+
+  None passed its lines, none is followed, not even on paper. The tab "What earns?" shows this, and a tool for the one thing the forecast is good for: how much of a share costs the same when it goes badly.
 - **The option prices:** DoltHub `post-no-preference/options` (free, CC BY-SA 4.0: name the source). `research/r137/chain137.py` fetches them; the whole table comes in one stream of about an hour (`https://www.dolthub.com/csv/post-no-preference/options/master/option_chain`, 126 million rows),
   single questions take 25 to 50 seconds each. The host is on the environment's allowed list since 25 December 2026. The prices are not in this repository and were lost with the container: fetch them again if needed. Without a new idea there is no reason to.
 
@@ -385,9 +413,9 @@ The user answered on 2026-12-25: **"Keep these pending ask me later."** So none 
 
 **For a new session, in this order:**
 1. **Read** this file, then `FABLE_PROMPT.md` (the brief), `fable/README.md`, `research/PENDING.md`, `research/r106/RESULTS.md`,
-   `research/r109/RESULTS.md`, `research/r111/RESULTS.md`, `research/r112/RESULTS.md`, `research/r123/RESULTS.md`, `research/r124/RESULTS.md`, `research/r129/RESULTS.md`, `research/r135/RESULTS.md`, `research/r136/RESULTS.md` and `research/r137/RESULTS.md`.
+   `research/r109/RESULTS.md`, `research/r111/RESULTS.md`, `research/r112/RESULTS.md`, `research/r123/RESULTS.md`, `research/r124/RESULTS.md`, `research/r129/RESULTS.md`, `research/r135/RESULTS.md`, `research/r136/RESULTS.md`, `research/r137/RESULTS.md` and `research/r138/RESULTS.md` to `research/r143/RESULTS.md`.
 2. **Work on branch `claude/cool-franklin-k81mby`.** The daily task still takes its code from `claude/bold-hamilton-txnvqu` until decision 2.
-   New research goes in `research/r138` onward.
+   New research goes in `research/r144` onward.
 3. **Rebuild a work folder and reproduce first:** `planbook.py`'s live numbers, round 104's 704 trades (expect the June 2019 difference),
    and `fable/leadersbook.py check` (following the daily orders must give exactly the tested trades).
 4. **Write PREREG.md before any new rule.**
@@ -403,6 +431,8 @@ The user answered on 2026-12-25: **"Keep these pending ask me later."** So none 
      year (126), the fear gauge (127), the January rebound in single US shares (130), the US scores from prices (131) and from accounts (132), the bounce machine alone (134).
    - Rounds 133 and 135 opened 2020-26 for US shares ranked 1 to 2,000: company reports, the rebound rule as a mark, strength, dips. Nothing of that kind can be judged on those years again. The judge of the favourites is the page's report card from 25 December 2026 on.
    - Rounds 136 and 137 opened 2020-26 (and 1994-2004) for the size of US moves, and 2020-26 for selling puts and calls at real prices (2019 was the test year of the program). No third forecast and no second way of selling on those years. The judge of the forecast is the page's own record of floors and ceilings since 25 December 2026.
+   - Rounds 138 to 143 opened 2020-26 for the fear fund and the steered market (138), puts on the whole market with the light (139, also 2006-19), options at the rebound's moments (140, for information after a failed gate), straddles cheap against dear and market against shares (142), and five signs from option prices (143).
+     No second version of any of these on those years. **Still closed:** the forecast as the size of the rebound places (141) for 2020-26.
    - 2020-26 has been opened for the trend family (104-105), the stock-model leaders (27, 45, 106), the short and relief-day family (100-103),
      and the swing's exit. New versions of those can be judged only on 2004-19 and on the forward record: the `days/` documents and the paper books.
 5. **Leads in the records** (notes, not orders):
