@@ -11,7 +11,7 @@ def country(c):
     for f in sorted(glob.glob(f"{L.TOP}/world/{c}/*.csv")):
         s = os.path.basename(f)[:-4]; d = pd.read_csv(f, index_col=0, parse_dates=True); d = d[~d.index.duplicated(keep="last")].sort_index().loc[:L.END]; d = d[(d.close > 0) & (d.adjclose > 0)]
         if len(d) < 300: continue
-        k = d.adjclose / d.close; d["c"] = d.adjclose; d["o"] = d.open.where(d.open > 0, d.close) * k; d["val"] = d.volume * d.close; D[s] = d; j = np.log(k).diff(); e = j[(j > .0015) & (j < .25)]; E += [(s, t, float(d.close.shift(1)[t] * (1 - np.exp(-v)))) for t, v in e.items()]
+        k = d.adjclose / d.close; d["c"] = d.adjclose; d["o"] = d.open.where(d.open > 0, d.close) * k; d["val"] = d.volume * d.close; D[s] = d; j = np.log(k).diff(); e = j[(j > .0015) & (j < .25)]; e = e[(e < .1054) | (-np.log(d.close).diff()[e.index] >= .5 * e)]; E += [(s, t, float(d.close.shift(1)[t] * (1 - np.exp(-v)))) for t, v in e.items()]
     return L.pack(D, E, 0.) if len(D) >= 5 else None
 
 

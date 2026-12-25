@@ -5,16 +5,14 @@ REIT = lambda s: s.isdigit() and 4330 <= int(s) <= 4350; FUND = lambda s: s.star
 
 
 def saudi():
-    D = {}; E = []
+    sys.path.insert(0, os.path.join(HERE, "../r121")); import payouts121 as PO; D = {}; E = []; cnt = np.zeros(4, int)
     for f in sorted(glob.glob(f"{WORK}/edge26/data/d/*.SR.csv")):
         s = os.path.basename(f)[:-7]
         if FUND(s): continue
         d = pd.read_csv(f, index_col=0, parse_dates=True); d = d[~d.index.duplicated(keep="last")].sort_index().loc[:END]; d = d[(d.close > 0) & (d.adjclose > 0)]
         if len(d) < 60: continue
-        k = d.adjclose / d.close; d["c"] = d.adjclose; d["o"] = d.open.where(d.open > 0, d.close) * k; d["val"] = d.volume * d.close; D[s] = d; g = f"{WORK}/edge26/data/div/{s}.SR.csv"
-        if os.path.exists(g):
-            v = pd.read_csv(g, parse_dates=["date"]); v = v[(v.type == "div") & (v.date <= END)]; v["value"] = pd.to_numeric(v.value); v = v[v.value > 0]; E += [(s, a, float(b)) for a, b in zip(v.date, v.value)]
-    return pack(D, E, 3e6)
+        f, kept, n = PO.once(d, PO.listed(f"{WORK}/edge26/data/div/{s}.SR.csv", END)); cnt += n; d["c"] = d.close * f; d["o"] = d.open.where(d.open > 0, d.close) * f; d["val"] = d.volume * d.close; D[s] = d; E += [(s, d.index[i], q) for i, q, _ in kept]
+    P = pack(D, E, 3e6); P["fix"] = cnt.tolist(); return P
 
 
 def pack(D, E, minval, el=None, tables=None):
@@ -49,24 +47,12 @@ def tw(T, c="x"):
 
 
 def gulf(mk):
-    """Kuwait, Qatar or Dubai: round 121's cleaned prices; payouts from Yahoo's list.  Yahoo's 'dividends included' prices are wrong for Kuwait (the payout is in there 1000 times too small), so every payout is put in again wherever it is missing."""
-    sys.path.insert(0, os.path.join(HERE, "../r121")); import lib121 as G; assert G.OPEN == OPEN; SUF = dict(kuwait="KW", qatar="QA", dubai="AE")[mk]; Dd = {}; E = []; fixed = tot = odd = 0
-    for p in sorted(glob.glob(os.path.join(G.ROOT, "raw", mk, "*.csv"))):
+    """Kuwait, Qatar or Dubai: round 121's cleaned prices, with every payout of the list counted exactly once (payouts121.py; see the correction in RESULTS.md)."""
+    sys.path.insert(0, os.path.join(HERE, "../r121")); import lib121 as G, payouts121 as PO; assert G.OPEN == OPEN; Dd = {}; E = []; cnt = np.zeros(4, int)
+    for p in sorted(glob.glob(os.path.join(G.RAW, "raw", mk, "*.csv"))):
         s = os.path.basename(p)[:-4]; d = G.read(p)
         if s in G.FUND or (d.volume > 0).sum() < 60: continue
-        raw = d[d.volume > 0]; lk = np.log(raw.adjclose / raw.close); c, _ = G.clean(d); g = os.path.join(G.ROOT, "div", f"{s}.csv"); add = pd.Series(0., c.index)
-        if os.path.exists(g):
-            v = pd.read_csv(g, parse_dates=["date"]); v = v[(v.type == "div") & (v.date <= END)]; v["value"] = pd.to_numeric(v.value)
-            for x, q in zip(v.date, v.value):
-                i = raw.index.searchsorted(x)
-                if i < 5 or i >= len(raw) or (raw.index[i] - x).days > 10: continue
-                y = q / raw.close.iloc[i - 1]; tot += 1
-                if not .001 <= y <= .3: odd += 1; continue
-                want = -np.log(1 - y); have = lk.iloc[i] - lk.iloc[i - 1]
-                if abs(want - have) > .3 * want: add.loc[add.index < raw.index[i]] -= want - have; fixed += 1
-                E.append((s, raw.index[i], y * raw.close.iloc[i - 1]))
-        for a in "ohlc": c[a] = c[a] * np.exp(add)
-        c["val"] = c.volume * c.close * G.FX[mk]; Dd[s] = c
+        d = d[d.volume > 0].copy(); f, kept, n = PO.once(d, PO.listed(os.path.join(G.RAW, "div", f"{s}.csv"), END)); d["adjclose"] = d.close * f; cnt += n; E += [(s, d.index[i], q) for i, q, _ in kept]; c, _ = G.clean(d); c["val"] = c.volume * c.close * G.FX[mk]; Dd[s] = c
     idx = sorted(set().union(*[x.index for x in Dd.values()])); al = lambda k: pd.DataFrame({s: Dd[s][k] for s in Dd}).reindex(idx); C, V, SEG = al("c"), al("val"), al("seg"); bad = C.isna(); seg = SEG.ffill().fillna(0); age = C.notna().cumsum(); start = age.where(seg.diff().fillna(0) > 0).ffill().fillna(0)
     el = C.notna() & (age - start >= 250) & ((~bad).astype(float).rolling(60, min_periods=40).mean() >= .8) & (V.fillna(0).rolling(60, min_periods=40).median() >= 1e5); el = el & (el.sum(1) >= 10).values[:, None]
-    P = pack(Dd, E, 0., el=el); P["fix"] = (tot, fixed, odd); return P
+    P = pack(Dd, E, 0., el=el); P["fix"] = cnt.tolist(); return P

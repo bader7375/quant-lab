@@ -1,0 +1,34 @@
+kuwait: payouts in Yahoo's list 976, put into the prices again 968, left out as impossible 7
+qatar: payouts in Yahoo's list 633, put into the prices again 5, left out as impossible 0
+dubai: payouts in Yahoo's list 379, put into the prices again 122, left out as impossible 0
+
+=== rule A: assembly payouts of 2% or more, bought at the open of D-7, sold at the open of D ===
+1. Saudi 2020-2026: n  161, after costs +1.28% each (60% above 0), over the market +1.25% (t by weeks 3.3) -> HOLDS
+   by year: 2020 +0.68/+0.84 (33)  2021 +2.49/+1.06 (16)  2022 +0.27/+1.97 (17)  2023 +4.83/+2.77 (8)  2024 +1.14/+2.59 (25)  2025 +1.22/+0.69 (30)  2026 +1.11/+0.47 (32)   (after costs / over the market)
+   2023-26: n   95, after costs +1.47% each (61% above 0), over the market +1.29% (t by weeks 2.8)
+2. other markets, all years: n  915, after costs +1.86% each (65% above 0), over the market +1.58% (t by weeks 9.6) -> HOLDS
+   kuwait    n  325, after costs +2.39% each (73% above 0), over the market +2.30% (t by weeks 8.8); to 2019 +2.32%, from 2020 +2.28%
+   qatar     n  412, after costs +1.11% each (57% above 0), over the market +0.85% (t by weeks 3.3); to 2019 +0.59%, from 2020 +1.11%
+   dubai     n  178, after costs +2.60% each (70% above 0), over the market +1.95% (t by weeks 6.1); to 2019 +0.99%, from 2020 +2.75%
+3. random other shares on the same days: middle -0.45%, 95th place +0.16%, the rule +1.28% (better than 100%) -> HOLDS
+4. double costs: +0.88% (over the market +0.85%); bought a day late: +1.44% (over the market +1.15%) -> HOLDS
+   older years, 2010-12: n   91, after costs +1.99% each (52% above 0), over the market -0.49% (t by weeks -0.5)
+   the practice years again, 2013-19: n  269, after costs +1.42% each (61% above 0), over the market +0.81% (t by weeks 3.0)
+   trades a year 23; most bought in one week 8; worst trade -14.3%, best +22.2%, middle +1.57%
+
+=== rule B: board payouts of 0% or more, bought at the open of D-2, sold at the open of D ===
+1. Saudi 2020-2026: n  723, after costs -0.03% each (49% above 0), over the market -0.08% (t by weeks -0.9) -> FAILS
+   by year: 2020 +0.27/-0.78 (54)  2021 -0.30/-0.20 (97)  2022 -0.58/-0.18 (103)  2023 +0.15/-0.45 (60)  2024 +0.20/+0.12 (130)  2025 +0.01/+0.16 (145)  2026 +0.13/+0.07 (134)   (after costs / over the market)
+   2023-26: n  469, after costs +0.11% each (54% above 0), over the market +0.05% (t by weeks 0.4)
+2. other markets, all years: n  134, after costs +1.34% each (66% above 0), over the market +1.36% (t by weeks 6.2) -> HOLDS
+   kuwait    n   61, after costs +1.46% each (59% above 0), over the market +1.55% (t by weeks 3.9); to 2019 +3.08%, from 2020 +1.41%
+   qatar     n   27, after costs +0.94% each (70% above 0), over the market +0.73% (t by weeks 3.0); to 2019 +1.44%, from 2020 +0.61%
+   dubai     n   46, after costs +1.43% each (74% above 0), over the market +1.47% (t by weeks 4.4); to 2019 +1.57%, from 2020 +1.44%
+   (random comparison without 2 trades: no other share to choose from on those days)
+3. random other shares on the same days: middle -0.37%, 95th place -0.20%, the rule -0.03% (better than 100%) -> HOLDS
+4. double costs: -0.43% (over the market -0.48%); bought a day late: -0.03% (over the market -0.05%) -> FAILS
+   older years, 2010-12: n   69, after costs -0.72% each (43% above 0), over the market -1.02% (t by weeks -2.1)
+   the practice years again, 2013-19: n  424, after costs +0.44% each (54% above 0), over the market +0.48% (t by weeks 4.7)
+   trades a year 104; most bought in one week 14; worst trade -10.0%, best +12.7%, middle -0.05%
+
+lines 1 to 4: {'A': ['holds', 'holds', 'holds', 'holds'], 'B': ['FAILS', 'holds', 'holds', 'FAILS']}

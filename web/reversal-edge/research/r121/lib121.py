@@ -4,6 +4,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.environ["RE_WORK"].
 for p in ("../../fable", "../r112", "../r106"): sys.path.insert(0, os.path.join(HERE, p))
 import data106 as DA, rank106 as RK, multi106 as MU, leaders as LE, sim106 as S6
 from engine import Book
+import payouts121 as PO
+FIX = os.environ.get("R121_FIX") == "1"                                                    # the repeat of 25 December 2026: every payout counted exactly once; results go to repaired/ and to another folder, the first run stays as it was
+RAW, CODE = ROOT, HERE
+if FIX: ROOT = os.path.join(TOP, "r121fix"); os.makedirs(ROOT, exist_ok=True); HERE = os.path.join(HERE, "repaired"); os.makedirs(HERE, exist_ok=True)
 OPEN = os.environ.get("R121_OPEN") == "1"; END = min("2026-12-23" if OPEN else "2019-12-31", os.environ.get("R121_END", "2026-12-23")); TAG = "_open" if OPEN else ""; HZ = (5, 10, 20, 60); MK = ("kuwait", "qatar", "dubai"); FX = dict(kuwait=3.25 / 1000, qatar=1 / 3.64, dubai=1 / 3.6725); FUND = {"QETF.QA", "QATR.QA"}; JUMP = np.log(1.6)
 
 
@@ -32,9 +36,10 @@ def clean(d):
 def panel(mk):
     """clean tables of one market: prices with dividends, a day without trades is empty, days on which almost nobody traded are left out (looking back only)."""
     D = {}; cut = np.zeros(3, int)
-    for p in sorted(glob.glob(os.path.join(ROOT, "raw", mk, "*.csv"))):
+    for p in sorted(glob.glob(os.path.join(RAW, "raw", mk, "*.csv"))):
         s = os.path.basename(p)[:-4]; d = read(p)
         if s in FUND or (d.volume > 0).sum() < 60: continue
+        if FIX: d = d[d.volume > 0].copy(); d["adjclose"] = d.close * PO.once(d, PO.listed(os.path.join(RAW, "div", f"{s}.csv"), END))[0]
         d, n = clean(d); d["v"] = d.volume; d["val"] = d.volume * d.close * FX[mk]; cut += n; D[s] = d
     idx = sorted(set().union(*[x.index for x in D.values()])); al = lambda c: pd.DataFrame({s: D[s][c] for s in D}).reindex(idx); C, O, H, L, V, VAL, SEG = (al(c) for c in ("c", "o", "h", "l", "v", "val", "seg"))
     bad = C.isna(); cnt = (~bad).sum(1); med = cnt.rolling(21, min_periods=1).median().shift(1).fillna(cnt); keep = ~((cnt < .3 * med) & (med >= 5)); C, O, H, L, V, VAL, SEG, bad = (x.loc[keep] for x in (C, O, H, L, V, VAL, SEG, bad))

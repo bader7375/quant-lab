@@ -1,0 +1,25 @@
+market      years    n | payout | fall at D as part of the payout: middle at the close | days around D with the biggest fall: D-2 D-1  D  D+1 D+2 | gain before D (to the last close with the payout)  night into D | over the market: before D, night
+saudi     to 2019  269 |   3.1% |   0.88; below a quarter of the payout in  21% |   6%   8%  71%   6%   9% | +1.22%  +0.61% | +0.61%
+saudi     2020-26  161 |   2.8% |   0.88; below a quarter of the payout in  25% |   7%   7%  68%  11%   7% | +0.98%  +0.70% | +0.95%
+kuwait    to 2019  134 |   5.1% |   0.74; below a quarter of the payout in  15% |   7%   4%  73%  11%   5% | +0.89%  +1.80% | +0.95%
+kuwait    2020-26  191 |   4.1% |   0.76; below a quarter of the payout in  18% |   5%   6%  71%  11%   7% | +0.43%  +2.51% | +0.23%
+qatar     to 2019  208 |   4.7% |   0.94; below a quarter of the payout in  13% |   5%   0%  84%   7%   3% | +0.74%  +1.13% | -0.16%
+qatar     2020-26  204 |   4.4% |   0.96; below a quarter of the payout in   8% |   5%   5%  80%   4%   4% | +0.09%  +1.04% | +0.47%
+dubai     to 2019   81 |   4.4% |   0.86; below a quarter of the payout in  25% |   5%   4%  65%  17%   9% | +0.22%  +1.53% | -0.15%
+dubai     2020-26   97 |   4.4% |   0.77; below a quarter of the payout in  12% |   3%   3%  72%  15%   6% | +3.17%  +0.89% | +2.28%
+
+only payouts whose price fell by at least half of the payout on D itself (raw close to close, so surely a real date):
+  saudi    to 2019:  190 trades, after costs +0.63%, over the market +0.07% | the others:   79, +3.33%, +2.59%
+  saudi    2020-26:  111 trades, after costs +0.54%, over the market +0.42% | the others:   50, +2.92%, +3.10%
+  kuwait   to 2019:   96 trades, after costs +1.63%, over the market +1.71% | the others:   38, +3.86%, +3.86%
+  kuwait   2020-26:  133 trades, after costs +2.65%, over the market +1.94% | the others:   58, +2.09%, +3.06%
+  qatar    to 2019:  165 trades, after costs +0.57%, over the market -0.20% | the others:   43, +5.04%, +3.64%
+  qatar    2020-26:  174 trades, after costs +0.37%, over the market +0.72% | the others:   30, +2.78%, +3.34%
+  dubai    to 2019:   58 trades, after costs +0.19%, over the market +0.63% | the others:   23, +4.32%, +1.92%
+  dubai    2020-26:   76 trades, after costs +3.64%, over the market +2.75% | the others:   21, +3.65%, +2.74%
+
+the trade that never touches D: bought at the open of D-7, sold at the last close with the payout (after 0.4% costs, over the market):
+  saudi    to 2019 +0.21%  2020-26 +0.55%  t by weeks, all years 1.7
+  kuwait   to 2019 +0.55%  2020-26 -0.17%  t by weeks, all years 0.5
+  qatar    to 2019 -0.56%  2020-26 +0.07%  t by weeks, all years -1.2
+  dubai    to 2019 -0.55%  2020-26 +1.88%  t by weeks, all years 2.2

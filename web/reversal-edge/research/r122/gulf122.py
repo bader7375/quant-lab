@@ -2,6 +2,7 @@
 import os, sys, json, pickle, time, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "../r121"))
 import lib121 as L, judge121 as J, exam121 as X
+if L.FIX: HERE = os.path.join(HERE, "repaired"); os.makedirs(HERE, exist_ok=True)
 OPEN = L.OPEN; PER = [("06-12", "2006-01-01", "2012-12-31"), ("13-16", "2013-01-01", "2016-12-31"), ("17-19", "2017-01-01", "2019-12-31"), ("13-19", "2013-01-01", "2019-12-31")] + ([("20-26", "2020-01-01", "2026-12-23"), ("23-26", "2023-01-01", "2026-12-23")] if OPEN else [])
 
 

@@ -23,7 +23,7 @@ def random_choice(P, E, T, n=500):
 
 if __name__ == "__main__":
     S = L.saudi(); E0 = L.events(S); lo, hi = ("2020-01-01", "2026-12-24") if L.OPEN else ("2013-01-01", "2019-12-31"); out = {}
-    if L.OPEN: G = {m: L.gulf(m) for m in ("kuwait", "qatar", "dubai")}; [print(f"{m}: payouts in Yahoo's list {g['fix'][0]}, put into the prices again {g['fix'][1]}, left out as impossible {g['fix'][2]}") for m, g in G.items()]
+    if L.OPEN: G = {m: L.gulf(m) for m in ("kuwait", "qatar", "dubai")}; [print(f"{m}: payouts in Yahoo's list {g['fix'][0]}, counted {g['fix'][1]}, left out: listed twice {g['fix'][2]}, impossible {g['fix'][3]}") for m, g in {"saudi": S, **G}.items()]
     else:
         import learn128 as LN; G = {m: LN.country(m) for m in ("malaysia", "thailand", "taiwan")}
     EG = {m: L.events(g, (2, 1), (6, 30)) for m, g in G.items()}
