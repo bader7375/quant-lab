@@ -2508,7 +2508,7 @@ function pfRecord() {
   return `<section class="wrap sec"><div class="cols two"><div><h2>Written down every evening</h2><p class="sub">After each close this terminal stores what its paper rules would do the next morning, so nobody can improve the past later. Followed since ${dfull(S.start)}.</p>${paper}</div><div><h3>The last evenings</h3>${nights}</div></div></section>`;
 }
 
-/* ---------- the ideas (rounds 113 to 135, since the night of 24 December 2026): every idea as a drop of rain that falls through three sieves, what the learned scores could do, and the yearly payout climb. All words and numbers come from lab/ideas (fable/ideas.py) ---------- */
+/* ---------- the ideas (rounds 113 to 137, since the night of 24 December 2026): every idea as a drop of rain that falls through three sieves, what the learned scores could do, and the yearly payout climb. All words and numbers come from lab/ideas (fable/ideas.py) ---------- */
 const ID = { k: "", at: -1, fell: 0, yr: "all" };
 Object.assign(MEAN, {
   link: ["How well a score sorts", "Every evening the score puts all stocks in a row, the best first. Weeks later we see the true row. 0 means the two rows have nothing in common, 1 means they are the same. With stocks, 0.05 is already something and 0.20 is rare."],
@@ -2543,7 +2543,7 @@ function pfIdeas() {
 <section class="wrap sec"><div class="cols two"><div><h2>What the tests taught</h2><ul class="list limits">${D.lessons.map(l => `<li><b>${esc(l[0])}</b> ${esc(l[1])}</li>`).join("")}</ul></div><div><h2>Mistakes found and repaired</h2><ul class="list limits">${D.mistakes.map(l => `<li><b>${esc(l[0])}</b> ${esc(l[1])}</li>`).join("")}</ul></div></div></section>`;
 }
 function idSay() {
-  const D = G.ideas, el = $("#idsay"); if (!el) return; const L = idShown(); if (!L.includes(ID.at)) ID.at = L[0]; const q = D.rows[ID.at], g = D.gates[q.gate - 1], go_ = { january: ["#january", "Open the January rebound"], discount: ["#discount", "Open the discount rebound"], account: ["#account", "Build your account"] }[q.go];
+  const D = G.ideas, el = $("#idsay"); if (!el) return; const L = idShown(); if (!L.includes(ID.at)) ID.at = L[0]; const q = D.rows[ID.at], g = D.gates[q.gate - 1], go_ = { january: ["#january", "Open the January rebound"], discount: ["#discount", "Open the discount rebound"], account: ["#account", "Build your account"], usopt: ["#stocks-options", "Open US options"] }[q.go];
   el.innerHTML = `<div class="idhead"><b class="t">${esc(q.name)}</b><span class="idnav"><button type="button" class="ic" data-idstep="-1" aria-label="The idea before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ic" data-idstep="1" aria-label="The next idea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span></div>
 <span class="row wrapx" style="gap:6px 8px"><span class="chip ${IDC[q.gate]}">${esc(g[2])}</span><span class="chip">${esc((D.kinds.find(k => k[0] === q.k) || [])[2] || "")}</span></span><span class="d">${esc(q.what)}</span><span class="d"><b>${q.gate === 4 ? "Why it stays." : "Why it stopped."}</b> ${esc(q.out)}</span>${go_ ? `<a class="link" href="${go_[0]}">${go_[1]}</a>` : q.go === "climb" ? '<button type="button" class="link" data-idclimb="1">See it below</button>' : q.go === "usmap" ? '<button type="button" class="link" data-goto="stocks" data-mk="us">Open the US map</button>' : `<small class="mut">Test round ${esc(q.r)}</small>`}`;
 }

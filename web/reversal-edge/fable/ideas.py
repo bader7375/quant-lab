@@ -1,4 +1,4 @@
-"""The document lab/ideas for the terminal's page Proof > Ideas: every idea since the night of 24 December 2026 (rounds 113 to 135), where it stopped, what the learned scores could do, and the yearly payout climb.
+"""The document lab/ideas for the terminal's page Proof > Ideas: every idea since the night of 24 December 2026 (rounds 113 to 137), where it stopped, what the learned scores could do, and the yearly payout climb.
 
     python3 ideas.py          checks every number and writes $RE_WORK/fable/lab_ideas.json
 
@@ -65,6 +65,8 @@ IDEAS = [
      "True from 2005 to 2019, by +0.19 points in four weeks. In the years it had never seen 0 of 6 lines held.", ""),
     ("usmark", "i", 2, "135", "", "A mark for every US share", "The simple rule of the map as a number for every share, from best to worst.",
      "Its favourites beat the average share by +0.32 points in two weeks, and it worked in 31 of 36 other countries. But strength alone did +0.36. 5 of 7 lines held, and all had to.", ""),
+    ("sell", "t", 2, "137", "", "Selling puts and calls", "Every second week up to 20 puts, 10% below the price, that paid most against my forecast of the moves. Sold at real prices, held to the last day.",
+     "+0.2% a year in 2020–26 with a fall of 15.5%. Owning the same shares gave +5.4%. One crash took six years to win back, and sold calls lost a little.", "usopt"),
     ("discount", "s", 3, "114", "Discount rebound", "The discount rebound", "A score with 51 indicators picks US funds of bonds that cost much less than what is inside them.",
      "The strongest learned score so far: +11.0% a year in 2020–26 with a worst fall of 14.8%. But together with Rebound 100 the account fell 23.2%, and 16.9% was the limit. Both fall in the same weeks.", "discount"),
     ("payout1", "t", 3, "128", "Payouts, first rule", "Payouts, the first rule", "Buy seven sessions before the payout of a company that pays once or twice a year.",
@@ -75,6 +77,8 @@ IDEAS = [
      "+1.18% a trade after costs in Kuwait, Dubai and Qatar, 45 to 55 trades a year. Close to nothing in Saudi Arabia since 2020.", "climb"),
     ("uszone", "t", 4, "135", "US favourites", "The US favourites", "The rule of Rebound 100, not changed by one number, on the shares of the US map: strong shares after a 3-day fall, deep falls in bad weather.",
      "+1.73% a purchase after costs in 2020–26, against +1.06% for the average share. A small gain: 1 in 3 purchases loses money, and costs decide.", "usmap"),
+    ("swing", "i", 4, "136", "Size of moves", "How far will a share move?", "A forecast of the size of the moves, not of the direction: which US shares will most likely not fall or rise more than the percentage you choose.",
+     "The 20 safest broke a floor of 10% in 3.5 of 100 cases in 2020–26, all shares in 16.0. Its first promises were up to 3 points too kind, so the page shows the lower figure that really came true. It helps to judge a share. It does not earn by itself.", "usopt"),
     ("safe", "m", 4, "113 124", "Safe fund", "A safe fund for the waiting money", "Most of your money waits for the next storm. In a safe fund it earns what the central bank pays.",
      "No skill needed. Your plan alone made +1.1% a year in 2020–26. With a safe fund it would have been +3.7%.", "account"),
 ]
@@ -83,6 +87,7 @@ SCORES = [["The twins", .214, 0, "the account fell too deep", "117"], ["The disc
 LESSONS = [["A reason beats a pattern.", "The trades that came through have a reason that comes back: people who must sell in December, people who want the payout, people who sell in fright after a sharp fall."],
            ["A right order is not yet money.", "The Gulf score put the shares in the right order in unseen years, and random books earned almost as much. The big gains came from a few wild shares, and luck finds those too."],
            ["Your stock score needs new facts, not a cleverer machine.", "Longer history, nine more facts, neural nets, foreign lessons: none of them passed its exam. The lessons from the Gulf came closest."],
+           ["What the buyer knows too earns nothing.", "How far a share will move can be forecast. But the price of an option holds that forecast already. The best paid puts, sold at real prices, made 0.2% a year."],
            ["What everybody knows gets used up.", "The January rebound in single shares was strong before 2004 and is a lottery now. Company reports told where a US share would go until 2019, and nothing since."],
            ["The surest extra money is the dullest.", "Let the waiting money rest in a safe fund, for example a riyal murabaha fund. It needs no forecast at all."]]
 MISTAKES = [["Payouts counted twice.", "In Dubai 22 payouts were in my prices two times. The first number for the Gulf, +1.77% a trade, was too good. It is +1.36%, and +1.18% in the strictest count.", "129"],
