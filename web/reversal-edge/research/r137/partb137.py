@@ -18,6 +18,12 @@ def nearest(z, s, put, k, end, fac):
     i = min(g, key=lambda j: (abs(e[j] - end), -e[j], round(abs(K[j] / k - 1), 6), K[j] if put else -K[j])); return float(b[i] * fac), float(q[i] * fac), float(K[i]), x[i], bool(e[i] == end and abs(K[i] / k - 1) < 1e-4)
 
 
+def daytime(stamp, J={}):
+    """were the quotes of this stamp taken during the day? They then lie between two closes and fit neither (found on 85 evenings, nearly all of February to October 2026). On such an evening the share price is taken from the quotes themselves."""
+    if not J: J.update(json.load(open(f"{OUT}/days.json")))
+    v = J[stamp]; return v["err"] > .0065 and min(x[1] for x in v["others"]) < 2 * v["err"]
+
+
 def prices():
     """closes in today's shares, dividends not put back: for the shares of my list from their own files, for the others from the source's table; and the same with dividends (for owning the shares)."""
     import world111 as W1; t0 = time.time(); z = pickle.load(open(f"{OUT}/facts.pkl", "rb")); L = sorted({z["names"][j] for j in z["si"][z["busy"] <= 200]}); a, b = W1.files(); FL = {**a, **b}; idx = z["dates"]; R = Q.raw(); S = W.splits(); P, T = {}, {}; new = [s[1:] for s in L if s[0] == "+"]; Fs, K = W.adjusted(R, new, S)
@@ -42,34 +48,35 @@ def one_round(a):
         if n[0] == "+": own[n] = s if s in have else None
         else: own[n] = s if s in have and O.get(s, {}).get(day[:4]) == n else next((k for k in ends["rev"].get(n, []) if k in have and k != n and O[k].get(day[:4]) == n), None)
     q = q[q.sym.isin({v for v in own.values() if v})]; imp = Q.implied(q, day); q["days"] = (pd.to_datetime(q.exp) - pd.Timestamp(day)).dt.days; by = {k: g for k, g in q.groupby("sym")}; L = []; why = dict(quoted=sum(v is not None for v in own.values()), noprice=0, unfit=0); raw = ends["raw"]; idx = ends["idx"]; t = ends["pos"][day]
-    late = []; was = pd.Timestamp(day); od = lambda v: pd.to_datetime(v).values.astype("datetime64[D]").astype(int)
+    noon = daytime(stamp); late = []; was = pd.Timestamp(day); od = lambda v: pd.to_datetime(v).values.astype("datetime64[D]").astype(int)
     for s, d in nxt[:2]:
         if (pd.Timestamp(d) - was).days > 8: break                                                                                                        # more than eight days without quotes: nothing is sold
-        x = Q.quotes(s); x = x[x.sym.isin(by) & (x.bid > 0) & (x.ask >= x.bid)]; late.append((d, {k: (od(g.exp), g.k.values, g.bid.values, g.ask.values, g.exp.values) for k, g in x.groupby(["sym", "put"])})); was = pd.Timestamp(d)
+        x = Q.quotes(s); x = x[x.sym.isin(by) & (x.bid > 0) & (x.ask >= x.bid)]; late.append((d, Q.implied(x, d) if daytime(s) else {}, {k: (od(g.exp), g.k.values, g.bid.values, g.ask.values, g.exp.values) for k, g in x.groupby(["sym", "put"])})); was = pd.Timestamp(d)
     for n in names:
         s = own[n]
         if s is None: continue
         c0 = raw.get((day, s)); p0 = px[n].iloc[t] if n in px else np.nan
         if c0 is None or not np.isfinite(c0) or not np.isfinite(p0): why["noprice"] += 1; continue
-        if s not in imp.index or abs(np.log(imp[s] / c0)) > .03: why["unfit"] += 1; continue
+        if s not in imp.index or abs(np.log(imp[s] / c0)) > (.15 if noon else .03): why["unfit"] += 1; continue
+        S0 = float(imp[s]) if noon else float(c0)
         for nm, (x0, x1, x2, d0, d1, d2) in NEAR.items():
             g = by[s]; g = g[(g.days >= d1) & (g.days <= d2)]
             if not len(g): continue
             for put in (True, False):
                 f = g[g.put == put]
                 if not len(f): continue
-                e = f.days.unique(); e = min(e, key=lambda v: (abs(v - d0), v)); f = f[f.days == e]; x = (1 - f.k / c0) if put else (f.k / c0 - 1); f, x = f[(x >= x1 - 1e-9) & (x <= x2 + 1e-9)], x[(x >= x1 - 1e-9) & (x <= x2 + 1e-9)]
+                e = f.days.unique(); e = min(e, key=lambda v: (abs(v - d0), v)); f = f[f.days == e]; x = (1 - f.k / S0) if put else (f.k / S0 - 1); f, x = f[(x >= x1 - 1e-9) & (x <= x2 + 1e-9)], x[(x >= x1 - 1e-9) & (x <= x2 + 1e-9)]
                 if not len(f): continue
                 i = min(range(len(f)), key=lambda v: (round(abs(x.iloc[v] - x0), 6), -x.iloc[v])); c = f.iloc[i]; T = int(idx.searchsorted(pd.Timestamp(c.exp), side="right")) - 1
                 if pd.Timestamp(c.exp) > idx[-1]: continue
-                P_ = px[n]; close = lambda u: 0. if n in ends["failed"] and P_.iloc[t:u + 1].isna().iloc[-1] else float(c0 * P_.iloc[t:u + 1].ffill().iloc[-1] / p0); o = dict(day=day, t=t, name=n, sym=s, set=nm, put=put, S=float(c0), k=float(c.k), exp=c.exp, T=T, h=T - t, days=int(e), x=float(x.iloc[i]), bid=float(c.bid), ask=float(c.ask), ivs=float(c.vol), end=close(T), last=int(np.flatnonzero(P_.iloc[t:T + 1].notna().values)[-1]) + t)
-                for u, (d, z) in enumerate(late, 1):
+                P_ = px[n]; close = lambda u: 0. if n in ends["failed"] and P_.iloc[t:u + 1].isna().iloc[-1] else float(c0 * P_.iloc[t:u + 1].ffill().iloc[-1] / p0); o = dict(day=day, t=t, name=n, sym=s, set=nm, put=put, S=S0, C0=float(c0), noon=noon, k=float(c.k), exp=c.exp, T=T, h=T - t, days=int(e), x=float(x.iloc[i]), bid=float(c.bid), ask=float(c.ask), ivs=float(c.vol), end=close(T), last=int(np.flatnonzero(P_.iloc[t:T + 1].notna().values)[-1]) + t)
+                for u, (d, im, z) in enumerate(late, 1):
                     fac = 1.
                     for dd, ff in ends["splits"].get(s, []):
                         if pd.Timestamp(day) < dd <= pd.Timestamp(d): fac *= ff
                     v = nearest(z, s, put, float(c.k), int(np.datetime64(c.exp).astype("datetime64[D]").astype(int)), fac)
                     if v is None or pd.Timestamp(v[3]) > idx[-1]: continue
-                    T1 = int(idx.searchsorted(pd.Timestamp(v[3]), side="right")) - 1; e1 = close(T1); o.update({f"d{u}": d, f"b{u}": v[0], f"a{u}": v[1], f"k{u}": v[2], f"exp{u}": v[3], f"T{u}": T1, f"same{u}": v[4], f"pay{u}": max(v[2] - e1, 0.) if put else max(e1 - v[2], 0.), f"S{u}": close(ends["pos"][d])})
+                    T1 = int(idx.searchsorted(pd.Timestamp(v[3]), side="right")) - 1; e1 = close(T1); o.update({f"d{u}": d, f"b{u}": v[0], f"a{u}": v[1], f"k{u}": v[2], f"exp{u}": v[3], f"T{u}": T1, f"same{u}": v[4], f"pay{u}": max(v[2] - e1, 0.) if put else max(e1 - v[2], 0.), f"S{u}": float(im[s] * fac) if s in im else close(ends["pos"][d])})
                 L.append(o)
     return L, why
 
@@ -141,7 +148,7 @@ def account(c, first, last, px, tr, vix, half=.5):
         for o in [o for o in hold if o["T"] <= t]: own += float((o["m"] * (Tt.iloc[o["T"]][o["name"]].values / o["p0"] - 1)).sum()); hold.remove(o)
         if t in G:
             g = G[t]; val = cash - sum(mark(o, t, P, vx) for o in op); free = max(cash - sum(float((o["n"] * o["k"]).sum()) for o in op), 0.); m = min(free, half * max(val, 0.)) / N20
-            for T, e in g.groupby("T1"): n = m / e.k1.values; cash += float((n * (e.b1.values - FEE)).sum()); op.append(dict(T=int(T), n=n, k=e.k1.values, pay=e.pay1.values, S=e.S.values, name=list(e.name), iv=e.iv1.values, v0=vx[t], p0=P[list(e.name)].iloc[pos[e.day.iloc[0]]].values, exp=pd.Timestamp(e.exp1.iloc[0])))
+            for T, e in g.groupby("T1"): n = m / e.k1.values; cash += float((n * (e.b1.values - FEE)).sum()); op.append(dict(T=int(T), n=n, k=e.k1.values, pay=e.pay1.values, S=e.C0.values, name=list(e.name), iv=e.iv1.values, v0=vx[t], p0=P[list(e.name)].iloc[pos[e.day.iloc[0]]].values, exp=pd.Timestamp(e.exp1.iloc[0])))
             hv = own + sum(float((o["m"] * (Tt.iloc[t][o["name"]].values / o["p0"] - 1)).sum()) for o in hold); fr = max(own - sum(o["m"].sum() for o in hold), 0.); m = min(fr, half * max(hv, 0.)) / N20
             for T, e in g.groupby("T1"): hold.append(dict(T=int(T), name=list(e.name), m=np.full(len(e), m), p0=Tt.iloc[t][list(e.name)].values))
         V[t - a] = cash - sum(mark(o, t, P, vx) for o in op); H[t - a] = own + sum(float((o["m"] * (Tt.iloc[t][o["name"]].values / o["p0"] - 1)).sum()) for o in hold); U[t - a] = sum(float((o["n"] * o["k"]).sum()) for o in op) / max(V[t - a], 1e-9)

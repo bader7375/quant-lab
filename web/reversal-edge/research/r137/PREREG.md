@@ -56,3 +56,9 @@ The person allowed the address, and the whole table was taken once with the site
 10. *Neighbours:* 7% (5 to 9), 15% (13 to 17), 14 days (8 to 19), 50 days (46 to 70); everything else the same.
 11. *Splits and spin-offs* change strike and price alike. *Shares that stopped trading:* a takeover ends at the last price; banks closed by the regulator (SVB, Signature, First Republic) end at zero.
 12. *What 2019 showed* (test of the machine, 24 rounds): the 20 puts +0.13 of 100 set aside a round (t 1.4), all +0.13; calls -0.14. A made-up market gave back the profit that was put in. Nothing was changed because of it.
+
+### One repair of the data before the exam (25 December 2026, 16:50 UTC; still no result of 2020-26 worked out)
+When the last years had arrived, the check of point 1 showed 84 evenings (6 in October to December 2025, 78 in February to October 2026) whose quotes fit no close: they lie between two closes, so they were taken during the day (error above 0.65 of 100 and the second-best session less than twice as far). In 2019 to September 2025 there is none.
+- On such an evening the share price comes from the quotes themselves (a call minus a put, as in point 1), for the distance of the strike, the fair price and the swing charged. The 3% rule of point 4 becomes 15% there, as a guard against a wrong name only.
+- Nothing else changes: the bids stay the real ones, the sale is always on a later evening than the list, the settlement is the close.
+- It touches the list of 11 of the 182 rounds and the sale of 4.
