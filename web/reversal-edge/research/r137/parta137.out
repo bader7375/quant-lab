@@ -1,0 +1,15 @@
+3995 evenings x shares; {'AAPL': 799, 'AMZN': 799, 'GOOGL': 799, 'GS': 799, 'IBM': 799}
+A1 2011-19: charged 26.9% a year, came 23.3%; ln(charged / came) +0.189 (t 10.3); by share {'AAPL': 0.186, 'AMZN': 0.186, 'GOOGL': 0.167, 'GS': 0.182, 'IBM': 0.222}; more was charged than came in 76 of 100
+A1 2020-26: charged 32.8% a year, came 30.0%; ln(charged / came) +0.137 (t 5.7); by share {'AAPL': 0.164, 'AMZN': 0.146, 'GOOGL': 0.108, 'GS': 0.13, 'IBM': 0.135}; more was charged than came in 71 of 100
+A1 2023-26: charged 31.1% a year, came 28.2%; ln(charged / came) +0.139 (t 5.2); by share {'AAPL': 0.18, 'AMZN': 0.173, 'GOOGL': 0.122, 'GS': 0.098, 'IBM': 0.123}; more was charged than came in 71 of 100
+A2 2011-19: ln(charged / came) when much was charged against the forecast +0.213, when little +0.175 (t 1.8; 634 and 674 cases)
+      best mix for what came: 0.91 x the option price's swing + 0.15 x the forecast
+A2 2020-26: ln(charged / came) when much was charged against the forecast +0.149, when little +0.130 (t 1.4; 549 and 566 cases)
+      best mix for what came: 0.86 x the option price's swing + 0.09 x the forecast
+A2 2023-26: ln(charged / came) when much was charged against the forecast +0.174, when little +0.129 (t 2.6; 277 and 346 cases)
+      best mix for what came: 0.84 x the option price's swing + 0.11 x the forecast
+A3 2007-12: selling puts on the S&P 500 4.7% a year, worst fall -37.1%; owning it 2.3%, -55.3%
+A3 2013-19: selling puts on the S&P 500 7.1% a year, worst fall -15.5%; owning it 14.7%, -19.4%
+A3 2020-26: selling puts on the S&P 500 9.2% a year, worst fall -30.0%; owning it 14.3%, -33.8%
+A3 2023-26: selling puts on the S&P 500 12.7% a year, worst fall -15.1%; owning it 19.7%, -18.7%
+{'A1': True, 'A2': False}

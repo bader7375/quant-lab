@@ -1,0 +1,11 @@
+// runs the page's own source text of the options forecast on saved documents and prints what it finds; called by test_usopt.py
+// node test_usopt.cjs <store> <questions.json>      questions: {t: [evenings], h: [sessions], x: [shares of the price]}
+const fs = require('fs'), path = require('path'), R = f => fs.readFileSync(path.join(__dirname, 'js', f), 'utf8'), store = process.argv[2], J = f => JSON.parse(fs.readFileSync(path.join(store, f), 'utf8'));
+const core = R('10-core.js'), ground = R('42-ground.js'), facts = R('47-usfacts.js'), pick = (s, n) => { const m = s.match(new RegExp('^(const|function) ' + n + '\\b.*$', 'm')); if (!m) throw 'no ' + n; return m[0]; };
+const code = [pick(core, 'MON'), pick(core, 'minus'), pick(core, 'utc'), pick(core, 'iso'), pick(core, 'ymd'), pick(core, 'X').replace('G.mkt', '"us"'), pick(core, 'stockNow'), pick(core, 'daysBetween'), pick(ground, 'chunksOf'), pick(ground, 'allIn'), 'const once = 0, readDoc = 0;', pick(facts, 'NYSHUT'), pick(facts, 'nyAdd'), R('49-usopt.js')].join('\n');
+const U = J('us/latest.json'), m = J('uschart/market.json'), C = {}; fs.readdirSync(path.join(store, 'uschart')).filter(f => /^c\d+\.json$/.test(f)).forEach(f => { C[+f.slice(1, -5)] = J('uschart/' + f).stocks; });
+const G = { mkt: 'us', db: null, U, M: { us: m }, C: { us: C } }, Q = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')), doc = J('lab/usopt.json');
+const A = new Function('G', code + '\nreturn { uoSet, uoFacts, uoEve, uoSwing, uoHold, uoFair, uoSay, uoDist, uoDates, uoInside, uoLow, UO };')(G); A.uoSet(doc);
+const t1 = Date.now(), O = { eve: [], dates: Q.from ? Q.from.map(d => A.uoDates(d)) : [] };
+for (const t of Q.t) { const E = A.uoEve(t); O.eve.push(E.rows.map(p => { const o = { sym: p.sym, x: p.x.slice(), u: p.rep.known ? p.rep.u : null, n4: p.rep.n4, e4: p.rep.e4, w: p.w, h: {} }; for (const h of Q.h) { const v = A.uoSwing(p, h); o.h[h] = { s: v.s, P: v.P, RL: p.x[10], d: Q.x.map(x => A.uoHold(p, h, x, 'd')), u: Q.x.map(x => A.uoHold(p, h, x, 'u')), fd: Q.x.map(x => A.uoFair(p, h, x, 'd')), fu: Q.x.map(x => A.uoFair(p, h, x, 'u')), say: Q.x.map(x => A.uoSay(p, h, x, 'd')), dist: A.uoDist(p, h, 95, 'd') }; } return o; })); }
+O.ms = Date.now() - t1; process.stdout.write(JSON.stringify(O, (k, v) => typeof v === 'number' && !isFinite(v) ? null : v));

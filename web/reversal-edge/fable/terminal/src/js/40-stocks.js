@@ -1,7 +1,7 @@
 /* ---------- stocks: the map, the list, the companies ---------- */
 const CHANGE = {}, INPUT = {};
 const ST = { mode: store.get("stmode") || "map", sort: "near", filt: "all", q: "", sec: "", sel: { sa: null, us: null }, met: "pe", cf: "all", n: 40 };
-const mktSeg = () => seg("mkt", [["sa", "Saudi"], ["us", "US 200"]], G.mkt, "Market");
+const mktSeg = () => seg("mkt", [["sa", "Saudi"], ["us", "US 200"], ["op", "US options"]], ovOn() ? "op" : G.mkt, "Market");
 const needOf = r => { if (G.mkt === "us") { const u = usRow(r.sym), n = u && (usBadThen() ? u.needB : u.needC); return n ? n[1] : null; } const p = closeAt(r, LINE_A); return p ? p / r.c - 1 : null; };
 const lineNow = () => LINE_A;
 const passes = r => !r.loss && r.ml != null && r.ml >= .5;
@@ -45,6 +45,7 @@ function facts(sym) {
 const secSelect = list => `<label class="mut" for="st-sec" style="display:none">Sector</label><select id="st-sec" class="fld" aria-label="Sector"><option value="">Every sector</option>${list.map(s => `<option${s === ST.sec ? " selected" : ""}>${esc(s)}</option>`).join("")}</select>`;
 
 function vStocks() {
+  if (ovOn()) return vOptions();
   const us = G.mkt === "us", d = X(); if (us && ST.mode === "co") ST.mode = "map"; const M = ST.mode;
   let h = `<section class="sec"><div class="wrap"><div class="row wrapx" style="justify-content:space-between"><h1>${M === "co" ? "Companies" : M === "list" ? "Every stock" : M === "blocks" ? "The market" : "The map"}</h1>${mktSeg()}</div><div style="margin-top:14px">${seg("stmode", [["map", "Map"], ["blocks", "Blocks"], ["list", "List"]].concat(us ? [] : [["co", "Companies"]]), M, "Show as")}</div>`;
   if (!d) return h + `<p class="sub">${G.err.us ? "The US figures could not be loaded." : "Loading the US figures…"}</p></div></section>`;
@@ -67,6 +68,7 @@ const stockList = () => { const R = rowsNow(), us = G.mkt === "us"; return `<p c
 const finList = () => { const R = finRows(); return `<p class="note" style="margin:12px 0 0">${ways(R.length, "company", "companies")}, ${MET[ST.met][7]}.${MET[ST.met][3] ? " " + esc(MEAN[MET[ST.met][3]][1]) : ""}</p><ul class="list">${R.slice(0, ST.n).map(finRow).join("") || `<li class="item"><span class="s">No company fits.</span></li>`}</ul>${R.length > ST.n ? `<button type="button" class="btn quiet" data-more style="margin-top:14px;width:100%">Show ${Math.min(60, R.length - ST.n)} more</button>` : ""}`; };
 const refill = () => { const r = $("#rows"); if (r) r.innerHTML = ST.mode === "co" ? finList() : stockList(); redraw("map", "blocks"); const l = $("#lens"); if (l) { l.hidden = !LENS[ST.filt]; l.innerHTML = lensSay(); } };
 function mStocks() {
+  if (ovOn()) { mOptions(); return; }
   if (!G.fin && ST.mode === "co") loadFin().then(() => { if (G.view === "stocks") paint(true); });
   if (G.mkt === "us" && !G.U && !G.err.us) setTimeout(() => { if (G.view === "stocks") paint(true); }, 1200);
   if (ST.mode === "co" || !X()) return; const mk = G.mkt, sel = ST.sel[mk], here = () => G.view === "stocks" && G.mkt === mk && ST.mode !== "co"; loadStock(sel, mk).then(() => { if (here() && !MP.k) redraw("map"); });

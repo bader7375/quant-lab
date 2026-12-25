@@ -199,7 +199,7 @@ const usFar = () => { const c = $("#picked"); if (c) c.scrollIntoView({ behavior
 Object.assign(MPTAP, {
   uslit: () => { ST.filt = "usfav"; $$("[data-stfilt]").forEach(b => b.setAttribute("aria-pressed", b.dataset.stfilt === "usfav")); refill(); const f = $("#mwx"); if (f) f.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" }); },
   uspick: (v, el) => { const far = el.dataset.far && innerWidth < 900; MP.patch = null; if (el.dataset.far && MP.k) mapTo(0); choose(v); if (far) usFar(); },
-  ustab: v => { UM.tab = v; UM.all = 0; usAgain("#usdesk", usDesk); }, usmap: v => { ST.sel.us = v; UM.hand = 1; ST.mode = "map"; store.set("stmode", "map"); mapStop(); MP.k = 0; MP.wx = MP.patch = null; G.mkt = "us"; store.set("mkt", "us"); go("stocks"); }, usall: () => { UM.all = 1; usAgain("#usdesk", usDesk); }, uswx: v => { UM.wx = v; usAgain("#usproof", usWorks); },
+  ustab: v => { UM.tab = v; UM.all = 0; usAgain("#usdesk", usDesk); }, usmap: v => { ST.sel.us = v; UM.hand = 1; ST.mode = "map"; store.set("stmode", "map"); mapStop(); MP.k = 0; MP.wx = MP.patch = null; G.mkt = "us"; store.set("mkt", "us"); ovOff(); go("stocks"); }, usall: () => { UM.all = 1; usAgain("#usdesk", usDesk); }, uswx: v => { UM.wx = v; usAgain("#usproof", usWorks); },
   usstep: v => { const n = usFacts().ev.filter(e => e.st === "done" && e.net != null).length; UM.ev = (UM.ev + +v + n) % n; redraw("usyear"); $("#usev").innerHTML = usEv(); },
   usday: (v, el) => { ST.sel.us = el.dataset.sym; UM.hand = 1; mapTo(+v); cardAgain(); const f = $("#mwx"); if (f) f.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" }); }
 });
