@@ -33,4 +33,6 @@ If the price mark passed its gate too, the final score is P + the chosen one (eq
 ## Step 2
 The exam of round 131, unchanged (six lines, 2020-26 once, check 2023-26). Line 3 (other countries) can only be asked of the price part; if the final score is C alone, line 3 becomes: the shares ranked 1,001 to 2,000 by trading (never looked at), favourites above 0 in 2020-26 with t 1.65 or more.
 
+**What was already seen of the closed years** (added 25 December 2026, 10:37 UTC, before any result here): round 112 read eight plain health checks and cheapness, from Yahoo's yearly accounts, for the 200 US shares of the map from April 2023 to October 2026. They gave nothing (healthier third -0.3 points, cheaper third -0.3; the best single one was "profit up", +1.3). The facts here are quarterly, dated by their filing and judged on 1,000 shares since 2020, but quality and price overlap with those. So line 1 of the exam is cleaner than line 2.
+
 My guess before looking: 1 in 3 that one of the three passes the gate, 1 in 6 that the final score passes the exam.

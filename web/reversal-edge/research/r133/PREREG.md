@@ -21,3 +21,6 @@ A share without a matched company, or that files no 8-K (foreign companies), get
 - If Q passes, it joins the final score of round 132 as one more equal vote: the final score is the mean of the places of what passed (company score C/CS/CN, and Q). If only Q passes, the final score is Q alone, judged in the exam over 20 and over 40 sessions with the same six lines (line 3: the shares ranked 1,001 to 2,000).
 
 My guess before looking: 1 in 3 that Q passes.
+
+**One last try, written on 25 December 2026, 10:38 UTC, before round 132 or this round was judged:** if neither the company score nor Q passes alone, their equal vote (the version chosen by round 132's rule, plus Q) is judged once on 2011-2019, over 40 sessions, on the 1,000 most traded:
+above 0 in 2011-15 and in 2016-19, **t of 2 or more** over the nine years (higher than the 1.5 of the company score alone, because it is one more attempt), above 0 on the 200 most traded, and better than each of its two parts alone. If that fails too, 2020-26 stays closed and the US map gets no score.
