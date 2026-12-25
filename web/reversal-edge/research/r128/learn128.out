@@ -1,0 +1,22 @@
+
+=== assembly: bought D-7, sold at the open of D ===
+the same trade in 20 other countries (before costs, over the own market; payouts of 2% or more, at most one other payout in the 330 days before):
+   australia +1.21 (1037)  brazil +1.73 (165)  canada -1.52 (3)  china +2.30 (298)  egypt +4.87 (171)  france +1.69 (551)  germany +1.14 (484)  hongkong +1.36 (429)  india +2.07 (262)  indonesia +2.25 (292)  japan +1.21 (121)  korea +1.86 (247)  malaysia +1.81 (301)  mexico +2.49 (109)  switzerland +0.96 (284)  taiwan +1.54 (674)  thailand +1.29 (389)  turkey +1.54 (331)  uk -1.04 (15)
+   all together +1.63%, t 24.9, n 6163; up to 2012 +2.01%, 2013-19 +1.07%
+Saudi 2013-19: plain rule +0.81% after costs over the market, 269 trades; taught by 12356 to 19927 payouts of other countries
+   tree  better half +0.47% (t 1.2), other half +1.16% | place link -0.100 | better half 2013-16 +0.44%, 2017-19 +0.52% -> does not hold (needs +0.30 points more than the plain rule: -0.34)
+   line  better half +0.97% (t 2.5), other half +0.66% | place link -0.007 | better half 2013-16 +0.90%, 2017-19 +1.08% -> does not hold (needs +0.30 points more than the plain rule: +0.16)
+   mix   better half +0.75% (t 1.9), other half +0.88% | place link -0.060 | better half 2013-16 +0.61%, 2017-19 +0.95% -> does not hold (needs +0.30 points more than the plain rule: -0.07)
+
+=== board: bought D-2, sold at the open of D ===
+the same trade in 20 other countries (before costs, over the own market; all payouts):
+   australia +0.87 (2198)  brazil +0.50 (1305)  canada +0.35 (3338)  china +0.80 (765)  egypt +4.24 (223)  france +1.07 (1077)  germany +0.88 (813)  hongkong +0.45 (1519)  india +0.69 (1794)  indonesia +0.99 (724)  japan +0.12 (2097)  korea +0.47 (744)  malaysia +0.83 (1306)  mexico +1.06 (689)  southafrica -3.53 (15)  switzerland +0.94 (488)  taiwan +1.57 (829)  thailand +0.49 (881)  turkey +0.83 (486)  uk +0.44 (94)
+   all together +0.69%, t 30.2, n 21385; up to 2012 +0.88%, 2013-19 +0.42%
+Saudi 2013-19: plain rule +0.49% after costs over the market, 424 trades; taught by 12377 to 19944 payouts of other countries
+   tree  better half +0.67% (t 4.5), other half +0.30% | place link +0.086 | better half 2013-16 +0.72%, 2017-19 +0.58% -> does not hold (needs +0.30 points more than the plain rule: +0.18)
+   line  better half +0.60% (t 4.2), other half +0.37% | place link +0.079 | better half 2013-16 +0.66%, 2017-19 +0.50% -> does not hold (needs +0.30 points more than the plain rule: +0.12)
+   mix   better half +0.68% (t 4.4), other half +0.29% | place link +0.087 | better half 2013-16 +0.76%, 2017-19 +0.54% -> does not hold (needs +0.30 points more than the plain rule: +0.19)
+
+real	0m54.189s
+user	0m56.826s
+sys	0m0.909s

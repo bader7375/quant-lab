@@ -26,3 +26,19 @@ tonight (2022, 2023, 2025) the notice came 3 to 14 sessions before D, often only
 Also shown: 2010-12, every year, every country, the seven years without April to June.
 
 **My guess:** step 1 yes for assembly payouts (4 in 5), the exam 1 in 3, because 0.4% costs eat most of a small edge, and because the climb was smaller in 2020-26. It is the seventeenth question of the night.
+
+## Addendum (written and pushed before the closed years were opened)
+
+**Step 1 (Saudi 2013-19, `design128.out`).** Two rules are left:
+- **A, yearly payouts:** 2% of the price or more, bought at the open seven sessions before the dividend date (D-7), sold at the open of D. 38 trades a year, +1.42% each after costs, +0.81% over the market (t 3.0; +0.45% in 2013-16, +1.33% in 2017-19). Its neighbours D-5 and D-10 are as good. Selling a day later is worse: after D the shares slip for three days.
+- **B, board payouts:** all of them, bought at the open of D-2, sold at the open of D. 61 trades a year, +0.44% each, +0.48% over the market (t 4.7). Thin: double costs leave +0.04%.
+
+**The opening price on D** is real (`opens128.out`): it equals yesterday's close in 5.5% of the cases (24% on ordinary days), and without those cases A still has +0.72% and B +0.46%.
+
+**Step 2 (`learn128.out`): the learned payout score does not hold.** Taught by up to 19,900 payouts of 20 other countries, its better half beat the plain rule by at most 0.19 points a trade (0.30 was needed), and for A its order was slightly the wrong way round. It is not used. A side result: the same trade made money over the own market in 18 of 20 countries before costs
+(A +1.6%, B +0.7% on average up to 2019). In most of them a tax on payouts explains much of it; in Saudi Arabia locals pay none.
+
+**A mistake found on the way.** Yahoo's "dividends included" prices for Kuwait hold every payout 1000 times too small, so they are without dividends. Here each missing payout is put in again (`lib128.gulf`). Rounds 121 and 122 used those prices; they are repeated after this round.
+
+**The exam** (`exam128.py`, rehearsed on open years only): the lines of the plan for each rule. "Above 0" means after costs, not compared with the market. Fewer than 60 trades in the three Gulf markets count as "not held". Lines 5 and 6 are only looked at for a rule that holds lines 1 to 4.
+Guess: A 1 in 3, B 1 in 10.
