@@ -39,3 +39,9 @@ t-values: overlap allowed for (lag 12 evenings). Cut-data test, second calculati
 
 **What follows.** All hold: O may stand on the page as "what the options market says", as a lean with a sealed report card; it would need the quotes every morning, which changes a scheduled task, so it waits for the user's yes. One fails: no mark.
 **My guess:** line 1 one in five; all lines one in twelve.
+
+## Log, 25 December 2026, 20:30 UTC (before any result was read)
+- Signs collected from 1,277 evenings (2019 to 24 December 2026; 47 of them in 2019, when the source was filled less often), 963 shares an evening. The numbers are sensible: calls against puts lie around 0 (middle +0.1 points of yearly swing), protection below the price costs 2 to 4 points more, the price stands 7 to 10% above the past swing (`look`).
+- Sign 1 and sign 3 are noisy: only 14% of their order is still there three evenings later (smirk 33%, the other two above 70%). I do not change them; the plan stands.
+- Shares with a mark on the middle evening: 163 of the page's 200, 624 of 1,000, 169 of the ranks 1,001-2,000. The last is under the 200 asked for, so **line 3 is not judged**, as written above.
+- The exam's code was rehearsed on invented results: put in 2.00 points from the lowest to the highest place, came out 2.01.
