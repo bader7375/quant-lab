@@ -1,6 +1,36 @@
 # Reversal Edge, the Fable edition: report (2026-11-12)
 
-## Newest: which US shares to favour, rounds 131-135 (2026-12-25)
+## Newest: US options, rounds 136-137 (2026-12-25)
+You asked: "I want to add third in stocks called Usoption. This class I want to pick to predict two things stocks will not fall/rise more by percentage (I chose the percentage) Here i could sell puts and sell calls. Volatility is predictable thing. So make stratey that works based on this concept."
+
+**The page is there: Stocks > US options. You were right that the size of the moves can be forecast. But selling puts and calls on it did not earn money.** Saudi and US 200 are unchanged. Nothing you trade has changed.
+
+**1. The forecast works** (`research/r136`). Of 100 shares, so many stood more than 10% lower 21 trading days later:
+
+| | 1994-2004 | 2013-19 | 2020-26 |
+|---|---|---|---|
+| the 20 safest by the forecast | 5.1 | 1.1 | **3.5** |
+| all 200 busy shares | 12.9 | 7.5 | 16.0 |
+
+Its first promises were up to 3 points too kind. So the page shows the lowest figure that really came true.
+
+**2. Selling does not pay** (`research/r137`). 126 million real option prices, one exam, the rule written down before. Every second week up to 20 puts, 10% below the price, about 30 days, those that paid most against the forecast:
+
+| growth a year / worst fall | 2020-26 | 2023-26 |
+|---|---|---|
+| **sold puts** | **+0.2% / 15.5%** | +1.6% / 6.0% |
+| the same shares, owned | +5.4% / 23.5% | +9.6% / 13.7% |
+| the S&P 500, owned | +13.9% / 33.8% | +19.4% / 18.7% |
+
+All five lines for puts failed. Sold calls lost a little in every version. Why:
+- The buyers know it too. For every 100 dollars set aside they paid 0.68, the broken floors cost 0.59, and fees took part of the rest.
+- 92 of 100 puts earned 0.62 on average, 8 lost 6.38.
+- One evening, 21 February 2020, cost 21.4% of the money of that round. The account was back at its old high only in May 2026.
+- A very good price is a warning: that evening buyers paid 4.6 times my fair price.
+
+Use the page to see how far a share is likely to move and whether a price is fair. It is not a way to earn.
+
+## Which US shares to favour, rounds 131-135 (2026-12-25)
 You asked: "Now I want to improve picking stocks like saudi for us market in the map. I want somthing to favor stock picks. Something very advanced but not overfitting"
 
 **Five clever scores failed. The simple rebound rule held, so the US map now shows its favourites.** Nothing you trade has changed.

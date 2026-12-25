@@ -2,6 +2,14 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+32. DONE 2026-12-25, one decision left (the user: "I want to add third in stocks called Usoption. This class I want to pick to predict two things stocks will not fall/rise more by percentage (I chose the percentage) Here i could sell puts and sell calls. Volatility is
+   predictable thing. So make stratey that works based on this concept. Keep saudi and us200 as it is."): rounds 136-137. The third class is on Stocks (`#stocks-options`); Saudi and US 200 are unchanged, dot for dot.
+   The forecast works: in 2020-26 the 20 safest shares broke a floor of 10% in 3.5 of 100 cases, all shares in 16.0 (r136). **Earning with it does not** (r137, real option prices, one exam, all five lines for puts failed):
+   | growth a year / worst fall | 2020-26 | 2023-26 |
+   |---|---|---|
+   | sold puts | +0.2% / 15.5% | +1.6% / 6.0% |
+   | the same shares, owned | +5.4% / 23.5% | +9.6% / 13.7% |
+   DECISION: let the 07:20 morning update also refresh the companies' report days for this page (`lab/usopt`)? Together with the decision of item 31 it is one change of one scheduled task.
 31. DONE 2026-12-25, one decision left (the user: "Now I want to improve picking stocks like saudi for us market in the map. I want somthing to favor stock picks. Something very advanced but not overfitting"): rounds 131-135.
    Five US scores failed (prices, company accounts, company reports, a bounce machine, the rule as a mark for every share). The frozen rebound rule held on the map's own kind of list, all four lines (r135/RESULTS.md, part C), so the US side of the map now shows its favourites.
    | after 0.4% costs | 2005-12 | 2013-19 | 2020-26 | 2023-26 |
