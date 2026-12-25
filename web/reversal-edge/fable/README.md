@@ -27,6 +27,9 @@ scheduled tasks are untouched.
 | `leadersbook.py` | the Leaders as a book you can follow: the orders for the next open, the test's trades and the terminal's `lab/leaders` document. `python3 leadersbook.py check` proves that following the daily orders gives exactly the tested trades |
 | `rebound100.py`, `us100_symbols.json` | **Rebound 100** (rounds 109 and 111, 2026-12-24), US reversals on paper: `fetch` (asks Yahoo's public lists for newly heavily traded shares, then prices of about 1,080 US-listed shares, half a minute), `list` (tonight's weather, the 100 most traded shares, the orders for the next New York open, the paper account at three sizes; carried forward from the stored document, so what was said stays said), `show` (the same in plain words) and `replay` (from scratch, to check). Run evening by evening it gives exactly the tested trades (`research/r111/checkpaper111.py`) |
 | `reboundbook.py` | the Rebound screen's picture book, made once from the tested accounts: 55 years, 99 mixes with the Saudi plan, crash numbers, the last 60 trades with their price paths (`lab/rebound`) |
+| `january.py`, `january_proof.json`, `test_january.py` | **the January rebound** (rounds 123 and 125, 2026-12-25), not started: `fetch` (prices and worths of 572 US closed-end funds), `list` (the 40 funds for this winter and `lab/january`), `show`; the proof numbers come from `research/r123/doc123.py`. `python3 test_january.py` (27 checks), `test_january.py replay` (every past winter rebuilt day by day) |
+| `discount.py`, `test_discount.py` | **the discount rebound** (round 114), not started: the nightly list of the learned score, and the document `lab/discount` |
+| `ideas.py` | the document `lab/ideas` for Proof > Ideas: 27 ideas, where each one stopped, the learned scores, the yearly payout climb. It writes nothing when a number in its text does not stand in the results of its round |
 | `morning.py`, `schedule_prompt_morning.txt` | **the morning update** (2026-12-24; Monday to Saturday 07:20 Riyadh, silent): Rebound 100's paper list, the copy of your positions, and the status the page shows |
 | `daily_end.py`, `schedule_prompt.txt`, `schedule_prompt_old.txt` | the 16:55 refresh: its last step (positions, check against the live list, status), its new silent text, and the text that is stored until you have it changed |
 | `updatelog.py`, `test_daily.py` | the small status document each run leaves for the page, and the checks of both daily updates (`python3 test_daily.py`) |
@@ -113,8 +116,14 @@ One page, five screens, made for the phone, light and dark. The source is in `te
   turns "how deep a fall could you sit through?" into a tested mix of your Saudi plan and Rebound 100, the bad times to be ready for, its paper list
   for the next New York open, its last 60 trades one by one, every year, its exam and the two rounds that failed before it, and a fee check for
   your own broker. Source: `terminal/src/js/80-rebound.js`.
+- **The January rebound** (`#january`, 2026-12-25): the year as a clock, 21 winters one by one, what it adds to your plan at any share, the list for the next window with a fee check for 40 funds or two orders, its exam and what can go
+  wrong. A card on Today shows it when the window is near. Source: `83-january.js`.
+- **The discount rebound** (`#discount`): how a fund and its worth drift apart, the learned score, its trades and its failed line. Source: `82-discount.js`.
+- **Build your account** (`#account`): your plan and five tested parts, each on or off, with growth, worst fall, year by year and what you would have to do. 176 accounts, all computed in `research/r124`. Source: `84-account.js`.
+- **Proof > Ideas** (`#proof-ideas`): the 27 ideas of the night of 24 December 2026 as drops that fall through three sieves, what the learned scores could do, the yearly payout climb, lessons and mistakes. Source: `75-ideas.js`.
 
-Five documents are new in the terminal's database. All are optional; the page says so when one is missing:
+These documents are extra in the terminal's database. All are optional; the page says so when one is missing:
+- `lab/january` (`january.py list`), `lab/discount` (`discount.py`), `lab/whole` (`research/r124/account124.py`) and `lab/ideas` (`ideas.py`): written by hand after the night of 24 December 2026; nothing renews them by itself.
 - `lab/rebound` (made by `reboundbook.py`, changes only with the research) and `lab/rebpaper` (made by `rebound100.py`, nothing renews it by itself yet).
 - `lab/accounts` (made by `research/r112/accounts_doc.py`): four yearly accounts and eight checks per company for the map. It changes once a year, when new yearly accounts are out.
 - `plan/now`: your real positions and the day they were checked, copied by hand from your decision log. Today shows them, and says
@@ -166,6 +175,8 @@ RE_WORK=<work folder> python3 research/r83/trunc83.py            # the 40-sessio
 RE_WORK=<work folder> python3 pine/check_hold_edge.py            # the Hold Edge script's arithmetic against the product
 RE_WORK=<work folder> python3 research/r84/r84_nocut.py          # the US 200 tests the US view replays (export_us.py checks it reproduces them)
 RE_WORK=<work folder> python3 fable/rebound100.py fetch && RE_WORK=<work folder> python3 fable/rebound100.py list      # Rebound 100's list for the next New York open
+RE_WORK=<work folder> python3 fable/january.py fetch && RE_WORK=<work folder> python3 fable/january.py list      # the January rebound's list (final once the worths of the signal evening are out)
+python3 fable/test_january.py; python3 fable/test_discount.py; python3 fable/ideas.py                       # the checks of the night's three tools
 RE_WORK=<work folder> R112_OPEN=1 python3 research/r112/trunc112.py sa 2022-06-30      # the map's facts use no future data (any cut date; also: us, sa_old)
 RE_WORK=<work folder> R112_OPEN=1 python3 research/r112/luck112.py          # how many painted patches luck alone would give
 RE_WORK=<work folder> python3 research/r98/r98.py after           # the four US rules: calendar years, stress, and the cut-data check (no future data)

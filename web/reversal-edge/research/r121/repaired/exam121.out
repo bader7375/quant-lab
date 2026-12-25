@@ -1,0 +1,51 @@
+rank link x 100, 40 sessions (t) / best fifth minus average, %                   06-12               13-19               20-26               23-26
+  kuwait                                                               +8.6 (+3.3)/+1.6    +13.7 (+4.1)/+1.5     +5.4 (+2.3)/+0.4     +2.4 (+0.8)/-0.2
+  qatar                                                                +2.9 (+0.7)/-0.6    +13.2 (+6.2)/+1.4     +8.6 (+3.3)/+0.5     +7.4 (+2.4)/+0.4
+  dubai                                                                +1.4 (+0.2)/+0.2     +9.5 (+3.7)/+1.5    +15.5 (+5.2)/+1.7    +16.3 (+4.3)/+2.0
+  the three markets                                                    +8.0 (+4.1)         +12.2 (+7.9)          +9.8 (+5.8)          +8.7 (+3.6)     
+  by year: {2013: 3.2, 2014: 17.2, 2015: 16.7, 2016: 7.3, 2017: 8.8, 2018: 15.8, 2019: 16.2, 2020: 7.8, 2021: 9.5, 2022: 16.0, 2023: 8.2, 2024: 11.8, 2025: 10.3, 2026: 3.4}
+
+growth a year / worst fall, 0.8% costs, idle money earns nothing           13-19         20-26         23-26
+  Gulf Leaders, the rule                                             +9.2/ 12.3    +7.3/ 16.7    +9.2/  8.2 | 2020-26: 41 trades a year, 45% won, +2.74% each, winners +11.6%, losers -4.5%, 46 sessions, at work 57%
+  only kuwait                                                        +3.1/ 12.1   +10.9/ 10.4   +11.1/  7.2 
+  only qatar                                                         +5.9/ 15.0    +0.6/ 22.4    -1.9/ 13.2 
+  only dubai                                                         +3.3/ 16.0    +1.2/  7.1    +0.0/ -0.0 
+  costs 0.4%                                                        +10.7/ 11.5    +8.6/ 14.8   +10.6/  7.8 
+  costs 1.2%                                                         +7.6/ 13.0    +5.9/ 18.6    +7.8/  9.3 
+  a day late                                                         +8.1/ 13.1    +8.1/ 17.1   +10.4/  8.4 
+  costs 1.2% and a day late                                          +6.7/ 14.3    +6.8/ 18.9    +9.0/  9.3 
+  neighbour: {'buy': 0.85}                                           +9.7/ 13.4    +6.7/ 20.1    +8.6/ 11.3 
+  neighbour: {'buy': 0.95}                                           +7.7/ 14.1    +6.7/ 12.4    +6.1/  9.1 
+  neighbour: {'sell': 0.2}                                           +8.7/ 12.6    +7.6/ 17.4   +10.5/  9.1 
+  neighbour: {'sell': 0.4}                                           +9.2/ 12.0    +6.8/ 15.4    +8.8/  8.6 
+  neighbour: {'sell': 0.5}                                           +8.0/ 10.6    +4.8/ 15.9    +6.6/  9.3 
+  neighbour: {'slots': 8, 'w': 0.09375}                              +9.4/ 15.1    +6.8/ 17.6    +9.8/ 10.8 
+  neighbour: {'slots': 15, 'w': 0.05}                                +7.3/ 10.6    +7.2/ 13.5    +8.2/  7.0 
+  neighbour: {'smooth': 10}                                          +6.2/ 11.8    +5.5/ 18.4    +6.4/  9.8 
+  neighbour: {'day': 0}                                              +9.0/ 13.4    +9.4/ 14.1   +11.4/ 13.5 
+  neighbour: {'day': 1}                                              +6.2/ 13.3    +7.5/ 16.1    +8.9/ 16.1 
+  neighbour: {'day': 2}                                              +7.8/ 12.7    +9.5/ 14.6   +14.8/  9.2 
+  neighbour: {'day': 3}                                             +10.6/ 10.8    +7.8/ 14.5   +10.9/ 10.9 
+  mean of the five weekdays, 2020-26: [8.3, 15.2]
+  all shares of the list, always held, no costs                      +7.5/ 42.4   +15.0/ 28.4   +16.4/ 12.6 
+  all shares of the list, only in calm weather, no costs             +9.4/ 20.0   +12.0/ 18.8   +12.6/  7.4 
+  200 random books, middle one: 13-19 +3.0%, 20-26 +6.5%, 23-26 +6.8% | beaten: 13-19 100%, 20-26 60%, 23-26 68%
+
+whole account, set back each January, growth a year / worst fall
+  half A + Leaders 50%, half Rebound 100 x1.5                        +8.3/  6.4   +12.1/  8.6   +11.1/  6.3 
+  40 / 40 / 20 Gulf Leaders                                          +8.5/  6.8   +11.2/  8.3   +10.7/  5.7 
+  half Strategy A, half Gulf Leaders                                 +5.9/  7.5    +4.3/  8.7    +5.1/  4.4 
+  Strategy A alone (live)                                            +2.6/  5.9    +1.1/  3.8    +0.9/  3.4 
+  a quarter each: A + Leaders 50%, Rebound x1.5, discount, Gulf      +8.8/  5.3   +10.7/  9.7   +10.5/  4.6 
+  a third each without Gulf                                          +8.6/  4.8   +11.8/ 10.6   +10.9/  4.0 
+weekly link with the Gulf book, 2013-26: {'L50': 0.25, 'R1.5': 0.05, 'D2.5': 0.08, 'Gulf': 1.0}
+
+Lines
+HOLDS 1 link 0.04 or more with t 2 or more in 2020-26, above 0 in 2023-26
+HOLDS 2 growth 5% a year or more in 2020-26, above 0 in 2023-26
+HOLDS 3 worst fall in 2020-26 at most 20%
+FAILS 4 better than 95% of 200 random books in 2020-26
+HOLDS 5 above 0 in 2020-26 at 1.2% costs and a day late together
+FAILS 6 whole account: a fifth in the Gulf book raises growth per point of fall in 2013-19 and 2020-26
+HOLDS 7a 80% of the neighbours above 0 in 2020-26
+22s

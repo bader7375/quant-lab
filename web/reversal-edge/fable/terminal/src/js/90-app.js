@@ -14,7 +14,7 @@ function paint(keep) {
 }
 function route() { if (CT.full) fullChart(false); const p = location.hash.replace("#", "").split("-"), h = ALIAS[p[0]] || p[0]; if (FM.play) filmStop(); mapStop(); G.view = VIEW[h] ? h : "today"; G.arg = p.slice(1).join("-");
   if (G.view === "chart" && G.arg && G.D) { if (G.D.chart.index[G.arg] != null) pick(G.arg, "sa"); else if (((G.U || {}).chart || {}).index && G.U.chart.index[G.arg] != null) pick(G.arg, "us"); }
-  if (G.view === "proof" && ["works", "storms", "leaders", "choices", "record"].includes(G.arg)) { PF.tab = G.arg; store.set("prooftab", G.arg); }
+  if (G.view === "proof" && ["works", "ideas", "storms", "leaders", "choices", "record"].includes(G.arg)) { PF.tab = G.arg; store.set("prooftab", G.arg); }
   closeSheet(); paint(); }                                                     /* #chart-2222 opens one stock, #proof-storms one part, #strategies-trendR one rule */
 const go = v => { if (location.hash === "#" + v) route(); else location.hash = v; };
 function pick(sym, mk = G.mkt) { G.mkt = mk; G.sym[mk] = sym; store.set("mkt", mk); store.set(mk === "us" ? "usym" : "sym", sym); }
@@ -57,7 +57,7 @@ const TAP = {                                                                /* 
   kind: (v, el) => { CT.kind = v; store.set("kind", v); press(el); chartRepaint(); },
   layer: (v, el) => { CT.on.has(v) ? CT.on.delete(v) : CT.on.add(v); el.setAttribute("aria-checked", CT.on.has(v)); CT.pre = "own"; store.set("preset", "own"); store.set("layers", JSON.stringify([...CT.on])); chartLayers(true); }
 };
-Object.assign(TAP, RBTAP, DSTAP, JNTAP, ACTAP, MPTAP);
+Object.assign(TAP, IDTAP, RBTAP, DSTAP, JNTAP, ACTAP, MPTAP);
 const chartLayers = keep => { if (!keep) CT.on = layersNow(); $("#ctpre").innerHTML = presetSeg(); $("#ctkey").innerHTML = chartKey(); $("#ro")._k = null; setRange(rangeNow()); };
 main.addEventListener("click", tapped); $("#sheetin").addEventListener("click", tapped); $("#fullin").addEventListener("click", tapped);
 function tapped(e) {

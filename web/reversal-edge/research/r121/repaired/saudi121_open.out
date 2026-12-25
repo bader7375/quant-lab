@@ -1,0 +1,14 @@
+56 models 365s
+link x 100 / heavy third minus light third, 40 sessions                20-26           23-26
+  all stocks        S, Saudi rows only, each January           +12.81/+2.54   +10.34/+1.74
+  all stocks        B, Saudi and Gulf rows, each January       +13.34/+2.53   +11.07/+1.75
+  all stocks        (the live recipe, each quarter)            +13.15/+2.55   +10.94/+1.80
+  all stocks        B minus S                                   +0.53 (t+2.5)    +0.72 (t+3.1)
+  stocks that fell  S, Saudi rows only, each January            +6.43/+1.54   +10.30/+1.82
+  stocks that fell  B, Saudi and Gulf rows, each January        +5.85/+1.20    +9.88/+1.75
+  stocks that fell  (the live recipe, each quarter)             +7.48/+1.84    +9.34/+1.80
+  stocks that fell  B minus S                                   -0.58 (t-0.7)    -0.42 (t-0.5)
+HOLDS 1 above in 2020-26 with t 1.65 or more, above in 2023-26
+FAILS 2 heavy minus light not smaller in both
+FAILS 3 stocks that fell: not below in both
+366s

@@ -19,3 +19,18 @@
 **A mistake I made and corrected:** the first run gave the weekly line and the size of a place the same name, so the two rows with other lines were nonsense (empty). The main rows were not touched by it; the rerun changed only those two rows.
 
 `PREREG.md` · `gulf122.py` · `design122.out/.json`. 2020-26 of this rule in these markets stays closed.
+
+## Addendum (25 December 2026): run again with the right payouts, same verdict
+Yahoo's "dividends included" prices hold Kuwait's payouts 1000 times too small, and some payouts of Dubai and Qatar on the wrong day or in the wrong size (found in rounds 128 and 129). So the whole step was run again on prices built from the
+plain closes and the payout list, each payout exactly once (`../r121/payouts121.py`; `R121_FIX=1`; all lines in `repaired/design122.out`).
+
+| 0.8% costs | 2006-12 | 2013-16 | 2017-19 | 2013-19 |
+|---|---|---|---|---|
+| growth a year / worst fall, first run | -0.7 / 19.8 | +3.4 / 4.3 | +0.6 / 3.3 | +2.2 / 4.3 |
+| **repaired** | **-0.32 / 18.7** | +2.95 / 5.3 | +0.41 / 3.3 | **+1.85 / 5.3** |
+| buys, won | 60, 50% | 51, 73% | 24, 54% | 75, 67% |
+| average buy after costs | -1.10% | +9.32% | +2.03% | +6.99% |
+| better than random shares by | +3.46 points | +2.98 | +1.85 | +2.62 |
+| random accounts beaten | 90% | 98% | 88% | 100% |
+
+(a) holds, (b) fails: the account still lost a little in 2006-12. 2020-26 stays closed.

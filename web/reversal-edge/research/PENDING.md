@@ -2,6 +2,22 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+30. OPEN since 2026-12-25 (the user: "Find something help the system to make money. Try to make ml to make score based on data that learn from. Try to make advanced
+   indicators etc.."): rounds 113-130, one night, 27 ideas (terminal: Proof > Ideas). Nothing traded changed and nothing was started.
+   **a. THE JANUARY REBOUND, with a date: Mon 28 December 2026, 17:30 Riyadh** (r123, r125). US income funds that savers sell in December for tax, bought at the end of December, sold at the
+   first open of February. All six lines held; on 16 older winters all three lines held.
+   | average winter after costs | 14 winters 2005/06-2018/19 | 7 winters never seen, 2019/20-2025/26 | all 37 since 1989 (price-only copy) |
+   |---|---|---|---|
+   | 40 funds | +4.4%, 11 above 0 | +2.3%, 6 above 0, the worst -3.9% | +4.0%, 3 lost, the worst -3.4% |
+   | two orders (PCEF and XMPT) | +2.2% over 15 winters, 13 above 0 | +1.5%, 6 above 0 | - |
+   DECISION: start it on paper on Monday (both ways side by side, its value on the page every morning)? For real money: a US broker account before Monday, an order fee near $1, a loss of 4 to 8%
+   on the way must be bearable, and the funds earn interest.
+   b. The discount rebound (r114): a learned score on US closed-end funds, 2020-26 +11.0% a year / 14.8% worst fall, six of seven lines. DECISION: a daily paper list, yes or no? It must not stand beside Rebound 100.
+   c. The yearly payout climb (r129): +1.18% a trade in Kuwait, Dubai and Qatar in the strictest count, +0.17% in Saudi Arabia since 2020. DECISION: on paper from February 2027, yes or no?
+      Each date must be looked up by hand, and it needs a cheap Gulf broker.
+   d. The waiting money (r113, r124; already in item 27): Strategy A with a safe riyal fund +3.7% instead of +1.1% a year in 2020-26. It needs no paper test, only a fund the user trusts.
+   e. A phone message from the morning update on days with something to buy or sell. DECISION: yes or no?
+   Failed or stopped (27 ideas, 24 did not come through): see the table in HANDOFF.md, section 3.
 29. CLOSED 2026-12-24, no decision needed (the user: "I like the map idea. Let us improve it and things to weight the stock. Try things to weight it better
    without overfitting"): round 112 (r112/RESULTS.md). Seventeen ideas for weighing a stock (dividends, sector, look-alikes, season, new shares, yearly accounts).
    Six held in old and new years outside storms; in storms only the stock model did. **Neither attempt passed:** the hand-made weight was as good as the stock model

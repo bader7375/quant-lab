@@ -35,6 +35,10 @@
 
 **The gain lives one morning only** (`exits129.out`). Two sessions after D nothing is left over the market in any of the four markets: people who want the payout push the price up, and it sinks back when they leave. Whoever does not sell in the opening auction of D loses the trade.
 
+**Most of it stands in one opening price** (`path129.out`, strict dates, over the market, before costs; drawn for the terminal, seen after the exam). In the Gulf a holder is +0.15% ahead after one session, +0.45% at the opening
+of the last day before D, and +1.39% at the opening of D: two thirds of the gain is that the price opens lower by less than the payout. Three sessions later it is +0.09%. In Saudi Arabia +0.62%, then +1.00%. So the trade stands or falls with one
+order in one opening auction.
+
 **After 2020 in 20 other countries** (never looked at before; `extra129.out`): +0.97% over the own market before costs (t 6.3, 1,430 trades), above 0 in 12 of 14 countries. So it is no Gulf oddity; in most countries the tax on payouts eats it.
 
 **A mistake of mine, corrected.** The first version of this page said +1.77% a trade in the Gulf. In Dubai 22 payouts had been counted twice, and nine payouts of one Qatari company were about 3.6 times too large in Yahoo's list. I found it by counting every trade again from the plain prices (`rawcheck129.py`); the numbers above are the repaired ones, the first ones are in `first/`. No line changed, but the gain is smaller.
@@ -44,4 +48,4 @@
 - About four trades in ten lose. All fall between February and June.
 - A foreigner who pays tax on payouts loses part of it.
 
-`PREREG.md` (with the addendum) · `yearly129.py/.out` · `extra129.py/.out` · `rawcheck129.py/.out` · `exits129.py/.out` · `redate129.py/.out` · `account129.py/.out` · `dates.md` · `first/`.
+`PREREG.md` (with the addendum) · `yearly129.py/.out` · `extra129.py/.out` · `rawcheck129.py/.out` · `exits129.py/.out` · `redate129.py/.out` · `account129.py/.out` · `path129.py/.out/.json` · `dates.md` · `first/`.

@@ -1,6 +1,38 @@
 # Reversal Edge, the Fable edition: report (2026-11-12)
 
-## The answer in five lines
+## Newest: one night of open research, rounds 113-130 (2026-12-25)
+You asked: "Find something help the system to make money. Try to make ml to make score based on data that learn from. Try to make advanced indicators etc.."
+27 ideas were tested, each with its rule written down first. **Three came through, 24 did not. Nothing you trade has changed.**
+
+**1. The January rebound** (`research/r123`, `r125`). American savers sell their losing funds in December to pay less tax. Buy the 40 income funds that were pushed down most at the end of December, sell on 1 February.
+| average winter after costs | winters | average | above 0 | worst |
+|---|---|---|---|---|
+| 2005/06 to 2018/19 (practice) | 14 | +4.4% | 11 | -3.3% |
+| **2019/20 to 2025/26 (never seen)** | 7 | **+2.3%** | 6 | -3.9% |
+| since 1989/90, a copy of the rule that needs prices only | 37 | +4.0% | 32 (3 lost, in 2 nothing was bought) | -3.4% |
+
+The next one: buy on Monday 28 December 2026 at the New York open (17:30 Riyadh), sell on 1 February 2027. It is not started, not even on paper, without your yes.
+
+**2. A safe fund for the waiting money** (`research/r113`, `r124`). Your plan with the waiting money at the central bank's rate: +3.7% a year in 2020-26 instead of +1.1%, +5.1% instead of +0.9% since 2023. No forecast needed.
+
+**3. The yearly payout climb** (`research/r129`). Companies that pay their owners once a year: buy seven sessions before the payout date, sell at the opening of that day. +1.18% a trade in Kuwait, Dubai and Qatar, almost nothing on Saudi stocks. Small.
+
+**Your whole account, part by part** (`research/r124`; growth a year / worst fall; tested on the past, partly luck, not a promise):
+| | 2013-19 | 2020-26 | 2023-26 |
+|---|---|---|---|
+| your plan now | +2.6 / 5.9 | +1.1 / 3.8 | +0.9 / 3.4 |
+| + waiting money in a safe fund | +3.2 / 5.9 | +3.7 / 3.7 | +5.1 / 3.1 |
+| + the January rebound (half of the waiting money) | +4.3 / 7.3 | +4.7 / 4.7 | +6.8 / 3.1 |
+| + Rebound 100 (half of the account) | +6.2 / 6.9 | +10.2 / 7.8 | +12.4 / 5.4 |
+| + the Leaders in calm weather | +8.8 / 7.9 | +13.5 / 8.6 | +13.4 / 6.1 |
+
+**The learned scores.** Ten were trained. The strongest sorts US closed-end funds by how far their price stands below what they own (51 indicators; `research/r114`): +11.0% a year in 2020-26 with a worst fall of 14.8%. It failed one of seven lines: beside Rebound 100
+the two fell in the same weeks. **No change to your Saudi stock score passed its exam**: 24 other countries, Gulf shares, neural nets, blends. The Gulf shares came closest (a better order in every period, but two of three lines failed). It needs new kinds of facts, not another machine.
+Every idea, with the place where it stopped, is on the terminal under Proof > Ideas, and in `HANDOFF.md`, section 3.
+
+(Rebound 100, rounds 107-111, is in `research/r109/RESULTS.md` and `research/r111/RESULTS.md`; the stock map, round 112, in `research/r112/RESULTS.md`.)
+
+## The answer in five lines (2026-11-12)
 - **The Fable swing beat your live rule by the strict test, in both periods.** Same signals and gates. It buys the cross into the
   buy zone one stock a day, in small positions, and sells when the stretch is gone instead of waiting 40 sessions.
 - Its gain is mostly **lower risk**: drawdown 5.4% against 6.1% (2013-19) and 2.6% against 4.9% (2020-26), with a little more growth.

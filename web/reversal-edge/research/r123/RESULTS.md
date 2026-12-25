@@ -59,4 +59,6 @@ Close of 23 December 2026: all 143 usable income funds cost less than a year ago
 - 80 small orders need a cheap broker: at $1 an order a pot of $5,000 pays 1.6%. Below about $20,000 the two-order version is the sensible one.
 - The funds earn interest and many borrow. Whoever avoids interest should skip it. The United States keeps up to 30% of payouts for foreigners ([IRS](https://www.irs.gov/individuals/international-taxpayers/withholding-on-specific-income)); that is in the tax line above.
 
-`PREREG.md` (three addenda, each pushed before its run) · `turn123.py`, `design123.out` · `exam123.py/.out/.json` · `harder123.py/.out/.json` · `third123.py/.out/.json` · `account123.py/.out/.json` · `fetch123.py`.
+`PREREG.md` (three addenda, each pushed before its run) · `turn123.py`, `design123.out` · `exam123.py/.out/.json` · `harder123.py/.out/.json` · `third123.py/.out/.json` · `account123.py/.out/.json` · `fetch123.py` · `doc123.py` (writes `../../fable/january_proof.json`: these numbers, the grid of shares of the waiting money, the older winters of round 125 and the other countries of round 126, for the terminal).
+
+Later rounds on the same idea: 125 (16 older winters, held), 126 (Australia, Britain and Canada, no), 127 (all funds cheap at once as a signal, no), 130 (single US shares, no).
