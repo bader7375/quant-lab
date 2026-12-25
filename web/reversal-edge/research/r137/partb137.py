@@ -133,7 +133,9 @@ def swing_charged(m, S, k, days, put):
 def account(c, first, last, px, tr, vix, half=.5):
     """an account of 1.0: every round sets aside half of what it is worth (or what is free), a twentieth for each put on the list. Open puts are marked every day with the option formula at the swing charged on the evening of choice, raised with the fear index when that rises.
     Beside it the same money in the same shares over the same days."""
-    idx = px.index; pos = {str(d)[:10]: i for i, d in enumerate(idx)}; c = c[c.d1.notna()].copy(); c["s"] = [pos[x] for x in c.d1]; a, b = pos.get(first, idx.searchsorted(pd.Timestamp(first))), idx.searchsorted(pd.Timestamp(last), side="right") - 1; G = {s: g for s, g in c.groupby("s")}; cash = own = 1.; op, hold = [], []; V, H, U = np.ones(b - a + 1), np.ones(b - a + 1), np.zeros(b - a + 1); P, Tt = px.ffill(limit=10), tr.ffill(limit=60); vx = vix.reindex(idx).ffill().values
+    idx = px.index; pos = {str(d)[:10]: i for i, d in enumerate(idx)}; c = c[c.d1.notna()].copy(); c["s"] = [pos[x] for x in c.d1]; a, b = pos.get(first, idx.searchsorted(pd.Timestamp(first))), idx.searchsorted(pd.Timestamp(last), side="right") - 1; G = {s: g for s, g in c.groupby("s")}; cash = own = 1.; op, hold = [], []; V, H, U = np.ones(b - a + 1), np.ones(b - a + 1), np.zeros(b - a + 1); P, Tt = px.ffill(limit=10), tr.ffill(limit=60)
+    for s in FAILED & set(px.columns): z = px[s].last_valid_index(); P.loc[P.index > z, s] = Tt.loc[Tt.index > z, s] = 1e-6
+    vx = vix.reindex(idx).ffill().values
     for t in range(a, b + 1):
         for o in [o for o in op if o["T"] <= t]: cash -= float((o["n"] * o["pay"]).sum()); op.remove(o)
         for o in [o for o in hold if o["T"] <= t]: own += float((o["m"] * (Tt.iloc[o["T"]][o["name"]].values / o["p0"] - 1)).sum()); hold.remove(o)
@@ -184,6 +186,16 @@ def show(O, win, say=print):
     say("  " + "  |  ".join(f"{'HOLDS' if v else 'FAILS'} {q}" for q, v in O["lines"].items()))
 
 
+def cut(*days):
+    """the cut-data test: lists of some evenings made again from tables that end on that evening must be the same."""
+    from concurrent.futures import ProcessPoolExecutor
+    d = pickle.load(open(f"{OUT}/cases.pkl", "rb"))["d"]; full = pickle.load(open(f"{OUT}/facts.pkl", "rb")); D_ = days or sorted(d.day.unique())[7::37]; bad = 0
+    with ProcessPoolExecutor(2) as ex: Z = list(ex.map(W.facts, D_))
+    for day, z in zip(D_, Z):
+        t = [str(x)[:10] for x in full["dates"]].index(day); g = full["ti"] == t; A = {full["names"][j]: (b, x) for j, b, x in zip(full["si"][g], full["busy"][g], full["X"][g]) if b <= 200}; C = {z["names"][j]: (b, x) for j, b, x in zip(z["si"], z["busy"], z["X"]) if b <= 200}; same = set(A) == set(C); dx = max(float(np.nanmax(np.abs(A[n][1] - C[n][1]))) for n in A if n in C); nan = sum(int((np.isnan(A[n][1]) != np.isnan(C[n][1])).sum()) for n in A if n in C); rk = all(A[n][0] == C[n][0] for n in A if n in C); print(day, "the same 200:", same, "| order the same:", rk, "| largest difference of a fact:", f"{dx:.1e}", "| missing in one only:", nan); bad += not (same and rk and dx < 1e-3 and not nan)
+    print("cut-data test:", "ALL THE SAME" if not bad else f"{bad} evenings differ")
+
+
 def odd():
     """data check before the exam, no result: shares that moved more than 40% in one day, or stopped trading, while a contract would have run."""
     d = pickle.load(open(f"{OUT}/cases.pkl", "rb"))["d"]; d = d[d.quote]; px = pickle.load(open(f"{OUT}/px.pkl", "rb"))["px"]; g = d.groupby(["name", "day"]).agg(t=("t", "min"), T=("T", "max"), n=("k", "size")).reset_index(); E, S = {}, {}
@@ -226,4 +238,4 @@ def exam():
 
 
 SPL = W.splits() if os.path.exists(f"{Q.STO}/split.csv") else {}
-if __name__ == "__main__": dict(prices=prices, cases=cases, avail=avail, odd=odd, test=test, madeup=madeup, exam=exam)[sys.argv[1]](*sys.argv[2:])
+if __name__ == "__main__": dict(prices=prices, cases=cases, avail=avail, odd=odd, cut=cut, test=test, madeup=madeup, exam=exam)[sys.argv[1]](*sys.argv[2:])

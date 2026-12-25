@@ -82,12 +82,15 @@ def etfs():
     json.dump(K, open(f, "w"), indent=0); return K
 
 
-def facts():
+def facts(last=None):
+    """last: every table ends on this evening and only this evening is worked out (the cut-data test); nothing is written then."""
     import facts136 as F
-    t0 = time.time(); dates, cols, M, big, _ = F.tables(); a = int(np.searchsorted(dates.values, np.datetime64(FROM))); dates = dates[a:]; M = {k: M[k][a:] for k in M}; big = big[a:]; O = json.load(open(f"{OUT}/match.json")); kind = json.load(open(f"{OUT}/kind.json")); R = Q.raw(); S = splits()
-    new = [s for s, o in O.items() if None in o.values()]; life = {s: first_life(R["close"][s]) for s in new}; new = [s for s in new if not (str(kind[s][1]) == "1" and not life[s][1])]; Fs, K = adjusted(R, new, S)      # a fund that never was anything else is left out
+    t0 = time.time(); dates, cols, M, big, _ = F.tables(); a = int(np.searchsorted(dates.values, np.datetime64(FROM))); b_ = len(dates) if last is None else dates.get_loc(pd.Timestamp(last)) + 1; ext = F.calendar(dates)[a:]; dates = dates[a:b_]; M = {k: M[k][a:b_] for k in M}; big = big[a:b_]; O = json.load(open(f"{OUT}/match.json")); kind = json.load(open(f"{OUT}/kind.json")); R = Q.raw(); S = splits()
+    new = [s for s, o in O.items() if None in o.values()]; life = {s: first_life(R["close"][s]) for s in new}; new = [s for s in new if not (str(kind[s][1]) == "1" and not life[s][1])]      # a fund that never was anything else is left out
+    if last is not None: R = {k: v.loc[:last].copy() for k, v in R.items()}
     for k in ("open", "high", "low", "close", "volume"):
         for s in new: R[k].loc[R[k].index > life[s][0], s] = np.nan
+    Fs, K = adjusted(R, new, S)
     f = lambda k: (R[k][new] * Fs * K).reindex(dates).values.astype("float32"); c, o, h, l = (f(k) for k in ("close", "open", "high", "low")); v = R["volume"][new].reindex(dates).values.astype("float32"); val = (R["volume"][new] * R["close"][new]).reindex(dates).values.astype("float32")
     from strict107 import jumps
     b = np.zeros(c.shape, bool)
@@ -98,7 +101,8 @@ def facts():
         g = np.isin(dates.year.values, [int(y) for y, v in O[s].items() if v])
         for A in (c, o, h, l, v, val): A[g, j] = np.nan
     c = np.where(c > 0, c, np.nan).astype("float32"); bad = ~(o > 0) | (np.abs(o / c - 1) >= .6); o = np.where(bad, np.nan, o); oc = np.where(bad, c, o); h = np.fmax(h, np.fmax(oc, c)); l = np.fmin(np.where(l > 0, l, np.nan), np.fmin(oc, c)); E = dict(o=o, h=h, l=l, c=c, v=v, val=val); names = list(cols) + ["+" + s for s in new]; M2 = {k: np.concatenate([M[k], E[k].astype("float32")], 1) for k in M}; big2 = np.concatenate([big, b], 1); print(len(new), "extra companies added to", len(cols), f"| {time.time()-t0:.0f} s", flush=True)
-    pos = {str(d)[:10]: i for i, d in enumerate(dates)}; ev = np.array(sorted({pos[r[1]] for r in rounds() if r[1] in pos})); rep = F.reports(dates, names); O_, X, *_ = F.build(dates, names, M2, ev, rep, big2, outcomes=False); e = np.array([n[0] == "+" for n in names])[O_["si"]]; pr = R["close"].reindex(dates); X["price"][e] = np.log(np.maximum([pr[names[j][1:]].values[t] for t, j in zip(O_["ti"][e], O_["si"][e])], .1))
+    pos = {str(d)[:10]: i for i, d in enumerate(dates)}; ev = np.array(sorted({pos[r[1]] for r in rounds() if r[1] in pos})) if last is None else np.array([len(dates) - 1]); rep = F.reports(dates, names, ext=ext); O_, X, *_ = F.build(dates, names, M2, ev, rep, big2, outcomes=False); e = np.array([n[0] == "+" for n in names])[O_["si"]]; pr = R["close"].reindex(dates); X["price"][e] = np.log(np.maximum([pr[names[j][1:]].values[t] for t, j in zip(O_["ti"][e], O_["si"][e])], .1))
+    if last is not None: return dict(dates=dates, names=names, X=np.column_stack([X[k] for k in X]).astype("float32"), cols=list(X), ti=O_["ti"], si=O_["si"], busy=O_["busy"])
     pickle.dump(dict(dates=dates, names=names, X=np.column_stack([X[k] for k in X]).astype("float32"), cols=list(X), ti=O_["ti"], si=O_["si"], busy=O_["busy"], new=new), open(f"{OUT}/facts.pkl", "wb")); k = O_["busy"] <= 200; print(len(ev), "evenings;", int(k.sum()), "cases on the busy lists;", f"{100 * e[k].mean():.1f} of 100 are companies that are not in my list today; report days known for {100 * float(np.mean(X['known'][k])):.0f} of 100 | {time.time()-t0:.0f} s")
     y = dates.year.values[O_["ti"]]; print({int(q): round(100 * float(e[k & (y == q)].mean()), 1) for q in np.unique(y)}); c = pd.Series([names[j] for j in O_["si"][k & e]]).value_counts(); print("the most frequent of them:", c.head(70).to_dict())
 
