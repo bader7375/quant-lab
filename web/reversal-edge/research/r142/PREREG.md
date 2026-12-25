@@ -44,7 +44,7 @@ Cut-data test (five evenings), made-up market test, second calculation in separa
 
 **My guess:** the forecast finds cheap and dear ones before costs (seven in ten); one of the arms passes all six lines (one in ten).
 
-## Written on 25 December 2026, 20:30 UTC, after the quotes of 2019 were collected and before any result (of any year) was worked out
+## Written on 25 December 2026, 20:15 UTC, after the quotes of 2019 were collected and before any result (of any year) was worked out
 - The source changes its end dates from evening to evening: in 2019 only one in ten of the chosen end dates was quoted again on the next evening. So, as in round 137: the end date nearest to the chosen one, at most 7 days away; the forecast swing is scaled with the root of the time.
 - Line 4: the account books every round when it ends; waiting money earns US bills.
 - Line 5: for A the two things taken out are the S&P 500's move and the result of an S&P straddle at middle prices (the market's own price for size). B and C sell that straddle, so for them it is the S&P's move and the size of the move less its average.

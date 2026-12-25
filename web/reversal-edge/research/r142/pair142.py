@@ -131,7 +131,7 @@ def tv(x):
     x = np.asarray(x, float); x = x[np.isfinite(x)]; return round(float(nw(x, LAG)), 1) if len(x) > 8 else np.nan
 
 
-def line(x, yr): return {w: [round(float(x[(yr >= a) & (yr <= b)].mean()), 2), tv(x[(yr >= a) & (yr <= b)])] for w, (a, b) in WIN.items()}
+def line(x, yr): return {w: [round(float(np.nanmean(x[(yr >= a) & (yr <= b)])), 2), tv(x[(yr >= a) & (yr <= b)])] for w, (a, b) in WIN.items()}
 
 
 def groups(D, kind="30", n=5):
