@@ -1,6 +1,28 @@
 # Reversal Edge, the Fable edition: report (2026-11-12)
 
-## Newest: one night of open research, rounds 113-130 (2026-12-25)
+## Newest: which US shares to favour, rounds 131-135 (2026-12-25)
+You asked: "Now I want to improve picking stocks like saudi for us market in the map. I want somthing to favor stock picks. Something very advanced but not overfitting"
+
+**Five clever scores failed. The simple rebound rule held, so the US map now shows its favourites.** Nothing you trade has changed.
+
+| after 0.4% costs | purchases a year | made money | a favourite | the average share, same days |
+|---|---|---|---|---|
+| 2005-12 | 310 | 66% | +2.17% | +1.54% |
+| 2013-19 | 261 | 68% | +1.43% | +1.01% |
+| **2020-26** | 324 | 65% | **+1.73%** | +1.06% |
+| 2023-26 | 243 | 68% | +2.26% | +1.75% |
+
+Held about 8 trading days. One in three loses. In bad weather since 2023 picking did not help (+4.3% against +4.7%). With double costs little is left of the edge.
+
+| what I tried | what it learned from | why it was dropped |
+|---|---|---|
+| a score from prices (`r131`) | 48 facts, 1.79 million old cases | worked until about 2003, nothing since 2013 |
+| a score from company accounts (`r132`) | 6.8 million official figures | worked until 2015, not after |
+| was there news behind the move? (`r133`) | every company report since 2004 | held fifteen years, then 0 of 6 lines in 2020-26 |
+| a machine that looks for the bounce (`r134`) | 4.2 million cases from 42 countries | the simple rule did better |
+| a mark for every share (`r135`) | the simple rule as a number | 5 of 7 lines, all had to hold |
+
+## One night of open research, rounds 113-130 (2026-12-25)
 You asked: "Find something help the system to make money. Try to make ml to make score based on data that learn from. Try to make advanced indicators etc.."
 27 ideas were tested, each with its rule written down first. **Three came through, 24 did not. Nothing you trade has changed.**
 

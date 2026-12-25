@@ -1,4 +1,4 @@
-# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated 2026-12-25 after rounds 113-130, the night of research)
+# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated 2026-12-25 after rounds 131-135, the US side of the map)
 
 For a new conversation. It holds what is needed to carry on the work, not the story of how we got here. Every fact comes from
 the repo files or from the two 2026-12-23 sessions. Repo `bader7375/quant-lab`, branch **`claude/cool-franklin-k81mby`** (not merged
@@ -44,6 +44,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 | 22 | The **daily updates are silent**: they write to the terminal and say nothing in the chat | 2026-12-24, "Update the data daily on artifact only no need to write anything in the chat." | The page itself shows the date and any problem |
 | 23 | **One night of open research** (rounds 113-130): 27 ideas, learned scores, signals, trades and money. Nothing traded changed; nothing was started | 2026-12-24, "Find something help the system to make money. Try to make ml to make score based on data that learn from. Try to make advanced indicators etc.." | Three came through (section 4, "What the night found"); the page Proof > Ideas shows where each of the others stopped |
 | 24 | **The January rebound is frozen** as tested in round 123 (40 US income funds, or PCEF and XMPT half each; end of December to the first open of February) | 2026-12-25 | It passed all six lines, and three more in 16 older winters. It starts, on paper, only with the user's yes |
+| 25 | **The US side of the map favours shares by the frozen rebound rule** (rounds 107-111, not changed by one number), and by nothing else. Five learned or hand-made US scores were tested and dropped | 2026-12-25, "Now I want to improve picking stocks like saudi for us market in the map. I want somthing to favor stock picks. Something very advanced but not overfitting" | No score for every US share passed its lines (rounds 131-135). The rule's zone passed all four on the map's own kind of list (round 135, part C). A favourite is on paper only |
 
 ---
 
@@ -110,6 +111,12 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 | The January rebound in preferred shares; in Australia, Britain and Canada; in single US shares (plain and learned) | 123, 126, 130 | Too few winters; too uneven; Canada failed its exam (4 of 7 up); single shares are a lottery since 2004 |
 | The fear gauge: buy all income funds when they are unusually cheap | 127 | Fell 40.4% in 2008: it says how frightened savers are, not when they stop |
 | Payouts decided by the board; a learned payout score; yearly payouts with a loose definition | 128 | -0.03% a trade; no gain; 3 of 11 dates were not public in time |
+| **A US stock score from prices**: 48 facts, 1.79 million share-evenings from 1971 on, lines, trees, neural nets, votes that follow what paid lately (21 versions) | 131 | Favourites +1.34 points in 1994-2003, +0.24 in 2004-12, -0.04 in 2013-19. The whole of 1994-2019 had t 4.4 and would have fooled us. 2020-26 not opened |
+| **A US stock score from company accounts**: 6.8 million official figures, 16 facts | 132 | +0.75 points in 2011-15, -0.09 in 2016-19. 2020-26 not opened |
+| **Was there a company report behind the move?** (moves without one come back, moves with one go on) | 133 | True in 2005-19 (t 3.7); in 2020-26 gone: 0 of 6 lines |
+| **A machine that looks for the bounce**: trees taught by 4.2 million cases from 42 countries | 134 | The plain rule did better (+0.26 against +0.17 points in two weeks), and the best picks are worth less than the 0.40 a trade costs |
+| **A mark for every US share** (the plain rule as a number; also joined with the reports) | 135 | 5 of 7 and 4 of 7 lines. Above 0 everywhere, but t 2.1 where 2.5 was asked, and strength alone did as well since 2020 |
+| Choosing among the rebound rule's own buys with that mark | 135 | Helped on the 1,000 most traded, not on the 200. Stopped before 2020-26 |
 
 **Running mistakes not to repeat:**
 - **Yahoo can drop a stock's past.** A refresh overwrote PSNL's history on 2026-12-03, and there was no other copy. `fetch_us.py`
@@ -146,6 +153,9 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 - **A payout date in a list is not a date somebody knew.** Look up when it was announced before calling a payout rule tradable (r128: 3 of 11 were announced after the purchase).
 - **Yahoo rewrites old price levels after later splits.** Never use "price above 3 dollars" or the price level as a fact about the past.
 - **Dubai has four sessions a week in Yahoo since 2022** (Fridays are missing): never decide on "the fifth session of the week".
+- **Know which list you are testing.** The map's "US 200" are the shares with the busiest options, not the most traded: only 50 of them are among the 100 most traded. Rounds 134 and 135 A used the most traded; part C checked the rule again on the right kind of list.
+- **Fifteen good years are not a proof.** Round 133 held all its lines on 2005-19 with t 3.7 and was worth nothing after 2019. No mark goes on a page before years nobody has looked at.
+- **Compare with the average share over the same days.** After a crash every share jumps: the favourites' +4.3% in bad weather since 2023 is less than the +4.7% of the average share.
 - **One wrong price can make a year:** DHY +903% in a day (ten shares put together). Every new price file needs a jump check before the numbers are read.
 
 ---
@@ -166,14 +176,14 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 ### The Fable product (this branch)
 - **Code and records:**
   - `fable/README.md` lists every file.
-  - Rounds `research/r71` to `r130` each have a PREREG.md and a RESULTS.md (r115 holds only calculations).
-  - The open decisions are in `research/PENDING.md` (items 22-30 are the newest).
+  - Rounds `research/r71` to `r135` each have a PREREG.md and a RESULTS.md (r115 holds only calculations).
+  - The open decisions are in `research/PENDING.md` (items 22-31 are the newest).
   - The report is `fable/REPORT.md`; the newest results are `research/r106/RESULTS.md` (the Leaders), `research/r109/RESULTS.md` (Rebound 100, its exam) and
     `research/r111/RESULTS.md` (Rebound 100 on the complete list: the numbers to quote), and `research/r112/RESULTS.md` (weighing a stock: nothing beat the
     stock model alone; what the map's colours rest on). The night of 24 December: `research/r123/RESULTS.md` (the January rebound), `r124` (the whole account part by
-    part), `r114` (the discount rebound), `r129` (the yearly payout climb).
+    part), `r114` (the discount rebound), `r129` (the yearly payout climb). The US side of the map: `research/r135/RESULTS.md` (what may be shown and why), `r131` to `r134` (what failed).
 - **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
-  - Its page is version `1798184157-3bd7` (25 Dec 2026, the January rebound, the discount rebound, "Build your account" and Proof > Ideas), built from `fable/terminal/src/` by `python3 build.py` (never edit
+  - Its page is version `1798201527-653c` (25 Dec 2026, the US side of the map with its favourites), built from `fable/terminal/src/` by `python3 build.py` (never edit
     `fable/terminal/reversal-edge-fable.html` by hand). Update it with the claude-artifacts publish tools and that version as the base.
   - Screens: **Today**, **Stocks** (Map | Blocks | List | Companies), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
     rule, the mixer), **Proof** (Tests | Ideas | Storms | Leaders | Choices | Record), and four pages opened from Strategies: **Build your account** (`#account`), **The January rebound** (`#january`),
@@ -191,7 +201,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   - `lab/january` (version 3, final for this winter): 21 winters, the exam, and the list of 40 funds for Mon 28 Dec. Made by `fable/january.py fetch | list` (proof numbers: `january_proof.json`, from
     `research/r123/doc123.py`). Its field `paper` is empty: nothing is started (`START = None` in `january.py`).
   - `lab/discount` (version 1): the discount rebound's exam and trades (`fable/discount.py`, `FIRST = None`: not started). `lab/whole` (version 1): 176 accounts for "Build your account"
-    (`research/r124/account124.py`). `lab/ideas` (version 1): the 27 ideas of the night and the payout climb (`fable/ideas.py`; it refuses to write a number that does not stand in its round's results).
+    (`research/r124/account124.py`). `lab/ideas` (version 2): the 33 ideas since 24 December and the payout climb (`fable/ideas.py`; it refuses to write a number that does not stand in its round's results).
   - Always re-read the versions from a listing before writing. `prefs/*` are the user's own bookmarks: leave them.
 - **The 24 Dec close** (read from `fable/latest`): deep storm, market momentum -2.59, the 63rd session. **The market model turned negative** (-0.016), so the plan
   waits even if a stock reaches its buy price. No signal. Nearest to the line: 1030 (stretch -2.20).
@@ -208,6 +218,22 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 - **The checks at the 23 Dec close** (the first session's daily run): US round 84 reproduces; the trend book differs from round 104 in 28 of
   704 trades (all June 2019, one extra storm day); trend + ranker differs from round 105 in 11 of 598; the live list check says DIFFERENT
   (live 4001, 6010; Fable view 4001, 4031, 6004).
+
+### The US side of the map (rounds 131-135, 25 December 2026; paper only)
+- **What it shows:** the frozen rebound rule of rounds 107-111 on the 198 shares of the US list. Calm weather: the strongest fifth of six months after a 3-day fall of 1.5 usual moves; other weather: a stretch of -2.22 or lower.
+  A share inside is a "favourite". Also: the close that would make a share one, the running ones with the close that sells them, any evening of the last year with what came next, a report card of every favourite of the last year, and the five dropped scores.
+- **The proof** (stand-in list: each evening 200 of the 1,000 most traded, by money traded x square root of the daily swing; after 0.4% costs; the average share is before costs):
+  | | buys a year | won | favourite | average share, same days |
+  |---|---|---|---|---|
+  | 2005-12 | 310 | 66% | +2.17% | +1.54% |
+  | 2013-19 | 261 | 68% | +1.43% | +1.01% |
+  | 2020-26 | 324 | 65% | +1.73% | +1.06% |
+  | 2023-26 | 243 | 68% | +2.26% | +1.75% |
+- **Weak spots, said on the page:** in bad weather since 2023 picking did not help (+4.3% against +4.7%); with 0.8% costs little is left of the edge (+1.40% against +1.23%); 1 in 3 loses; dead companies are missing.
+- **It is worked out in the page itself** from `uschart` (380 sessions): `47-usfacts.js` (the engine), `48-usmap.js` (the screen), `46-usnumbers.js` (written by `research/r135/page135.py`, never by hand). `python3 fable/terminal/src/test_usmap.py [store]`
+  compares every number with the same rule in Python. No document and no scheduled task was added. **Seal: 25 December 2026** (`UR.seal`): evenings from then on were never seen; the rule's numbers may not change after it without moving the seal.
+- **Time:** the favourites of an evening appear with the 16:55 refresh, about half an hour before New York opens (17:30 Riyadh). **From 14 March 2027 New York opens at 16:30 Riyadh, before that refresh.** The cure is decision e below.
+- **`data.sec.gov`** (company accounts and report dates) answers a plain client; `www.sec.gov` refuses it with 403, so purchases by bosses were never tested. Do not go around it.
 
 ### What the night found (rounds 113-130, 24-25 December 2026; paper only, nothing started)
 1. **The January rebound (r123, checked on 16 older winters in r125): all lines hold.** American savers sell their losers in December to pay less tax; it pushes closed-end funds below what they own. Buy on the
@@ -288,6 +314,9 @@ The whole account, growth a year / worst fall (r124; information only, partly lu
 - **Rounds 113-130's data** is not in the repo either (Yahoo prices of funds, foreign shares and payouts, in `<work>/../r113` ... `r130`). Each round's folder has its own `fetch*.py` where it needs one. Guards again keep
   the exam years closed: `R114_OPEN=1` (rounds 114, 115, 118, 120, 123, 124), `R117_OPEN`, `R121_OPEN` with `R121_FIX=1` for the repaired payouts, `R126_OPEN`, `R128_OPEN` (rounds 128 and 129), and `R130_OPEN`, never to be set:
   round 130 stopped before its exam.
+- **Rounds 131-135's data** is not in the repo (about 10 GB in `<work>/../r131` ... `r134`): Yahoo prices of the US list of round 111 and of 41 other countries, and the company accounts and report dates of `data.sec.gov` (`r132/filings132.py`, `r133/filings133.py`;
+  a plain client, at most 7 requests a second). `R131_OPEN=1` opens 2020-26 (set only for the exams of rounds 133 and 135; rounds 131, 132 and 134 never opened them). `R131_END=<day>` cuts every file at a day: that is how the no-look-ahead checks
+  (`r131/cut131.py`, `r133/cut133.py`, `r135/cut135.py`) are run. Run the open steps one at a time (memory).
 
 ### Open decisions (each needs the user's yes; nothing changes without it)
 **New (PENDING 30, 2026-12-25), the first one has a date:**
@@ -297,6 +326,8 @@ The user answered on 2026-12-25: **"Keep these pending ask me later."** So none 
 - **b. The discount rebound on paper** (a daily list for US funds), knowing that one line failed.
 - **c. The payout climb on paper** in Kuwait, Dubai and Qatar from February 2027 (each date looked up by hand).
 - **d. A phone message** from the morning update on days when Strategy A has something to buy or sell.
+- **e. (PENDING 31, asked for the first time on 2026-12-25) The US prices with the 07:20 morning update too**, so that the favourites are ready at breakfast and not only at 16:55. It changes a scheduled task. With a yes: run `fable/run_us.sh` inside the morning update, let `upload_plan.py`
+  choose the documents (`us`, `uschart`), change the stored text (`fable/schedule_prompt_morning.txt`), rehearse it once without writing. The 16:55 task then finds the same close stored and skips the US part (`upload_plan.py` does that already). Needed before 14 March 2027 in any case.
 
 **Older:**
 0. **Rebound 100** (PENDING 28, 2026-12-24; the user is "not deciding yet"): its daily paper list
@@ -317,13 +348,13 @@ The user answered on 2026-12-25: **"Keep these pending ask me later."** So none 
    - options 1, 7 and 8, saved on 2026-11-07.
 
 ### The next step
-**For the user:** decision a has a date (Mon 28 December 2026, 17:30 Riyadh). The rest can wait: b, c, d, then 0, 1, 2 and 3-5, with a plain yes or no.
+**For the user:** decision a has a date (Mon 28 December 2026, 17:30 Riyadh). The rest can wait: b, c, d, e (before 14 March 2027), then 0, 1, 2 and 3-5, with a plain yes or no.
 
 **For a new session, in this order:**
 1. **Read** this file, then `FABLE_PROMPT.md` (the brief), `fable/README.md`, `research/PENDING.md`, `research/r106/RESULTS.md`,
-   `research/r109/RESULTS.md`, `research/r111/RESULTS.md`, `research/r112/RESULTS.md`, `research/r123/RESULTS.md`, `research/r124/RESULTS.md` and `research/r129/RESULTS.md`.
+   `research/r109/RESULTS.md`, `research/r111/RESULTS.md`, `research/r112/RESULTS.md`, `research/r123/RESULTS.md`, `research/r124/RESULTS.md`, `research/r129/RESULTS.md` and `research/r135/RESULTS.md`.
 2. **Work on branch `claude/cool-franklin-k81mby`.** The daily task still takes its code from `claude/bold-hamilton-txnvqu` until decision 2.
-   New research goes in `research/r131` onward.
+   New research goes in `research/r136` onward.
 3. **Rebuild a work folder and reproduce first:** `planbook.py`'s live numbers, round 104's 704 trades (expect the June 2019 difference),
    and `fable/leadersbook.py check` (following the daily orders must give exactly the tested trades).
 4. **Write PREREG.md before any new rule.**
@@ -336,7 +367,8 @@ The user answered on 2026-12-25: **"Keep these pending ask me later."** So none 
    - After the night of 24 December also opened: closed-end funds 2020-26 (114, 118, 123) and the income funds' winters since 1989 (125), Canadian funds 2019-26 (126), preferred shares and small bonds 2020-26 (117),
      the Gulf score and book 2020-26 (121), yearly payouts in Saudi Arabia, the Gulf and 20 other countries to December 2026 (128, 129), wide trend and sector books (113).
      **Still closed for their own question (2020-26):** crash protection, the storm-over score and the big-move score (116), other learners (119), Strategy A in the Gulf (122), Australia and Britain after the tax
-     year (126), the fear gauge (127), the January rebound in single US shares (130).
+     year (126), the fear gauge (127), the January rebound in single US shares (130), the US scores from prices (131) and from accounts (132), the bounce machine alone (134).
+   - Rounds 133 and 135 opened 2020-26 for US shares ranked 1 to 2,000: company reports, the rebound rule as a mark, strength, dips. Nothing of that kind can be judged on those years again. The judge of the favourites is the page's report card from 25 December 2026 on.
    - 2020-26 has been opened for the trend family (104-105), the stock-model leaders (27, 45, 106), the short and relief-day family (100-103),
      and the swing's exit. New versions of those can be judged only on 2004-19 and on the forward record: the `days/` documents and the paper books.
 5. **Leads in the records** (notes, not orders):

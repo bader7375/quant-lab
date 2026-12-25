@@ -29,7 +29,7 @@ scheduled tasks are untouched.
 | `reboundbook.py` | the Rebound screen's picture book, made once from the tested accounts: 55 years, 99 mixes with the Saudi plan, crash numbers, the last 60 trades with their price paths (`lab/rebound`) |
 | `january.py`, `january_proof.json`, `test_january.py` | **the January rebound** (rounds 123 and 125, 2026-12-25), not started: `fetch` (prices and worths of 572 US closed-end funds), `list` (the 40 funds for this winter and `lab/january`), `show`; the proof numbers come from `research/r123/doc123.py`. `python3 test_january.py` (27 checks), `test_january.py replay` (every past winter rebuilt day by day) |
 | `discount.py`, `test_discount.py` | **the discount rebound** (round 114), not started: the nightly list of the learned score, and the document `lab/discount` |
-| `ideas.py` | the document `lab/ideas` for Proof > Ideas: 27 ideas, where each one stopped, the learned scores, the yearly payout climb. It writes nothing when a number in its text does not stand in the results of its round |
+| `ideas.py` | the document `lab/ideas` for Proof > Ideas: 33 ideas since 24 December 2026, where each one stopped, the learned scores, the yearly payout climb. It writes nothing when a number in its text does not stand in the results of its round |
 | `morning.py`, `schedule_prompt_morning.txt` | **the morning update** (2026-12-24; Monday to Saturday 07:20 Riyadh, silent): Rebound 100's paper list, the copy of your positions, and the status the page shows |
 | `daily_end.py`, `schedule_prompt.txt`, `schedule_prompt_old.txt` | the 16:55 refresh: its last step (positions, check against the live list, status), its new silent text, and the text that is stored until you have it changed |
 | `updatelog.py`, `test_daily.py` | the small status document each run leaves for the page, and the checks of both daily updates (`python3 test_daily.py`) |
@@ -101,6 +101,8 @@ One page, five screens, made for the phone, light and dark. The source is in `te
   - under the stock you tap: the ground it stands on, its ten look-alikes, a scale with the six facts that held, and a check-up of the company's last four yearly accounts;
   - **the report card** marks the colours and the scale week by week. Grey bars are weeks that helped to make the recipe; blue bars, from the end of February 2027, are the real test;
   - everything that was tested and what fell off. Source: `41-weights.js` (written by `research/r112/page112.py`, never by hand), `42-ground.js`, `43-scale.js`, `44-blocks.js`, `45-card.js`.
+  - **the US side** (2026-12-25, rounds 131-135) shows which shares the frozen rebound rule favours tonight: the marked area, the price that would make a share a favourite, what to do with the running ones, any evening of the last year and what came
+    next, the proof by years, and the five scores that were dropped. Worked out in the page from the daily prices. Source: `46-usnumbers.js` (written by `research/r135/page135.py`, never by hand), `47-usfacts.js`, `48-usmap.js`; test: `terminal/src/test_usmap.py`.
 - **Chart**: candles on a canvas: drag, pinch, tap a day. Four ready views (Simple, Storm plan, Trend, All) and 16 layers you can
   switch by hand. A slider tries a close for tomorrow and says what your plan would do. Below: the verdict, what matters most in
   order, the rest of the trade, the company, and what each rule did in this stock. Full screen, also sideways.
@@ -120,7 +122,7 @@ One page, five screens, made for the phone, light and dark. The source is in `te
   wrong. A card on Today shows it when the window is near. Source: `83-january.js`.
 - **The discount rebound** (`#discount`): how a fund and its worth drift apart, the learned score, its trades and its failed line. Source: `82-discount.js`.
 - **Build your account** (`#account`): your plan and five tested parts, each on or off, with growth, worst fall, year by year and what you would have to do. 176 accounts, all computed in `research/r124`. Source: `84-account.js`.
-- **Proof > Ideas** (`#proof-ideas`): the 27 ideas of the night of 24 December 2026 as drops that fall through three sieves, what the learned scores could do, the yearly payout climb, lessons and mistakes. Source: `75-ideas.js`.
+- **Proof > Ideas** (`#proof-ideas`): the 33 ideas since the night of 24 December 2026 as drops that fall through three sieves, what the learned scores could do, the yearly payout climb, lessons and mistakes. Source: `75-ideas.js`.
 
 These documents are extra in the terminal's database. All are optional; the page says so when one is missing:
 - `lab/january` (`january.py list`), `lab/discount` (`discount.py`), `lab/whole` (`research/r124/account124.py`) and `lab/ideas` (`ideas.py`): written by hand after the night of 24 December 2026; nothing renews them by itself.
