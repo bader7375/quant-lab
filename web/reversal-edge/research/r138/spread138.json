@@ -1,0 +1,400 @@
+{
+ "C: broad funds, dials on": {
+  "2020-26": {
+   "evenings": 107,
+   "trades": 260,
+   "mean": 1.95,
+   "t": 1.2,
+   "won": 91,
+   "worst": -89.5,
+   "account": 10.6,
+   "fall": 9.6
+  },
+  "2023-26": {
+   "evenings": 44,
+   "trades": 111,
+   "mean": 1.84,
+   "t": 0.9,
+   "won": 91,
+   "worst": -75.3,
+   "account": 4.0,
+   "fall": 3.8
+  }
+ },
+ "dials off": {
+  "2020-26": {
+   "evenings": 72,
+   "trades": 168,
+   "mean": -1.3,
+   "t": -0.4,
+   "won": 86,
+   "worst": -100.0,
+   "account": -5.1,
+   "fall": 12.5
+  },
+  "2023-26": {
+   "evenings": 56,
+   "trades": 126,
+   "mean": 0.49,
+   "t": 0.3,
+   "won": 88,
+   "worst": -83.8,
+   "account": 1.2,
+   "fall": 4.2
+  }
+ },
+ "always": {
+  "2020-26": {
+   "evenings": 179,
+   "trades": 428,
+   "mean": 0.64,
+   "t": 0.4,
+   "won": 89,
+   "worst": -100.0,
+   "account": 4.9,
+   "fall": 12.5
+  },
+  "2023-26": {
+   "evenings": 100,
+   "trades": 237,
+   "mean": 1.09,
+   "t": 0.7,
+   "won": 89,
+   "worst": -83.8,
+   "account": 5.3,
+   "fall": 5.5
+  }
+ },
+ "dials on, without the bought put": {
+  "2020-26": {
+   "evenings": 107,
+   "trades": 313,
+   "mean": 0.37,
+   "t": 5.1,
+   "won": 90,
+   "worst": -3.1,
+   "account": 2.0,
+   "fall": 0.2
+  },
+  "2023-26": {
+   "evenings": 44,
+   "trades": 129,
+   "mean": 0.29,
+   "t": 2.9,
+   "won": 91,
+   "worst": -3.1,
+   "account": 0.6,
+   "fall": 0.2
+  }
+ },
+ "always, without the bought put": {
+  "2020-26": {
+   "evenings": 180,
+   "trades": 521,
+   "mean": 0.18,
+   "t": 0.8,
+   "won": 90,
+   "worst": -31.4,
+   "account": 1.6,
+   "fall": 2.2
+  },
+  "2023-26": {
+   "evenings": 101,
+   "trades": 290,
+   "mean": 0.23,
+   "t": 2.5,
+   "won": 90,
+   "worst": -3.6,
+   "account": 1.2,
+   "fall": 0.2
+  }
+ },
+ "dials on, one evening late": {
+  "2020-26": {
+   "evenings": 107,
+   "trades": 256,
+   "mean": 1.71,
+   "t": 0.8,
+   "won": 88,
+   "worst": -80.3,
+   "account": 9.1,
+   "fall": 14.0
+  },
+  "2023-26": {
+   "evenings": 44,
+   "trades": 105,
+   "mean": 2.78,
+   "t": 1.2,
+   "won": 91,
+   "worst": -80.3,
+   "account": 6.1,
+   "fall": 4.0
+  }
+ },
+ "dials on, double cost": {
+  "2020-26": {
+   "evenings": 107,
+   "trades": 232,
+   "mean": 1.94,
+   "t": 1.2,
+   "won": 91,
+   "worst": -89.5,
+   "account": 10.5,
+   "fall": 8.5
+  },
+  "2023-26": {
+   "evenings": 44,
+   "trades": 103,
+   "mean": 1.74,
+   "t": 0.8,
+   "won": 91,
+   "worst": -76.2,
+   "account": 3.8,
+   "fall": 3.8
+  }
+ },
+ "always, one evening late": {
+  "2020-26": {
+   "evenings": 180,
+   "trades": 419,
+   "mean": 1.33,
+   "t": 0.7,
+   "won": 89,
+   "worst": -100.0,
+   "account": 11.6,
+   "fall": 13.5
+  },
+  "2023-26": {
+   "evenings": 101,
+   "trades": 232,
+   "mean": 2.44,
+   "t": 1.4,
+   "won": 93,
+   "worst": -85.2,
+   "account": 12.7,
+   "fall": 6.9
+  }
+ },
+ "always, double cost": {
+  "2020-26": {
+   "evenings": 178,
+   "trades": 380,
+   "mean": 0.41,
+   "t": 0.2,
+   "won": 89,
+   "worst": -100.0,
+   "account": 2.7,
+   "fall": 12.5
+  },
+  "2023-26": {
+   "evenings": 99,
+   "trades": 217,
+   "mean": 0.67,
+   "t": 0.4,
+   "won": 90,
+   "worst": -99.5,
+   "account": 3.0,
+   "fall": 5.3
+  }
+ },
+ "17 industry funds, dials on": {
+  "2020-26": {
+   "evenings": 104,
+   "trades": 610,
+   "mean": -4.7,
+   "t": -1.8,
+   "won": 79,
+   "worst": -91.5,
+   "account": -22.3,
+   "fall": 25.2
+  },
+  "2023-26": {
+   "evenings": 43,
+   "trades": 213,
+   "mean": -8.04,
+   "t": -1.9,
+   "won": 77,
+   "worst": -91.5,
+   "account": -16.2,
+   "fall": 16.3
+  }
+ },
+ "17 industry funds, always": {
+  "2020-26": {
+   "evenings": 174,
+   "trades": 918,
+   "mean": -5.36,
+   "t": -2.2,
+   "won": 78,
+   "worst": -100.0,
+   "account": -38.3,
+   "fall": 38.3
+  },
+  "2023-26": {
+   "evenings": 97,
+   "trades": 435,
+   "mean": -5.41,
+   "t": -1.8,
+   "won": 80,
+   "worst": -100.0,
+   "account": -23.7,
+   "fall": 23.8
+  }
+ },
+ "years": {
+  "2020": {
+   "on": {
+    "evenings": 18,
+    "trades": 43,
+    "mean": 7.71,
+    "t": 10.6,
+    "won": 98,
+    "worst": -7.8,
+    "account": 7.2,
+    "fall": 0.4
+   },
+   "always": {
+    "evenings": 27,
+    "trades": 68,
+    "mean": -1.82,
+    "t": -0.2,
+    "won": 87,
+    "worst": -100.0,
+    "account": -2.8,
+    "fall": 12.5
+   }
+  },
+  "2021": {
+   "on": {
+    "evenings": 24,
+    "trades": 51,
+    "mean": 3.04,
+    "t": 1.6,
+    "won": 96,
+    "worst": -46.2,
+    "account": 3.7,
+    "fall": 2.3
+   },
+   "always": {
+    "evenings": 26,
+    "trades": 55,
+    "mean": 3.19,
+    "t": 1.7,
+    "won": 96,
+    "worst": -46.2,
+    "account": 4.2,
+    "fall": 2.3
+   }
+  },
+  "2022": {
+   "on": {
+    "evenings": 21,
+    "trades": 55,
+    "mean": -4.03,
+    "t": -0.7,
+    "won": 82,
+    "worst": -89.5,
+    "account": -4.3,
+    "fall": 8.2
+   },
+   "always": {
+    "evenings": 26,
+    "trades": 68,
+    "mean": -1.08,
+    "t": -0.2,
+    "won": 85,
+    "worst": -89.5,
+    "account": -1.6,
+    "fall": 8.0
+   }
+  },
+  "2023": {
+   "on": {
+    "evenings": 13,
+    "trades": 38,
+    "mean": 2.29,
+    "t": 0.6,
+    "won": 89,
+    "worst": -40.8,
+    "account": 1.5,
+    "fall": 3.2
+   },
+   "always": {
+    "evenings": 26,
+    "trades": 69,
+    "mean": 2.47,
+    "t": 1.2,
+    "won": 91,
+    "worst": -40.8,
+    "account": 3.2,
+    "fall": 3.2
+   }
+  },
+  "2024": {
+   "on": {
+    "evenings": 3,
+    "trades": 9,
+    "mean": 5.62,
+    "t": 10.7,
+    "won": 100,
+    "worst": 3.7,
+    "account": 0.8,
+    "fall": 0.0
+   },
+   "always": {
+    "evenings": 25,
+    "trades": 55,
+    "mean": 3.22,
+    "t": 5.0,
+    "won": 93,
+    "worst": -6.8,
+    "account": 4.1,
+    "fall": 0.3
+   }
+  },
+  "2025": {
+   "on": {
+    "evenings": 14,
+    "trades": 32,
+    "mean": 3.62,
+    "t": 1.6,
+    "won": 94,
+    "worst": -20.5,
+    "account": 2.6,
+    "fall": 1.3
+   },
+   "always": {
+    "evenings": 26,
+    "trades": 60,
+    "mean": 1.71,
+    "t": 0.4,
+    "won": 92,
+    "worst": -83.8,
+    "account": 2.1,
+    "fall": 5.5
+   }
+  },
+  "2026": {
+   "on": {
+    "evenings": 14,
+    "trades": 32,
+    "mean": -1.16,
+    "t": -0.2,
+    "won": 88,
+    "worst": -75.3,
+    "account": -0.9,
+    "fall": 3.8
+   },
+   "always": {
+    "evenings": 23,
+    "trades": 53,
+    "mean": -3.49,
+    "t": -0.8,
+    "won": 81,
+    "worst": -75.3,
+    "account": -4.1,
+    "fall": 5.2
+   }
+  }
+ }
+}

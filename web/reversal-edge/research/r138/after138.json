@@ -1,0 +1,158 @@
+{
+ "january": {
+  "2020": "A10",
+  "2021": "A10",
+  "2022": "A10",
+  "2023": "A8",
+  "2024": "A8",
+  "2025": "A8",
+  "2026": "A10"
+ },
+ "january result": {
+  "2020-26": {
+   "growth": 4.54,
+   "fall": 9.5,
+   "above": 1.82,
+   "t": 1.0,
+   "night": -3.9,
+   "ratio": 0.19
+  },
+  "2023-26": {
+   "growth": 5.53,
+   "fall": 6.6,
+   "above": 1.21,
+   "t": 0.5,
+   "night": -3.9,
+   "ratio": 0.18
+  }
+ },
+ "together": {
+  "S&P 500 alone": {
+   "2020-26": {
+    "growth": 14.39,
+    "fall": 33.8,
+    "above": 11.67,
+    "t": 1.9,
+    "night": -12.0,
+    "ratio": 0.35
+   },
+   "2023-26": {
+    "growth": 19.76,
+    "fall": 18.7,
+    "above": 15.44,
+    "t": 2.3,
+    "night": -6.0,
+    "ratio": 0.82
+   }
+  },
+  "steered S&P 500 (B2)": {
+   "2020-26": {
+    "growth": 10.07,
+    "fall": 19.5,
+    "above": 7.35,
+    "t": 1.7,
+    "night": -4.5,
+    "ratio": 0.38
+   },
+   "2023-26": {
+    "growth": 14.86,
+    "fall": 15.3,
+    "above": 10.54,
+    "t": 1.9,
+    "night": -4.5,
+    "ratio": 0.69
+   }
+  },
+  "constant share of the same size": {
+   "2020-26": {
+    "growth": 12.41,
+    "fall": 27.0,
+    "above": 9.69,
+    "t": 1.9,
+    "night": -9.1,
+    "ratio": 0.36
+   },
+   "2023-26": {
+    "growth": 17.54,
+    "fall": 16.3,
+    "above": 13.22,
+    "t": 2.3,
+    "night": -5.1,
+    "ratio": 0.81
+   }
+  },
+  "80% S&P 500, 20% bills": {
+   "2020-26": {
+    "growth": 12.32,
+    "fall": 27.7,
+    "above": 9.6,
+    "t": 1.9,
+    "night": -9.6,
+    "ratio": 0.35
+   },
+   "2023-26": {
+    "growth": 16.71,
+    "fall": 15.1,
+    "above": 12.39,
+    "t": 2.3,
+    "night": -4.8,
+    "ratio": 0.82
+   }
+  },
+  "80% S&P 500, 20% insurance seller (A10)": {
+   "2020-26": {
+    "growth": 13.78,
+    "fall": 27.7,
+    "above": 11.06,
+    "t": 1.9,
+    "night": -9.6,
+    "ratio": 0.4
+   },
+   "2023-26": {
+    "growth": 17.74,
+    "fall": 18.1,
+    "above": 13.42,
+    "t": 2.0,
+    "night": -6.6,
+    "ratio": 0.74
+   }
+  },
+  "80% steered, 20% insurance seller": {
+   "2020-26": {
+    "growth": 10.27,
+    "fall": 20.2,
+    "above": 7.55,
+    "t": 1.7,
+    "night": -6.6,
+    "ratio": 0.37
+   },
+   "2023-26": {
+    "growth": 13.85,
+    "fall": 15.2,
+    "above": 9.53,
+    "t": 1.6,
+    "night": -6.6,
+    "ratio": 0.63
+   }
+  }
+ },
+ "link": 0.49,
+ "insurance or market": {
+  "2020-26": {
+   "evenings": 1108,
+   "all_a_year": 1.94,
+   "market_part": 2.71,
+   "left": -0.77,
+   "t": -0.6,
+   "beta": 0.34
+  },
+  "2023-26": {
+   "evenings": 489,
+   "all_a_year": 1.27,
+   "market_part": 3.65,
+   "left": -2.38,
+   "t": -2.0,
+   "beta": 0.39
+  }
+ }
+}
