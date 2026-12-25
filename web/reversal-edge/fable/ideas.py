@@ -1,4 +1,4 @@
-"""The document lab/ideas for the terminal's page Proof > Ideas: every idea of the night of 24 December 2026 (rounds 113 to 130), where it stopped, what the learned scores could do, and the yearly payout climb.
+"""The document lab/ideas for the terminal's page Proof > Ideas: every idea since the night of 24 December 2026 (rounds 113 to 135), where it stopped, what the learned scores could do, and the yearly payout climb.
 
     python3 ideas.py          checks every number and writes $RE_WORK/fable/lab_ideas.json
 
@@ -33,6 +33,12 @@ IDEAS = [
      "A lottery: 9 of 15 winters up, the worst −19.7%. A share that lost half of its price may simply be worth half.", ""),
     ("singles", "s", 1, "130", "", "A January score for single shares", "A score with 25 facts: which fallen shares come back in January?",
      "It had learned the winters before 2004 well. Then it stopped working: +0.9% a winter, the worst −13.1%.", ""),
+    ("usprice", "s", 1, "131", "", "A US score from prices", "48 facts from the prices of 2,674 US shares. A machine learned them anew every January.",
+     "Its favourites beat the average share by +1.34 points in 1994–2003 and by +0.24 in 2004–12. In 2013–19 it was −0.04: used up.", ""),
+    ("usbooks", "i", 1, "132", "", "A US score from company accounts", "16 facts about each US company, from 6.8 million figures in official reports.",
+     "Good companies beat the average share by +0.75 points in 2011–15. In 2016–19 it was −0.09: used up too.", ""),
+    ("usbounce", "s", 1, "134", "", "A machine that looks for the bounce", "Which US shares jump in the next two weeks? Decision trees taught by 4.2 million old cases from 42 countries.",
+     "The simple rule of the map did better: +0.26 points against +0.17. And its best picks were worth +0.31 points in 2013–19, when a trade costs 0.40.", ""),
     ("mix", "m", 2, "113", "", "A bit of everything", "Waiting money in whatever is rising: bonds, gold, property, commodities, shares.",
      "+3.9% a year in 2020–26, with a fall of 13.0% on the way. Safe US bills gave +2.7% without any fall. It beat only 42% of random mixes.", ""),
     ("sectors", "t", 2, "113", "", "The five strongest sectors", "US shares, always the five strongest sectors, out in storms.",
@@ -55,6 +61,10 @@ IDEAS = [
      "705 Saudi trades since 2020: −0.03% each after costs.", ""),
     ("prefs", "t", 2, "123", "", "January in preferred shares", "The January rebound with preferred shares and small bonds.",
      "+4.6% a winter against +1.0% in the other months. But only 9 winters have enough of them, so it is not proven.", ""),
+    ("usnews", "i", 2, "133", "", "Was there news behind the move?", "A US share that falls without a company report should come back. One that falls with a report should fall on.",
+     "True from 2005 to 2019, by +0.19 points in four weeks. In the years it had never seen 0 of 6 lines held.", ""),
+    ("usmark", "i", 2, "135", "", "A mark for every US share", "The simple rule of the map as a number for every share, from best to worst.",
+     "Its favourites beat the average share by +0.32 points in two weeks, and it worked in 31 of 36 other countries. But strength alone did +0.36. 5 of 7 lines held, and all had to.", ""),
     ("discount", "s", 3, "114", "Discount rebound", "The discount rebound", "A score with 51 indicators picks US funds of bonds that cost much less than what is inside them.",
      "The strongest learned score so far: +11.0% a year in 2020–26 with a worst fall of 14.8%. But together with Rebound 100 the account fell 23.2%, and 16.9% was the limit. Both fall in the same weeks.", "discount"),
     ("payout1", "t", 3, "128", "Payouts, first rule", "Payouts, the first rule", "Buy seven sessions before the payout of a company that pays once or twice a year.",
@@ -63,20 +73,23 @@ IDEAS = [
      "+2.30% a winter in the years it had never seen, 6 of 7 up. A copy that needs only prices lost money in 3 of 37 winters since 1989.", "january"),
     ("climb", "t", 4, "129", "Payout climb", "The yearly payout climb", "Companies that pay once a year. Bought seven sessions before the payout date, sold that morning.",
      "+1.18% a trade after costs in Kuwait, Dubai and Qatar, 45 to 55 trades a year. Close to nothing in Saudi Arabia since 2020.", "climb"),
+    ("uszone", "t", 4, "135", "US favourites", "The US favourites", "The rule of Rebound 100, not changed by one number, on the shares of the US map: strong shares after a 3-day fall, deep falls in bad weather.",
+     "+1.73% a purchase after costs in 2020–26, against +1.06% for the average share. A small gain: 1 in 3 purchases loses money, and costs decide.", "usmap"),
     ("safe", "m", 4, "113 124", "Safe fund", "A safe fund for the waiting money", "Most of your money waits for the next storm. In a safe fund it earns what the central bank pays.",
      "No skill needed. Your plan alone made +1.1% a year in 2020–26. With a safe fund it would have been +3.7%.", "account"),
 ]
 # the learned scores that reached the unseen years: name, link with what came next in 2020-26, colour (0 no, 1 partly, 2 in use), what followed, round
 SCORES = [["The twins", .214, 0, "the account fell too deep", "117"], ["The discount rebound", .214, 1, "earned money, one line failed", "114"], ["Your score, also taught by the Gulf", None, 0, "better order, failed two lines of its exam", "121"], ["The score on your stock map", None, 2, "in use, it explains a stock", "121"], ["A score for the Gulf", None, 0, "right order, but luck earned almost as much", "121"]]
-LESSONS = [["A reason beats a pattern.", "The two trades that came through have a reason that comes back every year: people who must sell in December, and people who want the payout."],
+LESSONS = [["A reason beats a pattern.", "The trades that came through have a reason that comes back: people who must sell in December, people who want the payout, people who sell in fright after a sharp fall."],
            ["A right order is not yet money.", "The Gulf score put the shares in the right order in unseen years, and random books earned almost as much. The big gains came from a few wild shares, and luck finds those too."],
            ["Your stock score needs new facts, not a cleverer machine.", "Longer history, nine more facts, neural nets, foreign lessons: none of them passed its exam. The lessons from the Gulf came closest."],
-           ["What everybody knows gets used up.", "The January rebound in single shares was strong before 2004 and is a lottery now."],
+           ["What everybody knows gets used up.", "The January rebound in single shares was strong before 2004 and is a lottery now. Company reports told where a US share would go until 2019, and nothing since."],
            ["The surest extra money is the dullest.", "Let the waiting money rest in a safe fund, for example a riyal murabaha fund. It needs no forecast at all."]]
 MISTAKES = [["Payouts counted twice.", "In Dubai 22 payouts were in my prices two times. The first number for the Gulf, +1.77% a trade, was too good. It is +1.36%, and +1.18% in the strictest count.", "129"],
             ["Payouts that were missing.", "The price files of Kuwait held every payout 1000 times too small. All Gulf tests were run again. GULF3", "121"],
             ["Dates from the future.", "3 of 11 payout dates were not public yet when my first rule bought. So that rule failed, and a stricter one took its place.", "128"],
-            ["One wrong price.", "It rose +903% in a day and made one January look like +23.5%. The true number was +1.0%.", "125"]]
+            ["One wrong price.", "It rose +903% in a day and made one January look like +23.5%. The true number was +1.0%.", "125"],
+            ["The wrong list.", "My US tests used the shares with the most trading. The map shows others: those with the busiest options. So the rule was checked again on that kind of list before anything was painted.", "135"]]
 ACCT = [["your plan alone", [2.6, 5.9], [1.1, 3.8], [.9, 3.4]], ["with the Saudi payouts", [3.3, 6.0], [1.1, 3.8], [.9, 3.4]], ["with the Gulf payouts", [3.6, 6.0], [3.1, 4.0], [3.3, 3.4]], ["the same at double costs", [3.2, 6.3], [2.5, 4.2], [2.7, 3.4]], ["the same, sold at the close", [3.4, 6.0], [2.1, 4.4], [2.1, 3.4]]]
 
 
@@ -115,7 +128,7 @@ def build():
     bad += [(s[0], s[1]) for s in sc if not re.search(rf"(?<!\d){s[1]:.3f}(?!\d)", source(s[4], EXAMS))]; bad += [(a[0], x) for a in ACCT for p in a[1:] for x in [f"{p[0]:+.1f} / {p[1]:.1f}"] if x not in source("129")]
     P = json.load(open(os.path.join(R, "r129", "path129.json"), encoding="utf-8")); a, b = P["k"].index(-10), P["k"].index(6) + 1; cut = lambda v: v[a:b]
     climb = {"k": cut(P["k"]), "gulf": cut(P["all"]["gulf"]), "saudi": cut(P["all"]["saudi"]), "gulf20": cut(P["since20"]["gulf"]), "saudi20": cut(P["since20"]["saudi"]), "n": P["n"], "trades": P["trades"], "acct": ACCT, "per": ["2013-19", "2020-26", "2023-26"]}
-    return {"v": 1, "asof": "2026-12-24", "made": "2026-12-25", "kinds": KINDS, "gates": GATES, "rows": rows, "scores": sorted(sc, key=lambda s: -s[1]), "climb": climb, "lessons": LESSONS, "mistakes": mis}, bad
+    return {"v": 1, "asof": "2026-12-25", "made": "2026-12-25", "kinds": KINDS, "gates": GATES, "rows": rows, "scores": sorted(sc, key=lambda s: -s[1]), "climb": climb, "lessons": LESSONS, "mistakes": mis}, bad
 
 
 if __name__ == "__main__":

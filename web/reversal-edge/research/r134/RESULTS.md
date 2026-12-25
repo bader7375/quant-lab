@@ -10,6 +10,8 @@ Words: *favourites* = highest tenth of the marks, *picks* = highest 2.5%, both m
 | **R: strong share in a dip in calm weather, deep fall in bad weather (nothing learned)** | +0.28 (2.8) | +0.22 (2.6) | +0.26 (3.8) |
 | T: decision trees, taught anew every January | +0.19 (1.6) | +0.16 (1.5) | +0.17 (2.2) |
 | RT: both | +0.27 (2.4) | +0.21 (2.2) | +0.24 (3.2) |
+| T taught on US shares only (for information) | +0.25 (2.8) | +0.12 (1.3) | +0.19 (2.9) |
+| T taught on the other countries only (for information) | +0.19 (1.5) | +0.15 (1.4) | +0.17 (2.0) |
 | strength alone | -0.04 | +0.11 | +0.03 (0.3) |
 | the dip alone | +0.12 | +0.02 | +0.08 (2.1) |
 
