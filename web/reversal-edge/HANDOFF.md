@@ -1,4 +1,4 @@
-# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated 2026-12-25 after rounds 131-135, the US side of the map)
+# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated 2026-12-25 after rounds 131-137, the US side of the map and the US options class)
 
 For a new conversation. It holds what is needed to carry on the work, not the story of how we got here. Every fact comes from
 the repo files or from the two 2026-12-23 sessions. Repo `bader7375/quant-lab`, branch **`claude/cool-franklin-k81mby`** (not merged
@@ -45,6 +45,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 | 23 | **One night of open research** (rounds 113-130): 27 ideas, learned scores, signals, trades and money. Nothing traded changed; nothing was started | 2026-12-24, "Find something help the system to make money. Try to make ml to make score based on data that learn from. Try to make advanced indicators etc.." | Three came through (section 4, "What the night found"); the page Proof > Ideas shows where each of the others stopped |
 | 24 | **The January rebound is frozen** as tested in round 123 (40 US income funds, or PCEF and XMPT half each; end of December to the first open of February) | 2026-12-25 | It passed all six lines, and three more in 16 older winters. It starts, on paper, only with the user's yes |
 | 25 | **The US side of the map favours shares by the frozen rebound rule** (rounds 107-111, not changed by one number), and by nothing else. Five learned or hand-made US scores were tested and dropped | 2026-12-25, "Now I want to improve picking stocks like saudi for us market in the map. I want somthing to favor stock picks. Something very advanced but not overfitting" | No score for every US share passed its lines (rounds 131-135). The rule's zone passed all four on the map's own kind of list (round 135, part C). A favourite is on paper only |
+| 26 | **A third class on Stocks: "US options"** beside Saudi and US 200, which stay as they are. The user picks a percentage and a date; the page says which US shares will most likely not fall (sell puts) or not rise (sell calls) further | 2026-12-25, "I want to add third in stocks called Usoption. This class I want to pick to predict two things stocks will not fall/rise more by percentage (I chose the percentage) Here i could sell puts and sell calls. Volatility is predictable thing. So make stratey that works based on this concept. Keep saudi and us200 as it is." | The size of the moves can be forecast, the direction cannot (round 136). The formula promised a little too much, so the page prints the lowest figure that came true. Whether selling earns money is round 137 |
 
 ---
 
@@ -176,16 +177,16 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 ### The Fable product (this branch)
 - **Code and records:**
   - `fable/README.md` lists every file.
-  - Rounds `research/r71` to `r135` each have a PREREG.md and a RESULTS.md (r115 holds only calculations).
+  - Rounds `research/r71` to `r137` each have a PREREG.md and a RESULTS.md (r115 holds only calculations).
   - The open decisions are in `research/PENDING.md` (items 22-31 are the newest).
   - The report is `fable/REPORT.md`; the newest results are `research/r106/RESULTS.md` (the Leaders), `research/r109/RESULTS.md` (Rebound 100, its exam) and
     `research/r111/RESULTS.md` (Rebound 100 on the complete list: the numbers to quote), and `research/r112/RESULTS.md` (weighing a stock: nothing beat the
     stock model alone; what the map's colours rest on). The night of 24 December: `research/r123/RESULTS.md` (the January rebound), `r124` (the whole account part by
     part), `r114` (the discount rebound), `r129` (the yearly payout climb). The US side of the map: `research/r135/RESULTS.md` (what may be shown and why), `r131` to `r134` (what failed).
 - **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
-  - Its page is version `1798202197-fc0b` (25 Dec 2026, the US side of the map with its favourites), built from `fable/terminal/src/` by `python3 build.py` (never edit
+  - Its page is version `1798212517-b9d9` (25 Dec 2026, the third class US options), built from `fable/terminal/src/` by `python3 build.py` (never edit
     `fable/terminal/reversal-edge-fable.html` by hand). Update it with the claude-artifacts publish tools and that version as the base.
-  - Screens: **Today**, **Stocks** (Map | Blocks | List | Companies), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
+  - Screens: **Today**, **Stocks** (Saudi and US 200: Map | Blocks | List | Companies; US options: Find | List | Does it work? | How, link `#stocks-options`), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
     rule, the mixer), **Proof** (Tests | Ideas | Storms | Leaders | Choices | Record), and four pages opened from Strategies: **Build your account** (`#account`), **The January rebound** (`#january`),
     **Rebound 100** (`#rebound`), **The discount rebound** (`#discount`). The page before the rebuild is in git at commit `5e0b868`.
 - **Its database:** Saudi to the Thu 24 Dec close; US 200 to the Wed 23 Dec New York close (written only by the 16:55 task). The documents outside that task:
@@ -236,6 +237,17 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   compares every number with the same rule in Python. No document and no scheduled task was added. **Seal: 25 December 2026** (`UR.seal`): evenings from then on were never seen; the rule's numbers may not change after it without moving the seal.
 - **Time:** the favourites of an evening appear with the 16:55 refresh, about half an hour before New York opens (17:30 Riyadh). **From 14 March 2027 New York opens at 16:30 Riyadh, before that refresh.** The cure is decision e below.
 - **`data.sec.gov`** (company accounts and report dates) answers a plain client; `www.sec.gov` refuses it with 403, so purchases by bosses were never tested. Do not go around it.
+
+### The US options class (rounds 136-137, 25 December 2026; paper only)
+- **What it shows:** for a percentage (3 to 30), a last day (the Fridays 1 to 8 weeks ahead) and a sureness (90, 95 or 98 of 100): how many of the 198 US shares hold, all of them in one picture with a line to pull, the best ones, and a card per share
+  (the fan to the last day, round prices with their figure and their fair pay, a box for the broker's bid, the result in dollars). Tabs: Find, List, Does it work?, How.
+- **The forecast (round 136, frozen, seal 25 December 2026):** a straight line in logarithms from the share's own swings of a week, month, quarter, half year and year, the market's swing, money traded and the chance that the next report falls inside; then a table of how often
+  shares ended that many expected swings away. It failed four of six lines on 2020-26 by little; one repair, a fresh exam on 1994-2004: it sorts well and beats two simple ways, but promised 2 to 3 of 100 too much for floors. **So the page never prints the promise, only the
+  lowest figure that came true in any group of years, with the worst single year beside it, and as "fair pay" the forecast cost times 1.23 (floors) or 1.37 (ceilings), the dearest group of years.**
+- **The code:** `49-usopt.js` (the engine, worked out in the page from `uschart`), `491-usonumbers.js` (written by `research/r136/page136.py` and `research/r137/page137.py`, never by hand), `492-usoview.js` (the screen). `python3 fable/terminal/src/test_usopt.py [store]` compares
+  every number with the research code. Its one document is `lab/usopt` (version 1; made by `fable/usopt.py` from the frozen forecast and the report days of `data.sec.gov`). **Nothing renews it yet:** the page adds a year to the last known report by itself, so it stays usable, and says how old the list is.
+- **Round 137, does selling pay?** Part A (five big shares, the volatility indices of Cboe): buyers paid for more movement than came (32.8% against 30.0% a year in 2020-26, t 5.7), but the forecast did not find the overpriced ones (t 1.4, needed 2). Selling puts on the S&P 500 every month
+  earned less than owning it (2020-26: 9.2% against 14.3% a year; worst fall -30% against -34%). Part B, the same question on real option prices of 200 shares, needs `www.dolthub.com` (see `research/r137/PREREG.md`).
 
 ### What the night found (rounds 113-130, 24-25 December 2026; paper only, nothing started)
 1. **The January rebound (r123, checked on 16 older winters in r125): all lines hold.** American savers sell their losers in December to pay less tax; it pushes closed-end funds below what they own. Buy on the
@@ -356,7 +368,7 @@ The user answered on 2026-12-25: **"Keep these pending ask me later."** So none 
 1. **Read** this file, then `FABLE_PROMPT.md` (the brief), `fable/README.md`, `research/PENDING.md`, `research/r106/RESULTS.md`,
    `research/r109/RESULTS.md`, `research/r111/RESULTS.md`, `research/r112/RESULTS.md`, `research/r123/RESULTS.md`, `research/r124/RESULTS.md`, `research/r129/RESULTS.md` and `research/r135/RESULTS.md`.
 2. **Work on branch `claude/cool-franklin-k81mby`.** The daily task still takes its code from `claude/bold-hamilton-txnvqu` until decision 2.
-   New research goes in `research/r136` onward.
+   New research goes in `research/r138` onward.
 3. **Rebuild a work folder and reproduce first:** `planbook.py`'s live numbers, round 104's 704 trades (expect the June 2019 difference),
    and `fable/leadersbook.py check` (following the daily orders must give exactly the tested trades).
 4. **Write PREREG.md before any new rule.**
