@@ -1,0 +1,35 @@
+  20 sessions, 1-200     Q               2020-26: -0.20 (t -1.2), link -1.0   2023-26: -0.11 (t -0.5), link -0.7
+  20 sessions, 1-200     12-month change 2020-26: +0.83 (t +1.4), link +1.8   2023-26: +1.06 (t +1.2), link +1.4
+  20 sessions, 201-1000  Q               2020-26: +0.03 (t +0.3), link -0.1   2023-26: +0.07 (t +0.6), link +0.3
+  20 sessions, 201-1000  12-month change 2020-26: +0.42 (t +1.2), link +1.6   2023-26: +0.39 (t +0.9), link +1.9
+  20 sessions, 1-1000    Q               2020-26: -0.01 (t -0.1), link -0.3   2023-26: +0.04 (t +0.3), link +0.1
+  20 sessions, 1-1000    12-month change 2020-26: +0.46 (t +1.2), link +1.6   2023-26: +0.49 (t +1.0), link +1.8
+  20 sessions, 1001-2000 Q               2020-26: +0.08 (t +0.7), link +1.0   2023-26: +0.03 (t +0.2), link +0.9
+  20 sessions, 1001-2000 12-month change 2020-26: +0.46 (t +1.9), link +2.2   2023-26: +0.40 (t +1.5), link +2.7
+  40 sessions, 1-200     Q               2020-26: -0.33 (t -1.2), link -1.0   2023-26: -0.20 (t -0.6), link -0.8
+  40 sessions, 1-200     12-month change 2020-26: +1.38 (t +1.3), link +1.3   2023-26: +1.84 (t +1.2), link +2.2
+  40 sessions, 201-1000  Q               2020-26: +0.01 (t +0.1), link -0.0   2023-26: -0.01 (t -0.1), link -0.1
+  40 sessions, 201-1000  12-month change 2020-26: +0.75 (t +1.3), link +1.2   2023-26: +0.78 (t +1.1), link +2.5
+  40 sessions, 1-1000    Q               2020-26: -0.03 (t -0.2), link -0.2   2023-26: -0.04 (t -0.2), link -0.2
+  40 sessions, 1-1000    12-month change 2020-26: +0.81 (t +1.2), link +1.1   2023-26: +0.97 (t +1.1), link +2.4
+  40 sessions, 1001-2000 Q               2020-26: +0.25 (t +1.4), link +1.3   2023-26: +0.12 (t +0.6), link +0.6
+  40 sessions, 1001-2000 12-month change 2020-26: +0.85 (t +2.1), link +2.5   2023-26: +0.82 (t +1.8), link +3.3
+  better than 44% / 73% of 200 random scores with the same habits (20 sessions)
+  twenty favourites of the 200, changed every 20 sessions, 0.4%      2020-26:  +2.4% a year (worst fall 40%), the list +11.5% (37%)   2023-26:  +8.6% a year (worst fall 24%), the list +17.8% (21%)   changed each time 84%
+  twenty favourites of the 200, changed every 20 sessions, 0.8%      2020-26:  -1.8% a year (worst fall 42%), the list +11.5% (37%)   2023-26:  +4.1% a year (worst fall 24%), the list +17.8% (21%)   changed each time 84%
+  twenty favourites of the 200, changed every 20 sessions, a day late2020-26:  +1.7% a year (worst fall 41%), the list +11.6% (37%)   2023-26:  +7.6% a year (worst fall 24%), the list +17.7% (21%)   changed each time 84%
+  twenty favourites of the 200, changed every 40 sessions, 0.4%      2020-26:  +7.6% a year (worst fall 39%), the list +11.4% (36%)   2023-26: +15.9% a year (worst fall 23%), the list +17.6% (21%)   changed each time 86%
+  twenty favourites of the 200, changed every 40 sessions, 0.8%      2020-26:  +5.3% a year (worst fall 39%), the list +11.4% (36%)   2023-26: +13.4% a year (worst fall 23%), the list +17.6% (21%)   changed each time 86%
+  twenty favourites of the 200, changed every 40 sessions, a day late2020-26:  +6.7% a year (worst fall 39%), the list +11.4% (36%)   2023-26: +15.1% a year (worst fall 23%), the list +17.6% (21%)   changed each time 86%
+
+  FAILS  1 1-1,000: above 0 at 20 (t 1.65) and at 40 sessions, and in the check years
+  FAILS  2 the 200 most traded: above 0 in both windows at both
+  FAILS  3 never seen, ranks 1,001 to 2,000: above 0 at 20 (t 1.65) and at 40
+  FAILS  4 better than 95% of random scores
+  FAILS  5 better than the 12-month change alone at both
+  FAILS  6 money: twenty favourites ahead of the average share after 0.4%, 0.8%, a day late
+  => 0 of 6 lines hold: Q alone is no score for the map | 45 s
+
+real	0m45.185s
+user	0m42.532s
+sys	0m2.607s

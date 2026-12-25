@@ -50,7 +50,21 @@ The daily refresh of the marks needs the list of company reports from the regula
 
 My guess before looking: the neighbours hold (9 in 10), B's gate holds (6 in 10), A passes the exam (1 in 2), B passes it (1 in 3).
 
-## Log, 25 December 2026, 11:24 UTC (still before anything after 2019 was opened)
+## Log, 25 December 2026, 11:22 UTC (still before anything after 2019 was opened)
 - Neighbours: 12 of 12 above 0 in both eras on both lists (`near135.out`). Part A goes into the exam.
 - Part B: lines 1 and 3 held, line 2 failed (1-200: the favourites among the rule's buys were 0.03 points worse than the others, `buys135.out`). **B ends here**, as written. The page will not say that the mark improves Rebound 100.
 - Both exams were rehearsed on 2013-19 with the final code (`exam135_rehearsal.out`, `../r133/exam133_rehearsal.out`): this code is what opens 2020-26, once.
+
+## Addendum, 25 December 2026, 11:30 UTC (after the exam of Q, before the exam of J and before any 2020-26 number of R, T or J was computed)
+**What I know now:** Q alone failed its own exam completely: 0 of 6 lines (`../r133/exam133.out`; 1-1,000, 20 sessions: -0.01 points in 2020-26, +0.04 in 2023-26). The input is in order: the biggest moves sit on the report sessions in every year, also after 2020 (`../r133/align133.out`). So the effect that held from 2005 to 2019 with t 4 is gone. Line 6 of this round can hardly hold, and then J is no mark.
+**What I do not know:** what R alone did on these lists after 2019. I know that the strict rule behind it did well on the 100 most traded and on 955 US names (rounds 107 to 111), so a good result would be no surprise and no proof.
+R was the version round 134 chose, before anything was opened. It failed there only because its picks do not pay for a trade. The smaller question of this round (an order of the shares, no trade because of it) can be asked for R alone. It is the sixth attempt of the day, so it gets the hardest lines, **all must hold**:
+- R1. 1-1,000: favourites above 0 in 2020-26 with t 2.5 or more, above 0 in 2023-26.
+- R2. The page's 200: favourites above 0 in both, the lowest tenth below 0 in 2020-26.
+- R3. Never seen, ranks 1,001 to 2,000: favourites above 0 in 2020-26 with t 1.65 or more, above 0 in 2023-26.
+- R4. Better than 95% of 200 random marks with the same habits.
+- R5. Better than strength alone and than the dip alone on 1-1,000.
+- R6. A second market: the other countries, one line a week over all of them: above 0 in 2020-26 with t 3 or more, above 0 in at least three of four countries, and above 0 in 2023-26.
+- R7. The eight neighbours that concern R (highest 5%, highest 20%, 5 sessions, 20 sessions, one open later, strength of months 12 to 2, calm line -0.3 and -0.9): at least 7 above 0 in 2020-26 on 1-1,000 and on the page's 200.
+**If all hold:** R is the height of the US map, as a lean, with the same words and the same warning. **If one fails:** no mark. In that case the US map only shows what has passed already: which shares are inside the zone of the frozen rebound rule (rounds 107 to 111), and how far the others are from it. That is no new claim.
+My guess: J fails (19 in 20). R passes all seven (1 in 4); the likeliest failures are R1 (t 2.5 in seven years is a lot for an edge of 0.25 points) and R2.
