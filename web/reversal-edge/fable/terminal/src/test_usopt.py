@@ -95,5 +95,10 @@ def main_store(store):
         O, X, *_ = F.build(dd, page, mm, np.array([799 - (T - 1 - t)]), rep, None, outcomes=False, step_list=(np.isfinite(mm["c"]), np.full(mm["c"].shape, 1e6))); X["money"] = np.array([doc["sh"][page[j]]["m"] for j in O["si"]]); X["price"] = np.log(np.asarray(mm["c"])[799 - (T - 1 - t), O["si"]]); k = np.isfinite(np.where(np.isfinite(X["q63"]), X["q63"], X["q250"])) & ~np.isin(O["si"], list(odd)); print(f"the page's evening {str(d[t])[:10]}: {k.sum()} shares"); compare({q: v[k] for q, v in X.items()}, [page[j] for j in O["si"][k]], doc, out["eve"][i], (.01, .01, .02, .01, .005))
 
 
+def numbers():
+    """what the page says about money must be what the result files of round 137 say, figure by figure"""
+    global BAD; sys.path.insert(0, os.path.join(FABLE, "..", "research", "r137")); import page137; t = open(os.path.join(HERE, "js", "491-usonumbers.js")).read(); good = json.loads(t[t.index("{"):t.rindex("}") + 1])["money"] == json.loads(json.dumps(page137.money())); BAD += not good; print("  " + ("same " if good else "WRONG") + " the figures about money and the result files of round 137")
+
+
 if __name__ == "__main__":
-    main_store(sys.argv[1]) if len(sys.argv) > 1 else main_madeup(); print("ALL THE SAME" if not BAD else f"{BAD} DIFFER"); sys.exit(BAD > 0)
+    numbers(); main_store(sys.argv[1]) if len(sys.argv) > 1 else main_madeup(); print("ALL THE SAME" if not BAD else f"{BAD} DIFFER"); sys.exit(BAD > 0)
