@@ -2,6 +2,8 @@
 LIVE SINCE 2026-11-10 (the user: "Let's go back to previous strategy stretch with ML"): plan Z = the Z score rule (stretch Z touch, ML rank 50%+,
 market model positive, market momentum -1.18 or lower, profitable), 5 positions of 5%, most volatile first, hold 40 sessions, no stop; reported
 through the plan book (daily/planbook.py kind "Z"). Plan A (below) was live on 2026-11-09 only and made no trade.
+31. IN WORK since 2026-12-25 (the user: "Now I want to improve picking stocks like saudi for us market in the map. I want somthing to favor stock picks. Something very advanced but not overfitting"): rounds r131 (prices) and r132 (company filings).
+   For the four decisions of item 30 they wrote in the same message: "Keep these pending ask me later." Nothing of them starts; ask again with the next report.
 30. OPEN since 2026-12-25 (the user: "Find something help the system to make money. Try to make ml to make score based on data that learn from. Try to make advanced
    indicators etc.."): rounds 113-130, one night, 27 ideas (terminal: Proof > Ideas). Nothing traded changed and nothing was started.
    **a. THE JANUARY REBOUND, with a date: Mon 28 December 2026, 17:30 Riyadh** (r123, r125). US income funds that savers sell in December for tax, bought at the end of December, sold at the

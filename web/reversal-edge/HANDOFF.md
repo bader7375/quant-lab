@@ -291,6 +291,7 @@ The whole account, growth a year / worst fall (r124; information only, partly lu
 
 ### Open decisions (each needs the user's yes; nothing changes without it)
 **New (PENDING 30, 2026-12-25), the first one has a date:**
+The user answered on 2026-12-25: **"Keep these pending ask me later."** So none of the four starts. Ask again with the next report. If the answer to a comes after Monday 28 December, the paper record of this winter starts late: the list on the page is fixed and dated, but say so.
 - **a. Start the January rebound on paper** on Mon 28 December 2026 before the New York open (17:30 Riyadh): the 40 funds and, beside them, the two-order version. With a yes: set `START = 2026` in `fable/january.py`, run
   `fetch` and `list`, write `lab/january`, and add its daily line to the morning update (that changes a scheduled task: part of the yes). After Monday's open this winter can no longer be a clean paper test.
 - **b. The discount rebound on paper** (a daily list for US funds), knowing that one line failed.

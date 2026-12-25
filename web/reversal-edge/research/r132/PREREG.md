@@ -19,13 +19,14 @@ Banks, insurers and property trusts have no gross profit: that fact is unknown f
 ## Step 1, 2011-2019 only
 - **C**: nothing learned. Equal votes inside a family, equal votes for the five families, places among the evening's 1,000 most traded shares.
 - **CS**: as C, but each profit, cash and price-paid fact against the share's own sector.
+- **CN**: as CS, and the final place is counted inside the share's own third of wildness (swing over 250 days), so that the score takes no side for calm or for wild shares. That also makes luck smaller: the whole third moves together.
 - **CL**: a straight line that must respect the directions, taught anew every January on 2011 to that day, from 2014 on. Information only: too few years to be trusted.
-- **P + C**, **P + CS**: equal votes with the price mark chosen in round 131, only if that one passed its own gate.
-**The choice** between C and CS: the higher t-value of *favourites* over 2011-2019; within 0.3 of each other, C.
+- **P + C** (or CS, CN): equal votes with the price mark chosen in round 131, only if that one passed its own gate.
+**The choice** between C, CS and CN: the highest t-value of *favourites* over 2011-2019; within 0.3 of the best, the simplest (C, CS, CN).
 **Gate:** favourites (highest fifth minus average, 1,000 most traded, 40 sessions) above 0 in 2011-15 and in 2016-19, t of 1.5 or more over all nine years, above 0 on the 200 most traded over all nine years, and at least three of the five families above 0 on their own over the nine years.
-If the price mark passed its gate too, the final score is P + C (equal votes), provided it is not worse than the better of the two alone in both halves; otherwise the one that passed. If neither passed, 2020-26 stays closed and the US map gets no score.
+If the price mark passed its gate too, the final score is P + the chosen one (equal votes), provided it is not worse than the better of the two alone in both halves; otherwise the one that passed. If neither passed, 2020-26 stays closed and the US map gets no score.
 
 ## Step 2
 The exam of round 131, unchanged (six lines, 2020-26 once, check 2023-26). Line 3 (other countries) can only be asked of the price part; if the final score is C alone, line 3 becomes: the shares ranked 1,001 to 2,000 by trading (never looked at), favourites above 0 in 2020-26 with t 1.65 or more.
 
-My guess before looking: 1 in 3 that C passes its gate, 1 in 6 that the final score passes the exam.
+My guess before looking: 1 in 3 that one of the three passes the gate, 1 in 6 that the final score passes the exam.

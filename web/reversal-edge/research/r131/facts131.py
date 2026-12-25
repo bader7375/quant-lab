@@ -18,7 +18,7 @@ FACTS = dict(mom12=("trend", 1), mom6=("trend", 1), echo=("trend", 1), mom3=("tr
 OWN = [k for k in FACTS if k not in ("season", "secmom", "secrev", "peers5", "peers20", "peers120", "relsec")]; HZ = (5, 20, 40, 60, 120); WARM = 755
 
 
-@njit(cache=True)
+@njit(cache=True, error_model="numpy")
 def one(lc, r, m, o, h, l, v, val, t, out):
     """lc: log close, carried over missing days; r: its daily change; m: the market's daily change; o,h,l: open, high, low as logs (nan = unknown); v, val: shares and dollars traded. Fills out[0..40] for evening t (t >= 250)."""
     n0 = max(0, t - 249); nan = np.nan
@@ -111,7 +111,7 @@ def one(lc, r, m, o, h, l, v, val, t, out):
     out[39] = tot / nq if nq >= 3 else nan
 
 
-@njit(cache=True, parallel=True)
+@njit(cache=True, parallel=True, error_model="numpy")
 def many(LC, R, m, O, H, L, V, X, ti, sj, nf):
     out = np.full((len(ti), nf), np.nan, np.float32)
     for k in prange(len(ti)):
@@ -170,7 +170,7 @@ def table(dates, M, sec, line=2e6, step=5, first=260, evenings=None, quiet=False
     big = np.where(el, r, np.nan); mk = np.nan_to_num(np.nanmean(big, 1)).astype("float32"); wk = np.arange(first, len(dates), step) if evenings is None else np.asarray(evenings); ei, sj = np.nonzero(el[wk]); ti = wk[ei]
     lg = lambda k: np.log(np.where(np.asarray(M[k]) > 0, M[k], np.nan)).T.astype("float64"); r0 = np.nan_to_num(r)            # a day without a trade is a day without a change
     F = many(np.ascontiguousarray(lc.T.astype("float64")), np.ascontiguousarray(r0.T.astype("float64")), np.broadcast_to(mk.astype("float64"), (lc.shape[1], len(mk))).copy(), np.ascontiguousarray(lg("o")), np.ascontiguousarray(lg("h")), np.ascontiguousarray(lg("l")),
-             np.ascontiguousarray(np.nan_to_num(np.asarray(M["v"], "float64")).T), np.ascontiguousarray(np.nan_to_num(np.asarray(M["val"], "float64")).T), ti.astype("int64"), sj.astype("int64"), len(OWN))
+             np.ascontiguousarray(np.nan_to_num(np.asarray(M["v"], "float64")).T), np.ascontiguousarray(np.nan_to_num(np.asarray(M["val"], "float64")).T), ti.astype("int64"), sj.astype("int64"), len(OWN)); F[~np.isfinite(F)] = np.nan
     G = group_facts(lc, r, el, sec, dates, wk); D = {k: F[:, i] for i, k in enumerate(OWN)}; D.update({k: x[ei, sj] for k, x in G.items()}); rk = pd.DataFrame(np.where(el[wk], med[wk], np.nan)).rank(axis=1, ascending=False, method="first").values[ei, sj].astype("float32")
     return dict(ti=ti.astype("int32"), si=sj.astype("int32"), rk=rk, F=np.column_stack([D[k] for k in FACTS]).astype("float32"), wk=wk, mk=mk, el=el, med=med)
 
