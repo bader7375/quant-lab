@@ -46,3 +46,10 @@ The frozen version, taught each January as before. All six must hold:
 Not touched: any trading rule, the live system, any scheduled task.
 
 My guess before looking: 1 in 2 to reach the exam, 1 in 5 to pass all six. US shares are far harder than Saudi ones; an honest success here is small, about half a point to one point over eight weeks.
+
+## Addendum, 25 December 2026, 10:24 UTC: a second attempt, written before the first one was judged
+The yearly lessons were still running when this was written; no learned version had been judged. It is used **only if the 13 versions above fail their gate**.
+**Why.** The first table (every fact alone) shows that price facts come and go: what paid until 2003 paid nothing later. A fixed recipe cannot follow that. Published work says that facts which paid lately tend to go on paying for a while ("factor momentum": Ehsani and Linnainmaa 2022), and that following winners fails after market falls (Cooper, Gutierrez, Hameed 2004; Daniel and Moskowitz 2016).
+**What.** All 48 facts vote every evening, on the 1,000 most traded shares. The weight of a fact is its average link with the 40-session results over the last 12, 36 or 60 months, counting only results that are already known that evening (41 sessions back or older). A fact with a fixed direction gets weight 0 while its recent link points the other way. Inside a family the weighted votes are averaged; the families are added.
+Versions: **A12, A36, A60**, and **AV** (equal votes of the three); and the same four with the trend family silent while the market (the list's average share) stands below its own average of the last 250 sessions: **W12, W36, W60, WV**. Eight versions, nothing else.
+**Choice:** as above, the simplest within 0.3 (order: AV, A36, A12, A60, WV, W36, W12, W60). **Gate:** the same four lines, but because it is the second attempt t must be **2.3** or more. The chance of picking luck is counted over all versions of both attempts together.

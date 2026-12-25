@@ -19,7 +19,8 @@ Banks, insurers and property trusts have no gross profit: that fact is unknown f
 
 ## Step 1, 2011-2019 only
 - **C**: nothing learned. Equal votes inside a family, equal votes for the four families, places among the evening's 1,000 most traded shares.
-- **CS**: as C, but each profit, cash and price-paid fact against the share's own sector.
+  Exactly: a fact becomes a place (-0.5 to 0.5, unknown = 0) times its direction; a family's mark is the mean of its facts' places, turned into a place again, so that every family weighs the same; the score is the place of the four families' sum.
+- **CS**: as C, but each profit, cash and price-paid fact (gross profit, cash, return on equity, profit that is not cash; the four prices) as a place inside the share's own sector, where at least five shares of it are known.
 - **CN**: as CS, and the final place is counted inside the share's own third of wildness (swing over 250 days), so that the score takes no side for calm or for wild shares. That also makes luck smaller: the whole third moves together.
 - **CL**: a straight line that must respect the directions, taught anew every January on 2011 to that day, from 2014 on. Information only: too few years to be trusted.
 - **P + C** (or CS, CN): equal votes with the price mark chosen in round 131, only if that one passed its own gate.
