@@ -6,6 +6,7 @@ The user allowed `data.sec.gov` and `www.sec.gov` for this environment on 25 Dec
 
 ## Data
 Companies of round 131's list that file with the SEC (matched by today's ticker, as the company's own record at the SEC gives it; only companies that filed accounts for one of the last quarters). A figure is used only from the evening **after** the day its filing arrived. Restated figures are not carried back: each evening sees the latest filing of that evening. Size of a company = price x shares, with later share splits taken out.
+If the size found this way is less than three times the money traded in the share on a normal day, the share count belongs to another class of share and the price facts are unknown. A late correction of an older period does not replace newer accounts.
 Same weakness as before: companies that no longer trade are missing. The list, the evenings, the 40 sessions, the measures and the t-values are those of round 131.
 
 ## The facts (16 of the 18 below; each with a direction from published research, none chosen by looking)

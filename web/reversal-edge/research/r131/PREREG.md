@@ -47,7 +47,7 @@ Not touched: any trading rule, the live system, any scheduled task.
 
 My guess before looking: 1 in 2 to reach the exam, 1 in 5 to pass all six. US shares are far harder than Saudi ones; an honest success here is small, about half a point to one point over eight weeks.
 
-## Addendum, 25 December 2026, 10:24 UTC: a second attempt, written before the first one was judged
+## Addendum, 25 December 2026, 10:21 UTC: a second attempt, written before the first one was judged
 The yearly lessons were still running when this was written; no learned version had been judged. It is used **only if the 13 versions above fail their gate**.
 **Why.** The first table (every fact alone) shows that price facts come and go: what paid until 2003 paid nothing later. A fixed recipe cannot follow that. Published work says that facts which paid lately tend to go on paying for a while ("factor momentum": Ehsani and Linnainmaa 2022), and that following winners fails after market falls (Cooper, Gutierrez, Hameed 2004; Daniel and Moskowitz 2016).
 **What.** All 48 facts vote every evening, on the 1,000 most traded shares. The weight of a fact is its average link with the 40-session results over the last 12, 36 or 60 months, counting only results that are already known that evening (41 sessions back or older). A fact with a fixed direction gets weight 0 while its recent link points the other way. Inside a family the weighted votes are averaged; the families are added.

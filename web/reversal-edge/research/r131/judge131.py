@@ -38,10 +38,13 @@ def pbo(M, blocks=16):
     return float((np.array(w) <= .5).mean())
 
 
+FIRST13 = ["E"] + [k + l + a for k in ("L", "M", "ML") for l in "ka" for a in "sl"]; SECOND8 = ["AV", "A36", "A12", "A60", "WV", "W36", "W12", "W60"]          # simplest first
+
+
 def main(name="marks"):
     import learn131 as LN
-    assert not P.OPEN, "design years only"; d = LN.rows(); S = dict(np.load(f"{P.DIR}/{name}.npz")); y = simple(d["Y"]); dt = d["dates"].values[d["ti"]]; mom, hi = d["X"][:, F_MOM], d["X"][:, list(F.FACTS).index("high52")]
-    MAY = ["E"] + [k + l + a for k in ("L", "M", "ML") for l in "ka" for a in "sl"]; V = {**{k: S[k] for k in MAY if k in S}, **{k: S[k] for k in ("Tkl", "Nkl") if k in S}, "12-month change": mom, "near its high": hi}; O = {}; W = {}
+    assert not P.OPEN, "design years only"; d = LN.rows(); S = dict(np.load(f"{P.DIR}/{name}.npz")); second = name == "adapt"; ORDER = SECOND8 if second else FIRST13; NEED = 2.3 if second else 2.; y = simple(d["Y"]); dt = d["dates"].values[d["ti"]]; mom, hi = d["X"][:, F_MOM], d["X"][:, list(F.FACTS).index("high52")]
+    MAY = ORDER; V = {**{k: S[k] for k in MAY if k in S}, **{k: S[k] for k in ("Tkl", "Nkl") if k in S}, "12-month change": mom, "near its high": hi}; O = {}; W = {}
     for ln, a, b in LISTS:
         i = np.flatnonzero((d["rk"] > a) & (d["rk"] <= b) & (dt >= np.datetime64("1994-01-01"))); print(f"\n== list {ln}: favourites minus average, points in 40 sessions (t) / link x 100" + "".join(f"{e[0]:>22s}" for e in ERAS) + "              1994-2019")
         for v, z in V.items():
@@ -53,12 +56,14 @@ def main(name="marks"):
         c = cells(d, z, i, y, True); t = d["dates"][c.index.values]; r = ""
         for n, p, q in ERAS + [("all", "1994-01-01", "2019-12-31")]: g = (t >= p) & (t <= q); x = c[g]; O[f"{v}|groups|{n}"] = [round(float(u), 3) for u in (x.fav.mean(), nw(x.fav.values), x.link.mean(), nw(x.link.values))]; r += f"   {x.fav.mean():+5.2f} ({nw(x.fav.values):+4.1f}) / {x.link.mean():+4.1f} ({nw(x.link.values):+4.1f})"
         print(f"  {v:18s}" + r)
-    e3 = [e[0] for e in ERAS]; ok = [v for v in MAY if v in V and all(O[f"{v}|1-1000|{e}"][0] > 0 for e in e3)]; order = {v: k for k, v in enumerate(["E"] + [k + l + a for k in ("L", "M", "ML") for l in "ka" for a in "sl"])}
+    e3 = [e[0] for e in ERAS]; ok = [v for v in MAY if v in V and all(O[f"{v}|1-1000|{e}"][0] > 0 for e in e3)]; order = {v: k for k, v in enumerate(ORDER)}
     if ok: top = max(O[f"{v}|1-1000|all"][1] for v in ok); pick = min((v for v in ok if O[f"{v}|1-1000|all"][1] >= top - .3), key=order.get)
     else: pick = None
-    X = pd.DataFrame({v: W[v, "1-1000"].fav for v in MAY if v in V}).dropna(); O["pbo"] = pbo(X.values); print(f"\nchance that this way of choosing picks luck (probability of backtest overfitting): {O['pbo']:.2f}   ({len(X.columns)} versions)"); print("above 0 in all three eras:", " ".join(ok), "| the choice:", pick)
+    X = pd.DataFrame({v: W[v, "1-1000"].fav for v in MAY if v in V})
+    if second: q = dict(np.load(f"{P.DIR}/marks.npz")); i = np.flatnonzero((d["rk"] <= 1000) & (dt >= np.datetime64("1994-01-01"))); X = X.join(pd.DataFrame({v: cells(d, q[v], i, y).fav for v in FIRST13}))      # luck is counted over both attempts
+    X = X.dropna(); O["pbo"] = pbo(X.values); print(f"\nchance that this way of choosing picks luck (probability of backtest overfitting): {O['pbo']:.2f}   ({len(X.columns)} versions)"); print("above 0 in all three eras:", " ".join(ok), "| the choice:", pick)
     if pick:
-        G = {"a t 2 or more on 1-1000, above 0 in each era": O[f"{pick}|1-1000|all"][1] >= 2, "b the 200 most traded: above 0 in two of three eras and over all": sum(O[f"{pick}|1-200|{e}"][0] > 0 for e in e3) >= 2 and O[f"{pick}|1-200|all"][0] > 0, "c link inside equal groups above 0 in all three eras": all(O[f"{pick}|groups|{e}"][2] > 0 for e in e3), "d better than 12-month change alone": O[f"{pick}|1-1000|all"][0] > O["12-month change|1-1000|all"][0]}
+        G = {f"a t {NEED:g} or more on 1-1000, above 0 in each era": O[f"{pick}|1-1000|all"][1] >= NEED, "b the 200 most traded: above 0 in two of three eras and over all": sum(O[f"{pick}|1-200|{e}"][0] > 0 for e in e3) >= 2 and O[f"{pick}|1-200|all"][0] > 0, "c link inside equal groups above 0 in all three eras": all(O[f"{pick}|groups|{e}"][2] > 0 for e in e3), "d better than 12-month change alone": O[f"{pick}|1-1000|all"][0] > O["12-month change|1-1000|all"][0]}
         [print(f"  {'HOLDS' if g else 'FAILS'}  {k}") for k, g in G.items()]; O["pick"] = pick; O["gate"] = {k: bool(g) for k, g in G.items()}; print("  =>", "on to the next step" if all(G.values()) else "the round ends here")
     json.dump(O, open(os.path.join(P.HERE, f"judge131_{name}.json"), "w"), indent=0)
 

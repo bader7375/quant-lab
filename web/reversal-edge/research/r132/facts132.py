@@ -54,8 +54,8 @@ def surprise(q, E):
 
 def company(a):
     """one line per filing day: what an investor could work out that evening."""
-    cik, d = a; d = d.sort_values(["filed", "accn"], kind="stable"); cur = {}; out = []; y = 365 * D1; tags = {**R.FLOW, **R.STOCK}
-    filed = d.filed.values.astype("datetime64[D]"); S, E_ = d.start.values.astype("datetime64[D]"), d.end.values.astype("datetime64[D]"); nm, pr, vl = d.name.values if False else d["name"].values, d.p.values, d.val.values; u = np.flatnonzero(np.r_[True, filed[1:] != filed[:-1], True])
+    cik, d = a; d = d.sort_values(["filed", "accn"], kind="stable"); cur = {}; out = []; top = np.datetime64('1900-01-01'); y = 365 * D1; tags = {**R.FLOW, **R.STOCK}
+    filed = d.filed.values.astype("datetime64[D]"); S, E_ = d.start.values.astype("datetime64[D]"), d.end.values.astype("datetime64[D]"); nm, pr, vl = d["name"].values, d.p.values, d.val.values; u = np.flatnonzero(np.r_[True, filed[1:] != filed[:-1], True])
     for i, j in zip(u, u[1:]):
         if np.isnat(filed[i]): continue
         ends = []
@@ -64,9 +64,10 @@ def company(a):
             cur.setdefault((nm[k], pr[k]), {})[(S[k], E_[k])] = vl[k]
             if nm[k] in ("assets", "ni", "rev"): ends.append(E_[k])
         if not ends: continue
-        E = max(ends); lo = E - 1300 * D1
+        E = max(ends); top = max(top, E)
         for D in cur.values():
-            for k in [k for k in D if k[1] < E - 1400 * D1]: del D[k]
+            for k in [k for k in D if k[1] < top - 1400 * D1]: del D[k]
+        if E < top - 3 * D1: continue                                              # a late correction of an older period: noted, but the newest accounts stay the newest
         G = lambda n: [cur[n, p] for p in range(len(tags[n])) if (n, p) in cur]
         def T(n, e):
             for D in G(n):
@@ -114,7 +115,7 @@ def table():
     t0 = time.time(); dates, cols, M = P.load("c", "v", "val"); z = np.load(f"{P.DIR}/facts.npz"); ti, si, rk, wk, mk = (z[k] for k in ("ti", "si", "rk", "wk", "mk")); day = dates.values.astype("datetime64[D]"); W = day[wk]; C = R.mine(); A = pickle.load(open(f"{P.TOP}/r132/accounts.pkl", "rb")); SP = json.load(open(f"{P.TOP}/r132/splits.json")); last = np.datetime64(P.END)
     jobs = [(c, A[c][A[c].filed <= P.END]) for c in sorted({C[s] for s in cols if s in C}) if c in A]
     with ProcessPoolExecutor(4) as ex: Z = dict(ex.map(company, jobs, chunksize=8))
-    print(len(Z), "companies read,", f"{time.time()-t0:.0f} s", flush=True); N, K = len(cols), len(FACTS); X = np.full((len(wk), N, K), np.nan, "float32"); ix = {k: i for i, k in enumerate(FACTS)}; val, v = M["val"], M["v"]; px = np.asarray(val[wk], "float64") / np.where(np.asarray(v[wk]) > 0, v[wk], np.nan)
+    print(len(Z), "companies read,", f"{time.time()-t0:.0f} s", flush=True); N, K = len(cols), len(FACTS); X = np.full((len(wk), N, K), np.nan, "float32"); ix = {k: i for i, k in enumerate(FACTS)}; val, v = M["val"], M["v"]; med = pd.DataFrame(np.where(np.asarray(val) > 0, val, 0.)).rolling(60, min_periods=40).median().values; px = np.asarray(val[wk], "float64") / np.where(np.asarray(v[wk]) > 0, v[wk], np.nan)
     lc = np.log(F.ffill(np.asarray(M["c"], "float32"))); r = np.diff(lc, axis=0, prepend=np.nan); sd = pd.DataFrame(r).rolling(250, min_periods=200).std().values; cm = np.cumsum(mk); Y = pickle.load(open(f"{P.TOP}/r132/days.pkl", "rb"))["days"]; close = (pd.DatetimeIndex(dates).tz_localize("America/New_York") + pd.Timedelta(hours=16)).tz_convert("UTC").tz_localize(None).values
     for j, s in enumerate(cols):
         c = C.get(s)
@@ -127,6 +128,7 @@ def table():
                     if q.get(n) is not None: X[i, j, ix[n]] = q[n]
                 if q["n"] and np.isfinite(px[i, j]):
                     cap = px[i, j] * q["n"] * np.prod([a / b for d0, a, b in SP.get(s, []) if np.datetime64(d0) > fd and b])
+                    if not cap > 3 * med[wk[i], j]: continue                               # a company cannot trade a third of itself every day: wrong share count (another class of share), so unknown
                     for n, o in (("ep", "ni"), ("fcfp", "fcf"), ("sp", "rev"), ("rdp", "rd"), ("payout", "pay")):
                         if q[o] is not None and cap > 0: X[i, j, ix[n]] = q[o] / cap
         if Y.get(c):
