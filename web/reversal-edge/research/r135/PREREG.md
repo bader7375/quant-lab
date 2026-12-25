@@ -1,0 +1,51 @@
+# Round 135 plan: a lean for choosing US shares (written on 25 December 2026, 11:20 UTC, before any year after 2019 was opened for rounds 131 to 134 and before part B was computed)
+
+## What round 134 said, and what stays said
+- Its best simple mark **R** (strong share in a short dip in calm weather, deep fall in bad weather) passed four of five lines on 2004-19 and failed the fifth: the picks of the 200 most traded beat the average share by +0.32 and +0.31 points in two weeks, and a trade costs 0.40.
+- Joined with round 133 (**J** = equal votes of R's place and Q's place, Q = moves without a company report come back, moves with one go on) it is clearly steadier: favourites +0.27 points, t 5.1, above 0 in both eras, on both lists, inside equal groups. But its picks of the 200 made +0.55 and **+0.34**, again below 0.40 in 2013-19.
+- **So neither is a trade on its own. That verdict stays, whatever this round finds, and the page will say it next to the mark.**
+
+## The smaller question
+A mark can be useful without causing a single trade: (A) it puts the shares of the map in an order, and (B) it helps to choose between shares that are bought anyway. Then the 0.4% is not paid because of the mark, and line (e) of round 134 asks the wrong thing.
+This is the fifth US attempt of one day, and I drop a line that failed. That is exactly how people fool themselves. So:
+- the mark is **not changed by one number**; nothing is learned, nothing is tuned;
+- the lines of the exam are **harder** than in round 134 where luck could help (t 2.5 instead of 2), and the clean half (the reports, never opened after 2019 by anyone in this project) must hold **alone**;
+- the words on the page are fixed here: "a lean, not a reason to trade".
+
+## The mark J, exactly
+R = place in the evening's list of: calm weather (above -0.59) place of the 120-session change x normal(-z3); other weather normal(-S). Q = place of the four equal votes quiet5 (-), quiet20 (-), news20 (+), news60 (+) of round 133, a company without reports = middle. J = place of R + Q. **Favourites = highest tenth.** Measured as in round 134: next open to the open 10 sessions later, against the average share of the same list the same evening.
+**The page's version:** the page only knows its own 200 shares. For the 200 most traded the market inside Q is the average of these 200 (round 133 used all shares that could be bought). This version is what counts on the 200.
+
+## Part A: the order (lean)
+Old years: already seen (`../r134/joined134.out`). One check is left before anything is opened, and it can stop the round: **12 neighbours** on 1-1,000 and on the page's 200, 2005-12 and 2013-19: favourites = highest 5%; highest 20%; held 5 sessions; held 20 sessions; bought one open later; Q counts half; Q counts double; strength of months 12 to 2 instead of 120 sessions; calm line -0.3; calm line -0.9; Q without its 60-session vote; Q without its 5-session vote. At least 11 of 12 must be above 0 in both eras on both lists.
+
+## Part B: choosing among the rule's own buys
+The rule of rounds 107 to 111, not changed: calm: strongest fifth and z3 at -1.5 or lower; other weather: S at -2.22 or lower; sold at the open after z3 above +1 or after 20 sessions. Every buy of the rule on the lists 1-200 and 1-1,000 (a share already held is not bought again), its result against the average share over the same days, split into **favourites (J at 0.90 or more) and the others**. t-values with months as clusters.
+And the frozen account of round 111 itself (100 most traded, its sizes, 0.4%), once as it is and once **leaving out buys whose mark is known and below 0.90**.
+**Gate on 2005-19:** (1) 1-1,000: favourites better than the others in 2005-12 and in 2013-19, t 2 or more over all years; (2) 1-200: better over all years; (3) the account's mean trade is higher with the filter than without in both eras.
+For information: the same split by "a report came during the fall" (calm: last 3 sessions, other weather: last 20) instead of the mark; growth and worst fall of both accounts.
+If the gate of B fails, B ends and only A goes on.
+
+## The exam, once: 2020-26, check 2023-26
+**A, the lean** (all must hold):
+1. 1-1,000: favourites above 0 in 2020-26 with **t 2.5 or more**, and above 0 in 2023-26.
+2. The page's 200: favourites above 0 in both, and the lowest tenth below 0 in 2020-26.
+3. **Never seen, ranks 1,001 to 2,000:** favourites above 0 in 2020-26 with t 1.65 or more, and above 0 in 2023-26.
+4. Better than 95% of 200 random marks with the same habits.
+5. Better on 1-1,000 than each of: strength alone, the dip alone, and **R alone** (the half of which I had seen parts).
+6. **The clean half alone:** Q's favourites above 0 on 1-1,000 in 2020-26 with t 1.65 or more, and above 0 in 2023-26.
+7. A yearly re-choice as the honesty check: every January the mark with the highest t so far among all ten (Q, R, T, RT, J, J with T, J with RT, strength, dip, stretch; 1-1,000, since 2005) is used for the next year: above 0 in 2020-26.
+**B, the choice among buys** (only if its gate held; all must hold):
+8. 1-1,000: favourites better than the others in 2020-26 with t 1.65 or more, and better in 2023-26.
+9. Better on 1-200 and on 1,001 to 2,000 in 2020-26.
+10. The frozen account: mean trade higher with the filter than without in 2020-26 and in 2023-26.
+Reported, not judged: the money test of round 134 (buying the picks on their own) for J, with 0.1%, 0.4%, 0.8% and a day late; the 12 neighbours; 5 and 20 sessions; R in the 41 other countries (a second market; they have no such reports).
+Q alone gets the exam that round 133 promised it, at the same time (`../r133/PREREG.md`, addendum of today).
+
+## What follows
+- **A holds:** J becomes the height of the US map, with a short list of tonight's favourites, a plain reason for each, the evidence by period, the failure as a trade in the same place, and a sealed report card. No order, no size, no change to any rule.
+- **B holds too:** the page also shows which buys of Rebound 100 are favourites. Whether Rebound 100 (paper) leaves out the others is the user's decision.
+- **A fails:** no mark on the US map, and the page says that nothing held. B alone would then be reported, not shown as a mark.
+The daily refresh of the marks needs the list of company reports from the regulator's free service every morning. That changes what a scheduled task does, so it waits for the user's yes; until then the page shows marks with their date.
+
+My guess before looking: the neighbours hold (9 in 10), B's gate holds (6 in 10), A passes the exam (1 in 2), B passes it (1 in 3).

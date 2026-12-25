@@ -10,4 +10,4 @@ for t in last:
     if set(A.index) != set(B.index): print(da[t], "other shares on the list:", sorted(set(A.index) ^ set(B.index))[:6]); bad += len(set(A.index) ^ set(B.index))
     c = A.index.intersection(B.index); x, y = A.loc[c].values, B.loc[c].values; d = ~((np.isnan(x) & np.isnan(y)) | (np.abs(x - y) <= 1e-4 * np.maximum(1, np.abs(y)))); n += d.size; bad += d.sum()
     for k in np.flatnonzero(d.any(0)): w[names[k]] = w.get(names[k], 0) + int(d[:, k].sum())
-print(f"cut at {END}: last {len(last)} evenings {da[last[0]]} to {da[last[-1]]}, {n} facts compared, {bad} different", w or ""); sys.exit(bad > 0)
+print(f"cut at {END}: last {len(last)} evenings {da[last[0]]} to {da[last[-1]]}, {n} facts compared, {bad} different", w or ""); sys.exit(int(bad > 0))

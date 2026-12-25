@@ -24,3 +24,13 @@ My guess before looking: 1 in 3 that Q passes.
 
 **One last try, written on 25 December 2026, 10:38 UTC, before round 132 or this round was judged:** if neither the company score nor Q passes alone, their equal vote (the version chosen by round 132's rule, plus Q) is judged once on 2011-2019, over 40 sessions, on the 1,000 most traded:
 above 0 in 2011-15 and in 2016-19, **t of 2 or more** over the nine years (higher than the 1.5 of the company score alone, because it is one more attempt), above 0 on the 200 most traded, and better than each of its two parts alone. If that fails too, 2020-26 stays closed and the US map gets no score.
+
+## Addendum, 25 December 2026, 11:20 UTC: how Q's own exam is judged (written before anything after 2019 was opened)
+Q passed its gate. The plan says: the six lines, over 20 and over 40 sessions, line 3 with the shares ranked 1,001 to 2,000. Exactly:
+1. 1-1,000: favourites (highest fifth) above 0 in 2020-26 at 20 sessions with t 1.65 or more and at 40 sessions; above 0 in 2023-26 at both.
+2. The 200 most traded: above 0 in 2020-26 and in 2023-26, at both.
+3. Never seen, ranks 1,001 to 2,000: above 0 in 2020-26 at 20 sessions with t 1.65 or more, and at 40 sessions.
+4. Better than 95% of 200 random scores with the same habits, at 20 sessions.
+5. Better than the 12-month change alone, at both.
+6. Money: twenty favourites of the 200 most traded, changed every 20 and every 40 sessions, ahead of the average share after 0.4%, with 0.8% and a day late, in both windows.
+If all hold, Q is a score for the map in its own right. If one fails, it is not, and the page says so. (I expect line 6 to fail: the edge is about 0.2 points in four weeks.) Its use as one half of another mark is judged in round 135, not here.

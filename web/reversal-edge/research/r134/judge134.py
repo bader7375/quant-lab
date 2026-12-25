@@ -1,5 +1,6 @@
 """Round 134, step 3: the judge. What did the highest marks do over the next two weeks, against the average share of the same evening's list?
-python3 judge134.py      design years only: 2004-12 and 2013-19 (R also 1980-2003), the choice and the gate"""
+python3 judge134.py              design years only: 2004-12 and 2013-19 (R also 1980-2003), the choice and the gate
+python3 judge134.py joined R      the joined mark of the addendum"""
 import os, sys, json, time, numpy as np, pandas as pd, warnings; warnings.filterwarnings("ignore")
 import facts134 as F, learn134 as LN
 from judge131 import nw
@@ -65,4 +66,28 @@ def main():
     print("  =>", "on to the exam" if all(GATE.values()) else "the round ends here"); O["pick"] = pick; O["gate"] = {k: bool(v) for k, v in GATE.items()}; json.dump(O, open(os.path.join(F.HERE, "judge134.json"), "w"), indent=0); print(f"{time.time()-t0:.0f} s")
 
 
-if __name__ == "__main__": main()
+def joined(pick):
+    """the addendum: J = equal votes of round 133's place and the chosen version, 2005-19."""
+    E = [("2005-12", "2005-01-01", "2012-12-31"), ("2013-19", "2013-01-01", "2019-12-31"), ("2005-19", "2005-01-01", "2019-12-31")]; O = {}; fm = lambda L: "".join(f"   {a:+6.2f} ({t:+5.1f})" for a, t in L); t0 = time.time()
+    for ln, src, lo in (("1-200", "us200", 0), ("201-1000", "us1000", 200), ("1-1000", "us1000", 0)):
+        d = load(src, "2005-01-01"); w = np.load(f"{F.ROOT}/why_{src}.npz"); z = np.load(f"{F.ROOT}/{src}.npz"); g = z["dates"][z["ti"]] >= np.datetime64("2005-01-01"); Q = w["Q"][g]; rep = w["report3"][g]; V = versions(d); u = np.unique(d["ti"], return_inverse=True)[1]; V = {"J": pos(Q + V[pick], u), "Q": Q, pick: V[pick], "strength alone": V["strength alone"], "dip alone": V["dip alone"], **{f"J with {k}": pos(Q + V[k], u) for k in ("R", "T", "RT") if k != pick and k in V}}; m = d["rk"] > lo
+        for h, k in (("10 sessions", 1), ("20 sessions", 2), ("5 sessions", 0)):
+            C = {v: cells(d["ti"][m], x[m], d["Y"][m, k]) for v, x in V.items()}
+            for key in ("fav", "pick", "low", "link"):
+                print(f"\n== {h}, list {ln}, {dict(fav='favourites (highest tenth)', pick='picks (highest 2.5%)', low='lowest tenth', link='link')[key]}" + "".join(f"{e[0]:>17s}" for e in E))
+                for v, c in C.items(): s = say(c, d["dates"], E, key); O.update({f"{v}|{h}|{ln}|{e[0]}|{key}": [round(a, 3), round(t, 2)] for e, (a, t) in zip(E, s)}); print(f"  {v:16s}" + fm(s))
+        if ln == "1-1000":
+            gr = (np.clip(d["X"][:, K("wild")], 0, .999) * 3).astype(int) * 3 + (np.clip(d["X"][:, K("up250")], 0, .999) * 3).astype(int); print("\n== 1-1000, link inside equal groups, 10 sessions"); [(lambda s: (O.update({f"{v}|groups|{e[0]}": [round(a, 3), round(t, 2)] for e, (a, t) in zip(E, s)}), print(f"  {v:16s}" + fm(s))))(say(cells(d["ti"], V[v], d["Y"][:, 1], groups=gr), d["dates"], E, "link")) for v in ("J", "Q", pick)]
+        for lab, q in (("the picks of " + pick + ", with a report in the last 3 sessions", rep == 1), ("the picks of " + pick + ", without one", rep == 0)):            # information: does the reason matter for the dips this round buys?
+            y = d["Y"][:, 1]; a = pd.Series(y).groupby(u).transform("mean").values; h = m & q & (V[pick] > .95) & np.isfinite(y); x = pd.Series(100 * (y - a)[h]).groupby(d["ti"][h]).mean(); t = d["dates"][x.index.values]; print(f"  {ln}: {lab} (highest 5%), 10 sessions" + "".join(f"   {x[(t >= np.datetime64(p)) & (t <= np.datetime64(e))].mean():+5.2f} ({nw(x[(t >= np.datetime64(p)) & (t <= np.datetime64(e))].values, 20):+4.1f})" for _, p, e in E) + f"   [{int(h.sum())}]")
+        print(f"{time.time()-t0:.0f} s", flush=True)
+    G = lambda v, h, l, e, k="fav": O[f"{v}|{h}|{l}|{e}|{k}"]; e2 = ("2005-12", "2013-19"); H = "10 sessions"
+    GATE = {"a favourites above 0 in both eras, t 3 or more over 2005-19 (1-1,000)": all(G("J", H, "1-1000", e)[0] > 0 for e in e2) and G("J", H, "1-1000", "2005-19")[1] >= 3, "b above 0 on the 200 most traded in both eras": all(G("J", H, "1-200", e)[0] > 0 for e in e2), "c link inside equal groups above 0 in both eras": all(O[f"J|groups|{e}"][0] > 0 for e in e2),
+            "d better than strength alone and the dip alone": all(G("J", H, "1-1000", "2005-19")[0] > G(x, H, "1-1000", "2005-19")[0] for x in ("strength alone", "dip alone")), "e the picks of the 200 beat the average by more than 0.4 points in both eras": all(G("J", H, "1-200", e, "pick")[0] > .4 for e in e2),
+            "f a higher average and a higher t than each of its two parts": all(G("J", H, "1-1000", "2005-19")[k] > G(v, H, "1-1000", "2005-19")[k] for v in ("Q", pick) for k in (0, 1))}
+    print("\nthe joined mark J = Q +", pick)
+    for k, v in GATE.items(): print(f"  {'HOLDS' if v else 'FAILS'}  {k}")
+    print("  =>", "J goes into the exam" if all(GATE.values()) else "J is not taken"); O["gate"] = {k: bool(v) for k, v in GATE.items()}; json.dump(O, open(os.path.join(F.HERE, "joined134.json"), "w"), indent=0)
+
+
+if __name__ == "__main__": joined(sys.argv[2]) if sys.argv[1:2] == ["joined"] else main()
