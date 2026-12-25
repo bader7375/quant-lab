@@ -26,3 +26,10 @@ Reported whatever comes: each turn, the worst turn and the deepest point on the 
 **Known weakness.** Yahoo has only funds that still exist or closed lately. The others (most of them were merged into sister funds at full worth) are missing. That can lift all months of the old years a little; line 2 compares months inside the same list, so it is the fairest of the three.
 
 My guess: 4 in 5 that step 1 holds, 3 in 4 that lines 1 and 2 hold, 1 in 2 for line 3 (bills paid a lot in the 1990s).
+
+## Addendum A (written and pushed after the check on the known years, before the old years were opened)
+The first run on the known years (`known125_first.out`) held one wrong price. The fund DHY put ten shares together on 2 January 2026 and Yahoo did not carry that back: +903% in one day, so the turn 2025/26 showed +23.5% instead of about +1%. Round 114's reader repairs such things with the help of the worths; this round's reader had no repair. Added now, by rule:
+- A one-day move of a close by a factor of 1.7 or more is no market move for these funds (one exception checked by hand in round 114: PFD on 13 October 2008). Back within two sessions: a wrong print, left out. Near a whole ratio: a split, the days before are put on the new footing, and so are the payouts.
+- In the old years the rule finds nothing to repair. One move beyond 25% is left (SBI on 28 February 1992, its first month; it cannot reach any turn).
+- DHY is left out of the old years, because its payouts there are in the units of 2026, ten times too large.
+- Looking at payouts I saw that Yahoo has far fewer of them in the old years (4 to 5 a year and fund, against 12 now). So the old years' results are rather too low. The line "without payouts" shows the floor. The rule and the lines stay as they are.

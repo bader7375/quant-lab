@@ -6,15 +6,34 @@ BASE = os.path.dirname(os.environ["RE_WORK"].rstrip("/")); DATA = os.path.join(B
 ERA = {"known": (2005, 2025), "old": (1989, 2004)}
 
 
-def load(first, last):
+REAL = {("PFD", "2008-10-13")}                                     # checked by hand in round 114: a real one-day move
+UNITS = {"DHY"}                                                      # its payouts are in the units of 2026 (ten times too large on old prices): left out in the old years
+RATIO = np.log([2, 3, 4, 5, 6, 8, 10, 20])
+
+
+def mend(d, s, told=None):
+    """units only (addendum A). A one-day move of the close by a factor of 1.7 or more is no market move for a fund of bonds: back within two sessions = a wrong print, left out; near a whole ratio = a split that Yahoo did not carry back, the days before are put on the new footing."""
+    d = d.copy(); d["k"] = 1.                                    # k: what a day's payout share must be multiplied with (payouts already in new units on old prices)
+    for _ in range(12):
+        x = np.log(d.close.values); j = [k for k in np.flatnonzero(np.abs(np.diff(x)) > np.log(1.7)) + 1 if (s, str(d.index[k].date())) not in REAL]
+        if not j: break
+        k = j[-1]; m = x[k] - x[k - 1]; back = [q for q in (1, 2) if k + q < len(x) and abs(x[k + q] - x[k - 1]) < .15]
+        if back: d = d.drop(d.index[k:k + back[0]]); told is not None and told.append((s, str(d.index[k - 1].date()), "wrong print after this day, left out")); continue
+        r = RATIO[np.abs(RATIO - abs(m)).argmin()]
+        if abs(r - abs(m)) > .15: told is not None and told.append((s, str(d.index[k].date()), f"factor {np.exp(m):.2f}: neither, fund left out before this day")); d = d.iloc[k:]; continue
+        f = np.exp(np.sign(m) * r); d.iloc[:k, [d.columns.get_loc(c) for c in ("close", "adjclose")]] *= f; d.iloc[:k, d.columns.get_loc("k")] *= min(f, 1 / f); told is not None and told.append((s, str(d.index[k].date()), f"split, factor {f:.3g}"))
+    return d
+
+
+def load(first, last, told=None):
     """prices of the era only: closes, closes with payouts in (a day's payout above 10% is left out), volumes. Nothing after February of the last turn is read, nothing before the year before the first."""
     a, b = f"{first-1}-06-01", f"{last+1}-03-10"; P, A, V = {}, {}, {}
     for f in sorted(glob.glob(os.path.join(DATA, "*.csv"))):
         s = os.path.basename(f)[:-4]
-        if GROUP.get(s) not in KIND: continue
-        d = pd.read_csv(f, index_col=0, parse_dates=True); d = d[~d.index.duplicated(keep="last")].sort_index(); d = d[d.close > 0].loc[a:b]
+        if GROUP.get(s) not in KIND or (s in UNITS and last < 2005): continue
+        d = pd.read_csv(f, index_col=0, parse_dates=True); d = d[~d.index.duplicated(keep="last")].sort_index(); d = mend(d[d.close > 0].loc[a:b], s, told)
         if len(d) < 260: continue
-        rp = d.close.pct_change(); pay = (d.adjclose.pct_change() - rp).fillna(0); pay[(pay < 2e-4) | (pay > .10)] = 0; P[s] = d.close; A[s] = (1 + rp.fillna(0) + pay).cumprod(); V[s] = d.volume
+        rp = d.close.pct_change(); pay = (d.adjclose.pct_change() - rp).fillna(0) * d.k; pay[(pay < 2e-4) | (pay > .10)] = 0; P[s] = d.close; A[s] = (1 + rp.fillna(0) + pay).cumprod(); V[s] = d.volume
     P, A, V = [pd.DataFrame(x) for x in (P, A, V)]; days = P.index[P.notna().sum(1) >= .5 * P.notna().sum(1).rolling(60, min_periods=1).median()]              # New York sessions: days on which at least half of the funds have a price
     return P.reindex(days), A.reindex(days), V.reindex(days)
 
