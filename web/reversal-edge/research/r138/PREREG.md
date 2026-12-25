@@ -72,3 +72,24 @@ Whatever comes: nothing is traded, no scheduled task changes, and the Saudi and 
 My guess before looking: A passes all six lines one in three (line 1 five in ten, line 3 five in ten); B holds its three lines one in two; C earns something six in ten.
 
 Sources: [Driessen, Maenhout, Vilkov 2009](https://ideas.repec.org/a/bla/jfinan/v64y2009i3p1377-1406.html), [Simon, Campasano 2012](https://www.efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2013-Reading/papers/VIX%20paper_EFMA.pdf), [Cheng 2019](https://ideas.repec.org/a/oup/rfinst/v32y2019i1p180-227..html), [Yang 2024](https://english.phbs.pku.edu.cn/uploadfile/2024/0530/20240530092144610.pdf), [Cederburg and others 2020](https://econpapers.repec.org/RePEc:eee:jfinec:v:138:y:2020:i:1:p:95-117), [fear futures +96.1% on 5 February 2018](https://www.prweb.com/releases/vix_spike_and_xiv_termination_invest_in_vol_the_volatility_advisor_explains/prweb15187114.htm).
+
+---
+## Addition 1 (25 December 2026, about 19:40 UTC; practice years seen, nothing of 2020-26 opened)
+**What the practice years said.** Kept for the record in `design138.json` and `steer138.json`:
+- *A1-A6:* none beats "always in" (A0) in both windows. The price dial does not tell when the premium is paid, and the dials switch 8 to 16 times a year, which costs. By the rule above A2 would be the choice, with 10% of the account.
+- *B1-B5:* against a constant share of the same average size the steered share falls less in every window (by 3 to 15 points), but it earns no more. For each point of fall the difference is nearly nothing.
+
+**What I then looked at, in the practice years only** (`look138.py`): in which weather the seller is really paid. One picture held in both windows. While the curve is calm (time dial below 1) *and the VIX stands above the middle of all evenings since 1990* (about 18), the half fund earned +43% and +58% a year for its days, 1.4 and 1.5 for each point of swing. With a calm curve and a *low* VIX it earned +21% and +10%, 0.8 and 0.3 for each point, and the great jumps of February 2007 and February 2018 came from there. In plain words: insurance pays when it is dear and the storm is easing, not when it is cheap.
+
+**Two new versions of A, one of B:**
+| version | rule |
+|---|---|
+| A7 | in the fund while the time dial is below 1 and the VIX is above its middle (of all evenings since 1990 before this one) |
+| A8 | as A1, but only half the share while the VIX is below its middle |
+| B6 | share of the S&P 500 = (price dial / its middle so far) squared, at most 2: own more when fear is dear (practice 1991-2012 and 2013-19 only, VIX starts in 1990) |
+
+- The same choice rule as above, now among A1-A8 (order for "simplest": A1, A2, A7, A3, A8, A5, A4, A6) and among B2-B6 (B6 last).
+- A7 was made from what the practice years showed, so its practice result is flattered. Only the exam counts.
+- If A7 or A8 is chosen, the neighbours of line 6 are: the time dial's line at 0.95 and 1.05, the middle of the VIX times 0.9 and times 1.1, the middle-term fear futures, the newer fund.
+- If B6 is chosen, the exam of B is on the Nasdaq 100 with its own fear index (VXN) and the Dow (VXD) beside the S&P 500, because the other countries' fear indexes cannot be reached; lines 1 and 2 must then hold in all three.
+- One more look for information: is A the insurance premium, or only the market's rebound after a storm? Shown as what is left after the S&P 500's part is taken out (a straight line on the same evenings).
