@@ -1,4 +1,4 @@
-# Round 133 plan: why did it move? (step 1c of round 131; written on 25 December 2026, 10:35 UTC, before any list of filings was matched with a price and before round 132 was judged)
+# Round 133 plan: why did it move? (step 1c of round 131; written on 25 December 2026, 10:33 UTC, before any list of filings was matched with a price and before round 132 was judged)
 
 **Why.** The plain "it fell, so it will come back" stopped working in large US shares (round 131: the five-day fall was worth t -6.4 before 1994, -0.9 in 2013-19). Published work says the two kinds of moves should be split:
 moves **without** news come back, moves **with** news go on (Chan 2003; Savor 2012; Da, Liu, Schaumburg 2014). Until today there was no free calendar of news. The regulator's list of filings is one: every report of every US company with the minute it arrived.

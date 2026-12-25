@@ -69,8 +69,12 @@ def company(a):
             for k in [k for k in D if k[1] < top - 1400 * D1]: del D[k]
         if E < top - 3 * D1: continue                                              # a late correction of an older period: noted, but the newest accounts stay the newest
         G = lambda n: [cur[n, p] for p in range(len(tags[n])) if (n, p) in cur]
+        def J(n):                                                              # companies rename their lines (most did in 2018): when no single name gives an answer, the names are joined, the first name first
+            L = G(n); o = {}
+            for D in L[::-1]: o.update(D)
+            return L + [o] if len(L) > 1 else L
         def T(n, e):
-            for D in G(n):
+            for D in J(n):
                 v = ttm(D, e)
                 if v is not None: return v
             return None
@@ -80,7 +84,7 @@ def company(a):
                 if v is not None: return v
             return None
         def SQ(n):
-            for D in G(n):
+            for D in J(n):
                 v = surprise(quarters(D), E)
                 if v is not None: return v
             return None
