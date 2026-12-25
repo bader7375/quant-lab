@@ -40,7 +40,7 @@ def matrix(D, ver, RL, vix=None):
 
 
 def line(A, y):
-    g = np.isfinite(y); A, y = A[g], y[g]; X = A.T @ A; X[np.diag_indices_from(X)] += 1e-6 * np.diag(X); return np.linalg.solve(X, A.T @ y)
+    g = np.isfinite(y); A, y = A[g], y[g]; X = A.T @ A; d = np.diag(X); X[np.diag_indices_from(X)] += 1e-6 * d + (d == 0); return np.linalg.solve(X, A.T @ y)
 
 
 def trees(A, y, B, seed):
