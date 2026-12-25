@@ -1,7 +1,7 @@
 /* ---------- the US favourites, worked out here from the daily prices. The rule is the frozen one of rounds 107 to 111; part C of round 135 allowed it on this list.
    Calm weather: among the strongest fifth of six months, and a fall of 1.5 usual wobbles in 3 sessions. Clouds and storms: a stretch of -2.22 or lower.
    Bought at the next open, sold at the open after a 3-session move above +1, or after 20 sessions. Checked against research/r135 (src/test_usmap.py). ---------- */
-const UR = { dip: -1.5, lead: .8, deep: LINE_A, out: 1, hold: 20, fresh: 250, jump: Math.log(1.6), seal: 20261225 };
+const UR = { dip: -1.5, lead: .8, deep: LINE_A, out: 1, hold: 20, fresh: 250, jump: Math.log(1.6), near: 2, seal: 20261225 };      /* near: 'close to one' = at most two of its own normal days away; only a word on the page, not part of the rule */
 const mid2 = Math.sqrt(3);
 
 /* New York: closed days, and the opening bell in Riyadh (summer time there runs from the second Sunday of March to the first Sunday of November) */
@@ -33,11 +33,11 @@ function usFacts() {
   /* the average share: every share that may be bought, equally, from open to open */
   const A = new Float64Array(T); A[0] = 1; for (let t = 0; t + 1 < T; t++) { let n = 0, a = 0; for (const q of L) { const g = q.op[t + 1] / q.op[t] - 1; if (q.can[t] === 1 && Math.abs(g) < 2) { n++; a += g; } } A[t + 1] = A[t] * (1 + (n ? a / n : 0)); }
   /* the shares' six-month change tomorrow if nothing moves: the price needed tomorrow is measured against it */
-  const flat = []; for (const q of L) if (q.can[T - 1] === 1) { const v = q.cf[T - 1] / q.cf[T - 120] - 1; if (v === v) flat.push([q.sym, v]); } flat.sort((a, b) => a[1] - b[1]);
-  const F = G.UF = { of: m, rows: D.scan, T, d: m.d, asof: ymd(m.d[T - 1]), calm, known, L, by, A, flat, ev: [] };
+  const F = G.UF = { of: m, rows: D.scan, T, d: m.d, asof: ymd(m.d[T - 1]), calm, known, L, by, A, flat: usFlat(L, T), ev: [] };
   for (const q of L) { let free = 0; for (let t = 120; t < T; t++) if (q.nth[t] && t >= free) { const e = usTrade(F, q, t); F.ev.push(e); if (e.b == null || e.b >= T) break; free = e.b; } }
   F.ev.sort((a, b) => a.t - b.t || usFirst(!F.calm[a.t], a, b)); usKeep(F); return F;
 }
+const usFlat = (L, T) => { const flat = []; for (const q of L) if (q.can[T - 1] === 1) { const v = q.cf[T - 1] / q.cf[T - 120] - 1; if (v === v) flat.push([q.sym, v]); } return flat; };
 const placeIn = (v, x, own) => { let lo = 0, eq = 0; for (const u of v) { if (u < x) lo++; else if (u === x) eq++; } return own ? (lo + (eq + 1) / 2) / v.length : v.length ? lo / v.length : NaN; };
 const usIn = (q, t, known, calm) => !!known && q.can[t] === 1 && (calm ? q.pl[t] >= UR.lead && q.z3[t] <= UR.dip : q.z[t] != null && q.z[t] <= UR.deep);
 /* the order of the rule: the strongest first in calm weather, the deepest fall first in bad weather */
@@ -48,13 +48,19 @@ function usTrade(F, q, t) {
   for (let i = a; i < F.T; i++) if (q.z3[i] > UR.out || i - a + 1 >= UR.hold) { e.b = i + 1; break; }
   const x = e.b != null && e.b < F.T ? q.op[e.b] : q.cf[F.T - 1]; e.st = e.b == null ? "open" : e.b < F.T ? "done" : "due"; const y = x / q.op[a] * .998 / 1.002 - 1; e.net = ok(y) ? y : null; e.avg = F.A[e.st === "done" ? e.b : F.T - 1] / F.A[a] - 1; return e;
 }
-/* the close of the next session that would make a share a favourite: [price, move in its own usual days], null = no close can */
-function usNeed(F, q, bad) {
+/* the close of the next session that would make a share a favourite: [price, move in its own normal days], null = no close can (or none within lim normal days) */
+function usNeed(F, q, bad, lim = 1e9) {
   const T = F.T, c = q.cf[T - 1], n0 = i => q.mv[i] === q.mv[i] ? q.mv[i] : 0; if (q.can[T - 1] !== 1 || !ok(c)) return null; let x;
   if (bad) { let a = 0, b = 0; for (const k of [10, 20, 60]) { let s = 0; for (let i = T - k + 1; i < T; i++) s += n0(i); const w = q.sd[T - k] * Math.sqrt(k); a += s / w / 3; b += 1 / w / 3; } x = (UR.deep - a) / b; } else x = UR.dip * q.sd[T - 3] * mid2 - n0(T - 1) - n0(T - 2);
-  if (!ok(x) || x < -.25) return null; x = Math.min(x, .25); const p = c * Math.exp(x);
+  if (!ok(x) || x < -.25 || x / q.sd[T - 1] < -lim) return null; x = Math.min(x, .25); const p = c * Math.exp(x);
   if (!bad) { const v = F.flat.filter(f => f[0] !== q.sym).map(f => f[1]).concat(p / q.cf[T - 120] - 1); if (!(placeIn(v, p / q.cf[T - 120] - 1, true) >= UR.lead)) return null; }
   return [p, x / q.sd[T - 1]];
+}
+/* the last year: of the shares that stood close to the marked area in the evening, how many stood in it one evening later. [[cases, became one] in calm weather, the same in bad weather] */
+function usReach() {
+  const F = usFacts(); if (!F) return null; if (F.reach) return F.reach; const R = [[0, 0], [0, 0]];
+  for (let t = 125; t + 1 < F.T; t++) { const bad = !F.calm[t], P = Object.assign({}, F, { T: t + 1, flat: bad ? [] : usFlat(F.L, t + 1) }); for (const q of F.L) if (q.can[t] === 1 && !q.nth[t] && usNeed(P, q, bad, UR.near)) { R[+bad][0]++; if (q.nth[t + 1]) R[+bad][1]++; } }
+  return F.reach = R;
 }
 /* the close of the next session after which the rule sells, null = no close can */
 const usSellAt = (F, q) => { const T = F.T, x = UR.out * q.sd[T - 3] * mid2 - (q.mv[T - 1] || 0) - (q.mv[T - 2] || 0); return ok(x) && x < .25 ? q.cf[T - 1] * Math.exp(x) : null; };
@@ -78,6 +84,7 @@ function usRows() {
 const usRow = sym => usRows().find(p => p.sym === sym) || null;
 /* the favourites of the evening by the weather it really had, in the order of the rule */
 const usFavs = () => { const bad = usBadThen(); return usRows().filter(p => p.nth > 0).sort((a, b) => usFirst(bad, a, b)); };
-/* the closest ones that are not favourites yet: the fewest usual days away */
+/* the nearest ones that are not favourites yet: the fewest normal days away. usClose = near enough for the words 'close to one' */
 const usNext = (bad = usBadThen()) => MP.k ? [] : usRows().map(p => Object.assign(p, { need: bad ? p.needB : p.needC })).filter(p => p.need && !(p.nth > 0)).sort((a, b) => b.need[1] - a.need[1]);
+const usClose = bad => usNext(bad).filter(p => p.need[1] >= -UR.near);
 const usOpen = () => { const F = usFacts(); return F ? F.ev.filter(e => e.st === "open" || e.st === "due") : []; };

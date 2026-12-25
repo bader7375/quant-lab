@@ -183,7 +183,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
     stock model alone; what the map's colours rest on). The night of 24 December: `research/r123/RESULTS.md` (the January rebound), `r124` (the whole account part by
     part), `r114` (the discount rebound), `r129` (the yearly payout climb). The US side of the map: `research/r135/RESULTS.md` (what may be shown and why), `r131` to `r134` (what failed).
 - **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
-  - Its page is version `1798201527-653c` (25 Dec 2026, the US side of the map with its favourites), built from `fable/terminal/src/` by `python3 build.py` (never edit
+  - Its page is version `1798202197-fc0b` (25 Dec 2026, the US side of the map with its favourites), built from `fable/terminal/src/` by `python3 build.py` (never edit
     `fable/terminal/reversal-edge-fable.html` by hand). Update it with the claude-artifacts publish tools and that version as the base.
   - Screens: **Today**, **Stocks** (Map | Blocks | List | Companies), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
     rule, the mixer), **Proof** (Tests | Ideas | Storms | Leaders | Choices | Record), and four pages opened from Strategies: **Build your account** (`#account`), **The January rebound** (`#january`),
@@ -230,6 +230,8 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   | 2020-26 | 324 | 65% | +1.73% | +1.06% |
   | 2023-26 | 243 | 68% | +2.26% | +1.75% |
 - **Weak spots, said on the page:** in bad weather since 2023 picking did not help (+4.3% against +4.7%); with 0.8% costs little is left of the edge (+1.40% against +1.23%); 1 in 3 loses; dead companies are missing.
+- **"Close to one"** means at most two of the share's normal days away (`UR.near`; a word on the page, not part of the rule). In the last year 168 of 1,510 such shares were a favourite one evening later in calm weather, 48 of 294 in bad weather; about 8 of 10 new favourites came from there.
+  Blue dots are the running favourites of this rule; the shares of the older US paper book stand on the chart page and in the card.
 - **It is worked out in the page itself** from `uschart` (380 sessions): `47-usfacts.js` (the engine), `48-usmap.js` (the screen), `46-usnumbers.js` (written by `research/r135/page135.py`, never by hand). `python3 fable/terminal/src/test_usmap.py [store]`
   compares every number with the same rule in Python. No document and no scheduled task was added. **Seal: 25 December 2026** (`UR.seal`): evenings from then on were never seen; the rule's numbers may not change after it without moving the seal.
 - **Time:** the favourites of an evening appear with the 16:55 refresh, about half an hour before New York opens (17:30 Riyadh). **From 14 March 2027 New York opens at 16:30 Riyadh, before that refresh.** The cure is decision e below.
