@@ -1,4 +1,4 @@
-# Round 135 plan: a lean for choosing US shares (written on 25 December 2026, 11:20 UTC, before any year after 2019 was opened for rounds 131 to 134 and before part B was computed)
+# Round 135 plan: a lean for choosing US shares (written on 25 December 2026, 11:16 UTC, before any year after 2019 was opened for rounds 131 to 134 and before part B was computed)
 
 ## What round 134 said, and what stays said
 - Its best simple mark **R** (strong share in a short dip in calm weather, deep fall in bad weather) passed four of five lines on 2004-19 and failed the fifth: the picks of the 200 most traded beat the average share by +0.32 and +0.31 points in two weeks, and a trade costs 0.40.
@@ -49,3 +49,8 @@ Q alone gets the exam that round 133 promised it, at the same time (`../r133/PRE
 The daily refresh of the marks needs the list of company reports from the regulator's free service every morning. That changes what a scheduled task does, so it waits for the user's yes; until then the page shows marks with their date.
 
 My guess before looking: the neighbours hold (9 in 10), B's gate holds (6 in 10), A passes the exam (1 in 2), B passes it (1 in 3).
+
+## Log, 25 December 2026, 11:24 UTC (still before anything after 2019 was opened)
+- Neighbours: 12 of 12 above 0 in both eras on both lists (`near135.out`). Part A goes into the exam.
+- Part B: lines 1 and 3 held, line 2 failed (1-200: the favourites among the rule's buys were 0.03 points worse than the others, `buys135.out`). **B ends here**, as written. The page will not say that the mark improves Rebound 100.
+- Both exams were rehearsed on 2013-19 with the final code (`exam135_rehearsal.out`, `../r133/exam133_rehearsal.out`): this code is what opens 2020-26, once.

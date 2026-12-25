@@ -1,0 +1,31 @@
+  20 sessions, 1-200     Q               2013-19: +0.25 (t +3.3), link +2.0   2016-19: +0.25 (t +2.4), link +1.9
+  20 sessions, 1-200     12-month change 2013-19: +0.22 (t +1.2), link +1.6   2016-19: -0.02 (t -0.1), link -1.8
+  20 sessions, 201-1000  Q               2013-19: +0.26 (t +3.8), link +2.4   2016-19: +0.22 (t +2.6), link +2.7
+  20 sessions, 201-1000  12-month change 2013-19: +0.14 (t +0.7), link +1.5   2016-19: +0.01 (t +0.0), link -1.6
+  20 sessions, 1-1000    Q               2013-19: +0.26 (t +4.1), link +2.4   2016-19: +0.24 (t +2.9), link +2.5
+  20 sessions, 1-1000    12-month change 2013-19: +0.16 (t +0.8), link +1.5   2016-19: +0.00 (t +0.0), link -1.7
+  20 sessions, 1001-2000 Q               2013-19: +0.21 (t +2.5), link +1.3   2016-19: +0.24 (t +2.2), link +1.9
+  20 sessions, 1001-2000 12-month change 2013-19: +0.26 (t +1.6), link +1.2   2016-19: -0.01 (t -0.0), link -1.0
+  40 sessions, 1-200     Q               2013-19: +0.27 (t +2.3), link +1.7   2016-19: +0.17 (t +1.2), link +1.2
+  40 sessions, 1-200     12-month change 2013-19: +0.26 (t +0.8), link +1.6   2016-19: -0.14 (t -0.3), link -2.2
+  40 sessions, 201-1000  Q               2013-19: +0.38 (t +3.6), link +2.0   2016-19: +0.30 (t +2.2), link +2.0
+  40 sessions, 201-1000  12-month change 2013-19: +0.15 (t +0.4), link +1.2   2016-19: +0.04 (t +0.1), link -2.2
+  40 sessions, 1-1000    Q               2013-19: +0.36 (t +3.8), link +2.0   2016-19: +0.29 (t +2.3), link +1.9
+  40 sessions, 1-1000    12-month change 2013-19: +0.16 (t +0.5), link +1.3   2016-19: -0.01 (t -0.0), link -2.2
+  40 sessions, 1001-2000 Q               2013-19: +0.18 (t +1.4), link +0.8   2016-19: +0.21 (t +1.1), link +1.2
+  40 sessions, 1001-2000 12-month change 2013-19: +0.38 (t +1.3), link +1.3   2016-19: -0.04 (t -0.1), link -1.7
+  better than 100% / 100% of 200 random scores with the same habits (20 sessions)
+  twenty favourites of the 200, changed every 20 sessions, 0.4%      2013-19: +11.8% a year (worst fall 23%), the list +13.3% (20%)   2016-19: +13.6% a year (worst fall 17%), the list +14.7% (20%)   changed each time 84%
+  twenty favourites of the 200, changed every 20 sessions, 0.8%      2013-19:  +7.1% a year (worst fall 26%), the list +13.3% (20%)   2016-19:  +8.8% a year (worst fall 20%), the list +14.7% (20%)   changed each time 84%
+  twenty favourites of the 200, changed every 20 sessions, a day late2013-19: +11.0% a year (worst fall 23%), the list +13.2% (20%)   2016-19: +13.4% a year (worst fall 19%), the list +14.7% (20%)   changed each time 84%
+  twenty favourites of the 200, changed every 40 sessions, 0.4%      2013-19: +14.0% a year (worst fall 19%), the list +13.2% (20%)   2016-19: +15.0% a year (worst fall 18%), the list +14.7% (20%)   changed each time 87%
+  twenty favourites of the 200, changed every 40 sessions, 0.8%      2013-19: +11.5% a year (worst fall 20%), the list +13.2% (20%)   2016-19: +12.5% a year (worst fall 20%), the list +14.7% (20%)   changed each time 87%
+  twenty favourites of the 200, changed every 40 sessions, a day late2013-19: +13.3% a year (worst fall 19%), the list +13.1% (20%)   2016-19: +14.6% a year (worst fall 19%), the list +14.7% (20%)   changed each time 87%
+
+  HOLDS  1 1-1,000: above 0 at 20 (t 1.65) and at 40 sessions, and in the check years
+  HOLDS  2 the 200 most traded: above 0 in both windows at both
+  HOLDS  3 never seen, ranks 1,001 to 2,000: above 0 at 20 (t 1.65) and at 40
+  HOLDS  4 better than 95% of random scores
+  HOLDS  5 better than the 12-month change alone at both
+  FAILS  6 money: twenty favourites ahead of the average share after 0.4%, 0.8%, a day late
+  => 5 of 6 lines hold: Q alone is no score for the map | 34 s

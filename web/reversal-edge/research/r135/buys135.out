@@ -1,0 +1,23 @@
+  1-200    favourites / others                        2005-12: +1.10 [942] / +1.10 [1516], difference +0.00 (+0.0)   2013-19: +0.63 [813] / +0.61 [947], difference +0.02 (+0.1)   2005-19: +0.89 [1755] / +0.92 [2463], difference -0.03 (-0.2)
+  1-200    calm weather only                          2005-12: +0.60 [633] / +0.94 [697], difference -0.33 (-1.1)   2013-19: +0.55 [604] / +0.93 [602], difference -0.37 (-1.2)   2005-19: +0.58 [1237] / +0.93 [1299], difference -0.35 (-1.6)
+  1-200    other weather only                         2005-12: +2.13 [309] / +1.25 [819], difference +0.89 (+1.7)   2013-19: +0.87 [209] / +0.06 [345], difference +0.81 (+1.5)   2005-19: +1.62 [518] / +0.90 [1164], difference +0.73 (+2.0)
+  1-200    no report in the last 3 sessions / one     2005-12: +1.32 [1263] / +0.63 [658], difference +0.69 (+2.2)   2013-19: +0.54 [1061] / +0.53 [476], difference +0.01 (+0.0)   2005-19: +0.96 [2324] / +0.59 [1134], difference +0.38 (+1.7)
+  1-1000   favourites / others                        2005-12: +1.07 [4538] / +0.59 [7062], difference +0.49 (+3.3)   2013-19: +0.59 [4105] / +0.50 [4345], difference +0.09 (+0.7)   2005-19: +0.84 [8643] / +0.55 [11407], difference +0.29 (+2.9)
+  1-1000   calm weather only                          2005-12: +0.79 [2960] / +0.48 [3140], difference +0.32 (+1.8)   2013-19: +0.50 [3075] / +0.54 [2847], difference -0.04 (-0.2)   2005-19: +0.64 [6035] / +0.50 [5987], difference +0.14 (+1.1)
+  1-1000   other weather only                         2005-12: +1.59 [1578] / +0.67 [3922], difference +0.92 (+2.4)   2013-19: +0.86 [1030] / +0.44 [1498], difference +0.42 (+1.8)   2005-19: +1.30 [2608] / +0.61 [5420], difference +0.69 (+2.9)
+  1-1000   no report in the last 3 sessions / one     2005-12: +0.97 [6318] / +0.29 [2865], difference +0.68 (+3.4)   2013-19: +0.55 [5113] / +0.40 [1938], difference +0.15 (+1.0)   2005-19: +0.78 [11431] / +0.33 [4803], difference +0.45 (+3.5)
+  201-1000 favourites / others                        2005-12: +1.05 [3687] / +0.43 [5633], difference +0.62 (+3.5)   2013-19: +0.56 [3319] / +0.45 [3477], difference +0.11 (+0.7)   2005-19: +0.82 [7006] / +0.44 [9110], difference +0.38 (+3.2)
+  201-1000 calm weather only                          2005-12: +0.83 [2398] / +0.36 [2524], difference +0.47 (+2.3)   2013-19: +0.44 [2507] / +0.47 [2299], difference -0.03 (-0.1)   2005-19: +0.63 [4905] / +0.41 [4823], difference +0.22 (+1.5)
+  201-1000 other weather only                         2005-12: +1.47 [1289] / +0.48 [3109], difference +0.99 (+2.2)   2013-19: +0.96 [812] / +0.43 [1178], difference +0.53 (+2.4)   2005-19: +1.27 [2101] / +0.47 [4287], difference +0.80 (+2.8)
+  201-1000 no report in the last 3 sessions / one     2005-12: +0.85 [5146] / +0.19 [2256], difference +0.66 (+2.9)   2013-19: +0.52 [4106] / +0.33 [1499], difference +0.20 (+1.1)   2005-19: +0.71 [9252] / +0.25 [3755], difference +0.46 (+3.1)
+  account, as it is                              2005-12:  +3.8% a year, worst fall 12.1%, 96 trades a year, 64% won, mean +1.35%   2013-19:  +4.9% a year, worst fall  6.9%, 99 trades a year, 67% won, mean +1.10%   2005-19:  +4.3% a year, worst fall 12.1%, 97 trades a year, 65% won, mean +1.23%
+  account, without buys that are no favourites   2005-12:  +3.8% a year, worst fall  8.0%, 62 trades a year, 68% won, mean +1.86%   2013-19:  +3.9% a year, worst fall  4.1%, 65 trades a year, 70% won, mean +1.34%   2005-19:  +3.8% a year, worst fall  8.0%, 63 trades a year, 69% won, mean +1.61%
+
+  HOLDS  1 1-1,000: favourites better in both eras, t 2 or more
+  FAILS  2 1-200: better over all years
+  HOLDS  3 the account: higher mean trade with the filter in both eras
+  => B ends here | 18 s
+
+real	0m19.398s
+user	0m9.596s
+sys	0m1.710s
