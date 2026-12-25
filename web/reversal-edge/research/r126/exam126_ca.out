@@ -1,0 +1,9 @@
+2019     2019-12-24  2020-02-03      2   27        -7.80      +1.66     -7.8
+2020     2020-12-24  2021-02-01      8   25        +9.94      +5.77     -0.8
+2021     2021-12-24  2022-02-01      3   24        -3.18      +3.85     -5.3
+2022     2022-12-23  2023-02-01      9   29        +6.82      +6.32     -1.5
+2023     2023-12-22  2024-02-01      8   27        -2.80      +0.45     -2.8
+2024     2024-12-24  2025-02-03      4   27        +1.77      -2.62     -2.6
+2025     2025-12-24  2026-02-02      2   28       +13.72      +4.89     -3.1
+after the tax year +2.64% (above 0 in 4 of 7, worst -7.8%, middle +1.77%) | other months +0.37% (above 0 in 46 of 86, worst -40.1%, middle +0.61%) | difference +2.27, t +0.7 | beats 41% of 200 random choices (middle +2.87%) | one day later +2.81% (above 0 in 4 of 7, worst -8.2%, middle +0.11%) | double costs and a day late +1.99% (above 0 in 3 of 7, worst -9.0%, middle -0.69%)
+lines 3-6: ['FAILS', 'HOLDS', 'FAILS', 'HOLDS']
