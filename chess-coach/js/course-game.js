@@ -181,7 +181,7 @@ async function buildReview(G) {
     const cls = drop >= 20 ? "blunder" : drop >= 10 ? "mistake" : drop >= 5 ? "inacc" : "good"; counts[cls]++;
     own.push({ p, drop: Math.round(drop), raw: drop, cls, secs: G.secs[p] ?? null, job: (G.jobs || {})[p] || null }); // the class uses the unrounded drop
     if (drop < 10) continue;
-    const x = own[own.length - 1]; x.ply = p; x.fen = fenB; x.san = G.sans[p]; x.bestUci = eb.best; x.bestSan = sanOf(fenB, eb.best); x.bestLine = pvToSan(fenB, eb.pv, 6); x.refLine = pvToSan(fenA, ea.pv, 5);
+    const x = own[own.length - 1]; x.ply = p; x.fen = fenB; x.san = G.sans[p]; x.bestUci = eb.best; x.bestSan = sanOf(fenB, eb.best); x.bestLine = pvToSan(fenB, eb.pv, 6); x.refLine = pvToSan(fenA, ea.pv, 5); x.u = G.moves[p]; x.bestPv = (eb.pv || []).slice(0, 6); x.refPv = (ea.pv || []).slice(0, 6); x.cpB = eb.cp; x.cpA = ea.cp;
     x.moveNo = numberedLine(fenB, [x.san]).split(" ")[0];
     x.bestJobs = eb.best ? Plan.jobsOf(fenB, eb.best) : [];
     const m = new Chess(fenB).move(x.san, { sloppy: true }); const refU = ea.best; const refM = refU ? new Chess(fenA).move({ from: refU.slice(0, 2), to: refU.slice(2, 4), promotion: refU[4] || "q" }) : null;
@@ -253,6 +253,7 @@ function renderReview(G) {
     $("#rd").innerHTML = `<p><b><bdi class="mv">${esc(x.moveNo)} ${esc(x.san)}</bdi></b> <span class="pill-c m-${x.cls}">${CLS_AR[x.cls]}</span> <span class="note">خفّضت فرصك ${x.drop} ${x.drop >= 3 && x.drop <= 10 ? "نقاط" : "نقطة"} من 100${x.secs != null ? ` · فكّرت ${x.secs < 1 ? "أقل من ثانية" : SECS(x.secs)}` : ""}</span></p>
       <p>${fmtText(x.text)}</p><p class="note">الأفضل: <bdi class="mv">${esc(numberedLine(x.fen, x.bestLine.slice(0, 5)))}</bdi></p>
       ${x.job || (x.bestJobs && x.bestJobs.length) ? `<p class="note">${x.job ? `قلت إن وظيفة نقلتك «${esc(jobName(x.job.j))}»${x.job.ok === true ? " وقامت بها" : x.job.ok === false ? " ولم تقم بها" : ""}. ` : ""}${x.bestJobs && x.bestJobs.length ? `وظيفة النقلة الأفضل: ${x.bestJobs.map((k) => `«${esc(jobName(k))}»`).join(" و")}.` : ""}</p>` : ""}
+      ${x.u && typeof Why !== "undefined" ? (() => { try { const L = C.lessons && C.lessons[x.lesson]; return Why.html(Why.mistake({ fen: x.fen, uci: x.u, refPv: x.refPv || [], aCp: x.cpA, bestPv: x.bestPv || [], bCp: x.cpB, rule: L ? L.rule : "", ruleTitle: L ? lessonTitle(x.lesson) : "" })); } catch (e) { return ""; } })() : ""}
       <div class="row"><button class="btn quiet" id="r-y">شاهد نقلتك والرد</button><button class="btn quiet" id="r-b">شاهد الأفضل</button></div>
       <div class="row"><button class="btn" data-lesson="${x.lesson}">${esc(lessonTitle(x.lesson))}</button></div>`;
     $("#r-y").onclick = () => pick(yours); $("#r-b").onclick = () => pick(best);

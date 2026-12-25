@@ -10,7 +10,7 @@ const POS = (n) => cnt(n, "موقف واحد", "موقفان", "مواقف", "م
 const MOVES = (n) => cnt(n, "نقلة واحدة", "نقلتين", "نقلات", "نقلة");
 const SQS = (n) => cnt(n, "مربع واحد", "مربعان", "مربعات", "مربعًا");
 const TRACKS = { T: "التكتيك", C: "الحساب والتفكير", S: "الاستراتيجية", E: "النهايات", O: "الافتتاح" };
-const C = { syl: null, lv: {}, index: {} };
+const C = { syl: null, lv: {}, index: {}, lessons: {}, lessonOf: {} };
 /* levels: a level opens when the previous level's exam is passed (the exam can be taken any time, as a test-out) */
 const levelOfId = (id) => +((String(id).match(/^L(\d+)-/) || [])[1] || 1);
 const builtLevel = (n) => !!(C.syl && C.syl.levels[n - 1] && C.syl.levels[n - 1].built);
@@ -22,11 +22,19 @@ const CS0 = () => ({ v: 1, started: now(), lessons: {}, cards: {}, wood: {}, exa
 const csSave = () => { CS.t = now(); Store.set("course/state", CS); };
 async function fetchJSON(p) { const r = await fetch(p); if (!r.ok) throw new Error(p); return r.json(); }
 async function levelData(n) {
-  if (!C.lv[n]) { const d = await fetchJSON(`data/course/L${n}.json`); C.lv[n] = d; const all = [...d.woodpecker, ...d.exam]; for (const L of d.lessons) all.push(...L.work, ...L.test); for (const x of all) C.index[x.i] = x; }
+  if (!C.lv[n]) {
+    const d = await fetchJSON(`data/course/L${n}.json`); C.lv[n] = d; const all = [...d.woodpecker, ...d.exam];
+    for (const L of d.lessons) { all.push(...L.work, ...L.test); C.lessons[L.id] = L; for (const x of [...L.work, ...L.test]) C.lessonOf[x.i] = L.id; }
+    for (const x of d.exam) if (x.lesson) C.lessonOf[x.i] = x.lesson;
+    for (const x of all) C.index[x.i] = x;
+  }
   return C.lv[n];
 }
 const LS = (id) => (CS.lessons[id] = CS.lessons[id] || { learned: null, work: { done: [], first: [] }, tests: [], passed: null });
 const lessonDone = (id) => !!(CS.lessons[id] && CS.lessons[id].passed);
+/* workbook progress counts the lesson's current positions only (a position replaced later is not counted as done) */
+const workDone = (L, s) => L.work.filter((x) => s.work.done.includes(x.i)).length;
+const workFirst = (L, s) => L.work.filter((x) => s.work.first.includes(x.i)).length;
 const dueCards = () => Object.entries(CS.cards).filter(([, c]) => (c.due ?? 0) <= now()).map(([id]) => id).filter((id) => C.index[id]);
 function addCard(x, lesson) { if (x.kind === "basic") return; const c = CS.cards[x.i] || { lesson }; sm2(c, 1); c.due = now() + 10 * 60000; CS.cards[x.i] = c; }
 function reviewCard(id, ok) { const c = CS.cards[id]; if (!c) return; sm2(c, ok ? 4 : 1); if (!ok) c.due = now() + 10 * 60000; }
@@ -58,6 +66,22 @@ function contextOf(x) {
   return "";
 }
 
+/* The lesson whose rule explains a position: its own lesson; for a mixed set (Woodpecker), the lesson of its idea. */
+const THEME_LESSON = [["smotheredMate", "L2-07"], ["anastasiaMate", "L2-07"], ["hookMate", "L2-07"], ["arabianMate", "L2-07"], ["deflection", "L2-01"], ["attraction", "L2-02"],
+  ["capturingDefender", "L2-03"], ["interference", "L2-04"], ["clearance", "L2-04"], ["intermezzo", "L2-05"], ["trappedPiece", "L2-06"], ["mateIn3", "L2-08"],
+  ["mateIn1", "L1-07"], ["backRankMate", "L1-07"], ["mateIn2", "L1-12"], ["doubleCheck", "L1-06"], ["discoveredAttack", "L1-06"], ["skewer", "L1-05"], ["xRayAttack", "L1-05"],
+  ["pin", "L1-04"], ["fork", "L1-03"], ["hangingPiece", "L1-01"], ["pawnEndgame", "L1-09"]];
+function lessonOfItem(x) {
+  const id = C.lessonOf[x.i] || x.lesson; if (id && C.lessons[id]) return C.lessons[id];
+  for (const [t, l] of THEME_LESSON) if ((x.t || []).includes(t) && C.lessons[l]) return C.lessons[l];
+  return null;
+}
+function whyOf(x) {
+  const L = lessonOfItem(x); if (!L) return {};
+  const lv = levelOfId(L.id); const d = C.lv[lv]; const n = d ? d.lessons.indexOf(L) + 1 : 0;
+  return { rule: L.rule, title: `المستوى ${lv}، الدرس ${n}: ${L.title}` };
+}
+
 /* Bring the exercise into view when its board is not fully on screen (phones: the page header takes the first screen). */
 function fitView(root) { const bd = root.querySelector(".board"); if (!bd) return; const r = bd.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) root.scrollIntoView?.({ block: "start" }); }
 
@@ -69,13 +93,48 @@ function runSet(root, items, o) {
     if (k >= items.length) return o.onEnd(res);
     const x = items[k]; const it = asItem(x); const t0 = now();
     const label = `<div class="qtop"><div class="row" style="justify-content:space-between"><span class="eyebrow">${esc(o.title)} · ${off + k + 1} من ${total}</span><button class="btn quiet" data-stop>إيقاف</button></div>${o.ladder === false ? `<p class="note">بلا تلميحات: المحاولة الأولى هي المحسوبة.</p>` : ""}${contextOf(x)}</div>`;
-    const done = (R) => { const r = { id: x.i, ok: !!R.correct, secs: Math.round((now() - t0) / 1000) }; res.push(r); if (o.onItem) o.onItem(x, r); k++; next(); };
+    const done = (R) => { const r = { id: x.i, ok: !!R.correct, secs: Math.round((now() - t0) / 1000) }; if (!r.ok && R.wrongUci) { r.u = R.wrongUci; if (R.wrongStep) r.st = R.wrongStep; } if (R.rows) ROWS[x.i] = R.rows; res.push(r); if (o.onItem) o.onItem(x, r); k++; next(); };
     if (it.kind === "basic") BasicMate(root, it, { labelHtml: label, help: o.ladder !== false, onDone: done });
-    else Solver(root, it, { askConf: false, ladder: o.ladder !== false, labelHtml: label, onDone: done });
+    else Solver(root, it, { askConf: false, ladder: o.ladder !== false, labelHtml: label, why: () => whyOf(x), onDone: done });
     const s = $("[data-stop]", root); if (s) s.onclick = () => (o.onStop ? o.onStop(res) : home());
     fitView(root);
   };
   next();
+}
+
+/* ---------- your mistakes, row by row (end of a test or an exam) ---------- */
+const ROWS = {}; // position id -> the rows of its last wrong move (this visit)
+async function rowsForResult(x, r) {
+  if (ROWS[x.i]) return ROWS[x.i];
+  const it = asItem(x); if (it.kind === "basic" || !r.u) return null;
+  let fen = it.fen; const step = r.st || 0; if (it.sol && step) { const g = new Chess(fen); for (const u of it.sol.slice(0, step)) uciMove(g, u); fen = g.fen(); }
+  const j = await judgeMove(fen, r.u, { expected: it.sol ? it.sol[step] : null, only: step === 0 && it.only ? it.only : null });
+  let bestPv = it.sol ? it.sol.slice(step) : [], bCp = j.base ? j.base.cp : null;
+  if (!it.sol) { const b = j.base || await Engine.analyse(fen, { depth: 16, movetime: 1500 }); bestPv = (b.lines[0] && b.lines[0].pv) || [b.best]; bCp = b.cp; }
+  const w = whyOf(x); ROWS[x.i] = Why.mistake({ fen, uci: r.u, refPv: j.refPv || [], aCp: j.aCp, bestPv, bCp, rule: w.rule || "", ruleTitle: w.title || "" });
+  return ROWS[x.i];
+}
+function mistakesPanel(el, res) {
+  const bad = res.filter((r) => !r.ok && C.index[r.id] && C.index[r.id].kind !== "basic");
+  if (!bad.length || typeof Why === "undefined") { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="panel mpanel"><h3>أخطاؤك سطرًا سطرًا</h3><p class="note">${POS(bad.length)}. لكل موقف: نقلتك وما فعلته، ثم رد الخصم والنتيجة، ثم الأفضل ولماذا، ثم القاعدة. انقر أي سطر لترى النقلة على الرقعة.</p>
+    <div class="mcards">${bad.map((r, i) => `<div class="mcard" data-mi="${i}"><div class="mhead"><span class="eyebrow">الموقف ${res.indexOf(r) + 1}</span></div><div class="mbody"><div class="mboard board"></div><div class="mrows"><p class="note">Stockfish يحلل...</p></div></div></div>`).join("")}</div></div>`;
+  (async () => {
+    for (let i = 0; i < bad.length; i++) {
+      const r = bad[i]; const x = C.index[r.id]; const card = el.querySelector(`[data-mi="${i}"]`); if (!card || !document.body.contains(el)) return;
+      const rows = await rowsForResult(x, r).catch(() => null); const box = card.querySelector(".mrows");
+      const f0 = rows && rows[0] ? rows[0].fen : x.f; const me = sideOf(f0);
+      const best = rows && rows.find((y) => y.k === "best");
+      const bd = Board(card.querySelector(".mboard"), { fen: f0, orient: me, interactive: false, arrows: [r.u ? { from: r.u.slice(0, 2), to: r.u.slice(2, 4), color: "bad" } : null, best ? { from: best.uci.slice(0, 2), to: best.uci.slice(2, 4), color: "good" } : null].filter(Boolean) });
+      if (!rows || !rows.length) { box.innerHTML = `<p class="note">لا شرح لهذا الموقف.</p>`; continue; }
+      box.innerHTML = Why.html(rows, { title: "" }) + `<p class="note mlegend"><span class="lg bad"></span>نقلتك <span class="lg good"></span>الأفضل</p>`;
+      for (const li of box.querySelectorAll("[data-wfen]")) li.onclick = () => {
+        const f = li.dataset.wfen, u = li.dataset.wuci; const a = fenAfter(f, u); if (!a) return;
+        for (const y of box.querySelectorAll(".won")) y.classList.remove("won"); li.classList.add("won");
+        bd.update({ fen: a, last: u, arrows: [{ from: u.slice(0, 2), to: u.slice(2, 4), color: li.dataset.wt === "good" ? "good" : "bad" }] });
+      };
+    }
+  })();
 }
 
 /* ---------- mating with queen or rook, played against Stockfish's defence ---------- */
@@ -154,7 +213,7 @@ function Guide(root, L, { onDone }) {
     const st = L.steps[k]; const g = new Chess(st.fen); const me = g.turn(); let fails = 0, solved = false;
     root.innerHTML = `<div class="train"><div class="boardwrap"><div class="boardcap"><span class="turn"><i class="${me}"></i>الدور ${me === "w" ? "للأبيض" : "للأسود"}</span><span class="note">الموقف ${k + 1} من ${L.steps.length}</span></div><div class="board"></div>
       <div class="row stepper" hidden><button class="btn quiet" data-st="-1" aria-label="السابقة">→</button><span class="note sttext"></span><button class="btn quiet" data-st="1" aria-label="التالية">←</button></div></div>
-      <div class="panel side"><span class="eyebrow">${/^[0-9A-Za-z]{5}$/.test(st.src) ? "موقف من مباراة حقيقية (Lichess)" : st.src === "master" ? "من مباراة أساتذة" : st.src === "game" ? "من مباراة بين لاعبين بمستواك" : st.src.startsWith("opp") ? "نهاية بيادق" : "موقف الدرس"}</span>
+      <div class="panel side"><span class="eyebrow">${st.src !== "built" && /^[0-9A-Za-z]{5}$/.test(st.src) ? "موقف من مباراة حقيقية (Lichess)" : st.src === "master" ? "من مباراة أساتذة" : st.src === "game" ? "من مباراة بين لاعبين بمستواك" : st.src.startsWith("opp") ? "نهاية بيادق" : "موقف الدرس"}</span>
         <p class="prompt"><b>${esc(st.ask)}</b></p><p class="note" id="g-st">حاول أولًا: انقر القطعة ثم المربع.</p><div id="g-fb"></div></div></div>`;
     const board = Board($(".board", root), { fen: st.fen, orient: me, interactive: true, onMove }); fitView(root);
     const fb = $("#g-fb", root), stEl = $("#g-st", root);
@@ -175,7 +234,8 @@ function Guide(root, L, { onDone }) {
       fails++; const after = new Chess(st.fen); after.move(m.san, { sloppy: true });
       const a = after.game_over() ? null : await Engine.analyse(after.fen(), { depth: 14, movetime: 1200 });
       const reply = a && a.best ? pvToSan(after.fen(), a.lines[0] ? a.lines[0].pv : [a.best], 3) : [];
-      fb.innerHTML = `<div class="callout bad"><b>${mv(m.san)} ليست الحل.</b>${reply.length ? ` بعدها يرد الخصم: ${mv(numberedLine(after.fen(), reply))}` : after.in_stalemate() ? " إنها خنق: تعادل." : ""}</div><p class="note"><b>تلميح:</b> ${esc(st.hint)}</p>
+      let rows = null; try { if (typeof Why !== "undefined") rows = Why.mistake({ fen: st.fen, uci: m.uci, refPv: a && a.lines[0] ? a.lines[0].pv : [], aCp: a ? a.cp : null }); } catch (e) { rows = null; }
+      fb.innerHTML = `<div class="callout bad"><b>${mv(m.san)} ليست الحل.</b>${!rows && reply.length ? ` بعدها يرد الخصم: ${mv(numberedLine(after.fen(), reply))}` : after.in_stalemate() ? " إنها خنق: تعادل." : ""}</div>${rows ? Why.html(rows, { title: "لماذا ليست الحل؟ سطرًا سطرًا" }) : ""}<p class="note"><b>تلميح:</b> ${esc(st.hint)}</p>
         ${fails >= 2 ? `<div class="row"><button class="btn ghost" data-show>أرني الحل</button></div>` : ""}`;
       const sb = $("[data-show]", fb); if (sb) sb.onclick = () => win(null);
       board.update({ fen: st.fen, last: null, interactive: true, onMove }); stEl.textContent = "حاول مرة أخرى.";
@@ -185,17 +245,19 @@ function Guide(root, L, { onDone }) {
       const alt = san && new Chess(st.fen).move(st.line[0], { sloppy: true }).san !== san;
       stEl.textContent = "";
       fb.innerHTML = `<div class="callout ${san ? "good" : ""}"><b>${san ? (fails ? "وجدتها." : "صحيح من المحاولة الأولى.") : "الحل:"}</b> ${san && alt ? `${mv(san)} جيدة أيضًا عند Stockfish. حل الدرس: ${mv(st.line[0])}.` : ""}</div>
-        <p>${fmtText(st.explain)}</p><p class="note">الخط: ${mv(numberedLine(st.fen, st.line))}</p><div class="row"><button class="btn" data-next>${k + 1 < L.steps.length ? "الموقف التالي" : "الخلاصة"}</button></div>`;
+        <p>${fmtText(st.explain)}</p>${typeof Why !== "undefined" ? Why.lineHtml(st.fen, lineUcis(st.fen, st.line), me) : `<p class="note">الخط: ${mv(numberedLine(st.fen, st.line))}</p>`}<div class="row"><button class="btn" data-next>${k + 1 < L.steps.length ? "الموقف التالي" : "الخلاصة"}</button></div>`;
       // step through the line on the board
       const fens = [st.fen], ucis = []; const h = new Chess(st.fen); for (const s of st.line) { const mm = h.move(s, { sloppy: true }); if (!mm) break; fens.push(h.fen()); ucis.push(mm.from + mm.to); }
       let i = 1; const stp = $(".stepper", root); stp.hidden = false;
       const draw = () => { board.update({ fen: fens[i], last: ucis[i - 1] || null, interactive: false, arrows: i ? [{ from: ucis[i - 1].slice(0, 2), to: ucis[i - 1].slice(2, 4), color: i % 2 ? "good" : "alt" }] : [] }); $(".sttext", root).innerHTML = i ? mv(numberedLine(st.fen, st.line.slice(0, i))) : "الموقف"; };
       for (const b of root.querySelectorAll("[data-st]")) b.onclick = () => { i = Math.max(0, Math.min(fens.length - 1, i + +b.dataset.st)); draw(); };
+      for (const li of fb.querySelectorAll(".wline [data-wi]")) li.onclick = () => { i = Math.min(fens.length - 1, +li.dataset.wi + 1); draw(); for (const y of fb.querySelectorAll(".won")) y.classList.remove("won"); li.classList.add("won"); };
       draw(); $("[data-next]", fb).onclick = () => { k++; show(); };
     }
   };
   show();
 }
+const lineUcis = (fen, sans) => { const g = new Chess(fen); const out = []; for (const s of sans) { const m = g.move(s, { sloppy: true }); if (!m) break; out.push(m.from + m.to + (m.promotion || "")); } return out; };
 const fmtText = (t) => esc(t).replace(/([KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?[+#]?|O-O(-O)?[+#]?)(?=[\s.،,:)]|$)/g, '<bdi class="mv">$1</bdi>');
 
 /* ---------- views ---------- */
@@ -214,7 +276,7 @@ function nextStep(d, lv = 1) {
   }
   const s = LS(L.id); const n = d.lessons.indexOf(L) + 1;
   if (!s.learned) return { k: "lesson", L, tab: "learn", t: `الدرس ${n}: ${L.title}`, d: "افهم الفكرة وحلّ المواقف الموجّهة." };
-  if (s.work.done.length < L.work.length) return { k: "lesson", L, tab: "work", t: `الدرس ${n}: التمرين (${s.work.done.length} من ${L.work.length})`, d: "مواقف حقيقية على الفكرة نفسها، من الأسهل إلى الأصعب." };
+  if (workDone(L, s) < L.work.length) return { k: "lesson", L, tab: "work", t: `الدرس ${n}: التمرين (${workDone(L, s)} من ${L.work.length})`, d: "مواقف حقيقية على الفكرة نفسها، من الأسهل إلى الأصعب." };
   return { k: "lesson", L, tab: "test", t: `الدرس ${n}: الاختبار`, d: "8 مواقف بلا تلميحات. 6 صحيحة تنهي الدرس." };
 }
 function goStep(ns) {
@@ -272,13 +334,13 @@ async function openLesson(id, tab) {
   const lv = levelOfId(id); if (!builtLevel(lv)) return home(); const d = await levelData(lv); const L = d.lessons.find((x) => x.id === id); if (!L) return home();
   if (CS.level !== lv) { CS.level = lv; csSave(); }
   const s = LS(id); const n = d.lessons.indexOf(L) + 1; setRoute("lesson-" + id);
-  tab = tab || (!s.learned ? "learn" : s.work.done.length < L.work.length ? "work" : "test");
+  tab = tab || (!s.learned ? "learn" : workDone(L, s) < L.work.length ? "work" : "test");
   const best = bestTest(s);
   V().innerHTML = `<div class="lhead"><button class="btn quiet" id="l-back">→ المستوى ${lv}</button>
       <div><span class="eyebrow">المستوى ${lv} · الدرس ${n} من ${d.lessons.length} · <span class="ltr t-${L.track}">${TRACKS[L.track]}</span></span><h2>${esc(L.title)}</h2><p class="note">${esc(L.goal)}</p></div></div>
     <nav class="ltabs" aria-label="خطوات الدرس">
       <button data-tab="learn" class="${tab === "learn" ? "on" : ""}"><i>1</i>افهم ${s.learned ? "✓" : ""}</button>
-      <button data-tab="work" class="${tab === "work" ? "on" : ""}"><i>2</i>تدرّب <small>${s.work.done.length}/${L.work.length}</small></button>
+      <button data-tab="work" class="${tab === "work" ? "on" : ""}"><i>2</i>تدرّب <small>${workDone(L, s)}/${L.work.length}</small></button>
       <button data-tab="test" class="${tab === "test" ? "on" : ""}"><i>3</i>أثبت ${s.passed ? "✓" : best ? `<small>${testScore(best)}</small>` : ""}</button></nav>
     <div id="l-body"></div>`;
   $("#l-back").onclick = home;
@@ -322,7 +384,7 @@ function learnTab(body, L, s, d) {
 function workTab(body, L, s, d) {
   const left = L.work.filter((x) => !s.work.done.includes(x.i));
   if (!left.length) {
-    const first = s.work.first.length;
+    const first = workFirst(L, s);
     body.innerHTML = conceptHtml(L, true) + `<div class="panel"><h3>أنهيت التمرين</h3><p>صحيحة من المحاولة الأولى: <b>${first} من ${L.work.length}</b>. المواقف التي أخطأت فيها أُضيفت إلى المراجعة.</p>
       <div class="row"><button class="btn big" id="w-test">إلى الاختبار</button><button class="btn quiet" id="w-again">أعد التمرين</button></div></div>`;
     $("#w-test", body).onclick = () => openLesson(L.id, "test");
@@ -372,6 +434,7 @@ function testTab(body, L, s, d) {
           <p>${pass ? "الفكرة ثابتة عندك الآن. المواقف التي أخطأت فيها ستعود في المراجعة." : "هذا طبيعي: الفكرة تحتاج تكرارًا. حلّ المراجعة، أعد قراءة القاعدة، ثم اختبر من جديد."}</p>
           ${pass ? `<p class="note">الخطوة الأقوى الآن: مباراة تطبّق فيها الفكرة. المراجعة بعدها تربط كل خطأ بدرسه.</p>` : ""}
           <div class="row">${pass && nextL ? `<button class="btn big" id="r-next">الدرس التالي: ${esc(nextL.title)}</button>` : ""}${pass ? `<button class="btn" id="r-game">طبّق في مباراة</button>` : ""}<button class="btn quiet" id="r-home">المستوى ${levelOfId(L.id)}</button>${!pass ? `<button class="btn" id="r-again">اختبار جديد</button>` : ""}</div></div>`;
+        $("#t-run", body).insertAdjacentHTML("beforeend", `<div id="t-miss"></div>`); mistakesPanel($("#t-miss", body), res);
         const rn = $("#r-next", body); if (rn) rn.onclick = () => openLesson(nextL.id);
         const rg = $("#r-game", body); if (rg) rg.onclick = openGame;
         $("#r-home", body).onclick = home; const ra = $("#r-again", body); if (ra) ra.onclick = () => openLesson(L.id, "test");
@@ -418,6 +481,7 @@ async function runExam(n, fresh = false) {
       <p>${pass ? (builtLevel(n + 1) ? `مبروك. المستوى ${n + 1} مفتوح الآن.` : "مبروك. المستوى التالي يُفتح عندما تجهز مادته.") : "راجع الدروس التي أخطأت في مواقفها، وأكمل دورات التكتيك، ثم أعد الاختبار."}</p>
       ${weak.length ? `<p class="note">أخطاؤك حسب الدرس: ${weak.map(([t, c]) => `${esc(t)} (${c})`).join("، ")}</p>` : ""}
       <div class="row">${pass && builtLevel(n + 1) ? `<button class="btn big" id="ex-next">إلى المستوى ${n + 1}</button>` : ""}<button class="btn quiet" id="ex-h">المستوى ${n}</button></div></div>`; $("#ex-h").onclick = home;
+    $("#ex").insertAdjacentHTML("beforeend", `<div id="ex-miss"></div>`); mistakesPanel($("#ex-miss"), res);
     const xn = $("#ex-next"); if (xn) xn.onclick = () => toLevel(n + 1);
   };
   const left = run.ids.slice(run.res.length).map((id) => C.index[id]);

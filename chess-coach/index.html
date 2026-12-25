@@ -1,4 +1,5 @@
 <title>الطريق إلى أستاذ كبير</title>
+<meta name="claude:search" content="An Arabic chess course that goes level by level: narrated board lessons, guided positions, workbooks, tests and exams checked by Stockfish, and practice games against a human-like engine. Every wrong move is explained row by row, and master games are shown move by move with the reason for each move and what would happen after the tempting alternative. A green board beside a panel of lessons; a chess academy, tutor or training app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap">
 <style>
@@ -446,6 +447,35 @@ svg text.mkt.back { fill: var(--ink); }
 .vbar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
 .vctl .btn { min-width: 48px; }
 .sq.vbox { box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--arrow-plan) 34%, transparent); }
+/* why, row by row: a wrong move explained (js/why.js) */
+.why { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 10px 12px; display: grid; gap: 6px; }
+.why-h { font-weight: 700; font-size: .95rem; }
+.wrows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.wr { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; align-items: start; padding: 6px 8px; border-radius: 8px; background: var(--sunk); border-inline-start: 4px solid var(--line); line-height: 1.75; }
+.wr.t-bad { border-inline-start-color: var(--arrow-bad); } .wr.t-good { border-inline-start-color: var(--arrow-good); } .wr.t-rule { border-inline-start-color: var(--accent); background: var(--accent-soft); }
+.wr[data-wfen], .wsub li[data-wfen] { cursor: pointer; }
+.wr.won, .wsub li.won { outline: 2px solid var(--arrow-plan); outline-offset: 1px; }
+.wl { font-weight: 700; font-size: .85rem; color: var(--muted); padding-top: 2px; }
+.wt { min-width: 0; }
+.wt b { font-weight: 700; }
+.wev { display: block; font-size: .85rem; color: var(--muted); }
+.wtl { display: block; font-size: .8rem; color: var(--muted); }
+.wsub { list-style: none; margin: 4px 0 2px; padding: 0; display: grid; gap: 2px; font-size: .92rem; }
+.wsub li { padding: 2px 6px; border-radius: 6px; border-inline-start: 3px solid transparent; }
+.wsub li.w-me { border-inline-start-color: var(--arrow-good); } .wsub li.w-him { border-inline-start-color: var(--arrow-bad); }
+.wr-then .wsub li.w-me { background: color-mix(in srgb, var(--good) 8%, transparent); }
+@media (max-width: 520px) { .wr { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.wline .wsub li { cursor: pointer; } .wres { margin: 4px 0 0; }
+.btn.sm { padding: 4px 10px; font-size: .85rem; min-height: 0; margin-top: 4px; }
+.mrows .wsub li[data-ai] { cursor: pointer; }
+.mlistall { margin-top: 8px; } .mlistall summary { cursor: pointer; color: var(--muted); } .mlistall .mlist { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.mlistall .chip-mv { padding: 3px 8px; font-size: .85rem; }
+.mpanel .mcards { display: grid; gap: 14px; }
+.mcard { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 6px; }
+.mbody { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 12px; align-items: start; }
+@media (max-width: 720px) { .mbody { grid-template-columns: minmax(0, 1fr); } .mbody .mboard { max-width: 320px; } }
+.mlegend { display: flex; gap: 10px; align-items: center; }
+.mlegend .lg { display: inline-block; width: 18px; height: 4px; border-radius: 2px; } .mlegend .lg.bad { background: var(--arrow-bad); } .mlegend .lg.good { background: var(--arrow-good); }
 /* phones: the question above the board, the feedback below it (games and reviews keep board first) */
 @media (max-width: 820px) {
   .train:not(.keep) { gap: 10px; }
@@ -475,6 +505,7 @@ svg text.mkt.back { fill: var(--ink); }
 <script src="js/facts.js"></script>
 <script src="js/techniques.js"></script>
 <script src="js/plan.js"></script>
+<script src="js/why.js"></script>
 <script src="js/human.js"></script>
 <script src="js/course-game.js"></script>
 <script src="js/course-video.js"></script>

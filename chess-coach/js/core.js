@@ -141,14 +141,14 @@ async function judgeMove(fen, uci, { expected = null, base = null, tol = 5, only
   if (expected && uci === expected) return { correct: true, loss: 0, after, refutation: [], reply: null };
   if (only) { /* proved answers (an exact endgame solver): every other move is wrong; the engine only shows the reply */
     if (only.includes(uci)) return { correct: true, loss: 0, after, refutation: [], reply: null };
-    const a = g.game_over() ? { lines: [], best: null } : await Engine.analyse(after, { depth: 15, movetime: 1200 });
-    return { correct: false, loss: 50, after, refutation: a.lines[0] ? pvToSan(after, a.lines[0].pv, 6) : [], reply: a.best };
+    const a = g.game_over() ? { lines: [], best: null, cp: null } : await Engine.analyse(after, { depth: 15, movetime: 1200 });
+    return { correct: false, loss: 50, after, refutation: a.lines[0] ? pvToSan(after, a.lines[0].pv, 6) : [], reply: a.best, refPv: a.lines[0] ? a.lines[0].pv : [], aCp: a.cp };
   }
   if (g.in_checkmate()) return { correct: true, loss: 0, after, refutation: [], reply: null };
   const b = base || await Engine.analyse(fen, { depth: 16, movetime: 1500 });
   const a = await Engine.analyse(after, { depth: 15, movetime: 1200 });
   const loss = Math.max(0, wp(s * b.cp) - wp(s * a.cp));
-  return { correct: uci === b.best || loss <= (expected ? 3 : tol), loss: Math.round(loss), after, base: b, refutation: a.lines[0] ? pvToSan(after, a.lines[0].pv, 6) : [], reply: a.best };
+  return { correct: uci === b.best || loss <= (expected ? 3 : tol), loss: Math.round(loss), after, base: b, refutation: a.lines[0] ? pvToSan(after, a.lines[0].pv, 6) : [], reply: a.best, refPv: a.lines[0] ? a.lines[0].pv : [], aCp: a.cp };
 }
 
 /* ---------- Claude ---------- */
@@ -305,10 +305,37 @@ function Solver(root, item, opts = {}) {
       <div class="panel side">
         ${o.labelHtml}
         <p class="prompt">اختر النقلة الأفضل ${stm === "w" ? "للأبيض" : "للأسود"} بالنقر على القطعة ثم المربع.</p>
-        <div class="ask"></div><div class="ladder"></div><div class="explain"></div><div class="done"></div>
+        <div class="ask"></div><div class="ladder"></div><div class="whybox"></div><div class="explain"></div><div class="done"></div>
       </div>
     </div>`;
-  const ask = $(".ask", root), lad = $(".ladder", root), done = $(".done", root), prompt = $(".prompt", root);
+  const ask = $(".ask", root), lad = $(".ladder", root), done = $(".done", root), prompt = $(".prompt", root), whyBox = $(".whybox", root);
+  /* rows that explain the first wrong move (js/why.js): what it does, his reply, the result, the better move, its line, the rule */
+  const whyOn = typeof Why !== "undefined" && o.why !== false; let firstWrong = null;
+  const ruleOf = () => (typeof o.why === "function" ? o.why(item) : o.why) || {};
+  async function whyRows(withBest) {
+    const w = firstWrong; if (!whyOn || !w) return null;
+    let bestPv = [], bCp = w.j.base ? w.j.base.cp : null;
+    if (withBest) {
+      if (item.sol) bestPv = item.sol.slice(w.step);
+      else { if (!base) base = await Engine.analyse(item.fen, { depth: 16, movetime: 1500 }); bestPv = (base.lines[0] && base.lines[0].pv) || (base.best ? [base.best] : []); bCp = base.cp; }
+    }
+    const r = ruleOf();
+    try { return Why.mistake({ fen: w.fen, uci: w.uci, refPv: w.j.refPv || [], aCp: w.j.aCp, bestPv, bCp, rule: withBest ? r.rule || "" : "", ruleTitle: r.title || "" }); } catch (e) { return null; }
+  }
+  /* a click on a row shows that move on the board (after the item is over) */
+  function wireWhy(el) {
+    for (const li of $$("[data-wfen]", el)) li.onclick = (e) => {
+      e.stopPropagation(); if (!finished) return;
+      const f = li.dataset.wfen, u = li.dataset.wuci; const a = fenAfter(f, u); if (!a) return;
+      for (const x of $$(".won", el)) x.classList.remove("won"); li.classList.add("won");
+      board.update({ fen: a, last: u, interactive: false, arrows: [{ from: u.slice(0, 2), to: u.slice(2, 4), color: li.dataset.wt === "good" ? "good" : "bad" }] });
+      const stp = $(".stepper", root); if (stp && !stp.hidden) $(".sttext", root).innerHTML = `<span class="note">من الشرح: ${mv(sanOf(f, u))}</span>`;
+    };
+  }
+  async function showWhy(withBest) {
+    const rows = await whyRows(withBest); if (!rows || !rows.length) return false;
+    R.rows = rows; whyBox.innerHTML = Why.html(rows); wireWhy(whyBox); return true;
+  }
   board = Board($(".board", root), { fen, orient: stm, last: item.last, onMove });
   if (item.kind === "pos") Engine.analyse(fen, { depth: 16, movetime: 1500 }).then((b) => { base = b; });
   if (o.timed) {
@@ -346,6 +373,7 @@ function Solver(root, item, opts = {}) {
     }
     // wrong
     R.fails.push({ move: m.san, loss: j.loss, step });
+    if (!firstWrong) { firstWrong = { uci: m.uci, san: m.san, j, fen, step }; R.wrongUci = m.uci; R.wrongStep = step; }
     if (step === 0 && R.fails.length === 1) R.firstLoss = j.loss;
     if (o.timed) { R.solvedAt = 0; return reveal("النقلة خاطئة."); }
     if (!o.ladder || R.fails.length >= 3) { R.solvedAt = 0; return reveal(); }
@@ -363,6 +391,7 @@ function Solver(root, item, opts = {}) {
         const refSan = j.refutation[0] || (j.reply ? sanOf(j.after, j.reply) : "?");
         R.fails[0].foundRefutation = hit;
         lad.innerHTML = `<div class="callout ${hit ? "good" : ""}">${hit ? `صحيح، ${mv(refSan)} هو الرد. لهذا تفشل نقلتك.` : `الرد الأقوى هو ${mv(refSan)}${j.refutation.length > 1 ? ` (الخط: ${mv(j.refutation.slice(0, 4).join(" "))})` : ""}. هذا ما فاتك في فحص الخطأ.`}</div>`;
+        const wr = await whyRows(false); if (wr && wr.length) lad.insertAdjacentHTML("beforeend", Why.html(wr, { title: "لماذا تفشل نقلتك؟ سطرًا سطرًا" }));
         await sleep(300); backToStart("جرّب نقلة أخرى من الموقف الأصلي.");
       } });
       phase = "ladder";
@@ -398,7 +427,7 @@ MOTIFS: ${(item.themes || []).join(", ")}`;
   function success() {
     R.solvedAt = R.fails.length + 1; R.correct = R.fails.length === 0;
     finish(`<div class="callout good"><b>${R.correct ? "صحيح من المحاولة الأولى." : "وجدتها بعد " + R.fails.length + (R.fails.length === 1 ? " خطأ." : " أخطاء.")}</b></div>`);
-    if (!R.correct) explainInto($(".explain", root), { fen: item.fen, solutionSan: solutionSan(), played: R.fails[0]?.move, themes: item.themes });
+    if (!R.correct) { lad.innerHTML = ""; showWhy(true).then((ok) => { if (!ok) explainInto($(".explain", root), { fen: item.fen, solutionSan: solutionSan(), played: R.fails[0]?.move, themes: item.themes }); }); }
     else done.insertAdjacentHTML("afterbegin", SAMPLE ? `<button class="btn quiet" data-why>اشرح لي الفكرة</button>` : "");
     const w = $("[data-why]", done); if (w) w.onclick = () => { w.remove(); explainInto($(".explain", root), { fen: item.fen, solutionSan: solutionSan(), themes: item.themes }); };
   }
@@ -415,7 +444,9 @@ MOTIFS: ${(item.themes || []).join(", ")}`;
     for (const b of $$("[data-st]", stp)) b.onclick = () => { k = Math.max(0, Math.min(fens.length - 1, k + +b.dataset.st)); show(); };
     show();
     finish(`<div class="callout bad"><b>${why} الحل:</b> ${mv(numberedLine(item.fen, sans))}</div>${item.note ? coachHtml("ملاحظة متحقق منها بـ Stockfish", esc(item.note)) : ""}`);
-    explainInto($(".explain", root), { fen: item.fen, solutionSan: sans, played: R.fails[0]?.move || R.firstMove, themes: item.themes });
+    lad.innerHTML = "";
+    const shown = firstWrong ? await showWhy(true) : false;
+    if (!shown) explainInto($(".explain", root), { fen: item.fen, solutionSan: sans, played: R.fails[0]?.move || R.firstMove, themes: item.themes });
   }
   function finish(html) {
     finished = true; if (timer) clearInterval(timer);
