@@ -52,3 +52,8 @@ Cut-data test: facts and forecasts of five evenings, rebuilt from tables cut at 
 Nothing traded, no scheduled task and neither the Saudi nor the US 200 side changes.
 
 My guess before looking: lines 2 and 3 nine in ten; line 1 seven in ten (the crash of 2020 breaks many floors at once); all six together one in two.
+
+## Written on 25 December 2026, 13:42 UTC, after the choice on 2013-19 and before anything after 2019 was opened for this question
+Marks on 2013-19 (loss divided by the loss of always saying the long-term average, lower is better): B 0.900, H 0.931, L 0.858, LR 0.850, **A 0.845**, AM 0.844, M 0.846. For information: A with the VIX 0.844, A taught with shuffled results 1.038 (worse than saying nothing).
+The best is AM; the simplest version within 0.005 of it is **A**, the straight-line formula. That is the chosen version. The learning machine adds nothing worth its size. Gate: passed (better than B and H in every window, t 5.3, 10.3, 4.1 and 6.9; no group of promises more than 1.9 points short).
+Details fixed before opening: "with a report inside" = the chance of a report inside the time is 50 or more of 100, as the page knows it that evening. Other times: straight lines between the four taught times, in the logarithm of the time. In other countries the price of a share says nothing (other money), so the middle price of the US list is used.
