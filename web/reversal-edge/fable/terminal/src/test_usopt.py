@@ -96,8 +96,9 @@ def main_store(store):
 
 
 def numbers():
-    """what the page says about money must be what the result files of round 137 say, figure by figure"""
-    global BAD; sys.path.insert(0, os.path.join(FABLE, "..", "research", "r137")); import page137; t = open(os.path.join(HERE, "js", "491-usonumbers.js")).read(); good = json.loads(t[t.index("{"):t.rindex("}") + 1])["money"] == json.loads(json.dumps(page137.money())); BAD += not good; print("  " + ("same " if good else "WRONG") + " the figures about money and the result files of round 137")
+    """what the page says about money must be what the result files of rounds 137 to 143 say, figure by figure"""
+    global BAD; [sys.path.insert(0, os.path.join(FABLE, "..", "research", r)) for r in ("r143", "r137")]; import page137, page143; t = open(os.path.join(HERE, "js", "491-usonumbers.js")).read(); m = json.loads(t[t.index("{"):t.rindex("}") + 1])["money"]; w = m.pop("ways", None)
+    for a, b, n in ((m, page137.money(), "about sold puts and calls and the result files of round 137"), (w, page143.ways(), "about the nine ways and the result files of rounds 137 to 143")): good = a == json.loads(json.dumps(b)); BAD += not good; print("  " + ("same " if good else "WRONG") + " the figures " + n)
 
 
 if __name__ == "__main__":

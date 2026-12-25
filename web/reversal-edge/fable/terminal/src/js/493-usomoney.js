@@ -30,7 +30,7 @@ function ovLikeThis(f, put) {
 /* the two answers at the top of the tab */
 function ovTwo() {
   const b = ON.money.b, [a, z] = ON.sort["d|2020-26"], t = b.table[0];
-  return `<div class="opvs optwo"><div><span>Can I forecast how far shares go?</span><b class="v-pet">Yes.</b><span>Of the 20 safest shares ${+a.toFixed(1)} of 100 fell more than 10% in four weeks. Of all shares ${+z.toFixed(1)} did.</span></div><div><span>Can I earn by selling puts and calls?</span><b class="v-bad">No.</b><span>Puts made ${num(t.puts[0])}% a year after costs, calls lost a little. <button type="button" class="link opin" data-opsee="1">See the test</button></span></div></div><p class="note">Figures from the years 2020 to 2026. Below is how I tested both.</p>`;
+  return `<div class="opvs optwo"><div><span>Can I forecast how far shares go?</span><b class="v-pet">Yes.</b><span>Of the 20 safest shares ${+a.toFixed(1)} of 100 fell more than 10% in four weeks. Of all shares ${+z.toFixed(1)} did.</span></div><div><span>Can I earn by selling puts and calls?</span><b class="v-bad">No.</b><span>Puts made ${num(t.puts[0])}% a year after costs, calls lost a little. <button type="button" class="link opin" data-opsee="1">See the test</button></span></div></div><p class="note">Figures from the years 2020 to 2026. Below is how I tested both.</p>${ON.money.ways ? `<p class="sub">Can the forecast earn money in another way? I tried nine ways. <button type="button" class="link opin" data-opearn="1">See what came out</button></p>` : ""}`;
 }
 const ovTick = (yes, t) => `<li><span class="opmark ${yes ? "yes" : "no"}" aria-hidden="true">${yes ? "✓" : "×"}</span><span>${t} <b>${yes ? "Held." : "Failed."}</b></span></li>`;
 function ovMoneyB(b) {

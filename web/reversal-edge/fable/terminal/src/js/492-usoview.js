@@ -1,6 +1,6 @@
 /* ---------- US options on the screen: choose how far, see which shares will most likely stay inside, and what such a promise is worth (engine: 49-usopt.js, numbers: 491-usonumbers.js) ---------- */
-const OV = Object.assign({ on: 0, side: "d", x: 10, date: "", lvl: 95, tab: "find", best: "safe", rep: 0, sym: "", leg: "d", era: "2020-26" }, (() => { try { return JSON.parse(store.get("opt") || "{}"); } catch (e) { return {}; } })(), { k: null, bid: "", end: 0, q: "", n: 40, sort: "safe", mon: null, hand: 0 });
-const ovKeep = () => store.set("opt", JSON.stringify(Object.fromEntries(["on", "side", "x", "date", "lvl", "tab", "best", "rep", "sym", "leg", "era"].map(k => [k, OV[k]]))));
+const OV = Object.assign({ on: 0, side: "d", x: 10, date: "", lvl: 95, tab: "find", best: "safe", rep: 0, sym: "", leg: "d", era: "2020-26", way: "index", wera: "2020-26", risk: "1", pot: 10000, rsym: "" }, (() => { try { return JSON.parse(store.get("opt") || "{}"); } catch (e) { return {}; } })(), { k: null, bid: "", end: 0, q: "", n: 40, sort: "safe", mon: null, hand: 0 });
+const ovKeep = () => store.set("opt", JSON.stringify(Object.fromEntries(["on", "side", "x", "date", "lvl", "tab", "best", "rep", "sym", "leg", "era", "wera", "risk", "pot", "rsym"].map(k => [k, OV[k]]))));
 const ovOn = () => G.mkt === "us" && !!OV.on, ovOff = () => { if (OV.on) { OV.on = 0; ovKeep(); } };
 Object.assign(MEAN, {
   floor: ["Floor", "A price below today's price. The floor holds when the share closes above it on the last day. Selling a put is a promise about a floor."],
@@ -218,12 +218,13 @@ const ovSketch = s => { const put = s === "d", y = put ? 70 : 78, k = put ? 122 
 
 /* ---------- the page ---------- */
 function vOptions() {
-  const T = OV.tab, h = `<section class="sec"><div class="wrap opt"><div class="row wrapx" style="justify-content:space-between"><h1>US options</h1>${mktSeg()}</div><div style="margin-top:14px">${seg("optab", [["find", "Find"], ["list", "List"], ["works", "Does it work?"], ["how", "How"]], T, "Show")}</div>`;
+  const T = OV.tab, h = `<section class="sec"><div class="wrap opt"><div class="row wrapx" style="justify-content:space-between"><h1>US options</h1>${mktSeg()}</div><div style="margin-top:14px">${(ON.money.ways ? s => s.replace('class="seg"', 'class="seg six"') : s => s)(seg("optab", [["find", "Find"], ["list", "List"], ["works", "Does it work?"], ...(ON.money.ways ? [["earn", "What earns?"]] : []), ["how", "How"]], T, "Show"))}</div>`;
   if (!G.U) return h + `<p class="sub">${G.err.us ? "The US figures could not be loaded." : "Loading the US figures…"}</p></div></section>`;
   if (T === "works") return h + `<div id="opworks" style="margin-top:22px">${ovWorks()}</div></div></section>`;
+  if (T === "earn" && ON.money.ways) return h + `<div id="opearn" style="margin-top:22px">${ovEarn()}</div></div></section>`;
   if (T === "how") return h + `<div style="margin-top:22px">${ovHow()}</div></div></section>`;
   if (T === "list") return h + `<div class="tools"><div class="pair"><input id="op-q" class="fld" type="search" placeholder="Find a share" value="${esc(OV.q)}" aria-label="Find a share" autocomplete="off"><select id="op-sort" class="fld" aria-label="Order">${[["safe", "Safest first"], ["pay", "Worth the most first"], ["calm", "Calmer than usual first"], ["name", "By name"]].map(o => `<option value="${o[0]}"${o[0] === OV.sort ? " selected" : ""}>${o[1]}</option>`).join("")}</select></div></div>${ovAsk()}<div id="oprows">${ovList()}</div></div></section>`;
-  return h + `<p class="sub">How far a share wobbles can be forecast, its direction cannot. Choose how far. To earn by selling ${term("put", "puts")} and ${term("call", "calls")} is another matter: <b>in my test with real prices it did not pay.</b> <button type="button" class="link opin" data-opsee="1">See the test</button></p><div class="mapgrid"><div>${ovAsk()}<div id="opans">${ovAnswer()}</div>${fig("opsky", "Every share by how far it may move", "opsky")}<div id="opkey">${ovSkyKey()}</div><div id="opbestbox">${ovBest()}</div></div><div id="oppicked" class="pick" aria-live="off">${ovRows().length ? ovCard() : ""}</div></div><div id="oppay">${ovRows().length ? ovPay() : ""}</div>
+  return h + `<p class="sub">How far a share wobbles can be forecast, its direction cannot. Choose how far. To earn by selling ${term("put", "puts")} and ${term("call", "calls")} is another matter: <b>in my test with real prices it did not pay.</b> <button type="button" class="link opin" data-opsee="1">See the test</button>${ON.money.ways ? ` or <button type="button" class="link opin" data-opearn="1">what earns instead</button>` : ""}</p><div class="mapgrid"><div>${ovAsk()}<div id="opans">${ovAnswer()}</div>${fig("opsky", "Every share by how far it may move", "opsky")}<div id="opkey">${ovSkyKey()}</div><div id="opbestbox">${ovBest()}</div></div><div id="oppicked" class="pick" aria-live="off">${ovRows().length ? ovCard() : ""}</div></div><div id="oppay">${ovRows().length ? ovPay() : ""}</div>
     <p class="note" style="margin-top:26px">Nothing here trades, and none of it is advice. Prices from the close of ${day(ovAsof())}. ${UO.doc ? `Days of results last looked up on ${dfull(UO.doc.asof)}.` : ""}</p></div></section>`;
 }
 const ovPut = (q, html) => { const c = $(q); if (c) { c.innerHTML = html; mountFigs(c); } };
@@ -234,7 +235,7 @@ function ovX(v) { if (v === OV.x) return; OV.x = v; OV.k = null; const b = $("#o
 function ovAfter() { clearTimeout(ovX.t); ovKeep(); if (G.view === "stocks" && ovOn()) ovAgain(); }
 function ovChoose(sym, far) { OV.sym = sym; OV.hand = 1; OV.k = null; OV.end = 0; OV.bid = ""; ovKeep(); if (OV.tab !== "find") { OV.tab = "find"; paint(true); } else { ovCardAgain(); redraw("opsky"); $$(".opcards .uscard").forEach(b => b.classList.toggle("on", b.dataset.oppick === sym)); } if (far && innerWidth < 900) { const c = $("#oppicked"); if (c) c.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" }); } }
 function mOptions() {
-  const here = () => G.view === "stocks" && ovOn(); if (!G.U) { if (!G.err.us) setTimeout(() => { if (here()) paint(true); }, 1200); return; }
+  const here = () => G.view === "stocks" && ovOn(); if (OV.tab === "earn") owMount(); if (!G.U) { if (!G.err.us) setTimeout(() => { if (here()) paint(true); }, 1200); return; }
   const real = $("#opreal"); if (real) real.addEventListener("toggle", () => { if (real.open) setTimeout(() => ovPut("#oprealin", ovReal()), 30); });
   if (UO.doc && allIn("us") && UO.F && UO.F.of === G.M.us && UO.F.rows === G.U.scan) return; G.UOerr = 0;
   Promise.all([loadUO(), loadAll("us")]).then(([d, okay]) => { if (!d || !okay || !uoFacts()) G.UOerr = 1; if (here()) paint(true); });

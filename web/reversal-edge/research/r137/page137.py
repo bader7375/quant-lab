@@ -20,7 +20,7 @@ def money():
 
 
 def main():
-    m = money(); t = open(OUT).read(); i, j = t.index("{"), t.rindex("}") + 1; q = json.loads(t[i:j]); q["money"] = m; open(OUT, "w").write(t[:i] + json.dumps(q, separators=(",", ":")) + t[j:]); print(json.dumps(m)[:600])
+    m = money(); t = open(OUT).read(); i, j = t.index("{"), t.rindex("}") + 1; q = json.loads(t[i:j]); w = q.get("money", {}).get("ways"); q["money"] = m; m.update(dict(ways=w) if w else {}); open(OUT, "w").write(t[:i] + json.dumps(q, separators=(",", ":")) + t[j:]); print(json.dumps(m)[:600])
 
 
 if __name__ == "__main__": main()
