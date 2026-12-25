@@ -54,13 +54,15 @@ def surprise(q, E):
 
 def company(a):
     """one line per filing day: what an investor could work out that evening."""
-    cik, d = a; d = d.sort_values(["filed", "accn"], kind="stable"); cur = {}; out = []; top = np.datetime64('1900-01-01'); y = 365 * D1; tags = {**R.FLOW, **R.STOCK}
+    cik, d = a; d = d[d.filed.notna()].sort_values(["filed", "accn"], kind="stable")
+    if not len(d): return cik, []
+    cur = {}; out = []; top = np.datetime64('1900-01-01'); y = 365 * D1; tags = {**R.FLOW, **R.STOCK}
     filed = d.filed.values.astype("datetime64[D]"); S, E_ = d.start.values.astype("datetime64[D]"), d.end.values.astype("datetime64[D]"); nm, pr, vl = d["name"].values, d.p.values, d.val.values; u = np.flatnonzero(np.r_[True, filed[1:] != filed[:-1], True])
     for i, j in zip(u, u[1:]):
         if np.isnat(filed[i]): continue
         ends = []
         for k in range(i, j):
-            if np.isnat(E_[k]) or E_[k] > filed[k]: continue
+            if np.isnat(E_[k]) or E_[k] > filed[k] or (nm[k] in R.FLOW and np.isnat(S[k])): continue
             cur.setdefault((nm[k], pr[k]), {})[(S[k], E_[k])] = vl[k]
             if nm[k] in ("assets", "ni", "rev"): ends.append(E_[k])
         if not ends: continue
@@ -68,7 +70,7 @@ def company(a):
         for D in cur.values():
             for k in [k for k in D if k[1] < top - 1400 * D1]: del D[k]
         if E < top - 3 * D1: continue                                              # a late correction of an older period: noted, but the newest accounts stay the newest
-        G = lambda n: [cur[n, p] for p in range(len(tags[n])) if (n, p) in cur]
+        G = lambda n: [cur[n, p] for p in range(len(tags[n])) if cur.get((n, p))]
         def J(n):                                                              # companies rename their lines (most did in 2018): when no single name gives an answer, the names are joined, the first name first
             L = G(n); o = {}
             for D in L[::-1]: o.update(D)
