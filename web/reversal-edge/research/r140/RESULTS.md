@@ -44,7 +44,23 @@ Sizes by the swing of the share (its average over one month, three months and a 
 | the share, equal sizes | 0.83 (+12.2 / 9.7) | 0.30 (+4.8 / 11.0) | 0.55 (+4.5 / 7.0) |
 | the share, sizes by the swing | **0.88** (+9.1 / 5.7) | **0.33** (+4.0 / 7.3) | **0.61** (+3.4 / 4.6) |
 
-A little better in all three windows. That is the first place in rounds 137 to 140 where the forecast itself helped. Round 141 looks at it properly.
+A little better in all three windows. Round 141 looked at it properly, with the rule's own engine, prices and places: **it does not hold there** (better in three of six US windows and in none of three foreign ones). This side result is withdrawn.
+
+## After the verdict, for information: the other side, buying a call (`after140.py`)
+A call is the right to buy the share at a fixed price until a date. The most one can lose is the price paid. By arithmetic, a call bought and a put sold at the same price together are the share, so the outcome follows almost entirely from the numbers above; it is no exam and nothing was chosen.
+
+| the same buys of the rule, real quotes 2020-26 | buys | a trade, % of the share's price | won | worst | growth / worst fall | for each point of fall |
+|---|---|---|---|---|---|---|
+| **the share** | 491 | **+2.00** | 64 | -41.7 | +7.4 / 7.0 | **0.67** |
+| call at the price, 30 days, sold with the rule | 491 | +0.50 | 51 | -29.5 | +4.0 / 3.8 | 0.34 |
+| the same, held to its end | 488 | +1.20 | 42 | -32.9 | +5.9 / 8.2 | 0.39 |
+| call 5% above, 30 days | 494 | +0.46 | 48 | -31.9 | +3.9 / 3.4 | 0.36 |
+| call at the price, 60 days | 429 | +0.18 | 48 | -33.4 | +3.2 / 3.6 | 0.14 |
+| call 10% in the money, 60 days | 425 | +0.21 | 51 | -34.7 | +3.2 / 4.5 | 0.12 |
+
+By formula, 1990-2003 / 2004-12 / 2013-19, a trade: the share +1.92 / +1.17 / +0.95; call at the price +0.56 / +0.26 / +0.14; call 10% in the money, 60 days +1.08 / +0.59 / +0.67 (for each point of fall 0.75, 0.24, 0.59 against 0.83, 0.30, 0.55: about as good as the share with a third less fall, but real quotes since 2020 do not confirm it, because the gap between bid and ask is wide there). The formula's closes contain dividends, which a call does not get: about 0.1 a trade too kind.
+
+**Where the money goes.** The share made +2.0 a trade. The seller of the put got +0.4, the buyer of the call +0.5. Together they hold the same thing as the owner of the share, and together they got +0.9. The other half stayed with the middleman, as the gap between buying and selling price. With double cost the call loses 0.24 a trade.
 
 ## Checks
 - *The formula* explains 80% of the differences between the real prices (log of the swing charged); middle error at the rule's own buys +2%, with the VIX above 30 real buyers paid 12% more than the formula says, so the practice years are a little hard on the seller in storms. Against Cboe's published indices of five shares in 2011-19 it is 2% to 8% lower (those indices count far-away options too). On the 456 trades of 2020-26: +0.80 a trade by formula, +0.43 with real quotes, link 0.91: over all years it is kind to the seller, not hard.

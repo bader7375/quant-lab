@@ -80,8 +80,8 @@ def practice():
 
 # ---- 2020-26 with real quotes. The practice years said "buy the share", so this is a picture for information, not an exam.
 class Quotes:
-    def __init__(s, B):
-        import world137 as W; s.B = B; D = pd.read_pickle(f"{OUT}/puts.pkl"); D["code"] = D.sym.cat.codes.astype(int); D = D.sort_values(["day", "code"], kind="stable").reset_index(drop=True); idx = B["C"].index; t = idx.searchsorted(D.day.values); s.cats = list(D.sym.cat.categories); key = t * 1000 + D.code.values; u, a = np.unique(key, return_index=True); s.at = dict(zip(u.tolist(), zip(a.tolist(), np.r_[a[1:], len(D)].tolist())))
+    def __init__(s, B, file="puts.pkl"):
+        import world137 as W; s.B = B; D = pd.read_pickle(f"{OUT}/{file}"); D["code"] = D.sym.cat.codes.astype(int); D = D.sort_values(["day", "code"], kind="stable").reset_index(drop=True); idx = B["C"].index; t = idx.searchsorted(D.day.values); s.cats = list(D.sym.cat.categories); key = t * 1000 + D.code.values; u, a = np.unique(key, return_index=True); s.at = dict(zip(u.tolist(), zip(a.tolist(), np.r_[a[1:], len(D)].tolist())))
         s.days, s.k, s.bid, s.ask, s.S = (D[c].values.astype(float) for c in ("days", "k", "bid", "ask", "S")); s.nights = {}; [s.nights.setdefault(k % 1000, []).append(k // 1000) for k in u.tolist()]; s.sp = W.splits(); s.idx = idx; s.names = names_of(B); s.num = idx.values.astype("datetime64[D]").astype(int); s.fc = {}
         px = pickle.load(open(f"{TOP}/r137/px.pkl", "rb"))["px"]; s.px = px.reindex(idx)
         import world111 as W1; a, b = W1.files(); s.files = {**a, **b}; s.read = W1.read
