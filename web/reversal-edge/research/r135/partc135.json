@@ -1,0 +1,839 @@
+{
+"busy": {
+"2005-12": {
+"n": 2468,
+"a_year": 310,
+"won": 66,
+"mean": 2.17,
+"average": 1.54,
+"better": 0.62,
+"t": 2.9,
+"worst_tenth": -7.8,
+"lost10": 7,
+"held": 7.7
+},
+"2013-19": {
+"n": 1820,
+"a_year": 261,
+"won": 68,
+"mean": 1.43,
+"average": 1.01,
+"better": 0.42,
+"t": 2.3,
+"worst_tenth": -5.4,
+"lost10": 4,
+"held": 8.5
+},
+"2020-26": {
+"n": 2250,
+"a_year": 324,
+"won": 65,
+"mean": 1.73,
+"average": 1.06,
+"better": 0.66,
+"t": 1.9,
+"worst_tenth": -12.9,
+"lost10": 13,
+"held": 8.5
+},
+"2023-26": {
+"n": 958,
+"a_year": 243,
+"won": 68,
+"mean": 2.26,
+"average": 1.75,
+"better": 0.51,
+"t": 1.1,
+"worst_tenth": -11.1,
+"lost10": 11,
+"held": 9.4
+},
+"2005-26": {
+"n": 6538,
+"a_year": 298,
+"won": 66,
+"mean": 1.81,
+"average": 1.23,
+"better": 0.58,
+"t": 3.8,
+"worst_tenth": -8.6,
+"lost10": 8,
+"held": 8.2
+},
+"calm": {
+"2005-12": {
+"n": 1310,
+"a_year": 164,
+"won": 65,
+"mean": 0.97,
+"average": 0.64,
+"better": 0.33,
+"t": 1.3,
+"worst_tenth": -7.3,
+"lost10": 6,
+"held": 9.1
+},
+"2013-19": {
+"n": 1197,
+"a_year": 172,
+"won": 68,
+"mean": 1.32,
+"average": 0.81,
+"better": 0.51,
+"t": 2.3,
+"worst_tenth": -5.4,
+"lost10": 4,
+"held": 9.4
+},
+"2020-26": {
+"n": 1233,
+"a_year": 181,
+"won": 64,
+"mean": 1.43,
+"average": 0.54,
+"better": 0.89,
+"t": 2.3,
+"worst_tenth": -11.9,
+"lost10": 12,
+"held": 9.7
+},
+"2023-26": {
+"n": 700,
+"a_year": 183,
+"won": 63,
+"mean": 1.51,
+"average": 0.67,
+"better": 0.84,
+"t": 1.4,
+"worst_tenth": -13.1,
+"lost10": 13,
+"held": 10.2
+},
+"2005-26": {
+"n": 3740,
+"a_year": 171,
+"won": 65,
+"mean": 1.23,
+"average": 0.66,
+"better": 0.57,
+"t": 3.3,
+"worst_tenth": -8.0,
+"lost10": 7,
+"held": 9.4
+}
+},
+"other": {
+"2005-12": {
+"n": 1158,
+"a_year": 157,
+"won": 68,
+"mean": 3.51,
+"average": 2.56,
+"better": 0.95,
+"t": 2.5,
+"worst_tenth": -8.4,
+"lost10": 8,
+"held": 6.2
+},
+"2013-19": {
+"n": 623,
+"a_year": 124,
+"won": 69,
+"mean": 1.66,
+"average": 1.4,
+"better": 0.25,
+"t": 0.8,
+"worst_tenth": -5.4,
+"lost10": 5,
+"held": 6.8
+},
+"2020-26": {
+"n": 1017,
+"a_year": 150,
+"won": 67,
+"mean": 2.09,
+"average": 1.7,
+"better": 0.39,
+"t": 0.6,
+"worst_tenth": -14.1,
+"lost10": 14,
+"held": 7.0
+},
+"2023-26": {
+"n": 258,
+"a_year": 71,
+"won": 82,
+"mean": 4.29,
+"average": 4.67,
+"better": -0.37,
+"t": -0.8,
+"worst_tenth": -5.1,
+"lost10": 5,
+"held": 7.3
+},
+"2005-26": {
+"n": 2798,
+"a_year": 129,
+"won": 68,
+"mean": 2.58,
+"average": 1.99,
+"better": 0.59,
+"t": 2.0,
+"worst_tenth": -9.5,
+"lost10": 9,
+"held": 6.6
+}
+}
+},
+"late": {
+"2005-12": {
+"n": 2428,
+"a_year": 305,
+"won": 69,
+"mean": 2.05,
+"average": 1.43,
+"better": 0.62,
+"t": 2.2,
+"worst_tenth": -7.1,
+"lost10": 7,
+"held": 6.9
+},
+"2013-19": {
+"n": 1806,
+"a_year": 259,
+"won": 69,
+"mean": 1.28,
+"average": 0.97,
+"better": 0.31,
+"t": 1.7,
+"worst_tenth": -5.2,
+"lost10": 4,
+"held": 7.7
+},
+"2020-26": {
+"n": 2196,
+"a_year": 316,
+"won": 65,
+"mean": 1.46,
+"average": 0.95,
+"better": 0.51,
+"t": 1.5,
+"worst_tenth": -11.6,
+"lost10": 12,
+"held": 7.9
+},
+"2023-26": {
+"n": 948,
+"a_year": 240,
+"won": 67,
+"mean": 1.87,
+"average": 1.41,
+"better": 0.46,
+"t": 1.0,
+"worst_tenth": -10.2,
+"lost10": 10,
+"held": 8.7
+},
+"2005-26": {
+"n": 6430,
+"a_year": 293,
+"won": 67,
+"mean": 1.63,
+"average": 1.14,
+"better": 0.49,
+"t": 3.0,
+"worst_tenth": -8.2,
+"lost10": 8,
+"held": 7.5
+}
+},
+"cost08": {
+"2005-12": {
+"n": 2468,
+"a_year": 310,
+"won": 64,
+"mean": 1.76,
+"average": 1.54,
+"better": 0.22,
+"t": 1.0,
+"worst_tenth": -8.1,
+"lost10": 8,
+"held": 7.7
+},
+"2013-19": {
+"n": 1820,
+"a_year": 261,
+"won": 65,
+"mean": 1.03,
+"average": 1.01,
+"better": 0.02,
+"t": 0.1,
+"worst_tenth": -5.8,
+"lost10": 5,
+"held": 8.5
+},
+"2020-26": {
+"n": 2250,
+"a_year": 324,
+"won": 63,
+"mean": 1.32,
+"average": 1.06,
+"better": 0.26,
+"t": 0.7,
+"worst_tenth": -13.2,
+"lost10": 13,
+"held": 8.5
+},
+"2023-26": {
+"n": 958,
+"a_year": 243,
+"won": 66,
+"mean": 1.85,
+"average": 1.75,
+"better": 0.1,
+"t": 0.2,
+"worst_tenth": -11.5,
+"lost10": 11,
+"held": 9.4
+},
+"2005-26": {
+"n": 6538,
+"a_year": 298,
+"won": 64,
+"mean": 1.4,
+"average": 1.23,
+"better": 0.17,
+"t": 1.1,
+"worst_tenth": -9.0,
+"lost10": 9,
+"held": 8.2
+}
+},
+"evenings": {
+"2005-12": {
+"calm_share": 78,
+"none_calm": 58,
+"none_other": 14,
+"mean_calm": 1.5,
+"mean_other": 10.0
+},
+"2013-19": {
+"calm_share": 87,
+"none_calm": 52,
+"none_other": 11,
+"mean_calm": 1.4,
+"mean_other": 10.0
+},
+"2020-26": {
+"calm_share": 78,
+"none_calm": 55,
+"none_other": 19,
+"mean_calm": 1.6,
+"mean_other": 12.1
+},
+"2023-26": {
+"calm_share": 83,
+"none_calm": 55,
+"none_other": 21,
+"mean_calm": 1.5,
+"mean_other": 4.6
+},
+"2005-26": {
+"calm_share": 81,
+"none_calm": 55,
+"none_other": 15,
+"mean_calm": 1.5,
+"mean_other": 10.7
+}
+},
+"nth": {
+"1": {
+"n": 7632,
+"a_year": 348,
+"won": 67,
+"mean": 1.65,
+"average": 0.99,
+"better": 0.66,
+"t": 4.1,
+"worst_tenth": -9.0,
+"lost10": 9,
+"held": 8.2
+},
+"2": {
+"n": 3554,
+"a_year": 162,
+"won": 68,
+"mean": 2.09,
+"average": 1.21,
+"better": 0.88,
+"t": 3.1,
+"worst_tenth": -8.9,
+"lost10": 9,
+"held": 7.5
+},
+"3 to 5": {
+"n": 3726,
+"a_year": 170,
+"won": 73,
+"mean": 3.72,
+"average": 2.29,
+"better": 1.43,
+"t": 3.6,
+"worst_tenth": -8.0,
+"lost10": 8,
+"held": 6.1
+},
+"6 or later": {
+"n": 3287,
+"a_year": 152,
+"won": 76,
+"mean": 6.14,
+"average": 4.05,
+"better": 2.09,
+"t": 4.1,
+"worst_tenth": -5.6,
+"lost10": 5,
+"held": 5.2
+}
+},
+"first3": {
+"2005-12": {
+"n": 1293,
+"a_year": 162,
+"won": 65,
+"mean": 1.55,
+"average": 0.91,
+"better": 0.64,
+"t": 2.5,
+"worst_tenth": -8.5,
+"lost10": 8,
+"held": 8.7
+},
+"2013-19": {
+"n": 1175,
+"a_year": 168,
+"won": 67,
+"mean": 1.31,
+"average": 0.85,
+"better": 0.47,
+"t": 1.9,
+"worst_tenth": -6.1,
+"lost10": 5,
+"held": 9.2
+},
+"2020-26": {
+"n": 1260,
+"a_year": 182,
+"won": 65,
+"mean": 2.03,
+"average": 1.27,
+"better": 0.76,
+"t": 1.8,
+"worst_tenth": -12.1,
+"lost10": 12,
+"held": 9.3
+},
+"2023-26": {
+"n": 666,
+"a_year": 169,
+"won": 65,
+"mean": 1.82,
+"average": 1.51,
+"better": 0.31,
+"t": 0.6,
+"worst_tenth": -11.8,
+"lost10": 12,
+"held": 10.0
+},
+"2005-26": {
+"n": 3728,
+"a_year": 170,
+"won": 66,
+"mean": 1.64,
+"average": 1.01,
+"better": 0.62,
+"t": 3.4,
+"worst_tenth": -8.8,
+"lost10": 9,
+"held": 9.0
+}
+},
+"200": {
+"2005-12": {
+"n": 2497,
+"a_year": 313,
+"won": 66,
+"mean": 2.1,
+"average": 1.41,
+"better": 0.69,
+"t": 3.5,
+"worst_tenth": -6.9,
+"lost10": 6,
+"held": 7.5
+},
+"2013-19": {
+"n": 1798,
+"a_year": 259,
+"won": 68,
+"mean": 1.14,
+"average": 0.92,
+"better": 0.22,
+"t": 1.4,
+"worst_tenth": -5.3,
+"lost10": 4,
+"held": 8.2
+},
+"2020-26": {
+"n": 2192,
+"a_year": 316,
+"won": 66,
+"mean": 1.68,
+"average": 0.85,
+"better": 0.84,
+"t": 2.4,
+"worst_tenth": -11.6,
+"lost10": 12,
+"held": 8.4
+},
+"2023-26": {
+"n": 938,
+"a_year": 238,
+"won": 69,
+"mean": 2.27,
+"average": 1.42,
+"better": 0.84,
+"t": 1.9,
+"worst_tenth": -9.1,
+"lost10": 9,
+"held": 9.2
+},
+"2005-26": {
+"n": 6487,
+"a_year": 296,
+"won": 67,
+"mean": 1.7,
+"average": 1.08,
+"better": 0.61,
+"t": 4.2,
+"worst_tenth": -7.9,
+"lost10": 7,
+"held": 8.0
+},
+"calm": {
+"2005-12": {
+"n": 1369,
+"a_year": 171,
+"won": 66,
+"mean": 1.05,
+"average": 0.67,
+"better": 0.38,
+"t": 1.7,
+"worst_tenth": -6.5,
+"lost10": 5,
+"held": 8.7
+},
+"2013-19": {
+"n": 1244,
+"a_year": 179,
+"won": 68,
+"mean": 1.03,
+"average": 0.7,
+"better": 0.33,
+"t": 1.8,
+"worst_tenth": -5.3,
+"lost10": 4,
+"held": 9.0
+},
+"2020-26": {
+"n": 1271,
+"a_year": 187,
+"won": 65,
+"mean": 1.54,
+"average": 0.44,
+"better": 1.1,
+"t": 3.1,
+"worst_tenth": -10.3,
+"lost10": 10,
+"held": 9.5
+},
+"2023-26": {
+"n": 737,
+"a_year": 193,
+"won": 65,
+"mean": 1.74,
+"average": 0.64,
+"better": 1.1,
+"t": 2.1,
+"worst_tenth": -11.0,
+"lost10": 11,
+"held": 9.8
+},
+"2005-26": {
+"n": 3884,
+"a_year": 178,
+"won": 66,
+"mean": 1.2,
+"average": 0.6,
+"better": 0.6,
+"t": 3.9,
+"worst_tenth": -7.2,
+"lost10": 6,
+"held": 9.1
+}
+},
+"other": {
+"2005-12": {
+"n": 1128,
+"a_year": 154,
+"won": 67,
+"mean": 3.39,
+"average": 2.31,
+"better": 1.08,
+"t": 2.9,
+"worst_tenth": -8.0,
+"lost10": 8,
+"held": 6.0
+},
+"2013-19": {
+"n": 554,
+"a_year": 130,
+"won": 68,
+"mean": 1.4,
+"average": 1.43,
+"better": -0.03,
+"t": -0.1,
+"worst_tenth": -5.4,
+"lost10": 4,
+"held": 6.4
+},
+"2020-26": {
+"n": 921,
+"a_year": 135,
+"won": 67,
+"mean": 1.88,
+"average": 1.41,
+"better": 0.48,
+"t": 0.7,
+"worst_tenth": -14.0,
+"lost10": 13,
+"held": 6.9
+},
+"2023-26": {
+"n": 201,
+"a_year": 56,
+"won": 84,
+"mean": 4.19,
+"average": 4.3,
+"better": -0.11,
+"t": -0.3,
+"worst_tenth": -1.6,
+"lost10": 3,
+"held": 6.9
+},
+"2005-26": {
+"n": 2603,
+"a_year": 120,
+"won": 67,
+"mean": 2.43,
+"average": 1.81,
+"better": 0.63,
+"t": 2.1,
+"worst_tenth": -9.2,
+"lost10": 9,
+"held": 6.4
+}
+}
+},
+"1000": {
+"2005-12": {
+"n": 11567,
+"a_year": 1449,
+"won": 66,
+"mean": 1.84,
+"average": 1.49,
+"better": 0.35,
+"t": 2.1,
+"worst_tenth": -8.8,
+"lost10": 9,
+"held": 7.9
+},
+"2013-19": {
+"n": 8462,
+"a_year": 1213,
+"won": 66,
+"mean": 0.97,
+"average": 0.81,
+"better": 0.17,
+"t": 1.6,
+"worst_tenth": -6.6,
+"lost10": 6,
+"held": 8.6
+},
+"2020-26": {
+"n": 10532,
+"a_year": 1514,
+"won": 64,
+"mean": 0.89,
+"average": 0.6,
+"better": 0.29,
+"t": 1.0,
+"worst_tenth": -12.9,
+"lost10": 13,
+"held": 8.6
+},
+"2023-26": {
+"n": 4393,
+"a_year": 1112,
+"won": 68,
+"mean": 1.78,
+"average": 1.34,
+"better": 0.43,
+"t": 1.8,
+"worst_tenth": -9.5,
+"lost10": 9,
+"held": 9.5
+},
+"2005-26": {
+"n": 30561,
+"a_year": 1392,
+"won": 65,
+"mean": 1.27,
+"average": 0.99,
+"better": 0.28,
+"t": 2.3,
+"worst_tenth": -9.3,
+"lost10": 9,
+"held": 8.3
+},
+"calm": {
+"2005-12": {
+"n": 6180,
+"a_year": 774,
+"won": 65,
+"mean": 0.98,
+"average": 0.74,
+"better": 0.23,
+"t": 1.4,
+"worst_tenth": -7.7,
+"lost10": 7,
+"held": 9.3
+},
+"2013-19": {
+"n": 5677,
+"a_year": 814,
+"won": 66,
+"mean": 0.86,
+"average": 0.7,
+"better": 0.17,
+"t": 1.4,
+"worst_tenth": -6.6,
+"lost10": 5,
+"held": 9.3
+},
+"2020-26": {
+"n": 5795,
+"a_year": 849,
+"won": 63,
+"mean": 0.76,
+"average": 0.42,
+"better": 0.34,
+"t": 1.4,
+"worst_tenth": -11.0,
+"lost10": 11,
+"held": 9.9
+},
+"2023-26": {
+"n": 3295,
+"a_year": 863,
+"won": 63,
+"mean": 1.03,
+"average": 0.67,
+"better": 0.36,
+"t": 1.2,
+"worst_tenth": -11.1,
+"lost10": 11,
+"held": 10.1
+},
+"2005-26": {
+"n": 17652,
+"a_year": 809,
+"won": 65,
+"mean": 0.87,
+"average": 0.62,
+"better": 0.25,
+"t": 2.4,
+"worst_tenth": -8.3,
+"lost10": 8,
+"held": 9.5
+}
+},
+"other": {
+"2005-12": {
+"n": 5387,
+"a_year": 734,
+"won": 66,
+"mean": 2.83,
+"average": 2.35,
+"better": 0.48,
+"t": 1.6,
+"worst_tenth": -10.2,
+"lost10": 10,
+"held": 6.4
+},
+"2013-19": {
+"n": 2785,
+"a_year": 553,
+"won": 66,
+"mean": 1.2,
+"average": 1.04,
+"better": 0.16,
+"t": 0.7,
+"worst_tenth": -6.5,
+"lost10": 6,
+"held": 7.1
+},
+"2020-26": {
+"n": 4737,
+"a_year": 696,
+"won": 66,
+"mean": 1.04,
+"average": 0.81,
+"better": 0.23,
+"t": 0.4,
+"worst_tenth": -17.5,
+"lost10": 15,
+"held": 7.1
+},
+"2023-26": {
+"n": 1098,
+"a_year": 301,
+"won": 80,
+"mean": 4.03,
+"average": 3.38,
+"better": 0.65,
+"t": 3.4,
+"worst_tenth": -3.7,
+"lost10": 4,
+"held": 7.5
+},
+"2005-26": {
+"n": 12909,
+"a_year": 594,
+"won": 66,
+"mean": 1.82,
+"average": 1.5,
+"better": 0.32,
+"t": 1.3,
+"worst_tenth": -11.0,
+"lost10": 11,
+"held": 6.8
+}
+}
+},
+"lines": {
+"C1 busy list: above 0 after costs and better than the average share in all four windows": true,
+"C2 the same on 1-200 and 1-1,000 in 2020-26 and 2023-26": true,
+"C3 busy list 2005-26: above 0 at 0.8% costs and one open later": true,
+"C4 busy list 2005-26: both halves better than the average share": true
+}
+}

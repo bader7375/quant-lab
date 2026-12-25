@@ -1,0 +1,78 @@
+tables 23 s
+
+== list busy: 200 shares tonight, weather -1.16
+  2005-12    2468 buys (310 a year), 66% won, mean +2.17% after costs, average share +1.54%, better by +0.62 (t +2.9), worst tenth -7.8%, lost 10% or more: 7%, held 7.7 sessions
+  2013-19    1820 buys (261 a year), 68% won, mean +1.43% after costs, average share +1.01%, better by +0.42 (t +2.3), worst tenth -5.4%, lost 10% or more: 4%, held 8.5 sessions
+  2020-26    2250 buys (324 a year), 65% won, mean +1.73% after costs, average share +1.06%, better by +0.66 (t +1.9), worst tenth -12.9%, lost 10% or more: 13%, held 8.5 sessions
+  2023-26     958 buys (243 a year), 68% won, mean +2.26% after costs, average share +1.75%, better by +0.51 (t +1.1), worst tenth -11.1%, lost 10% or more: 11%, held 9.4 sessions
+  2005-26    6538 buys (298 a year), 66% won, mean +1.81% after costs, average share +1.23%, better by +0.58 (t +3.8), worst tenth -8.6%, lost 10% or more: 8%, held 8.2 sessions
+  calm  2005-12    1310 buys (164 a year), 65% won, mean +0.97% after costs, average share +0.64%, better by +0.33 (t +1.3), worst tenth -7.3%, lost 10% or more: 6%, held 9.1 sessions
+  calm  2013-19    1197 buys (172 a year), 68% won, mean +1.32% after costs, average share +0.81%, better by +0.51 (t +2.3), worst tenth -5.4%, lost 10% or more: 4%, held 9.4 sessions
+  calm  2020-26    1233 buys (181 a year), 64% won, mean +1.43% after costs, average share +0.54%, better by +0.89 (t +2.3), worst tenth -11.9%, lost 10% or more: 12%, held 9.7 sessions
+  calm  2023-26     700 buys (183 a year), 63% won, mean +1.51% after costs, average share +0.67%, better by +0.84 (t +1.4), worst tenth -13.1%, lost 10% or more: 13%, held 10.2 sessions
+  calm  2005-26    3740 buys (171 a year), 65% won, mean +1.23% after costs, average share +0.66%, better by +0.57 (t +3.3), worst tenth -8.0%, lost 10% or more: 7%, held 9.4 sessions
+  other 2005-12    1158 buys (157 a year), 68% won, mean +3.51% after costs, average share +2.56%, better by +0.95 (t +2.5), worst tenth -8.4%, lost 10% or more: 8%, held 6.2 sessions
+  other 2013-19     623 buys (124 a year), 69% won, mean +1.66% after costs, average share +1.40%, better by +0.25 (t +0.8), worst tenth -5.4%, lost 10% or more: 5%, held 6.8 sessions
+  other 2020-26    1017 buys (150 a year), 67% won, mean +2.09% after costs, average share +1.70%, better by +0.39 (t +0.6), worst tenth -14.1%, lost 10% or more: 14%, held 7.0 sessions
+  other 2023-26     258 buys (71 a year), 82% won, mean +4.29% after costs, average share +4.67%, better by -0.37 (t -0.8), worst tenth -5.1%, lost 10% or more: 5%, held 7.3 sessions
+  other 2005-26    2798 buys (129 a year), 68% won, mean +2.58% after costs, average share +1.99%, better by +0.59 (t +2.0), worst tenth -9.5%, lost 10% or more: 9%, held 6.6 sessions
+  bought one open later, 2005-26    6430 buys (293 a year), 67% won, mean +1.63% after costs, average share +1.14%, better by +0.49 (t +3.0), worst tenth -8.2%, lost 10% or more: 8%, held 7.5 sessions
+  costs 0.8%, 2005-26    6538 buys (298 a year), 64% won, mean +1.40% after costs, average share +1.23%, better by +0.17 (t +1.1), worst tenth -9.0%, lost 10% or more: 9%, held 8.2 sessions
+  evenings 2005-12 {'calm_share': 78, 'none_calm': 58, 'none_other': 14, 'mean_calm': 1.5, 'mean_other': 10.0}
+  evenings 2013-19 {'calm_share': 87, 'none_calm': 52, 'none_other': 11, 'mean_calm': 1.4, 'mean_other': 10.0}
+  evenings 2020-26 {'calm_share': 78, 'none_calm': 55, 'none_other': 19, 'mean_calm': 1.6, 'mean_other': 12.1}
+  evenings 2023-26 {'calm_share': 83, 'none_calm': 55, 'none_other': 21, 'mean_calm': 1.5, 'mean_other': 4.6}
+  evenings 2005-26 {'calm_share': 81, 'none_calm': 55, 'none_other': 15, 'mean_calm': 1.5, 'mean_other': 10.7}
+  evening in the zone 1            7632 buys (348 a year), 67% won, mean +1.65% after costs, average share +0.99%, better by +0.66 (t +4.1), worst tenth -9.0%, lost 10% or more: 9%, held 8.2 sessions
+  evening in the zone 2            3554 buys (162 a year), 68% won, mean +2.09% after costs, average share +1.21%, better by +0.88 (t +3.1), worst tenth -8.9%, lost 10% or more: 9%, held 7.5 sessions
+  evening in the zone 3 to 5       3726 buys (170 a year), 73% won, mean +3.72% after costs, average share +2.29%, better by +1.43 (t +3.6), worst tenth -8.0%, lost 10% or more: 8%, held 6.1 sessions
+  evening in the zone 6 or later   3287 buys (152 a year), 76% won, mean +6.14% after costs, average share +4.05%, better by +2.09 (t +4.1), worst tenth -5.6%, lost 10% or more: 5%, held 5.2 sessions
+  strongest or deepest 3 of the evening, 2005-12    1293 buys (162 a year), 65% won, mean +1.55% after costs, average share +0.91%, better by +0.64 (t +2.5), worst tenth -8.5%, lost 10% or more: 8%, held 8.7 sessions
+  strongest or deepest 3 of the evening, 2013-19    1175 buys (168 a year), 67% won, mean +1.31% after costs, average share +0.85%, better by +0.47 (t +1.9), worst tenth -6.1%, lost 10% or more: 5%, held 9.2 sessions
+  strongest or deepest 3 of the evening, 2020-26    1260 buys (182 a year), 65% won, mean +2.03% after costs, average share +1.27%, better by +0.76 (t +1.8), worst tenth -12.1%, lost 10% or more: 12%, held 9.3 sessions
+  strongest or deepest 3 of the evening, 2023-26     666 buys (169 a year), 65% won, mean +1.82% after costs, average share +1.51%, better by +0.31 (t +0.6), worst tenth -11.8%, lost 10% or more: 12%, held 10.0 sessions
+  strongest or deepest 3 of the evening, 2005-26    3728 buys (170 a year), 66% won, mean +1.64% after costs, average share +1.01%, better by +0.62 (t +3.4), worst tenth -8.8%, lost 10% or more: 9%, held 9.0 sessions
+
+== list 200: 200 shares tonight, weather -1.17
+  2005-12    2497 buys (313 a year), 66% won, mean +2.10% after costs, average share +1.41%, better by +0.69 (t +3.5), worst tenth -6.9%, lost 10% or more: 6%, held 7.5 sessions
+  2013-19    1798 buys (259 a year), 68% won, mean +1.14% after costs, average share +0.92%, better by +0.22 (t +1.4), worst tenth -5.3%, lost 10% or more: 4%, held 8.2 sessions
+  2020-26    2192 buys (316 a year), 66% won, mean +1.68% after costs, average share +0.85%, better by +0.84 (t +2.4), worst tenth -11.6%, lost 10% or more: 12%, held 8.4 sessions
+  2023-26     938 buys (238 a year), 69% won, mean +2.27% after costs, average share +1.42%, better by +0.84 (t +1.9), worst tenth -9.1%, lost 10% or more: 9%, held 9.2 sessions
+  2005-26    6487 buys (296 a year), 67% won, mean +1.70% after costs, average share +1.08%, better by +0.61 (t +4.2), worst tenth -7.9%, lost 10% or more: 7%, held 8.0 sessions
+  calm  2005-12    1369 buys (171 a year), 66% won, mean +1.05% after costs, average share +0.67%, better by +0.38 (t +1.7), worst tenth -6.5%, lost 10% or more: 5%, held 8.7 sessions
+  calm  2013-19    1244 buys (179 a year), 68% won, mean +1.03% after costs, average share +0.70%, better by +0.33 (t +1.8), worst tenth -5.3%, lost 10% or more: 4%, held 9.0 sessions
+  calm  2020-26    1271 buys (187 a year), 65% won, mean +1.54% after costs, average share +0.44%, better by +1.10 (t +3.1), worst tenth -10.3%, lost 10% or more: 10%, held 9.5 sessions
+  calm  2023-26     737 buys (193 a year), 65% won, mean +1.74% after costs, average share +0.64%, better by +1.10 (t +2.1), worst tenth -11.0%, lost 10% or more: 11%, held 9.8 sessions
+  calm  2005-26    3884 buys (178 a year), 66% won, mean +1.20% after costs, average share +0.60%, better by +0.60 (t +3.9), worst tenth -7.2%, lost 10% or more: 6%, held 9.1 sessions
+  other 2005-12    1128 buys (154 a year), 67% won, mean +3.39% after costs, average share +2.31%, better by +1.08 (t +2.9), worst tenth -8.0%, lost 10% or more: 8%, held 6.0 sessions
+  other 2013-19     554 buys (130 a year), 68% won, mean +1.40% after costs, average share +1.43%, better by -0.03 (t -0.1), worst tenth -5.4%, lost 10% or more: 4%, held 6.4 sessions
+  other 2020-26     921 buys (135 a year), 67% won, mean +1.88% after costs, average share +1.41%, better by +0.48 (t +0.7), worst tenth -14.0%, lost 10% or more: 13%, held 6.9 sessions
+  other 2023-26     201 buys (56 a year), 84% won, mean +4.19% after costs, average share +4.30%, better by -0.11 (t -0.3), worst tenth -1.6%, lost 10% or more: 3%, held 6.9 sessions
+  other 2005-26    2603 buys (120 a year), 67% won, mean +2.43% after costs, average share +1.81%, better by +0.63 (t +2.1), worst tenth -9.2%, lost 10% or more: 9%, held 6.4 sessions
+
+== list 1000: 1000 shares tonight, weather -0.54
+  2005-12   11567 buys (1449 a year), 66% won, mean +1.84% after costs, average share +1.49%, better by +0.35 (t +2.1), worst tenth -8.8%, lost 10% or more: 9%, held 7.9 sessions
+  2013-19    8462 buys (1213 a year), 66% won, mean +0.97% after costs, average share +0.81%, better by +0.17 (t +1.6), worst tenth -6.6%, lost 10% or more: 6%, held 8.6 sessions
+  2020-26   10532 buys (1514 a year), 64% won, mean +0.89% after costs, average share +0.60%, better by +0.29 (t +1.0), worst tenth -12.9%, lost 10% or more: 13%, held 8.6 sessions
+  2023-26    4393 buys (1112 a year), 68% won, mean +1.78% after costs, average share +1.34%, better by +0.43 (t +1.8), worst tenth -9.5%, lost 10% or more: 9%, held 9.5 sessions
+  2005-26   30561 buys (1392 a year), 65% won, mean +1.27% after costs, average share +0.99%, better by +0.28 (t +2.3), worst tenth -9.3%, lost 10% or more: 9%, held 8.3 sessions
+  calm  2005-12    6180 buys (774 a year), 65% won, mean +0.98% after costs, average share +0.74%, better by +0.23 (t +1.4), worst tenth -7.7%, lost 10% or more: 7%, held 9.3 sessions
+  calm  2013-19    5677 buys (814 a year), 66% won, mean +0.86% after costs, average share +0.70%, better by +0.17 (t +1.4), worst tenth -6.6%, lost 10% or more: 5%, held 9.3 sessions
+  calm  2020-26    5795 buys (849 a year), 63% won, mean +0.76% after costs, average share +0.42%, better by +0.34 (t +1.4), worst tenth -11.0%, lost 10% or more: 11%, held 9.9 sessions
+  calm  2023-26    3295 buys (863 a year), 63% won, mean +1.03% after costs, average share +0.67%, better by +0.36 (t +1.2), worst tenth -11.1%, lost 10% or more: 11%, held 10.1 sessions
+  calm  2005-26   17652 buys (809 a year), 65% won, mean +0.87% after costs, average share +0.62%, better by +0.25 (t +2.4), worst tenth -8.3%, lost 10% or more: 8%, held 9.5 sessions
+  other 2005-12    5387 buys (734 a year), 66% won, mean +2.83% after costs, average share +2.35%, better by +0.48 (t +1.6), worst tenth -10.2%, lost 10% or more: 10%, held 6.4 sessions
+  other 2013-19    2785 buys (553 a year), 66% won, mean +1.20% after costs, average share +1.04%, better by +0.16 (t +0.7), worst tenth -6.5%, lost 10% or more: 6%, held 7.1 sessions
+  other 2020-26    4737 buys (696 a year), 66% won, mean +1.04% after costs, average share +0.81%, better by +0.23 (t +0.4), worst tenth -17.5%, lost 10% or more: 15%, held 7.1 sessions
+  other 2023-26    1098 buys (301 a year), 80% won, mean +4.03% after costs, average share +3.38%, better by +0.65 (t +3.4), worst tenth -3.7%, lost 10% or more: 4%, held 7.5 sessions
+  other 2005-26   12909 buys (594 a year), 66% won, mean +1.82% after costs, average share +1.50%, better by +0.32 (t +1.3), worst tenth -11.0%, lost 10% or more: 11%, held 6.8 sessions
+
+  HOLDS  C1 busy list: above 0 after costs and better than the average share in all four windows
+  HOLDS  C2 the same on 1-200 and 1-1,000 in 2020-26 and 2023-26
+  HOLDS  C3 busy list 2005-26: above 0 at 0.8% costs and one open later
+  HOLDS  C4 busy list 2005-26: both halves better than the average share
+  => the zone may be painted on the map's list | 32 s
+
+real	0m33.198s
+user	0m29.660s
+sys	0m2.955s
