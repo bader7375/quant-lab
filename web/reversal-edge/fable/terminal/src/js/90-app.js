@@ -22,8 +22,8 @@ function toggleFav(sym) { const k = G.fav.indexOf(sym); if (k >= 0) G.fav.splice
 
 const press = el => $$("button", el.parentElement).forEach(b => b.setAttribute("aria-pressed", b === el));
 const TAP = {                                                                /* what a tap on a data-<name> button does; the later views add theirs */
-  mkt: v => { if (G.mkt === v) return; G.mkt = v === "us" ? "us" : "sa"; store.set("mkt", G.mkt); mapStop(); MP.k = 0; MP.wx = MP.patch = null; ST.sec = ""; ST.q = ""; ST.filt = "all"; paint(true); },
-  stmode: v => { ST.mode = v; ST.n = 40; ST.sec = ""; ST.q = ""; store.set("stmode", v); paint(true); },
+  mkt: v => { if (G.mkt === v) return; G.mkt = v === "us" ? "us" : "sa"; store.set("mkt", G.mkt); mapStop(); MP.k = 0; MP.wx = MP.patch = null; ST.sec = ""; ST.q = ""; ST.filt = "all"; ST.sort = "near"; paint(true); },
+  stmode: v => { mapStop(); MP.k = 0; MP.wx = MP.patch = null; ST.mode = v; ST.n = 40; ST.sec = ""; ST.q = ""; store.set("stmode", v); paint(true); },
   stfilt: (v, el) => { ST.filt = v; ST.n = 40; press(el); refill(); },
   met: v => { ST.met = v; ST.n = 40; paint(true); },
   cf: (v, el) => { ST.cf = v; ST.n = 40; press(el); refill(); },

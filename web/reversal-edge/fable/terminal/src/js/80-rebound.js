@@ -37,7 +37,7 @@ function vRebound() {
   const R = G.reb; if (!R) return `<section class="wrap" style="padding-top:26px"><h1>Rebound 100</h1><p class="sub">${G.err.reb ? "It could not be opened (" + esc(G.err.reb) + "). Reload the page to try again." : "Opening 55 years of prices…"}</p></section>`;
   return `<section class="wrap sec" style="padding-top:8px"><a class="link" href="#strategies">${BACK}All strategies</a>
 <div class="row wrapx" style="gap:8px 12px;margin-top:4px"><h1>Rebound 100</h1><span class="chip good">passed its exam</span><span class="chip look">on paper</span></div>
-<div class="cols two"><div><p class="sub">Buys big US shares after a sharp drop and sells them after the bounce, about nine days later. This is a ${term("reversal", "reversal")} rule. It watches the 100 most traded shares in New York.</p>
+<div class="cols two"><div><p class="sub">Buys big US shares after a sharp drop and sells them after the bounce, about nine days later. This is a ${term("reversal", "reversal")} rule. It watches the 100 most traded shares in New York.</p><button type="button" class="link" data-goto="stocks" data-mk="us">The same rule on the map of 200 US shares ›</button>
 <div class="tools">${seg("rbsize", ["1", "1.5", "2"].map(k => [k, RSIZE[k][0]]), RB.size, "How big each trade is", true)}</div><div id="rbstats">${rbStats()}</div></div>
 <div>${fig("fifty", "What SAR 1,000 became since 1972: Rebound 100 against the S&P 500")}<div id="rbkey">${rbKey()}</div></div></div></section>
 <section class="wrap sec" id="rbmix"><h2>How deep a fall could you sit through?</h2><p class="sub">Every plan falls now and then. Choose the deepest fall you could watch without selling. You get the tested mix of your Saudi plan and Rebound 100 that grew the most within it.</p>

@@ -53,6 +53,7 @@ const whoHere = (L, n) => L.slice(0, n).map(r => `<button type="button" class="t
 /* the card under the map */
 function patchTitle(key) { const q = key.split("|"); return `${BANDS[+q[1]]}${q[2] == null ? "" : ", " + THIRDS[+q[2]]}`; }
 function picked() {
+  if (G.mkt === "us") return usPicked();
   const us = G.mkt === "us", st = stormOn();
   if (MP.patch) { const key = (st ? 1 : 0) + MP.patch.slice(1), here = (X().scan || []).filter(r => { const t = thenOf(r); return patchKey(t.z, t.ml, st) === key; }); return `<h3>${patchTitle(key)}</h3><p class="mut" style="font-size:14px">a patch of ground, ${st ? "in a storm" : "on normal days"}</p>${groundSay(key)}<p class="sub">${here.length ? `Standing here ${MP.k ? "that day" : "today"}: ${whoHere(here, 14)}.` : `No stock stands here ${MP.k ? "that day" : "today"}.`}</p>`; }
   const r = scanRow(ST.sel[G.mkt]); if (!r) return ""; const need = needOf(r), p = us ? r.line : closeAt(r, LINE_A), own = heldNow()[r.sym], storm = wxOf(X().weather.ms) >= 2, used = us ? null : usedSignal()[r.sym], t = thenOf(r), key = patchKey(t.z, t.ml, st);
@@ -86,6 +87,7 @@ function pastCard(r, t, key, st) {
 const weighed = () => { const r = scanRow(ST.sel[G.mkt]); return G.mkt === "us" || !r || MP.patch || MP.k ? "" : `<div class="cols two weigh"><div>${scaleBox()}</div><div>${company(r.sym)}</div></div>`; };
 /* one line right under the map: who was tapped, and what the ground says */
 function strip() {
+  if (G.mkt === "us") return usStrip();
   const us = G.mkt === "us", st = stormOn(), r = scanRow(ST.sel[G.mkt]), key = MP.patch ? (st ? 1 : 0) + MP.patch.slice(1) : null; if (!key && !r) return ""; const t = r && thenOf(r), k = key || patchKey(t.z, t.ml, st), v = steady(patchAt(k)), g = !k ? "no score that day" : v == null ? "no steady answer on this ground" : `this ground: <b class="${v > 0 ? "up" : "dn"}">${pts(v)} points</b> in 8 weeks${fades(patchAt(k)) ? ", but not since 2023" : ""}`;
   return `<button type="button" class="mstrip" data-mdown><span><b>${key ? "A patch of ground" : esc(us ? tidy(r.name) : nameOf(r.sym))}</b><span>${g}</span></span><span class="v">${key ? "" : MP.k ? `<b class="${tone(nextOf(r.sym))}">${pct(nextOf(r.sym))}</b><span>came next</span>` : `<b>${px(r.c)}</b><span class="${tone(r.chg)}">${pct(r.chg)}</span>`}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>`;
 }

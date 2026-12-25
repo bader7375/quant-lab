@@ -3,11 +3,13 @@ const PAINT = {                                                               /*
   chg: ["Today", r => r.chg, v => pct(v), v => v / .04, "two", "fell 4%", "rose 4%"],
   ground: ["Ground", r => groundNow(r), (v, r) => pts(v) + (fades(groundPatch(r)) ? "?" : ""), v => v / 4, "two", "poor ground", "good ground"],
   z: ["Stretch", r => r.z, v => num(v, 1), v => v / 2.5, "cool", "fell too far", "ran too far"],
+  str: ["Strength", r => { const p = usRow(r.sym); return p && isFinite(p.pl) ? p.pl : null; }, v => String(Math.round(100 * v)), v => v, "one", "weakest", "strongest"],
+  dip: ["Last 3 days", r => { const p = usRow(r.sym); return p && isFinite(p.z3) ? p.z3 : null; }, v => num(v, 1), v => v / 2.5, "cool", "fell far", "jumped"],
   ml: ["Stock model", r => r.ml == null ? null : r.ml, v => String(Math.round(100 * v)), v => v, "one", "0", "100"],
   dy: ["Dividend", r => { const f = G.fin && G.fin.by[r.sym]; return f ? f.dy || 0 : null; }, v => v ? pct(v, 1, false) : "none", v => v / .07, "one", "none", "7% a year"],
   gr: ["Profit growth", r => { const f = G.fin && G.fin.by[r.sym]; return f ? (f.ni_q != null ? f.ni_q : f.ni_y) : null; }, v => pct(v, 0), v => v / .6, "two", "shrank 60%", "grew 60%"],
   chk: ["Company checks", r => { const a = G.ACC && G.ACC.stocks && G.ACC.stocks[r.sym], k = a && a.k ? a.k.filter(v => v != null) : []; return k.length > 4 ? k.reduce((t, v) => t + v, 0) / k.length : null; }, v => Math.round(8 * v) + " of 8", v => (v - .2) / .8, "one", "few good", "all good"] };
-const paintsNow = () => G.mkt === "us" ? ["chg", "ground", "z"] : Object.keys(PAINT);
+const paintsNow = () => G.mkt === "us" ? ["chg", "str", "dip", "z"] : Object.keys(PAINT).filter(k => k !== "str" && k !== "dip");
 const shade = (t, how) => { const a = Math.min(1, Math.abs(t)), c = how === "one" ? "--pet" : how === "cool" ? (t < 0 ? "--pet" : "--och") : t < 0 ? "--dn" : "--up"; return `color-mix(in oklab, var(${c}) ${Math.round(6 + 62 * (how === "one" ? clamp(t, 0, 1) : a))}%, var(--surf2))`; };
 /* squares as square as they can be: the biggest first, row by row */
 function squarify(L, x, y, w, h) {
@@ -32,7 +34,7 @@ const paintKey = () => { const P = PAINT[paintsNow().includes(MP.paint) ? MP.pai
 
 /* ---------- taps of the map, the scale and the blocks ---------- */
 const MPTAP = {
-  mwx: v => { const s = v === "1"; MP.wx = s === stormThen() ? null : s ? 1 : 0; if (MP.patch) MP.patch = v + MP.patch.slice(1); const open = $("#mideas") && $("#mideas").open; mapAgain(); const b = $("#ideas"); if (b) { b.innerHTML = ideasBox(); $("#mideas").open = open; mountFigs(b); } },
+  mwx: v => { const s = v === "1"; if (G.mkt === "us") { MP.wx = s === usBadThen() ? null : s ? 1 : 0; MP.patch = null; mapAgain(); return; } MP.wx = s === stormThen() ? null : s ? 1 : 0; if (MP.patch) MP.patch = v + MP.patch.slice(1); const open = $("#mideas") && $("#mideas").open; mapAgain(); const b = $("#ideas"); if (b) { b.innerHTML = ideasBox(); $("#mideas").open = open; mountFigs(b); } },
   mdown: () => { const c = $("#picked"); if (c) c.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" }); },
   mkin: v => { MP.kin = v === "1"; const go_ = () => { mapAgain(); if (MP.kin && $("#picked").getBoundingClientRect().top < 0) { const f = $('[data-fig="map"]'); if (f) f.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); } }; if (MP.kin && !allIn("sa")) mapReady(go_); else go_(); },
   mtoday: () => { mapStop(); mapTo(0); }, mplay: () => mapPlay(), mpick: v => { MP.patch = null; choose(v); },

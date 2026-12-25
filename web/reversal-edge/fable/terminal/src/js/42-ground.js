@@ -95,6 +95,7 @@ const move5 = sym => { const c = (stockNow(sym, "sa") || {}).c; if (!c) return n
 const topThird = k => r => { const F = facts112(), p = F && F.at[k][r.sym]; return p != null && p >= 2 / 3; };
 const LENS = { good: ["Good ground", r => groundNow(r) > 0 && !fades(groundPatch(r))], high: ["Near its high", topThird("high")], family: ["Rising sector", topThird("family")], raised: ["Raised dividend", r => { const F = facts112(); return !!F && F.V.raised[r.sym] === 1; }], pays: ["Pays dividends", r => { const F = facts112(); return !!F && F.V.pays[r.sym] === 1; }], steadyprice: ["Calm price", topThird("steadyprice")] };
 function lensSay() {
+  if (G.mkt === "us") return LENS[ST.filt] ? usLens() : "";
   const k = ST.filt, n = rowsNow().length, L = LENS[k]; if (!L) return ""; if (k === "good") { const w = wxOf((X().weather || {}).ms) >= 2; return n ? `${ways(n, "stock")} on ground that beat the average stock after past ${w ? "storms" : "normal days"}, also since 2023.` : "No stock stands on good ground today."; }
   if (!facts112()) return "Weighing the stocks…"; const i = WT.ideas.find(q => q.k === k), top = k === "raised" ? "Raisers against cutters" : k === "pays" ? "Payers against the rest" : "The top third against the bottom third";
   return `${ways(n, "stock")} lit. ${top}, on normal days: <b>+${num(i.sa[1])} points</b> in 8 weeks (2020–26), +${num(i.sa[0])} before 2020. In storms it changed sides, so it is no reason to buy in one.`;
@@ -102,6 +103,7 @@ function lensSay() {
 
 /* ---------- the map ---------- */
 FIG.map = (el, W) => {
+  if (G.mkt === "us") { FIG.usmap(el, W); return; }
   const d = X(), us = G.mkt === "us", H = W < 560 ? 424 : 520, L = us ? 2 : 30, R = W - 2, T = 4, B = H - 38, lo = -3.45, hi = 3.1, x = v => L + (clamp(v, lo + .08, hi - .08) - lo) / (hi - lo) * (R - L), y = m => B - 7 - m * (B - T - 14), line = lineNow(), storm = stormOn(), own = heldNow(), G_ = WT[G.mkt].p;
   const all = (d.scan || []).filter(r => r.z != null), lit = {}, sel = ST.sel[G.mkt], past = MP.k > 0, A = MP.kin && !us && !past && !MP.patch ? alikes() : null, kin = A && A.at[sel] || null; if (kin) kin.concat(sel).forEach(s => { lit[s] = 1; }); else rowsNow().forEach(r => { lit[r.sym] = 1; }); const E = [lo].concat(WT.edges, [hi]);
   /* the stocks, on the day shown */
@@ -142,19 +144,20 @@ FIG.map = (el, W) => {
   s.addEventListener("pointerleave", untip);
 };
 /* a stock is picked: draw its way here, its ground and its scale */
-function choose(sym) { ST.sel[G.mkt] = sym; mapAgain(); loadStock(sym, G.mkt).then(() => { if (G.view === "stocks" && ST.sel[G.mkt] === sym && !MP.k) redraw("map"); }); }
+function choose(sym) { ST.sel[G.mkt] = sym; if (G.mkt === "us") UM.hand = 1; mapAgain(); loadStock(sym, G.mkt).then(() => { if (G.view === "stocks" && ST.sel[G.mkt] === sym && !MP.k) redraw("map"); }); }
 function cardAgain() { const s = $("#mstrip"); if (s) s.innerHTML = strip(); for (const [q, f] of [["#picked", picked], ["#picked2", weighed]]) { const c = $(q); if (c) { c.innerHTML = f(); mountFigs(c); } } }
 function mapAgain() { redraw("map", "blocks"); cardAgain(); sayAgain(); }
-function sayAgain() { const t = $("#mtsay"); if (t) { t.innerHTML = timeSay(); t.classList.toggle("past", MP.k > 0); } const w = $("#mwx"); if (w) w.innerHTML = wxSeg(); const k = $("#mkey"); if (k) k.innerHTML = mapKey(); }
+function sayAgain() { const u = $("#ustop"), l = $("#lens"); if (u) { u.innerHTML = usTop(); if (l && !l.hidden) l.innerHTML = lensSay(); } const t = $("#mtsay"); if (t) { t.innerHTML = timeSay(); t.classList.toggle("past", MP.k > 0); } const w = $("#mwx"); if (w) w.innerHTML = wxSeg(); const k = $("#mkey"); if (k) k.innerHTML = mapKey(); }
 
 /* ---------- the way back in time ---------- */
-const wxSeg = () => { const st = stormThen(), when = MP.k ? "that day" : "today"; return seg("mwx", [["1", st ? "Storm, " + when : "In a storm"], ["0", st ? "On normal days" : "Normal, " + when]], stormOn() ? "1" : "0", "The ground in which weather", true) + (bareSay() ? `<p class="note" style="margin:0 0 10px">${bareSay()}</p>` : ""); };
+const wxSeg = () => { if (G.mkt === "us") return usSeg(); const st = stormThen(), when = MP.k ? "that day" : "today"; return seg("mwx", [["1", st ? "Storm, " + when : "In a storm"], ["0", st ? "On normal days" : "Normal, " + when]], stormOn() ? "1" : "0", "The ground in which weather", true) + (bareSay() ? `<p class="note" style="margin:0 0 10px">${bareSay()}</p>` : ""); };
 const sw = (c, w) => `<span class="sw"><i style="background:color-mix(in oklab,var(--${c}) 38%,var(--bg))"></i>${w}</span>`, GKEY = `${sw("up", "better")}, ${sw("dn", "worse")} or <span class="sw"><i style="background:var(--surf2)"></i>no steady answer</span>`;
 /* the last gate of the live plan: in a storm it also needs a positive market model */
 const waits = () => G.mkt === "sa" && !MP.k && wxOf(X().weather.ms) >= 2 && !X().weather.pm_ok;
 const waitSay = () => waits() ? `<p class="note" style="margin:0 0 8px"><b>The market model is negative today, so your plan waits, even in the buy corner.</b></p>` : "";
-const mapKey = () => waitSay() + fadeSay() + legend(MP.k ? [["var(--up)", "beat the average stock after that day", "dt"], ["var(--dn)", "did not", "dt ho"]] : [["var(--pet)", G.mkt === "us" ? "held on paper" : "you hold it", "dt"], ["var(--och)", "near its buy price", "dt"]].concat(G.mkt === "us" ? [] : [["var(--mut)", "losing money", "dt ho"]]));
+const mapKey = () => G.mkt === "us" ? usKey() : waitSay() + fadeSay() + legend(MP.k ? [["var(--up)", "beat the average stock after that day", "dt"], ["var(--dn)", "did not", "dt ho"]] : [["var(--pet)", G.mkt === "us" ? "held on paper" : "you hold it", "dt"], ["var(--och)", "near its buy price", "dt"]].concat(G.mkt === "us" ? [] : [["var(--mut)", "losing money", "dt ho"]]));
 function timeSay() {
+  if (G.mkt === "us") return usTime();
   const us = G.mkt === "us"; if (MP.want && !allIn(G.mkt)) return `<b>Loading the last year…</b><span>Every price of ${us ? "200" : "143"} stocks. A few seconds.</span>`;
   if (!MP.k) return `<b>Today</b><span>Pull the handle to the left to see any day of the last year, and what came next.</span>`;
   const m = G.M[G.mkt], i = dayIx(), dd = ymd(m.d[i]), n = Math.min(40, MP.k - 1), st = stormThen(), P = (X().scan || []).map(r => { const t = thenOf(r), p = patchAt(patchKey(t.z, t.ml, st)); return { v: steady(p), nx: nextOf(r.sym), z: t.z }; }).filter(p => p.z != null && p.nx != null), mean = avg(P.map(p => p.nx)), grp = f => { const q = P.filter(f); return { n: q.length, a: avg(q.map(p => p.nx)), w: q.filter(p => p.nx > mean).length }; }, good = grp(p => p.v > 0), bad = grp(p => p.v < 0);
