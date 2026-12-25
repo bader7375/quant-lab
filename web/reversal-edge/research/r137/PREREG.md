@@ -38,3 +38,21 @@ For information: the 20 with the highest option price in swings, the 20 safest b
 Whatever comes: nothing is traded, no scheduled task changes, and the Saudi and US 200 sides stay as they are. A sold call on a share one does not own has no limit to its loss; the page will never propose it without saying so.
 
 My guess before looking: A1 eight in ten, A2 one in two; line 1 six in ten (the years were good for shares), line 2 four in ten, line 3 six in ten, all of 1 to 4 one in four.
+
+---
+
+## Details of part B, fixed on 25 December 2026 at 16:25 UTC (before any result of 2020-26 was worked out)
+The person allowed the address, and the whole table was taken once with the site's own download (option_chain, ohlcv, split, dividend). Seen so far: the test year 2019, and for 2020-23 only counts (how many contracts there are, how often one is quoted again). The plan above stays; this only says how its words are read.
+
+1. *Which day a quote belongs to* was found from the quotes themselves: a call minus a put at the same strike gives the share price. On every evening the quotes fit the close of the same day (on a holiday: of the last session). So a list is made after a week's last close and sold at the bid of the next session with quotes, mostly Monday's close.
+2. *Rounds:* every second week from the week of 8 February 2019 on. 2019 was stored once a week, so "the next evening" was a week later there; it is a test of the machine only.
+3. *Shares:* my list and the companies that are gone since (about 3 of 100 cases: Twitter, Activision, Pioneer, Xilinx, SVB ...), matched by their daily moves year by year, because names are given away again. Their days of results are not known to me: the formula treats them so, and they are not left out for it.
+4. *Fit:* a share is left out that evening if its calls and puts point to a price more than 3% away from its close.
+5. *The contract:* first the end date nearest to 30 days (ties: the earlier), then the strike nearest to 10% (ties: the farther).
+6. *The sale.* The source keeps a changing choice of end dates and strikes: only about half of the chosen contracts are quoted again on the next evening. Then the nearest one of the same share is sold, as a person would: end date at most 7 days away (the same one first), strike at most 3% away, at its own real bid, with its own strike and end. Nothing is estimated. If nothing is that near, or there are no quotes for more than 8 days, nothing is sold. As a price for this freedom, line 4 gets a fourth hurdle: *the very same contract only* must also stay above 0 in both windows.
+7. *A round* is the sum of its results divided by 20: money without a contract earns nothing. t with four rounds of overlap.
+8. *Line 2* compares the mean contract of the 20 with the mean contract of all shares that passed the quote rules (bid of 0.10 or more, gap of 30% or less), reports and low promises included.
+9. *Line 3:* each round sets aside half of what the account is worth, or what is free. Open puts are marked every day with the option formula at the swing charged on the evening of the sale, raised when the fear index rises. The shares beside it: the same money in the same shares, bought at the close of the sale and sold on the last day, dividends included, no costs. S&P 500 with dividends.
+10. *Neighbours:* 7% (5 to 9), 15% (13 to 17), 14 days (8 to 19), 50 days (46 to 70); everything else the same.
+11. *Splits and spin-offs* change strike and price alike. *Shares that stopped trading:* a takeover ends at the last price; banks closed by the regulator (SVB, Signature, First Republic) end at zero.
+12. *What 2019 showed* (test of the machine, 24 rounds): the 20 puts +0.13 of 100 set aside a round (t 1.4), all +0.13; calls -0.14. A made-up market gave back the profit that was put in. Nothing was changed because of it.
