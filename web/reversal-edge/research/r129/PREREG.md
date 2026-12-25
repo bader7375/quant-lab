@@ -18,3 +18,9 @@ law wants the invitation at least 21 days before (Capital Market Authority, shar
 
 If it holds, it still starts on paper only, in March 2027, and only with dates that are really announced at least eight sessions before.
 Guess: lines 1 to 5 1 in 2; line 6 4 in 5.
+
+## Addendum (after lines 1 to 5 were run; written before these two extra checks)
+
+Two checks, information only, they cannot turn a failed line into a held one:
+(a) The payout's size was measured with the price three sessions before D; the purchase is seven sessions before. Repeat with the price of the evening before the purchase (D-8).
+(b) Does the climb still live after 2020 in the 20 other countries of round 128's learned score? Their years 2020-26 were never looked at for payouts. Same rule (yearly payers, 2% or more, D-7 to the open of D, any month because their seasons differ), over the own market, before and after 0.4% costs. Taxes on payouts are not counted.
