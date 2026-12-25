@@ -33,3 +33,6 @@ The first run on the known years (`known125_first.out`) held one wrong price. Th
 - In the old years the rule finds nothing to repair. One move beyond 25% is left (SBI on 28 February 1992, its first month; it cannot reach any turn).
 - DHY is left out of the old years, because its payouts there are in the units of 2026, ten times too large.
 - Looking at payouts I saw that Yahoo has far fewer of them in the old years (4 to 5 a year and fund, against 12 now). So the old years' results are rather too low. The line "without payouts" shows the floor. The rule and the lines stay as they are.
+
+## Addendum B (after the old years were opened; a flaw in the script, not in the rule)
+In two of the 16 old turns (1991/92 and 1995/96) no fund had fallen in the year, so nothing was bought. The script then had no dates for what bills paid and printed "nan" for line 3 (`old125_first.out`). Repaired the strict way: such a turn counts as 0% for the pot while bills are counted for the same weeks. Lines 1 and 2 are not touched by it.

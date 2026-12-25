@@ -53,7 +53,7 @@ def event(D, i, side=.002, late=0, pay=True, everyone=False, only=None):
     ok = D.el[t] & (np.isin(D.kind, only) if only else True); al = np.flatnonzero(ok & np.isfinite(D.P[p0])); c = al if everyone else al[D.P[t, al] < D.P[p0, al]]
     if len(al) < 8: return None
     n = len(al) if everyone else int(np.clip(round(.3 * len(al)), 8, 40)); q = c[np.argsort(D.z[t, c], kind="stable")][:n]; X = D.A if pay else D.P
-    if not len(q): return dict(t=D.d[t], year=D.d[t].year, n=0, can=len(al), net=0., low=0., p=0.)
+    if not len(q): return dict(t=D.d[t], a=D.d[a], b=D.d[b], year=D.d[t].year, n=0, can=len(al), net=0., low=0., pick=[])      # no fund fell: nothing is bought, the pot earns nothing
     w = X[a:b + 1, q] / X[a, q]; w = pd.DataFrame(w).ffill().values; path = w.mean(1) * (1 - side) / (1 + side); return dict(t=D.d[t], a=D.d[a], b=D.d[b], year=D.d[t].year, n=len(q), can=len(al), net=float(path[-1] - 1), low=float(min(0, path.min() - 1)), pick=[str(x) for x in D.names[q]])
 
 
