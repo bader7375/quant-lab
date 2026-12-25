@@ -1,0 +1,72 @@
+taught 7 years, 39 s
+70200 cases on the busy list, 351 evenings to 2026-12-18
+  line 1, 2020-26
+      floors   promised -> came true: 50+: 67.8->62.4 (54k)  70+: 75.3->71.0 (179k)  80+: 85.4->82.8 (251k)  90+: 92.6->91.9 (180k)  95+: 96.6->96.3 (158k)  98+: 99.3->99.1 (289k)
+      ceilings promised -> came true: 50+: 62.2->62.6 (185k)  70+: 75.1->73.2 (159k)  80+: 85.2->82.8 (201k)  90+: 92.6->90.8 (131k)  95+: 96.6->95.5 (121k)  98+: 99.4->99.2 (311k)
+  line 1, 2023-26
+      floors   promised -> came true: 50+: 67.8->61.0 (34k)  70+: 75.5->71.6 (92k)  80+: 85.4->83.6 (135k)  90+: 92.6->92.7 (99k)  95+: 96.6->97.1 (90k)  98+: 99.4->99.5 (174k)
+      ceilings promised -> came true: 50+: 62.3->62.9 (99k)  70+: 75.2->73.0 (86k)  80+: 85.2->82.2 (110k)  90+: 92.6->90.1 (74k)  95+: 96.6->95.0 (69k)  98+: 99.5->99.2 (186k)
+  line 2  A: 2020-26 0.8659 (floors 0.8730, ceilings 0.8588)   2023-26 0.8665 (floors 0.8607, ceilings 0.8722)
+  line 2  B: 2020-26 0.9115 (floors 0.9335, ceilings 0.8895)   2023-26 0.8941 (floors 0.8942, ceilings 0.8941)
+  line 2  H: 2020-26 0.9484 (floors 0.9495, ceilings 0.9474)   2023-26 0.9219 (floors 0.9260, ceilings 0.9177)
+     better than B, floors: 2020-26 +0.0607 (t 1.9), 2023-26 +0.0343 (t 3.7)
+     better than B, ceilings: 2020-26 +0.0297 (t 4.7), 2023-26 +0.0201 (t 3.3)
+     better than H, floors: 2020-26 +0.0760 (t 3.1), 2023-26 +0.0644 (t 4.4)
+     better than H, ceilings: 2020-26 +0.0882 (t 2.5), 2023-26 +0.0454 (t 4.4)
+  line 3  floor 10%, 21 sessions, 2020-26: the 20 safest broke 3.5 of 100 (promised 4.5), all shares 16.0, the 20 wildest 36.3
+  line 3  floor 10%, 21 sessions, 2023-26: the 20 safest broke 2.5 of 100 (promised 3.9), all shares 15.0, the 20 wildest 34.9
+     worst months, 20 safest (all shares): 2020-02 72 (80), 2025-03 19 (39), 2020-03 15 (21), 2022-04 14 (43), 2023-09 11 (22), 2020-01 11 (20), 2022-01 10 (20), 2021-12 9 (29), 2026-02 9 (35), 2023-02 8 (28)
+  line 3  ceiling 10%, 21 sessions, 2020-26: the 20 safest broke 6.5 of 100 (promised 4.6), all shares 19.5, the 20 wildest 31.5
+  line 3  ceiling 10%, 21 sessions, 2023-26: the 20 safest broke 5.6 of 100 (promised 3.8), all shares 19.0, the 20 wildest 33.1
+     worst months, 20 safest (all shares): 2026-01 44 (19), 2020-03 40 (47), 2022-10 36 (41), 2025-01 28 (24), 2026-10 27 (10), 2020-06 20 (16), 2020-07 14 (23), 2021-03 14 (18), 2026-09 14 (19), 2022-11 14 (22)
+  line 4, 2020-26, report expected inside
+      floors   promised -> came true: 80+: 85.2->82.6 (93k)  90+: 92.6->91.9 (57k)  95+: 96.6->96.1 (42k)  98+: 99.0->98.4 (33k)
+      ceilings promised -> came true: 80+: 85.0->81.9 (68k)  90+: 92.6->90.2 (38k)  95+: 96.6->94.8 (30k)  98+: 99.2->98.5 (37k)
+  line 4, 2020-26, report not expected
+      floors   promised -> came true: 80+: 85.5->83.0 (159k)  90+: 92.6->91.9 (122k)  95+: 96.6->96.3 (116k)  98+: 99.4->99.2 (256k)
+      ceilings promised -> came true: 80+: 85.3->83.2 (134k)  90+: 92.6->91.0 (93k)  95+: 96.6->95.7 (91k)  98+: 99.5->99.3 (274k)
+  line 4, 2020-26, report really inside
+      floors   promised -> came true: 80+: 85.3->82.0 (96k)  90+: 92.6->91.4 (60k)  95+: 96.6->95.8 (44k)  98+: 99.1->98.3 (38k)
+      ceilings promised -> came true: 80+: 85.0->81.2 (71k)  90+: 92.6->89.6 (39k)  95+: 96.6->94.2 (32k)  98+: 99.2->98.3 (43k)
+  line 4, 2023-26, report expected inside
+      floors   promised -> came true: 80+: 85.2->82.5 (51k)  90+: 92.6->92.4 (33k)  95+: 96.6->96.9 (25k)  98+: 99.0->99.2 (19k)
+      ceilings promised -> came true: 80+: 85.0->81.3 (38k)  90+: 92.6->89.5 (22k)  95+: 96.6->94.1 (18k)  98+: 99.2->98.4 (22k)
+  line 4, 2023-26, report not expected
+      floors   promised -> came true: 80+: 85.5->84.4 (84k)  90+: 92.7->92.8 (66k)  95+: 96.6->97.2 (65k)  98+: 99.4->99.6 (154k)
+      ceilings promised -> came true: 80+: 85.3->82.7 (71k)  90+: 92.7->90.4 (52k)  95+: 96.6->95.3 (51k)  98+: 99.5->99.3 (164k)
+  line 4, 2023-26, report really inside
+      floors   promised -> came true: 80+: 85.2->81.9 (53k)  90+: 92.6->91.9 (34k)  95+: 96.6->96.6 (26k)  98+: 99.1->99.1 (23k)
+      ceilings promised -> came true: 80+: 85.0->80.9 (40k)  90+: 92.6->89.1 (23k)  95+: 96.6->93.6 (19k)  98+: 99.2->98.3 (26k)
+  line 5, 2020-26, times of 7, 15, 30 sessions, 7% and 12%
+      floors   promised -> came true: 80+: 85.2->83.2 (139k)  90+: 92.6->91.9 (80k)  95+: 96.5->95.9 (56k)  98+: 99.1->98.8 (47k)
+      ceilings promised -> came true: 80+: 85.0->83.1 (100k)  90+: 92.6->90.6 (57k)  95+: 96.6->95.5 (45k)  98+: 99.2->98.8 (57k)
+  line 5, 2023-26, times of 7, 15, 30 sessions, 7% and 12%
+      floors   promised -> came true: 80+: 85.2->84.0 (75k)  90+: 92.6->92.8 (46k)  95+: 96.5->96.9 (34k)  98+: 99.1->99.2 (29k)
+      ceilings promised -> came true: 80+: 85.1->82.2 (55k)  90+: 92.6->90.0 (33k)  95+: 96.6->95.4 (27k)  98+: 99.2->98.8 (35k)
+  line 5, 2020-26, shares ranked 201 to 1,000
+      floors   promised -> came true: 80+: 85.5->84.1 (322k)  90+: 92.6->92.3 (246k)  95+: 96.6->96.4 (224k)  98+: 99.3->99.1 (424k)
+      ceilings promised -> came true: 80+: 85.2->84.2 (268k)  90+: 92.6->92.1 (181k)  95+: 96.6->96.2 (171k)  98+: 99.5->99.4 (456k)
+  line 5, 2023-26, shares ranked 201 to 1,000
+      floors   promised -> came true: 80+: 85.5->84.4 (171k)  90+: 92.7->93.1 (136k)  95+: 96.6->97.3 (129k)  98+: 99.4->99.6 (257k)
+      ceilings promised -> came true: 80+: 85.3->84.5 (144k)  90+: 92.7->91.9 (101k)  95+: 96.6->96.0 (98k)  98+: 99.5->99.3 (276k)
+150 s
+  for information, 2020-26: the level is not even touched on the way
+      floors   promised -> came true: 80+: 85.3->84.0 (174k)  90+: 92.6->92.3 (123k)  95+: 96.6->96.4 (114k)  98+: 99.3->99.1 (197k)
+      ceilings promised -> came true: 80+: 85.2->82.6 (136k)  90+: 92.7->90.9 (97k)  95+: 96.7->95.4 (94k)  98+: 99.4->99.2 (236k)
+  for information, 2023-26: the level is not even touched on the way
+      floors   promised -> came true: 80+: 85.3->85.5 (97k)  90+: 92.7->93.7 (70k)  95+: 96.6->97.5 (66k)  98+: 99.3->99.6 (121k)
+      ceilings promised -> came true: 80+: 85.2->81.6 (77k)  90+: 92.7->90.1 (55k)  95+: 96.7->95.1 (54k)  98+: 99.4->99.2 (143k)
+  when it broke (share broken, average distance beyond the level in %): 5_5: floor 15.4/5.2 ceiling 16.6/5.1  21_10: floor 15.8/10.2 ceiling 19.2/9.9  42_20: floor 9.5/14.5 ceiling 12.8/14.1
+  line 6: 41 other markets, 625539 cases; better than the bell curve in 41 (late window 36); mean +0.0658
+      all countries, floors   promised -> came true: 80+: 85.6->87.1 (1929k)  90+: 92.6->93.9 (1629k)  95+: 96.6->97.1 (1546k)  98+: 99.4->99.3 (3311k)
+      all countries, ceilings promised -> came true: 80+: 85.3->84.3 (1703k)  90+: 92.6->91.4 (1223k)  95+: 96.7->95.4 (1191k)  98+: 99.5->99.0 (3587k)
+      2023-26, floors   promised -> came true: 80+: 85.6->88.0 (1037k)  90+: 92.7->94.9 (901k)  95+: 96.7->98.0 (890k)  98+: 99.4->99.6 (2020k)
+      2023-26, ceilings promised -> came true: 80+: 85.3->84.9 (917k)  90+: 92.6->91.4 (687k)  95+: 96.7->95.4 (682k)  98+: 99.5->99.0 (2181k)
+
+  FAILS  1 honest: promises of 80 and more, at most 2 points short
+  FAILS  2 better than both yardsticks, floors and ceilings
+  HOLDS  3 it sorts: the 20 safest break less than half as often
+  FAILS  4 honest with a report inside the time (3 points)
+  FAILS  5 honest where it was never taught: other times, percentages, shares
+  HOLDS  6 other countries: better than the bell curve in most, honest within 3 points
+204 s
