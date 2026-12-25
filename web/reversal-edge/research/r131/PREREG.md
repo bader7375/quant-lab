@@ -9,7 +9,7 @@ Never looked at for a stock score: US shares ranked 201 to 1,000 by trading afte
 
 ## Data
 2,674 US shares with prices before 2020 (4,100 to today), Yahoo, lists and cleaning of rounds 107 and 111. Every fifth evening from 1971, only shares that could be bought: 250 sessions of history, at least 2 million dollars a day in today's money (5% a year less going back), no one-day move above 60% in 250 sessions.
-**Weakness: companies that no longer trade are missing.** So wild and fallen shares look better here than they were. Three guards: (1) for 24 of the 48 facts the direction is fixed beforehand from published research on complete databases, and the learner is not allowed to turn it round, so it cannot learn "wild is good" or "fallen is good" from the missing dead;
+**Weakness: companies that no longer trade are missing.** So wild and fallen shares look better here than they were. Three guards: (1) for 28 of the 48 facts the direction is fixed beforehand from published research on complete databases, and the learner is not allowed to turn it round, so it cannot learn "wild is good" or "fallen is good" from the missing dead;
 (2) company size, price level and age are not used at all; (3) every result is also measured inside groups of equal wildness and equal 12-month change.
 
 ## The 48 facts (`facts131.py`), price and volume only, all known at the evening's close
