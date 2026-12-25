@@ -55,3 +55,11 @@ If the gate fails, the round ends, 2020-26 is not opened, and the US map gets no
 Not touched: any trading rule, Rebound 100, the live system, any scheduled task.
 
 My guess before looking: 2 in 3 that something passes the gate, 1 in 2 that it passes the exam (partly because the years were seen), and that R will be chosen.
+
+## Addendum, 25 December 2026, 11:01 UTC: joining it with round 133 (written before any mark of this round was judged)
+Round 133 passed its gate on 2005-19 (moves without a company report come back, moves with one go on; favourites over 20 sessions +0.19 points, t 3.7; among the companies that file reports alone +0.20, t 4.4, the lowest fifth -0.19, `../r133/fair133.out`). It is steady but small: alone it cannot pay for trading.
+So one joined mark is judged on the old years before anything is opened:
+- **J** = equal votes of Q's place (round 133, its four facts worked out on every evening) and the place of the version this round chooses (R, T or RT). A company without reports gets the middle from Q.
+- J is taken if, on 1-1,000 over 10 sessions and 2005-19, it passes the same gate (a) to (e) and its favourites have both a higher average and a higher t than each of its two parts. Then **J is what goes into the exam**, with the six lines above; its parts are shown for information.
+- If J is not better, the version of this round goes into the exam alone (if it passed its gate), and Q gets the exam registered in round 133.
+The exam opens 2020-26 once for all of them together.
