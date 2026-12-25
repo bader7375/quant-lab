@@ -1,10 +1,10 @@
-"""Round 132, step 1: 18 facts from the companies' own filings, on the rows (evening x share) of round 131, each known the evening before.
+"""Round 132, step 1: 16 facts from the companies' own filings, on the rows (evening x share) of round 131, each known the evening before.
 python3 facts132.py         -> <root>/r132/<design|open>/company.npz      (nothing after 2019 without R131_OPEN=1)"""
 import os, sys, json, time, pickle, numpy as np, pandas as pd, warnings; warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "../r131"))
 import panel131 as P, facts131 as F, filings132 as R
 FACTS = dict(gpa=("quality", 1), cash=("quality", 1), roe=("quality", 1), accr=("quality", -1), dmargin=("quality", 1), sue=("news", 1), sur=("news", 1), react=("news", 1), react4=("news", 1), dshares=("shares", -1), payout=("shares", 1), growth=("shares", -1),
-             ep=("price", 1), fcfp=("price", 1), sp=("price", 1), rdp=("price", 1), buyers=("bosses", 1), netbuy=("bosses", 1)); ROOT = os.path.join(P.TOP, "r132", P.TAG); D1 = np.timedelta64(1, "D"); LONG = 230      # an account older than about seven and a half months is no longer used
+             ep=("price", 1), fcfp=("price", 1), sp=("price", 1), rdp=("price", 1)); ROOT = os.path.join(P.TOP, "r132", P.TAG); D1 = np.timedelta64(1, "D"); LONG = 230      # an account older than about seven and a half months is no longer used
 days = lambda a, b: int((b - a) / D1)
 
 
@@ -116,7 +116,6 @@ def table():
     with ProcessPoolExecutor(4) as ex: Z = dict(ex.map(company, jobs, chunksize=8))
     print(len(Z), "companies read,", f"{time.time()-t0:.0f} s", flush=True); N, K = len(cols), len(FACTS); X = np.full((len(wk), N, K), np.nan, "float32"); ix = {k: i for i, k in enumerate(FACTS)}; val, v = M["val"], M["v"]; px = np.asarray(val[wk], "float64") / np.where(np.asarray(v[wk]) > 0, v[wk], np.nan)
     lc = np.log(F.ffill(np.asarray(M["c"], "float32"))); r = np.diff(lc, axis=0, prepend=np.nan); sd = pd.DataFrame(r).rolling(250, min_periods=200).std().values; cm = np.cumsum(mk); Y = pickle.load(open(f"{P.TOP}/r132/days.pkl", "rb"))["days"]; close = (pd.DatetimeIndex(dates).tz_localize("America/New_York") + pd.Timedelta(hours=16)).tz_convert("UTC").tz_localize(None).values
-    BO = pd.read_pickle(f"{P.TOP}/r132/bosses.pkl"); BO = {c: g for c, g in BO[BO.filed <= P.END].groupby("cik")}
     for j, s in enumerate(cols):
         c = C.get(s)
         if c in Z and Z[c]:
@@ -136,10 +135,6 @@ def table():
                 e = np.clip((lc[b + 2, j] - lc[b, j] - (cm[b + 2] - cm[b])) / (sd[b, j] * np.sqrt(2)), -10, 10); k = np.searchsorted(b + 2, wk, side="right") - 1
                 for i in np.flatnonzero(k >= 0):
                     if wk[i] - b[k[i]] <= 75: X[i, j, ix["react"]] = e[k[i]]; g = e[max(0, k[i] - 3):k[i] + 1]; X[i, j, ix["react4"]] = np.nanmean(g) if len(g) >= 3 else np.nan
-        if c in BO:
-            g = BO[c]; f = g.filed.values.astype("datetime64[D]"); o = np.argsort(f); f, w, p, u = f[o], g.who.values[o], (g.code.values == "P")[o], np.nan_to_num(g.usd.values[o]); a_, b_ = np.searchsorted(f, W - 183 * D1), np.searchsorted(f, W)
-            for i in np.flatnonzero(W >= np.datetime64("2006-07-01")):
-                q = slice(a_[i], b_[i]); buy = p[q]; X[i, j, ix["buyers"]] = len(set(w[q][buy])); t = u[q].sum(); X[i, j, ix["netbuy"]] = 0 if t <= 0 else (u[q][buy].sum() * 2 - t) / t
     os.makedirs(ROOT, exist_ok=True); e = np.searchsorted(wk, ti); T = X[e, si]; np.savez(f"{ROOT}/company.npz", F=T); yr = dates.year.values[ti]; print(f"{time.time()-t0:.0f} s; known share among the 1,000 most traded:"); print(" " * 9 + " ".join(f"{y:5d}" for y in range(2009, dates[-1].year + 1)))
     for k, n in enumerate(FACTS): print(f"{n:9s}" + " ".join(f"{100*np.isfinite(T[(yr == y) & (rk <= 1000), k]).mean():4.0f}%" for y in range(2009, dates[-1].year + 1)))
 
