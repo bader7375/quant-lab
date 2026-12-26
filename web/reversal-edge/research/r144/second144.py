@@ -5,7 +5,7 @@ assert os.environ.get("R144_OPEN") == "1"
 HERE = os.path.dirname(os.path.abspath(__file__)); TOP = os.path.dirname(os.environ["RE_WORK"].rstrip("/")); z = np.load(f"{TOP}/r136/open/rows.npz"); A4 = np.load(f"{TOP}/r136/open/sig_A.npz")["s"].astype(float)          # formula A as round 136 stored it, 5, 10, 21, 42 sessions
 d = pd.DatetimeIndex(z["dates"]); ti, si, busy, cols = z["ti"], z["si"], z["busy"] <= 200, [str(c) for c in z["cols"]]; HZ = (5, 10, 21, 42); yr = d.year.values[ti]; rep = pd.DataFrame(z["X"], columns=[str(x) for x in z["names"]])[["u"]]
 # option swings, share by share
-new = {h: np.full(len(ti), np.nan) for h in HZ}; f = pd.concat([pd.read_pickle(f"{TOP}/r144/chain_{y}.pkl")[["day", "sym", "days", "at"]].assign(sym=lambda x: x["sym"].astype(str)) for y in range(2019, 2027)]); f = f[(f["at"] >= .05) & (f["at"] <= 5)]; ev = pd.DatetimeIndex(np.sort(f.day.unique())); sess = np.searchsorted(d.values, ev.values, side="right") - 1
+new = {h: np.full(len(ti), np.nan) for h in HZ}; f = pd.concat([pd.read_pickle(f"{TOP}/r144/chain_{y}.pkl")[["day", "sym", "days", "at"]].assign(sym=lambda x: x["sym"].astype(str)) for y in range(2019, 2027)]); f = f[(f["at"] >= .05) & (f["at"] <= 5)]; ev = pd.DatetimeIndex(np.sort(f.day.unique())); sess = np.searchsorted(d.values, ev.values, side="right") - 1 + 1          # + 1: a quote counts from the next evening on (amendment of 26 December 2026)
 want = busy & (d.values[ti] >= np.datetime64("2019-02-01")); by = {k: g for k, g in f.groupby("sym", sort=False)}; rows_of = {}
 for r in np.flatnonzero(want): rows_of.setdefault(si[r], []).append(r)
 for j, R in rows_of.items():

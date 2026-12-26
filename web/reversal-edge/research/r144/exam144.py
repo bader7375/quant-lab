@@ -5,6 +5,7 @@ R131_OPEN=1 R144_OPEN=1 python3 exam144.py exam    -> exam144.json"""
 import os, sys, json, time, numpy as np, pandas as pd, warnings; warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__)); [sys.path.insert(0, os.path.join(HERE, p)) for p in ("../r131", "../r136", ".")]
 import second136 as S2, learn136 as N, judge136 as J, facts136 as F, learn144 as L4
+AGE = 1          # amendment of 26 December 2026: a quote counts from the NEXT evening on, because the source writes the evening of day t at 06:33 UTC of day t+1 (dolt_log), after the page's morning update
 HZ = N.HZ; W = {"2020-26": (2020, 2026), "2023-26": (2023, 2026)}; HI = [(.8, .9), (.9, .95), (.95, .98), (.98, 1.0001)]; TRAP = np.log(1.5)
 
 
@@ -25,16 +26,17 @@ def lines(D, B, tag, limit=2., full=True):
     t0 = time.time(); A = twin(B); O = {}; ok = {}; rows = np.flatnonzero(B.new & D.busy & (D.year >= 2020)); yr = D.year[rows]; win = {k: (yr >= a) & (yr <= b) for k, (a, b) in W.items()}; print(f"\n== {tag}: {len(rows)} cases, {len(np.unique(D.ti[rows]))} evenings, {len(rows)/max(len(np.unique(D.ti[rows])),1):.0f} shares an evening")
     C, Q, Y = S2.promises(B, rows, HZ, F.XS, 99, "busy"); _, QA, _ = S2.promises(A, rows, HZ, F.XS, 99, "busy")
     # 1 better chances
-    O["1 gain"] = {k: {n: gain(D, rows, Q, QA, Y, s, w) for n, s in (("all", None), ("floors", "d"), ("ceilings", "u"))} for k, w in win.items()}; g = O["1 gain"]; ok["1 better chances"] = g["2020-26"]["all"][1] >= 2.5 and all(v[0] > 0 for x in g.values() for v in x.values()); print("  1 gain in % of the loss (t):", g)
+    O["1 gain"] = {k: {n: gain(D, rows, Q, QA, Y, s, w) for n, s in (("all", None), ("floors", "d"), ("ceilings", "u"))} for k, w in win.items()}; g = O["1 gain"]; ok["1 better chances"] = g["2020-26"]["all"][1] >= 2.5 and g["2023-26"]["all"][1] >= 4 and all(v[0] > 0 for x in g.values() for v in x.values()); O["1 the boss's line, t of 4 in 2020-26 too"] = bool(g["2020-26"]["all"][1] >= 4); print("  1 gain in % of the loss (t):", g, "| t of 4 in 2020-26 too:", O["1 the boss's line, t of 4 in 2020-26 too"])
     O["1 years"] = {int(y): gain(D, rows, Q, QA, Y, None, yr == y) for y in np.unique(yr)}; print("    by year:", O["1 years"])
     # 2 the size
     E = {k: L4.swing_error(B, B.new & D.busy & (D.year >= a) & (D.year <= b)) for k, (a, b) in W.items()}; by = {int(y): L4.swing_error(B, B.new & D.busy & (D.year == y)) for y in np.unique(yr)}; good = sum(np.mean([v[h][1] - v[h][0] for h in HZ]) < 0 for v in by.values()); O["2 size"] = dict(E, years=by, good=int(good)); O["2 less error in %"] = {k: round(100 * float(np.mean([v[h][1] / v[h][0] - 1 for h in HZ])), 1) for k, v in E.items()}; ok["2 the size"] = all(E[k][h][1] < E[k][h][0] for k in E for h in HZ) and good >= 6 and O["2 less error in %"]["2020-26"] <= -3; print("  2 error of the size [A, joined, option price alone without its level, cases]:", E, f"| smaller in {good} of {len(by)} years; change in %:", O["2 less error in %"])
-    # 3 the 20 safest
-    O["3 safest"] = {}; tot = {k: [0., 0.] for k in W}
+    # 3 the 20 safest. Judged on floors alone (amendment); ceilings are reported
+    O["3 safest"] = {}; O["3 worst evenings"] = {}; good3 = True; q21 = D.z["R21"][rows].astype("float64"); q21 = np.where(q21 > -1, q21, np.nan); fell = pd.Series(q21).groupby(D.ti[rows]).mean(); bad = set(fell.index[fell <= fell.quantile(.10)])          # the tenth of evenings after which the average share fell most
     for s in "du":
-        c = C.index((21, .10, s)); f = pd.DataFrame(dict(t=D.ti[rows], n=Q[:, c], a=QA[:, c], y=Y[:, c], yr=yr)).dropna(); f["kn"], f["ka"] = f.groupby("t").n.rank(method="first"), f.groupby("t").a.rank(method="first")
-        for k, (a, b) in W.items(): x = f[(f.yr >= a) & (f.yr <= b)]; r = [round(100 * float(x.y[x.kn <= 20].mean()), 2), round(100 * float(x.y[x.ka <= 20].mean()), 2), round(100 * float(x.y.mean()), 2)]; O["3 safest"][f"{s} {k}"] = r; tot[k][0] += r[0]; tot[k][1] += r[1]
-    ok["3 the 20 safest"] = all(v[0] <= v[1] for v in tot.values()); print("  3 the 20 safest, 10% and 21 sessions, broke of 100 [joined, A, all shares]:", O["3 safest"])
+        c = C.index((21, .10, s)); f = pd.DataFrame(dict(t=D.ti[rows], n=Q[:, c], a=QA[:, c], y=Y[:, c], yr=yr)).dropna(); f["kn"], f["ka"] = f.groupby("t").n.rank(method="first"), f.groupby("t").a.rank(method="first"); three = lambda x: [round(100 * float(x.y[x.kn <= 20].mean()), 2), round(100 * float(x.y[x.ka <= 20].mean()), 2), round(100 * float(x.y.mean()), 2)]
+        for k, (a, b) in W.items(): r = O["3 safest"][f"{s} {k}"] = three(f[(f.yr >= a) & (f.yr <= b)]); good3 &= s == "u" or r[0] <= r[1]
+        r = O["3 worst evenings"][s] = three(f[f.t.isin(bad)]) + [len(bad), round(100 * float(fell[list(bad)].mean()), 1)]; good3 &= s == "u" or r[0] <= r[1] + 2
+    ok["3 the 20 safest floors"] = bool(good3); print("  3 the 20 safest, 10% and 21 sessions, broke of 100 [joined, A, all shares]:", O["3 safest"], "| the tenth of evenings after which the average share fell most [.., evenings, average fall in %]:", O["3 worst evenings"])
     # 4 honest
     O["4 honest"] = {}; fine = {}
     for k, w in win.items():
@@ -56,7 +58,7 @@ def short(D, B):
 
 
 def data():
-    t0 = time.time(); D = N.Data(); cols = [str(c) for c in D.z["cols"]]; opt = L4.charged(D.dates, cols, range(2019, 2027)); print(f"{len(opt[0])} evenings with quotes, {np.isfinite(opt[1][:, :, 4]).sum(1).mean():.0f} shares an evening | {time.time()-t0:.0f} s", flush=True); base = L4.formula(D, range(2007, 2027)); print(f"formula A ready | {time.time()-t0:.0f} s", flush=True); return D, opt, base
+    t0 = time.time(); D = N.Data(); cols = [str(c) for c in D.z["cols"]]; opt = L4.charged(D.dates, cols, range(2019, 2027)); opt = (opt[0] + AGE, opt[1], opt[2]); print(f"{len(opt[0])} evenings with quotes, {np.isfinite(opt[1][:, :, 4]).sum(1).mean():.0f} shares an evening | {time.time()-t0:.0f} s", flush=True); base = L4.formula(D, range(2007, 2027)); print(f"formula A ready | {time.time()-t0:.0f} s", flush=True); return D, opt, base
 
 
 def rehearse():
@@ -82,7 +84,7 @@ def trunc():
 
 def exam():
     assert os.environ.get("R144_OPEN") == "1"; D, opt, Y = data(); B = L4.Joined(D, Y, opt); json.dump(B.level, open(f"{L4.OUT}/levels144.json", "w")); O = dict(joined=lines(D, B, "the joined forecast, half and half")); ses, X, G = opt; T = {}
-    T["level from what came (another way)"] = short(D, L4.Joined(D, Y, opt, level="came")); T["weights taught every quarter"] = short(D, L4.Joined(D, Y, opt, level="taught")); T["a week old"] = short(D, L4.Joined(D, Y, (ses + 5, X, G)))                                        # what the page would know when nobody renews its list for a week
+    T["level from what came (another way)"] = short(D, L4.Joined(D, Y, opt, level="came")); T["weights taught every quarter"] = short(D, L4.Joined(D, Y, opt, level="taught")); T["the same evening"] = short(D, L4.Joined(D, Y, (ses - AGE, X, G))); T["six sessions old"] = short(D, L4.Joined(D, Y, (ses + 5, X, G)))                                        # the last: what the page would know when nobody renews its list for a week
     for w in (.25, .4, .6, .75, 1.): T[f"share of the option price {w}"] = short(D, L4.Joined(D, Y, opt, share=w))
     rng = np.random.default_rng(1440)
     def mixed(a, x):                                                               # luck: the option swings of the same evening handed to the wrong shares

@@ -50,3 +50,14 @@ Checks before the exam: (a) the exam's code with invented option swings (must fa
 2020-26 is opened once for this forecast. No second version of it on these years. The clean judge afterwards is the page's own record since 25 December 2026.
 
 **My guess:** lines 1, 2 and 6 hold (nine in ten); line 5 (eight in ten); line 3 (six in ten); all of line 4 (six in ten). And it will not make selling options pay by itself.
+
+## Amendment of 26 December 2026, evening, before the exam was run (nothing of this forecast had been looked at in 2020-26)
+The head of the research team read this plan and the code and let it through with three changes.
+
+1. **Quotes one session old are the main case.** The source writes the evening of day t at 06:33 UTC of day t+1 (its own log: the twelve updates from 11 to 26 December 2026 all came at that minute). The page's morning update runs at 04:20 UTC, so it would know the quotes of the evening before. In the exam a quote therefore counts from the next evening on. Quotes of the same evening, and quotes six sessions old, go to the stress table.
+2. **These years are not untouched, and the plan has to say so.** Formula A was opened on 2020-26 in round 136, and round 142 already showed there that option prices know more than the formula. This third forecast is allowed because it uses a new kind of data, tunes nothing on these years and claims no income. It is the last one on 2020-26. For this he asked for t of 4 in line 1. The rehearsal says that t of 4 in 2020-26 cannot be reached: even an invented forecast that knows half of every surprise gets 3.3 there, because a few evenings of March 2020 swing the average (since 2023 the same forecast gets 10.7). So line 1 now asks for **t of 2.5 or more in 2020-26 and t of 4 or more in 2023-26**; whether his 4 also held in 2020-26 is printed next to it.
+3. **Line 3 is judged on floors alone.** A seller of puts lives from floors. The joined 20 safest floors (10%, 21 sessions) break no more often than A's 20 in both windows, and at most 2 points more often in the tenth of evenings after which the average share fell most. If only this line fails, floors keep formula A. Ceilings are reported.
+
+Repeated after the changes: the rehearsal with invented swings fails (as it must); with swings that know half of the surprise all lines hold except the honesty of ceilings, which formula A misses in the same way; the cut-data test shows no difference at four dates.
+
+**After a pass** the page may no longer call an option cheap or dear, because half of the forecast is then the option's own price. Fresh quotes every day would change a daily task: that needs the user's yes.
