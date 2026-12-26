@@ -1,0 +1,84 @@
+{
+ "the rule | 2013-19": {
+  "trades": 86,
+  "raw": 2.15,
+  "net": 1.74,
+  "t": 3.7,
+  "over": 1.5,
+  "t_over": 3.9,
+  "fell": 29
+ },
+ "the rule | 2020-26": {
+  "trades": 100,
+  "raw": 0.63,
+  "net": 0.23,
+  "t": 0.7,
+  "over": 0.65,
+  "t_over": 1.9,
+  "fell": 38
+ },
+ "the rule | 2023-26": {
+  "trades": 65,
+  "raw": -0.12,
+  "net": -0.52,
+  "t": -1.5,
+  "over": 0.14,
+  "t_over": 0.4,
+  "fell": 46
+ },
+ "the five sessions after | 2013-19": {
+  "trades": 84,
+  "raw": -1.58,
+  "net": -1.97,
+  "t": -3.0,
+  "over": -2.14,
+  "t_over": -3.8,
+  "fell": 61
+ },
+ "the five sessions after | 2020-26": {
+  "trades": 97,
+  "raw": -3.44,
+  "net": -3.83,
+  "t": -6.4,
+  "over": -3.13,
+  "t_over": -5.9,
+  "fell": 75
+ },
+ "the five sessions after | 2023-26": {
+  "trades": 63,
+  "raw": -2.72,
+  "net": -3.1,
+  "t": -4.1,
+  "over": -2.31,
+  "t_over": -3.4,
+  "fell": 71
+ },
+ "held over the meeting night | 2013-19": {
+  "trades": 86,
+  "raw": 3.54,
+  "net": 3.13,
+  "t": 5.0,
+  "over": 2.76,
+  "t_over": 4.8,
+  "fell": 28
+ },
+ "held over the meeting night | 2020-26": {
+  "trades": 100,
+  "raw": 1.87,
+  "net": 1.46,
+  "t": 2.4,
+  "over": 1.93,
+  "t_over": 3.4,
+  "fell": 32
+ },
+ "held over the meeting night | 2023-26": {
+  "trades": 65,
+  "raw": 0.68,
+  "net": 0.28,
+  "t": 0.5,
+  "over": 0.99,
+  "t_over": 1.8,
+  "fell": 37
+ },
+ "cut-data test": "PASS"
+}
