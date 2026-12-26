@@ -1,0 +1,218 @@
+{
+ "2020-26": {
+  "raw": -0.18,
+  "t": -2.3,
+  "less": -0.23,
+  "t_less": -3.1,
+  "evenings": 1235,
+  "a_year": 183,
+  "cases": 3816
+ },
+ "2023-26": {
+  "raw": 0.02,
+  "t": 0.2,
+  "less": 0.0,
+  "t_less": 0.0,
+  "evenings": 657,
+  "a_year": 172,
+  "cases": 1807
+ },
+ "clean opens": {
+  "2020-26": {
+   "raw": -0.17,
+   "t": -2.2,
+   "less": -0.22,
+   "t_less": -3.0,
+   "evenings": 1224,
+   "a_year": 181,
+   "cases": 3610
+  },
+  "2023-26": {
+   "raw": 0.04,
+   "t": 0.3,
+   "less": 0.02,
+   "t_less": 0.2,
+   "evenings": 650,
+   "a_year": 170,
+   "cases": 1706
+  }
+ },
+ "years": {
+  "2020": -0.31,
+  "2021": -0.46,
+  "2022": -0.69,
+  "2023": -0.12,
+  "2024": 0.09,
+  "2025": -0.15,
+  "2026": 0.11
+ },
+ "lines": {
+  "1 less the average share: -0.15% or lower with t of -2.5 or beyond, and below 0 in the late window": false,
+  "2 raw: below 0 in both windows, t of -1.5 or beyond": false,
+  "3 below the average share in 5 of 7 years": true,
+  "4 line 1 also without opens that equal the same day's close": false
+ },
+ "pass": false,
+ "others": {
+  "rise 2%": {
+   "2020-26": {
+    "raw": -0.21,
+    "t": -2.9,
+    "less": -0.22,
+    "t_less": -3.4,
+    "evenings": 1327,
+    "a_year": 196,
+    "cases": 4947
+   },
+   "2023-26": {
+    "raw": 0.02,
+    "t": 0.2,
+    "less": 0.0,
+    "t_less": 0.0,
+    "evenings": 705,
+    "a_year": 185,
+    "cases": 2323
+   }
+  },
+  "rise 5%": {
+   "2020-26": {
+    "raw": -0.13,
+    "t": -1.2,
+    "less": -0.2,
+    "t_less": -2.0,
+    "evenings": 985,
+    "a_year": 146,
+    "cases": 2033
+   },
+   "2023-26": {
+    "raw": 0.03,
+    "t": 0.2,
+    "less": -0.01,
+    "t_less": -0.1,
+    "evenings": 513,
+    "a_year": 134,
+    "cases": 983
+   }
+  },
+  "3 times the volume": {
+   "2020-26": {
+    "raw": -0.16,
+    "t": -2.4,
+    "less": -0.19,
+    "t_less": -3.2,
+    "evenings": 1377,
+    "a_year": 204,
+    "cases": 5836
+   },
+   "2023-26": {
+    "raw": -0.02,
+    "t": -0.2,
+    "less": -0.02,
+    "t_less": -0.3,
+    "evenings": 734,
+    "a_year": 192,
+    "cases": 2833
+   }
+  },
+  "6 times the volume": {
+   "2020-26": {
+    "raw": -0.1,
+    "t": -0.9,
+    "less": -0.18,
+    "t_less": -1.8,
+    "evenings": 933,
+    "a_year": 138,
+    "cases": 1790
+   },
+   "2023-26": {
+    "raw": 0.05,
+    "t": 0.3,
+    "less": -0.0,
+    "t_less": -0.0,
+    "evenings": 480,
+    "a_year": 126,
+    "cases": 827
+   }
+  },
+  "closed at its upper limit": {
+   "2020-26": {
+    "raw": -0.17,
+    "t": -1.0,
+    "less": -0.34,
+    "t_less": -2.0,
+    "evenings": 664,
+    "a_year": 98,
+    "cases": 1221
+   },
+   "2023-26": {
+    "raw": -0.1,
+    "t": -0.4,
+    "less": -0.2,
+    "t_less": -0.9,
+    "evenings": 317,
+    "a_year": 83,
+    "cases": 476
+   }
+  },
+  "opened 2% or more higher": {
+   "2020-26": {
+    "raw": -0.19,
+    "t": -2.6,
+    "less": -0.24,
+    "t_less": -3.6,
+    "evenings": 1292,
+    "a_year": 191,
+    "cases": 5512
+   },
+   "2023-26": {
+    "raw": -0.04,
+    "t": -0.4,
+    "less": -0.08,
+    "t_less": -0.9,
+    "evenings": 700,
+    "a_year": 183,
+    "cases": 2467
+   }
+  },
+  "the mark, held five sessions": {
+   "2020-26": {
+    "raw": 0.21,
+    "t": 1.2,
+    "less": -0.01,
+    "t_less": -0.1,
+    "evenings": 1233,
+    "a_year": 182,
+    "cases": 3812
+   },
+   "2023-26": {
+    "raw": 0.3,
+    "t": 1.2,
+    "less": 0.26,
+    "t_less": 1.2,
+    "evenings": 655,
+    "a_year": 171,
+    "cases": 1803
+   }
+  },
+  "up 3% without heavy trading (under 2 times)": {
+   "2020-26": {
+    "raw": -0.02,
+    "t": -0.2,
+    "less": -0.04,
+    "t_less": -0.6,
+    "evenings": 1218,
+    "a_year": 180,
+    "cases": 6583
+   },
+   "2023-26": {
+    "raw": -0.04,
+    "t": -0.4,
+    "less": -0.05,
+    "t_less": -0.6,
+    "evenings": 667,
+    "a_year": 175,
+    "cases": 3460
+   }
+  }
+ }
+}
