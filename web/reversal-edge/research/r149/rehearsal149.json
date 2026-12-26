@@ -1,0 +1,112 @@
+{
+ "practice as an exam": {
+  "list": 89,
+  "rule": {
+   "meetings": 86,
+   "days": 80,
+   "net": 1.74,
+   "t": 3.7,
+   "over": 1.49,
+   "t_over": 3.8,
+   "on": 1.08,
+   "t_on": 2.8,
+   "t_month": 2.1,
+   "middle": 0.94,
+   "won": 65,
+   "worst": -8.4,
+   "best": 15.6
+  },
+  "rule since": {
+   "meetings": 40,
+   "days": 39,
+   "net": 1.08,
+   "t": 2.0,
+   "over": 1.03,
+   "t_over": 2.2,
+   "on": 0.63,
+   "t_on": 1.4,
+   "t_month": 1.1,
+   "middle": 0.19,
+   "won": 62,
+   "worst": -8.4,
+   "best": 8.8
+  },
+  "years": {
+   "2013": [
+    2,
+    -0.48,
+    2.69
+   ],
+   "2014": [
+    22,
+    1.43,
+    1.07
+   ],
+   "2015": [
+    15,
+    2.59,
+    1.05
+   ],
+   "2016": [
+    7,
+    4.46,
+    4.42
+   ],
+   "2017": [
+    11,
+    0.77,
+    0.69
+   ],
+   "2018": [
+    16,
+    1.15,
+    0.83
+   ],
+   "2019": [
+    13,
+    0.59,
+    1.19
+   ]
+  },
+  "luck": [
+   99.7,
+   0.14,
+   0.95
+  ],
+  "luck since": [
+   90.4,
+   0.21,
+   1.32
+  ],
+  "biggest day's part of the profit": 12,
+  "account": [
+   2.12,
+   2.1
+  ],
+  "account since": [
+   1.15,
+   2.1
+  ],
+  "account 0.8%": [
+   [
+    1.57,
+    2.3
+   ],
+   [
+    0.61,
+    2.3
+   ]
+  ],
+  "lines": {
+   "0 enough meetings": true,
+   "1 earns after costs": true,
+   "2 beats the average share": true,
+   "3 better than luck": true,
+   "4 one session late": true,
+   "5 not a few lucky ones": true,
+   "6 the account": true
+  },
+  "all": true
+ },
+ "passes by chance, of 40": 0
+}

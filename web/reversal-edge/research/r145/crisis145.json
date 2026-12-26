@@ -1,0 +1,298 @@
+{
+ "r": {
+  "5": {
+   "used": 0.229,
+   "old": 0.228,
+   "y2006_07": 0.231,
+   "came_2008_09": 0.342
+  },
+  "10": {
+   "used": 0.231,
+   "old": 0.236,
+   "y2006_07": 0.208,
+   "came_2008_09": 0.395
+  },
+  "21": {
+   "used": 0.232,
+   "old": 0.244,
+   "y2006_07": 0.177,
+   "came_2008_09": 0.399
+  },
+  "42": {
+   "used": 0.242,
+   "old": 0.248,
+   "y2006_07": 0.212,
+   "came_2008_09": 0.5
+  }
+ },
+ "books": {
+  "5|20 safest, puts at the line of 90": {
+   "evenings": 101,
+   "came": 0.27,
+   "said": 0.29,
+   "limit95": 1.2,
+   "over95": 5.0,
+   "y2008": 7.8,
+   "y2009": 2.0,
+   "over99": 3.0,
+   "alone95": 6.9,
+   "worst": 10.9
+  },
+  "5|10 drawn, puts 10% below": {
+   "evenings": 101,
+   "came": 0.61,
+   "said": 0.64,
+   "limit95": 2.7,
+   "over95": 7.9,
+   "y2008": 15.7,
+   "y2009": 0.0,
+   "over99": 3.0,
+   "alone95": 8.9,
+   "worst": 8.2
+  },
+  "5|10 drawn, 5 puts and 5 calls 10% away": {
+   "evenings": 101,
+   "came": 0.61,
+   "said": 0.66,
+   "limit95": 2.4,
+   "over95": 9.9,
+   "y2008": 17.6,
+   "y2009": 2.0,
+   "over99": 2.0,
+   "alone95": 9.9,
+   "worst": 9.4
+  },
+  "5|3 drawn, puts 10% below": {
+   "evenings": 101,
+   "came": 0.56,
+   "said": 0.67,
+   "limit95": 3.6,
+   "over95": 5.9,
+   "y2008": 11.8,
+   "y2009": 0.0,
+   "over99": 2.0,
+   "alone95": 5.9,
+   "worst": 14.4
+  },
+  "5|10 wildest, puts 20% below": {
+   "evenings": 101,
+   "came": 1.11,
+   "said": 0.92,
+   "limit95": 4.1,
+   "over95": 10.9,
+   "y2008": 19.6,
+   "y2009": 2.0,
+   "over99": 5.9,
+   "alone95": 12.9,
+   "worst": 17.8
+  },
+  "10|20 safest, puts at the line of 90": {
+   "evenings": 101,
+   "came": 0.48,
+   "said": 0.41,
+   "limit95": 1.7,
+   "over95": 5.9,
+   "y2008": 11.8,
+   "y2009": 0.0,
+   "over99": 5.9,
+   "alone95": 8.9,
+   "worst": 14.6
+  },
+  "10|10 drawn, puts 10% below": {
+   "evenings": 101,
+   "came": 1.39,
+   "said": 1.37,
+   "limit95": 5.1,
+   "over95": 8.9,
+   "y2008": 17.6,
+   "y2009": 0.0,
+   "over99": 5.0,
+   "alone95": 11.9,
+   "worst": 27.2
+  },
+  "10|10 drawn, 5 puts and 5 calls 10% away": {
+   "evenings": 101,
+   "came": 1.32,
+   "said": 1.47,
+   "limit95": 4.4,
+   "over95": 6.9,
+   "y2008": 13.7,
+   "y2009": 0.0,
+   "over99": 1.0,
+   "alone95": 7.9,
+   "worst": 13.1
+  },
+  "10|3 drawn, puts 10% below": {
+   "evenings": 101,
+   "came": 1.14,
+   "said": 1.38,
+   "limit95": 6.9,
+   "over95": 5.0,
+   "y2008": 9.8,
+   "y2009": 0.0,
+   "over99": 3.0,
+   "alone95": 5.9,
+   "worst": 27.9
+  },
+  "10|10 wildest, puts 20% below": {
+   "evenings": 101,
+   "came": 2.15,
+   "said": 2.04,
+   "limit95": 7.8,
+   "over95": 15.8,
+   "y2008": 27.5,
+   "y2009": 4.0,
+   "over99": 5.9,
+   "alone95": 17.8,
+   "worst": 26.2
+  },
+  "21|20 safest, puts at the line of 90": {
+   "evenings": 101,
+   "came": 0.76,
+   "said": 0.67,
+   "limit95": 2.7,
+   "over95": 13.9,
+   "y2008": 27.5,
+   "y2009": 0.0,
+   "over99": 7.9,
+   "alone95": 18.8,
+   "worst": 14.6
+  },
+  "21|10 drawn, puts 10% below": {
+   "evenings": 101,
+   "came": 2.57,
+   "said": 3.17,
+   "limit95": 10.1,
+   "over95": 11.9,
+   "y2008": 23.5,
+   "y2009": 0.0,
+   "over99": 6.9,
+   "alone95": 11.9,
+   "worst": 30.9
+  },
+  "21|10 drawn, 5 puts and 5 calls 10% away": {
+   "evenings": 101,
+   "came": 1.96,
+   "said": 3.5,
+   "limit95": 8.7,
+   "over95": 7.9,
+   "y2008": 15.7,
+   "y2009": 0.0,
+   "over99": 2.0,
+   "alone95": 7.9,
+   "worst": 14.1
+  },
+  "21|3 drawn, puts 10% below": {
+   "evenings": 101,
+   "came": 3.04,
+   "said": 3.22,
+   "limit95": 13.2,
+   "over95": 10.9,
+   "y2008": 21.6,
+   "y2009": 0.0,
+   "over99": 5.9,
+   "alone95": 10.9,
+   "worst": 28.5
+  },
+  "21|10 wildest, puts 20% below": {
+   "evenings": 101,
+   "came": 4.37,
+   "said": 4.79,
+   "limit95": 15.2,
+   "over95": 14.9,
+   "y2008": 25.5,
+   "y2009": 4.0,
+   "over99": 7.9,
+   "alone95": 17.8,
+   "worst": 32.5
+  },
+  "42|20 safest, puts at the line of 90": {
+   "evenings": 101,
+   "came": 1.28,
+   "said": 1.29,
+   "limit95": 5.2,
+   "over95": 20.8,
+   "y2008": 41.2,
+   "y2009": 0.0,
+   "over99": 10.9,
+   "alone95": 23.8,
+   "worst": 9.8
+  },
+  "42|10 drawn, puts 10% below": {
+   "evenings": 101,
+   "came": 4.37,
+   "said": 6.58,
+   "limit95": 18.7,
+   "over95": 15.8,
+   "y2008": 31.4,
+   "y2009": 0.0,
+   "over99": 9.9,
+   "alone95": 21.8,
+   "worst": 36.9
+  },
+  "42|10 drawn, 5 puts and 5 calls 10% away": {
+   "evenings": 101,
+   "came": 4.26,
+   "said": 7.48,
+   "limit95": 17.2,
+   "over95": 7.9,
+   "y2008": 15.7,
+   "y2009": 0.0,
+   "over99": 5.9,
+   "alone95": 9.9,
+   "worst": 33.3
+  },
+  "42|3 drawn, puts 10% below": {
+   "evenings": 101,
+   "came": 3.87,
+   "said": 6.61,
+   "limit95": 23.6,
+   "over95": 11.9,
+   "y2008": 23.5,
+   "y2009": 0.0,
+   "over99": 5.9,
+   "alone95": 11.9,
+   "worst": 36.9
+  },
+  "42|10 wildest, puts 20% below": {
+   "evenings": 101,
+   "came": 7.94,
+   "said": 9.12,
+   "limit95": 25.7,
+   "over95": 21.8,
+   "y2008": 43.1,
+   "y2009": 0.0,
+   "over99": 10.9,
+   "alone95": 26.7,
+   "worst": 38.7
+  }
+ },
+ "verdict": {
+  "20 safest, puts at the line of 90": [
+   11.4,
+   14.6,
+   false
+  ],
+  "10 drawn, puts 10% below": [
+   11.1,
+   13.6,
+   false
+  ],
+  "10 drawn, 5 puts and 5 calls 10% away": [
+   8.2,
+   8.9,
+   true
+  ],
+  "3 drawn, puts 10% below": [
+   8.4,
+   8.7,
+   true
+  ],
+  "10 wildest, puts 20% below": [
+   15.9,
+   18.8,
+   false
+  ]
+ },
+ "stays": false
+}
