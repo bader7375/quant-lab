@@ -1,0 +1,396 @@
+family,review,notice,index_day,segment,action,code,name,source,source2,sure,complete
+MSCI,2019-12,2019-12-11,2019-12-17,standard,early,2222,Saudi Aramco,https://www.argaam.com/en/article/articledetail/id/1334893,https://www.msci.com/research-and-insights/blog-post/aramco-ipo-shows-importance-of-timely-index-inclusion,yes,no
+MSCI,2020-05,2020-05-12,2020-05-21,small,add,4031,Saudi Ground Services (SGS),https://www.argaam.com/en/article/articledetail/id/1375192,https://www.msci.com/eqb/gimi/smallcap/MSCI_May20_SCPublicList.pdf,yes,yes
+MSCI,2020-05,2020-05-12,2020-05-21,small,add,4342,Jadwa REIT Saudi Fund,https://www.argaam.com/en/article/articledetail/id/1375192,https://www.msci.com/eqb/gimi/smallcap/MSCI_May20_SCPublicList.pdf,yes,yes
+MSCI,2020-05,2020-05-12,2020-05-21,standard,up,4001,Abdullah Al Othaim Markets,https://www.argaam.com/en/article/articledetail/id/1375192,https://www.msci.com/eqb/gimi/stdindex/MSCI_May20_STPublicList.pdf,yes,yes
+FTSE,2020-09,,2020-09-17,large,add,1060,"SABB (Saudi British Bank, now Saudi Awwal Bank)",https://www.aleqt.com/2020/09/15/article_1921656.html,https://maaal.com/archives/20200907/155515,yes,no
+FTSE,2020-09,,2020-09-17,large,add,4013,Dr. Sulaiman Al Habib Medical Services,https://www.aleqt.com/2020/09/15/article_1921656.html,https://maaal.com/archives/20200907/155515,yes,no
+FTSE,2020-09,,2020-09-17,large,up,7020,Mobily (Etihad Etisalat),https://www.aleqt.com/2020/09/15/article_1921656.html,,yes,no
+FTSE,2020-09,,2020-09-17,mid,up,2270,SADAFCO,https://www.aleqt.com/2020/09/15/article_1921656.html,https://maaal.com/archives/20200907/155515,yes,no
+FTSE,2020-09,,2020-09-17,mid,down,2380,Petro Rabigh,https://www.aleqt.com/2020/09/15/article_1921656.html,,yes,no
+FTSE,2020-09,,2020-09-17,small,add,4342,Jadwa REIT Saudi,https://www.aleqt.com/2020/09/15/article_1921656.html,,yes,no
+MSCI,2020-11,2020-11-10,2020-11-30,small,add,1182,Amlak International,https://www.argaam.com/en/article/articledetail/id/1420732,https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov20_SCPublicList.pdf,yes,yes
+MSCI,2020-11,2020-11-10,2020-11-30,small,add,2170,Alujain,https://www.argaam.com/en/article/articledetail/id/1420732,https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov20_SCPublicList.pdf,yes,yes
+MSCI,2020-11,2020-11-10,2020-11-30,small,add,2190,SISCO (Saudi Industrial Services),https://www.argaam.com/en/article/articledetail/id/1420732,https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov20_SCPublicList.pdf,yes,yes
+MSCI,2020-11,2020-11-10,2020-11-30,small,add,6001,Halwani Bros,https://www.argaam.com/en/article/articledetail/id/1420732,https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov20_SCPublicList.pdf,yes,yes
+MSCI,2020-11,2020-11-10,2020-11-30,small,add,6050,Saudi Fisheries,https://www.argaam.com/en/article/articledetail/id/1420732,https://www.msci.com/eqb/gimi/smallcap/MSCI_Nov20_SCPublicList.pdf,yes,yes
+MSCI,2020-11,2020-11-10,2020-11-30,standard,add,4013,Dr. Sulaiman Al Habib Medical Services,https://www.argaam.com/en/article/articledetail/id/1420732,https://www.msci.com/eqb/gimi/stdindex/MSCI_Nov20_STPublicList.pdf,yes,yes
+FTSE,2021-03,2021-02-23,2021-03-18,micro,add,1832,Sadr Logistics,https://www.argaam.com/en/article/articledetail/id/1451872,,yes,no
+FTSE,2021-03,2021-02-23,2021-03-18,micro,add,4141,Al-Omran Industrial Trading,https://www.argaam.com/en/article/articledetail/id/1451872,,yes,no
+FTSE,2021-03,2021-02-23,2021-03-18,micro,add,7201,Arab Sea Information Systems,https://www.argaam.com/en/article/articledetail/id/1451872,,yes,no
+FTSE,2021-03,2021-02-23,2021-03-18,mid,add,3020,Yamama Cement,https://www.argaam.com/en/article/articledetail/id/1451872,https://maaal.com/archives/202103/%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%87%D9%84%D9%8A-%D9%83%D8%A7%D8%A8%D9%8A%D8%AA%D8%A7%D9%84-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%B9%D8%AF%D8%AF-%D8%A7/,yes,yes
+FTSE,2021-03,2021-02-23,2021-03-18,unknown,delete,8230,Al Rajhi Takaful,https://www.argaam.com/en/article/articledetail/id/1451872,,yes,no
+MSCI,2021-05,2021-05-11,2021-05-27,small,add,2030,Saudi Arabia Refineries (SARCO),https://www.argaam.com/en/article/articledetail/id/1467187,https://www.msci.com/eqb/gimi/smallcap/MSCI_May21_SCPublicList.pdf,yes,yes
+MSCI,2021-05,2021-05-11,2021-05-27,small,add,3092,Riyadh Cement,https://www.argaam.com/en/article/articledetail/id/1467187,https://www.msci.com/eqb/gimi/smallcap/MSCI_May21_SCPublicList.pdf,yes,yes
+MSCI,2021-05,2021-05-11,2021-05-27,small,down,6004,Saudi Airlines Catering,https://www.argaam.com/en/article/articledetail/id/1467187,https://www.msci.com/eqb/gimi/smallcap/MSCI_May21_SCPublicList.pdf,yes,yes
+MSCI,2021-05,2021-05-11,2021-05-27,small,add,6070,Al Jouf Agricultural Development,https://www.argaam.com/en/article/articledetail/id/1467187,https://www.msci.com/eqb/gimi/smallcap/MSCI_May21_SCPublicList.pdf,yes,yes
+MSCI,2021-05,2021-05-11,2021-05-27,small,add,7200,Al Moammar Information Systems (MIS),https://www.argaam.com/en/article/articledetail/id/1467187,https://www.msci.com/eqb/gimi/smallcap/MSCI_May21_SCPublicList.pdf,yes,yes
+MSCI,2021-05,2021-05-11,2021-05-27,standard,add,2002,National Petrochemical (Petrochem),https://www.argaam.com/en/article/articledetail/id/1467187,https://www.msci.com/eqb/gimi/stdindex/MSCI_May21_STPublicList.pdf,yes,yes
+MSCI,2021-05,2021-05-11,2021-05-27,standard,up,4002,Mouwasat Medical Services,https://www.argaam.com/en/article/articledetail/id/1467187,https://www.msci.com/eqb/gimi/stdindex/MSCI_May21_STPublicList.pdf,yes,yes
+FTSE,2021-06,2021-05-30,2021-06-17,mid,add,4161,BinDawood Holding,https://www.argaam.com/en/article/articledetail/id/1470882,https://www.argaam.com/en/article/articledetail/id/1475363,yes,yes
+FTSE,2021-09,2021-08-22,2021-09-16,micro,add,2081,Alkhorayef Water and Power,https://www.argaam.com/en/article/articledetail/id/1490984,,yes,no
+FTSE,2021-09,2021-08-22,2021-09-16,micro,add,4261,Theeb Rent a Car,https://www.argaam.com/en/article/articledetail/id/1490984,,yes,no
+FTSE,2021-09,2021-08-22,2021-09-16,mid,up,2070,SPIMACO,https://www.argaam.com/en/article/articledetail/id/1490984,https://maaal.com/archives/202109/%D8%A7%D9%84%D8%A7%D9%87%D9%84%D9%8A-%D9%83%D8%A7%D8%A8%D9%8A%D8%AA%D8%A7%D9%84-%D8%A7%D8%B6%D8%A7%D9%81%D8%A9-%D8%B4%D8%B1%D9%83%D8%AA%D9%8A%D9%86-%D9%84%D9%85%D8%A4%D8%B4%D8%B1-%D9%81%D9%88/,yes,yes
+FTSE,2021-09,2021-08-22,2021-09-16,mid,up,4003,eXtra (United Electronics),https://www.argaam.com/en/article/articledetail/id/1490984,https://maaal.com/archives/202109/%D8%A7%D9%84%D8%A7%D9%87%D9%84%D9%8A-%D9%83%D8%A7%D8%A8%D9%8A%D8%AA%D8%A7%D9%84-%D8%A7%D8%B6%D8%A7%D9%81%D8%A9-%D8%B4%D8%B1%D9%83%D8%AA%D9%8A%D9%86-%D9%84%D9%85%D8%A4%D8%B4%D8%B1-%D9%81%D9%88/,yes,yes
+FTSE,2021-09,2021-08-22,2021-09-16,unknown,delete,2190,SISCO,https://www.argaam.com/en/article/articledetail/id/1490984,,yes,no
+FTSE,2021-09,2021-08-22,2021-09-16,unknown,delete,6001,Halwani Bros,https://www.argaam.com/en/article/articledetail/id/1490984,,yes,no
+MSCI,2021-11,2021-11-11,2021-11-30,small,add,1212,Astra Industrial Group,https://www.argaam.com/en/article/articledetail/id/1511518,https://arabnews.com/node/1966741/amp,yes,yes
+MSCI,2021-11,2021-11-11,2021-11-30,small,add,2081,Alkhorayef Water and Power Technologies,https://www.argaam.com/en/article/articledetail/id/1511518,https://arabnews.com/node/1966741/amp,yes,yes
+MSCI,2021-11,2021-11-11,2021-11-30,small,add,4291,National Company for Learning and Education (NCLE),https://www.argaam.com/en/article/articledetail/id/1511518,https://arabnews.com/node/1966741/amp,yes,yes
+MSCI,2021-11,2021-11-11,2021-11-30,small,add,4292,Ataa Educational,https://www.argaam.com/en/article/articledetail/id/1511518,https://arabnews.com/node/1966741/amp,yes,yes
+MSCI,2022-02,2022-02-09,2022-02-28,small,down,3030,Saudi Cement,https://www.argaam.com/en/article/articledetail/id/1534079,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb22_SCPublicList.pdf,yes,yes
+MSCI,2022-02,2022-02-09,2022-02-28,standard,up,4210,Saudi Research and Media Group (SRMG),https://www.argaam.com/en/article/articledetail/id/1534079,https://arabnews.com/node/2022401/amp,yes,yes
+FTSE,2022-03,2022-02-20,2022-03-17,large,up,2310,Sipchem,https://www.argaam.com/en/article/articledetail/id/1536686,https://www.aleqt.com/2022/02/20/article_2266051.html,yes,yes
+FTSE,2022-03,2022-02-20,2022-03-17,micro,add,2170,Alujain,https://www.argaam.com/en/article/articledetail/id/1536686,https://www.aleqt.com/2022/02/20/article_2266051.html,yes,no
+FTSE,2022-03,2022-02-20,2022-03-17,micro,add,2190,SISCO,https://www.argaam.com/en/article/articledetail/id/1536686,https://www.aleqt.com/2022/02/20/article_2266051.html,yes,no
+FTSE,2022-03,2022-02-20,2022-03-17,micro,add,4347,Bonyan REIT,https://www.argaam.com/en/article/articledetail/id/1536686,https://www.aleqt.com/2022/02/20/article_2266051.html,yes,no
+FTSE,2022-03,2022-02-20,2022-03-17,micro,add,6001,Halwani Bros,https://www.argaam.com/en/article/articledetail/id/1536686,https://www.aleqt.com/2022/02/20/article_2266051.html,yes,no
+FTSE,2022-03,2022-02-20,2022-03-17,micro,add,6013,Development Works Food,https://www.argaam.com/en/article/articledetail/id/1536686,https://www.aleqt.com/2022/02/20/article_2266051.html,yes,no
+FTSE,2022-03,2022-02-20,2022-03-17,micro,add,7040,Etihad Atheeb (GO),https://www.argaam.com/en/article/articledetail/id/1536686,https://www.aleqt.com/2022/02/20/article_2266051.html,yes,no
+FTSE,2022-03,2022-02-20,2022-03-17,micro,add,8230,Al Rajhi Takaful,https://www.argaam.com/en/article/articledetail/id/1536686,https://www.aleqt.com/2022/02/20/article_2266051.html,yes,no
+FTSE,2022-03,2022-02-20,2022-03-17,mid,add,1030,SAIB (Saudi Investment Bank),https://www.argaam.com/en/article/articledetail/id/1536686,https://www.aleqt.com/2022/02/20/article_2266051.html,yes,yes
+FTSE,2022-03,2022-02-20,2022-03-17,mid,down,2050,Savola,https://www.argaam.com/en/article/articledetail/id/1536686,https://www.aleqt.com/2022/02/20/article_2266051.html,yes,yes
+FTSE,2022-03,2022-02-20,2022-03-17,small,down,4240,Fawaz Alhokair,https://www.argaam.com/en/article/articledetail/id/1536686,https://www.aleqt.com/2022/02/20/article_2266051.html,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,small,add,1202,Middle East Paper (MEPCO),https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/smallcap/MSCI_May22_SCPublicList.pdf,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,small,add,2001,Methanol Chemicals (Chemanol),https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/smallcap/MSCI_May22_SCPublicList.pdf,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,small,down,4001,Abdullah Al Othaim Markets,https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/smallcap/MSCI_May22_SCPublicList.pdf,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,small,add,4050,Saudi Automotive Services (SASCO),https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/smallcap/MSCI_May22_SCPublicList.pdf,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,small,add,4071,Arabian Contracting Services (Al Arabia),https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/smallcap/MSCI_May22_SCPublicList.pdf,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,small,add,4081,Nayifat Finance,https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/smallcap/MSCI_May22_SCPublicList.pdf,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,small,add,4162,Almunajem Foods,https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/smallcap/MSCI_May22_SCPublicList.pdf,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,small,add,4261,Theeb Rent a Car,https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/smallcap/MSCI_May22_SCPublicList.pdf,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,small,down,8010,Tawuniya (Company for Cooperative Insurance),https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/smallcap/MSCI_May22_SCPublicList.pdf,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,standard,add,1030,The Saudi Investment Bank (SAIB),https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/stdindex/MSCI_May22_STPublicList.pdf,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,standard,add,1111,Saudi Tadawul Group,https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/stdindex/MSCI_May22_STPublicList.pdf,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,standard,add,2082,ACWA Power,https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/stdindex/MSCI_May22_STPublicList.pdf,yes,yes
+MSCI,2022-05,2022-05-12,2022-05-31,standard,add,7203,Elm,https://www.argaam.com/en/article/articledetail/id/1559383,https://www.msci.com/eqb/gimi/stdindex/MSCI_May22_STPublicList.pdf,yes,yes
+FTSE,2022-06,2022-06-02,2022-06-16,micro,add,4081,Nayifat Finance,https://www.argaam.com/en/article/articledetail/id/1564935,https://www.aleqt.com/2022/06/02/article_2328511.html,yes,no
+FTSE,2022-06,2022-06-02,2022-06-16,mid,add,1111,Saudi Tadawul Group,https://www.argaam.com/en/article/articledetail/id/1564935,https://www.aleqt.com/2022/06/02/article_2328511.html,yes,yes
+FTSE,2022-09,2022-09-01,2022-09-15,mid,down,4190,Jarir Marketing,https://www.argaam.com/en/article/articledetail/id/1585279,https://www.argaam.com/en/article/articledetail/id/1588198,yes,no
+FTSE,2022-09,2022-09-01,2022-09-15,mid,down,4250,Jabal Omar,https://www.argaam.com/en/article/articledetail/id/1585279,https://www.argaam.com/en/article/articledetail/id/1588198,no,no
+FTSE,2022-09,2022-09-01,2022-09-15,mid,down,7020,Mobily (Etihad Etisalat),https://www.argaam.com/en/article/articledetail/id/1585279,https://www.argaam.com/en/article/articledetail/id/1588198,yes,no
+FTSE,2022-09,2022-09-01,2022-09-15,mid,add,7203,Elm,https://www.argaam.com/en/article/articledetail/id/1585279,https://www.argaam.com/en/article/articledetail/id/1588198,yes,no
+FTSE,2022-09,2022-09-01,2022-09-15,small,down,2070,SPIMACO,https://www.argaam.com/en/article/articledetail/id/1585279,https://www.argaam.com/en/article/articledetail/id/1588198,yes,no
+FTSE,2022-09,2022-09-01,2022-09-15,small,delete,4240,Fawaz Alhokair,https://www.argaam.com/en/article/articledetail/id/1585279,https://www.argaam.com/en/article/articledetail/id/1588198,yes,no
+FTSE,2022-09,2022-09-01,2022-09-15,small,down,4310,Knowledge Economic City,https://www.argaam.com/en/article/articledetail/id/1585279,https://www.argaam.com/en/article/articledetail/id/1588198,no,no
+MSCI,2022-11,2022-11-10,2022-11-30,small,add,1302,Bawan,https://www.argaam.com/en/article/articledetail/id/1601821,https://www.argaam.com/ar/article/articledetail/id/1601761,yes,yes
+MSCI,2022-11,2022-11-10,2022-11-30,small,add,1322,Al Masane Al Kobra Mining (AMAK),https://www.argaam.com/en/article/articledetail/id/1601821,https://www.argaam.com/ar/article/articledetail/id/1601761,yes,yes
+MSCI,2022-11,2022-11-10,2022-11-30,small,add,2281,Tanmiah Food,https://www.argaam.com/en/article/articledetail/id/1601821,https://www.argaam.com/ar/article/articledetail/id/1601761,yes,yes
+MSCI,2022-11,2022-11-10,2022-11-30,small,add,4161,BinDawood Holding,https://www.argaam.com/en/article/articledetail/id/1601821,https://www.argaam.com/ar/article/articledetail/id/1601761,yes,yes
+MSCI,2022-11,2022-11-10,2022-11-30,small,add,4163,Al-Dawaa Medical Services,https://www.argaam.com/en/article/articledetail/id/1601821,https://www.argaam.com/ar/article/articledetail/id/1601761,yes,yes
+MSCI,2022-11,2022-11-10,2022-11-30,small,add,4322,Retal Urban Development,https://www.argaam.com/en/article/articledetail/id/1601821,https://www.argaam.com/ar/article/articledetail/id/1601761,yes,yes
+MSCI,2022-11,2022-11-10,2022-11-30,small,add,4323,Sumou Real Estate,https://www.argaam.com/en/article/articledetail/id/1601821,https://www.argaam.com/ar/article/articledetail/id/1601761,yes,yes
+MSCI,2022-11,2022-11-10,2022-11-30,small,add,4330,Riyad REIT,https://www.argaam.com/en/article/articledetail/id/1601821,https://www.argaam.com/ar/article/articledetail/id/1601761,yes,yes
+MSCI,2022-11,2022-11-10,2022-11-30,small,add,6014,Alamar Foods,https://www.argaam.com/en/article/articledetail/id/1601821,https://www.argaam.com/ar/article/articledetail/id/1601761,yes,yes
+MSCI,2022-11,2022-11-10,2022-11-30,standard,up,4004,Dallah Healthcare,https://www.argaam.com/en/article/articledetail/id/1601821,https://app2.msci.com/eqb/gimi/stdindex/MSCI_Nov22_STPublicList.pdf,yes,yes
+MSCI,2022-11,2022-11-10,2022-11-30,standard,add,4164,Nahdi Medical,https://www.argaam.com/en/article/articledetail/id/1601821,https://app2.msci.com/eqb/gimi/stdindex/MSCI_Nov22_STPublicList.pdf,yes,yes
+MSCI,2022-11,2022-11-10,2022-11-30,standard,add,7202,solutions by stc (Arabian Internet and Communications),https://www.argaam.com/en/article/articledetail/id/1601821,https://app2.msci.com/eqb/gimi/stdindex/MSCI_Nov22_STPublicList.pdf,yes,yes
+MSCI,2023-02,2023-02-09,2023-02-28,small,add,1183,SHL Finance (Saudi Home Loans),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1620758,yes,yes
+MSCI,2023-02,2023-02-09,2023-02-28,small,add,7204,Perfect Presentation for Commercial Services (2P),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1620758,yes,yes
+FTSE,2023-03,2023-03-02,2023-03-16,mid,down,2290,Yansab,https://www.argaam.com/en/article/articledetail/id/1625648,https://www.argaam.com/ar/article/articledetail/id/1629194,yes,no
+FTSE,2023-03,2023-03-02,2023-03-16,mid,down,2310,Sipchem,https://www.argaam.com/en/article/articledetail/id/1625648,https://www.argaam.com/ar/article/articledetail/id/1629194,yes,no
+FTSE,2023-03,2023-03-02,2023-03-16,small,add,1322,AMAK (Al Masane Al Kobra Mining),https://www.argaam.com/en/article/articledetail/id/1625648,https://www.argaam.com/ar/article/articledetail/id/1629194,yes,no
+FTSE,2023-03,2023-03-02,2023-03-16,small,down,4031,Saudi Ground Services,https://www.argaam.com/en/article/articledetail/id/1625648,https://www.argaam.com/ar/article/articledetail/id/1629194,yes,no
+FTSE,2023-03,2023-03-02,2023-03-16,small,add,4163,Al-Dawaa Medical Services,https://www.argaam.com/en/article/articledetail/id/1625648,https://www.argaam.com/ar/article/articledetail/id/1629194,yes,no
+MSCI,2023-05,2023-05-11,2023-05-31,small,delete,3092,Riyadh Cement,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May23_SCPublicList.pdf,https://blominvestksafiles.blob.core.windows.net/files/Library/Assets/Gallery/Publications/MSCI%20May%202023%20Index.pdf,yes,yes
+MSCI,2023-05,2023-05-11,2023-05-31,small,add,4142,Riyadh Cables Group,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1643025,yes,yes
+MSCI,2023-05,2023-05-11,2023-05-31,small,add,4192,Al-Saif Stores (Alsaif Gallery),https://app2.msci.com/eqb/gimi/smallcap/MSCI_May23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1643025,yes,yes
+MSCI,2023-05,2023-05-11,2023-05-31,standard,add,2223,Saudi Aramco Base Oil (Luberef),https://app2.msci.com/eqb/gimi/stdindex/MSCI_May23_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1643025,yes,yes
+FTSE,2023-06,2023-05-21,2023-06-15,micro,add,4192,Alsaif Gallery,https://www.argaam.com/en/article/articledetail/id/1645223,https://www.arabnews.com/node/2307596/business-economy,yes,no
+FTSE,2023-06,2023-05-21,2023-06-15,micro,add,7204,2P (Perfect Presentation),https://www.arabnews.com/node/2307596/business-economy,https://www.argaam.com/en/article/articledetail/id/1645223,yes,no
+FTSE,2023-06,2023-05-21,2023-06-15,mid,add,2083,Marafiq,https://www.argaam.com/en/article/articledetail/id/1645223,https://www.arabnews.com/node/2307596/business-economy,yes,yes
+FTSE,2023-06,2023-05-21,2023-06-15,mid,add,2223,Luberef,https://www.argaam.com/en/article/articledetail/id/1645223,https://www.arabnews.com/node/2307596/business-economy,yes,yes
+FTSE,2023-06,2023-05-21,2023-06-15,mid,add,2381,Arabian Drilling,https://www.argaam.com/en/article/articledetail/id/1645223,https://www.arabnews.com/node/2307596/business-economy,yes,yes
+MSCI,2023-08,2023-08-10,2023-08-31,small,add,1303,Electrical Industries,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1663420,yes,yes
+MSCI,2023-08,2023-08-10,2023-08-31,small,add,1321,East Pipes Integrated,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1663420,yes,yes
+MSCI,2023-08,2023-08-10,2023-08-31,small,add,4012,Thob Al Aseel,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1663420,yes,yes
+MSCI,2023-08,2023-08-10,2023-08-31,small,down,4220,Emaar The Economic City,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1663420,yes,yes
+MSCI,2023-08,2023-08-10,2023-08-31,small,add,4320,Alandalus Property,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1663420,yes,yes
+MSCI,2023-08,2023-08-10,2023-08-31,small,add,6017,Jahez International,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1663420,yes,yes
+MSCI,2023-08,2023-08-10,2023-08-31,standard,add,2083,Power and Water Utility Co for Jubail and Yanbu (Marafiq),https://app2.msci.com/eqb/gimi/stdindex/MSCI_Aug23_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1663420,yes,yes
+MSCI,2023-08,2023-08-10,2023-08-31,standard,up,8010,The Company for Cooperative Insurance (Tawuniya),https://app2.msci.com/eqb/gimi/stdindex/MSCI_Aug23_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1663420,yes,yes
+FTSE,2023-09,,2023-09-14,large,up,7020,Mobily (Etihad Etisalat),https://www.argaam.com/en/article/articledetail/id/1667905,https://www.argaam.com/en/article/articledetail/id/1670495,yes,no
+FTSE,2023-09,,2023-09-14,large,up,7202,Solutions by stc,https://www.argaam.com/en/article/articledetail/id/1667905,https://www.argaam.com/en/article/articledetail/id/1670495,yes,no
+FTSE,2023-09,,2023-09-14,large,up,7203,Elm,https://www.argaam.com/en/article/articledetail/id/1667905,https://www.argaam.com/en/article/articledetail/id/1670495,yes,no
+FTSE,2023-09,,2023-09-14,micro,down,4342,Jadwa REIT Saudi,https://www.argaam.com/en/article/articledetail/id/1667905,https://www.argaam.com/en/article/articledetail/id/1670495,yes,no
+FTSE,2023-09,,2023-09-14,micro,down,8030,MEDGULF,https://www.argaam.com/en/article/articledetail/id/1667905,https://www.argaam.com/en/article/articledetail/id/1670495,yes,no
+FTSE,2023-09,,2023-09-14,small,add,4071,Al Arabia (Arabian Contracting Services),https://www.argaam.com/en/article/articledetail/id/1667905,https://www.argaam.com/en/article/articledetail/id/1670495,yes,no
+FTSE,2023-09,,2023-09-14,small,add,4142,Riyadh Cables,https://www.argaam.com/en/article/articledetail/id/1667905,https://www.argaam.com/en/article/articledetail/id/1670495,yes,no
+MSCI,2023-11,2023-11-14,2023-11-30,small,add,2283,The First Milling Company,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1685200,yes,yes
+MSCI,2023-11,2023-11-14,2023-11-30,small,add,4015,Jamjoom Pharmaceuticals Factory,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1685200,yes,yes
+MSCI,2023-11,2023-11-14,2023-11-30,small,add,4340,Al Rajhi REIT Fund,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov23_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1685200,yes,yes
+FTSE,2023-12,2023-11-21,2023-12-14,micro,add,1833,Al Mawarid Manpower,https://www.argaam.com/en/article/articledetail/id/1686510,https://www.argaam.com/en/article/articledetail/id/1691662,yes,no
+FTSE,2023-12,2023-11-21,2023-12-14,micro,add,2283,First Mills,https://www.argaam.com/en/article/articledetail/id/1686510,https://www.argaam.com/en/article/articledetail/id/1691662,yes,no
+FTSE,2023-12,2023-11-21,2023-12-14,micro,add,4082,MRNA (Morabaha Marina Financing),https://www.argaam.com/en/article/articledetail/id/1686510,https://www.argaam.com/en/article/articledetail/id/1691662,yes,no
+MSCI,2024-02,2024-02-12,2024-02-29,small,add,1320,Saudi Steel Pipe,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1704748,yes,yes
+MSCI,2024-02,2024-02-12,2024-02-29,small,down,2060,National Industrialization (Tasnee),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1704748,yes,yes
+MSCI,2024-02,2024-02-12,2024-02-29,small,delete,4142,Riyadh Cables Group,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1704748,yes,yes
+MSCI,2024-02,2024-02-12,2024-02-29,small,add,4262,Lumi Rental,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1704748,yes,yes
+MSCI,2024-02,2024-02-12,2024-02-29,small,delete,6050,Saudi Fisheries,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1704748,yes,yes
+MSCI,2024-02,2024-02-12,2024-02-29,small,add,8200,Saudi Reinsurance (Saudi Re),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1704748,yes,yes
+MSCI,2024-02,2024-02-12,2024-02-29,standard,delete,2380,Rabigh Refining and Petrochemical (Petro Rabigh),https://app2.msci.com/eqb/gimi/stdindex/MSCI_Feb24_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1704748,yes,yes
+MSCI,2024-02,2024-02-12,2024-02-29,standard,add,2382,ADES Holding,https://app2.msci.com/eqb/gimi/stdindex/MSCI_Feb24_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1704748,yes,yes
+FTSE,2024-03,2024-02-16,2024-03-14,mid,up,1212,Astra Industrial,https://www.argaam.com/en/article/articledetail/id/1708805,https://www.argaam.com/en/article/articledetail/id/1712584,yes,no
+FTSE,2024-03,2024-02-16,2024-03-14,mid,up,1830,Leejam,https://www.argaam.com/en/article/articledetail/id/1708805,https://www.argaam.com/ar/article/articledetail/id/1712569,yes,no
+FTSE,2024-03,2024-02-16,2024-03-14,mid,up,4071,Al Arabia (Arabian Contracting Services),https://www.argaam.com/en/article/articledetail/id/1708805,https://www.argaam.com/en/article/articledetail/id/1712584,yes,no
+FTSE,2024-03,2024-02-16,2024-03-14,mid,up,4142,Riyadh Cables,https://www.argaam.com/en/article/articledetail/id/1708805,https://www.argaam.com/ar/article/articledetail/id/1712569,yes,no
+FTSE,2024-03,2024-02-16,2024-03-14,mid,up,4200,Aldrees,https://www.argaam.com/en/article/articledetail/id/1708805,https://www.argaam.com/en/article/articledetail/id/1712584,yes,no
+FTSE,2024-03,2024-02-16,2024-03-14,small,delete,3001,Hail Cement,https://www.argaam.com/en/article/articledetail/id/1708805,https://www.argaam.com/en/article/articledetail/id/1712584,yes,no
+FTSE,2024-03,2024-02-16,2024-03-14,small,down,3060,Yanbu Cement,https://www.argaam.com/en/article/articledetail/id/1708805,https://www.argaam.com/ar/article/articledetail/id/1712569,yes,no
+FTSE,2024-03,2024-02-16,2024-03-14,small,delete,3090,Tabuk Cement,https://www.argaam.com/en/article/articledetail/id/1708805,https://www.argaam.com/en/article/articledetail/id/1712584,yes,no
+FTSE,2024-03,2024-02-16,2024-03-14,small,delete,3091,Al Jouf Cement,https://www.argaam.com/en/article/articledetail/id/1708805,https://www.argaam.com/en/article/articledetail/id/1712584,yes,no
+FTSE,2024-03,2024-02-16,2024-03-14,small,add,8230,Al Rajhi Takaful,https://www.argaam.com/en/article/articledetail/id/1708805,https://www.argaam.com/ar/article/articledetail/id/1712569,yes,no
+MSCI,2024-05,2024-05-14,2024-05-30,small,delete,1182,Amlak International Finance,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,small,delete,2001,Methanol Chemicals (Chemanol),https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,small,delete,2030,Saudi Arabian Refineries (SARCO),https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,small,add,2120,Saudi Advanced Industries (SAIC),https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,small,add,2300,Saudi Paper Manufacturing,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,small,add,2320,Al-Babtain Power and Telecommunications,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,small,delete,4008,Saudi Company for Hardware (SACO),https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,small,add,4016,Middle East Pharmaceutical Industries (Avalon Pharma),https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,small,delete,4240,"Fawaz Alhokair (Cenomi Retail, now AFG International)",https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,small,delete,4330,Riyad REIT Fund,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,small,add,7040,Etihad Atheeb Telecom (GO),https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,small,add,8030,Mediterranean and Gulf Insurance (Medgulf),https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,small,add,8060,Walaa Cooperative Insurance,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+MSCI,2024-05,2024-05-14,2024-05-30,standard,add,4263,SAL Saudi Logistics Services,https://app2.msci.com/eqb/gimi/stdindex/MSCI_May24_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1727837,yes,yes
+FTSE,2024-06,2024-05-25,2024-06-24,mid,add,2382,ADES Holding,https://www.argaam.com/en/article/articledetail/id/1730490,https://research.ftserussell.com/products/index-notices/home/getnotice/?id=2612602,yes,yes
+FTSE,2024-06,2024-05-25,2024-06-24,mid,add,4263,SAL Saudi Logistics Services,https://www.argaam.com/en/article/articledetail/id/1730490,https://research.ftserussell.com/products/index-notices/home/getnotice/?id=2612602,yes,yes
+MSCI,2024-08,2024-08-12,2024-08-29,small,add,2284,Modern Mills for Food Products,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1747856,yes,yes
+MSCI,2024-08,2024-08-12,2024-08-29,small,add,4321,Arabian Centres (Cenomi Centers),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1747856,yes,yes
+MSCI,2024-08,2024-08-12,2024-08-29,standard,up,8230,Al Rajhi Company for Cooperative Insurance (Al Rajhi Takaful),https://app2.msci.com/eqb/gimi/stdindex/MSCI_Aug24_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1747856,yes,yes
+FTSE,2024-09,2024-08-23,2024-09-19,large,up,8210,Bupa Arabia,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,1304,Al Yamamah Steel,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,1320,Saudi Steel Pipe,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,1831,Maharah,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,down,2001,Chemanol,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,2120,Saudi Advanced Industries (SAIC),https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,2170,Alujain,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,2190,SISCO,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,2200,Arabian Pipes,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,2281,Tanmiah Food,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,2283,First Mills,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,2300,Saudi Paper,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,2320,Al-Babtain Power,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,4012,Thob Al Aseel,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,4110,Batic,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,4192,Alsaif Gallery,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,down,4240,Fawaz Alhokair (Cenomi Retail),https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,4261,Theeb Rent a Car,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,4262,Lumi Rental,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,4290,Alkhaleej Training,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,4292,Ataa Educational,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,4320,Alandalus Property,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,4323,Sumou Real Estate,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,4342,Jadwa REIT Saudi,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,6014,Alamar Foods,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,6070,Al-Jouf Agricultural,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,8030,MEDGULF,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,8060,Walaa Insurance,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,micro,delete,8200,Saudi Re,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,mid,add,4015,Jamjoom Pharma,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,mid,up,4031,Saudi Ground Services,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-09-04,2024-09-19,mid,up,4090,Taiba Investments,https://www.argaam.com/en/article/articledetail/id/1752747,,no,no
+FTSE,2024-09,2024-08-23,2024-09-19,mid,up,8230,Al Rajhi Takaful,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,up,1202,MEPCO,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,up,1303,Electrical Industries,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,up,1321,East Pipes,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,up,2081,Alkhorayef Water and Power,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,down,3050,Southern Province Cement,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,up,4050,SASCO,https://www.argaam.com/en/article/articledetail/id/1755637,https://www.argaam.com/en/article/articledetail/id/1750290,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,up,4162,Almunajem Foods,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,up,4291,NCLE (National Company for Learning and Education),https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,up,4322,Retal Urban Development,https://www.argaam.com/en/article/articledetail/id/1755637,https://www.argaam.com/en/article/articledetail/id/1750290,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,up,4340,Al Rajhi REIT,https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,up,7040,Etihad Atheeb (GO),https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,up,7200,MIS (Al Moammar),https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+FTSE,2024-09,2024-08-23,2024-09-19,small,up,7204,2P (Perfect Presentation),https://www.argaam.com/ar/article/articledetail/id/1750289,https://www.argaam.com/ar/article/articledetail/id/1755621,yes,no
+MSCI,2024-11,2024-11-06,2024-11-25,small,delete,1183,SHL Finance (Saudi Home Loans),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1767438,yes,yes
+MSCI,2024-11,2024-11-06,2024-11-25,small,add,1834,Saudi Manpower Solutions (SMASCO),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1767438,yes,yes
+MSCI,2024-11,2024-11-06,2024-11-25,small,add,2084,Miahona,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1767438,yes,yes
+MSCI,2024-11,2024-11-06,2024-11-25,small,delete,3002,Najran Cement,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1767438,yes,yes
+MSCI,2024-11,2024-11-06,2024-11-25,small,add,3092,Riyadh Cement,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1767438,yes,yes
+MSCI,2024-11,2024-11-06,2024-11-25,small,add,8313,Rasan Information Technology,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov24_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1767438,yes,yes
+FTSE,2024-12,2024-12-09,2024-12-19,micro,add,1834,SMASCO,https://www.argaam.com/en/article/articledetail/id/1774849,,yes,no
+FTSE,2024-12,2024-12-09,2024-12-19,micro,add,2084,Miahona,https://www.argaam.com/en/article/articledetail/id/1774849,,yes,no
+FTSE,2024-12,2024-12-09,2024-12-19,micro,add,4143,TALCO,https://www.argaam.com/en/article/articledetail/id/1774849,,yes,no
+FTSE,2024-12,2024-12-09,2024-12-19,mid,add,4017,Fakeeh Care,https://www.argaam.com/en/article/articledetail/id/1774849,,yes,yes
+MSCI,2025-02,2025-02-11,2025-02-27,small,down,2330,Advanced Petrochemical,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1789342,yes,yes
+MSCI,2025-02,2025-02-11,2025-02-27,small,add,4165,Al Majed for Oud,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1789342,yes,yes
+MSCI,2025-02,2025-02-11,2025-02-27,small,down,7030,Mobile Telecommunications Co Saudi Arabia (Zain KSA),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1789342,yes,yes
+MSCI,2025-02,2025-02-11,2025-02-27,standard,delete,2083,Power and Water Utility Co for Jubail and Yanbu (Marafiq),https://app2.msci.com/eqb/gimi/stdindex/MSCI_Feb25_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1789342,yes,yes
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,1304,Al Yamamah Steel,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,1320,Saudi Steel Pipe,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,1831,Maharah,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,2120,Saudi Advanced Industries (SAIC),https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,2170,Alujain,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,2190,SISCO,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,2200,Arabian Pipes,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,2281,Tanmiah Food,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,2283,First Mills,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,2284,Modern Mills,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,2300,Saudi Paper,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,2320,Al-Babtain Power,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,down,3002,Najran Cement,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,down,3004,Northern Region Cement,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,3092,Riyadh Cement,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,4012,Thob Al Aseel,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,4016,Avalon Pharma,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,down,4080,Sinad Holding,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,4110,Batic,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,4192,Alsaif Gallery,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,4261,Theeb Rent a Car,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,4262,Lumi Rental,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,4290,Alkhaleej Training,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,4292,Ataa Educational,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,4320,Alandalus Property,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,4323,Sumou Real Estate,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,4342,Jadwa REIT Saudi,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,4350,Alistithmar REIT,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,down,6002,Herfy,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,6014,Alamar Foods,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,6070,Al-Jouf Agricultural,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,8030,MEDGULF,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,micro,add,8060,Walaa Insurance,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,mid,up,4020,Al Akaria (Saudi Real Estate),https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+FTSE,2025-03,2025-02-24,2025-03-20,small,add,8200,Saudi Re,https://www.argaam.com/en/article/articledetail/id/1792720,https://www.argaam.com/en/article/articledetail/id/1798859,yes,no
+MSCI,2025-05,2025-05-13,2025-05-29,small,add,2381,Arabian Drilling,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1813534,yes,yes
+MSCI,2025-05,2025-05-13,2025-05-29,small,add,4018,Almoosa Health,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1813534,yes,yes
+MSCI,2025-05,2025-05-13,2025-05-29,small,delete,4080,Sinad Holding,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1813534,yes,yes
+MSCI,2025-05,2025-05-13,2025-05-29,small,add,4083,United International Holding (Tasheel),https://app2.msci.com/eqb/gimi/smallcap/MSCI_May25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1813534,yes,yes
+MSCI,2025-05,2025-05-13,2025-05-29,small,add,4193,Nice One Beauty Digital Marketing,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1813534,yes,yes
+MSCI,2025-05,2025-05-13,2025-05-29,small,add,4310,Knowledge Economic City,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1813534,yes,yes
+MSCI,2025-05,2025-05-13,2025-05-29,small,delete,6002,Herfy Food Services,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1813534,yes,yes
+MSCI,2025-05,2025-05-13,2025-05-29,small,delete,6070,Al-Jouf Agricultural Development,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1813534,yes,yes
+MSCI,2025-05,2025-05-13,2025-05-29,standard,add,4100,Makkah Construction and Development,https://app2.msci.com/eqb/gimi/stdindex/MSCI_May25_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1813534,yes,yes
+MSCI,2025-05,2025-05-13,2025-05-29,standard,add,4250,Jabal Omar Development,https://app2.msci.com/eqb/gimi/stdindex/MSCI_May25_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1813534,yes,yes
+FTSE,2025-06,2025-05-26,2025-06-19,micro,add,1835,Tamkeen Human Resources,https://www.argaam.com/en/article/articledetail/id/1816494,https://www.arabnews.com/node/2602198/business-economy,yes,no
+FTSE,2025-06,2025-05-26,2025-06-19,micro,add,2285,Arabian Mills,https://www.argaam.com/en/article/articledetail/id/1816494,https://www.arabnews.com/node/2602198/business-economy,yes,no
+FTSE,2025-06,2025-05-26,2025-06-19,micro,add,2286,Fourth Milling (MC4),https://www.argaam.com/en/article/articledetail/id/1816494,https://www.arabnews.com/node/2602198/business-economy,yes,no
+FTSE,2025-06,2025-05-26,2025-06-19,micro,add,4083,United International Holding (Tasheel),https://www.argaam.com/en/article/articledetail/id/1816494,https://www.arabnews.com/node/2602198/business-economy,yes,no
+FTSE,2025-06,2025-05-26,2025-06-19,micro,add,4193,Nice One,https://www.argaam.com/en/article/articledetail/id/1816494,https://www.arabnews.com/node/2602198/business-economy,yes,no
+FTSE,2025-06,2025-05-26,2025-06-19,mid,add,4165,Al Majed for Oud,https://www.argaam.com/en/article/articledetail/id/1816494,https://www.arabnews.com/node/2602198/business-economy,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,add,2083,Power and Water Utility Co for Jubail and Yanbu (Marafiq),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,add,2240,Zamil Industrial Investment (now Advanced Building Industries),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,down,2250,Saudi Industrial Investment Group (SIIG),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,delete,2281,Tanmiah Food,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,down,2350,Saudi Kayan Petrochemical,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,delete,3004,Northern Region Cement,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,delete,4012,Thob Al Aseel,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,add,4017,Dr. Soliman Abdel Kader Fakeeh Hospital (Fakeeh Care),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,delete,4081,Nayifat Finance,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,add,4084,Derayah Financial,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,add,4090,Taiba Investments,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,add,4240,"Fawaz Alhokair (Cenomi Retail, now AFG International)",https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,delete,6001,Halwani Bros,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+MSCI,2025-08,2025-08-07,2025-08-26,small,delete,6014,Alamar Foods,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1834525,yes,yes
+FTSE,2025-09,2025-08-23,2025-09-18,micro,add,2110,Saudi Cable,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,no
+FTSE,2025-09,2025-08-23,2025-09-18,micro,add,2287,Entaj,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,no
+FTSE,2025-09,2025-08-23,2025-09-18,micro,down,4040,SAPTCO,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,no
+FTSE,2025-09,2025-08-23,2025-09-18,micro,add,4144,Raoom Trading,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,no
+FTSE,2025-09,2025-08-23,2025-09-18,micro,add,4310,Knowledge Economic City,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,no
+FTSE,2025-09,2025-08-23,2025-09-18,micro,add,4324,Banan Real Estate,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,no
+FTSE,2025-09,2025-08-23,2025-09-18,micro,add,6016,Burgerizzr (Shatirah House),https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,no
+FTSE,2025-09,2025-08-23,2025-09-18,micro,delete,8260,Gulf General Insurance,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,no
+FTSE,2025-09,2025-08-23,2025-09-18,mid,add,4090,Taiba Investments,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,yes
+FTSE,2025-09,2025-08-23,2025-09-18,mid,add,4100,Makkah Construction,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,yes
+FTSE,2025-09,2025-08-23,2025-09-18,mid,add,4250,Jabal Omar,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,yes
+FTSE,2025-09,2025-08-23,2025-09-18,mid,add,4325,Umm Al Qura / Masar,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,yes
+FTSE,2025-09,2025-08-23,2025-09-18,mid,down,8210,Bupa Arabia,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,yes
+FTSE,2025-09,2025-08-23,2025-09-18,small,add,4084,Derayah Financial,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,yes
+FTSE,2025-09,2025-08-23,2025-09-18,small,add,6017,Jahez,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,yes
+FTSE,2025-09,2025-08-23,2025-09-18,small,add,8313,Rasan,https://www.argaam.com/en/article/articledetail/id/1838294,https://www.argaam.com/en/article/articledetail/id/1844037,yes,yes
+MSCI,2025-11,2025-11-05,2025-11-24,small,delete,2120,Saudi Advanced Industries (SAIC),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov25_SCPublicList.pdf,https://enterpriseam.com/ksa/2025/11/10/three-saudi-companies-dropped-from-msci-global-standard-indexes-in-latest-rebalancing/,yes,yes
+MSCI,2025-11,2025-11-05,2025-11-24,small,add,4019,Specialized Medical Company (SMC),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1856348,yes,yes
+MSCI,2025-11,2025-11-05,2025-11-24,small,delete,4040,Saudi Public Transport (SAPTCO),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1856348,yes,yes
+MSCI,2025-11,2025-11-05,2025-11-24,small,add,4264,Flynas,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1856348,yes,yes
+MSCI,2025-11,2025-11-05,2025-11-24,small,delete,4320,Alandalus Property,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1856348,yes,yes
+MSCI,2025-11,2025-11-05,2025-11-24,small,delete,8030,Mediterranean and Gulf Insurance (Medgulf),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1856348,yes,yes
+MSCI,2025-11,2025-11-05,2025-11-24,small,delete,8060,Walaa Cooperative Insurance,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1856348,yes,yes
+MSCI,2025-11,2025-11-05,2025-11-24,small,down,8230,Al Rajhi Company for Cooperative Insurance (Al Rajhi Takaful),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov25_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1856348,yes,yes
+MSCI,2025-11,2025-11-05,2025-11-24,standard,delete,2223,Saudi Aramco Base Oil (Luberef),https://app2.msci.com/eqb/gimi/stdindex/MSCI_Nov25_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1856348,yes,yes
+MSCI,2025-11,2025-11-05,2025-11-24,standard,delete,4164,Nahdi Medical,https://app2.msci.com/eqb/gimi/stdindex/MSCI_Nov25_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1856348,yes,yes
+FTSE,2025-12,2025-12-04,2025-12-18,micro,add,1323,United Carton Industries (UCIC),https://www.argaam.com/en/article/articledetail/id/1863716,https://www.argaam.com/ar/article/articledetail/id/1863689,yes,no
+FTSE,2025-12,2025-12-04,2025-12-18,micro,add,4019,SMC (Specialized Medical),https://www.argaam.com/en/article/articledetail/id/1863716,https://www.argaam.com/ar/article/articledetail/id/1863689,yes,no
+FTSE,2025-12,2025-12-04,2025-12-18,micro,add,6018,Sport Clubs,https://www.argaam.com/en/article/articledetail/id/1863716,https://www.argaam.com/ar/article/articledetail/id/1863689,yes,no
+FTSE,2025-12,2025-12-04,2025-12-18,mid,add,4264,flynas,https://www.argaam.com/en/article/articledetail/id/1863716,https://www.argaam.com/ar/article/articledetail/id/1863689,yes,yes
+MSCI,2026-02,2026-02-10,2026-02-26,small,delete,1202,Middle East Paper (MEPCO),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1879468,yes,yes
+MSCI,2026-02,2026-02-10,2026-02-26,small,delete,2170,Alujain,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1879468,yes,yes
+MSCI,2026-02,2026-02-10,2026-02-26,small,down,2310,Sahara International Petrochemical (Sipchem),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1879468,yes,yes
+MSCI,2026-02,2026-02-10,2026-02-26,small,add,2380,Rabigh Refining and Petrochemical (Petro Rabigh),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1879468,yes,yes
+MSCI,2026-02,2026-02-10,2026-02-26,small,delete,3003,City Cement,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1879468,yes,yes
+MSCI,2026-02,2026-02-10,2026-02-26,small,down,4004,Dallah Healthcare,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1879468,yes,yes
+MSCI,2026-02,2026-02-10,2026-02-26,small,add,4164,Nahdi Medical,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1879468,yes,yes
+MSCI,2026-02,2026-02-10,2026-02-26,small,delete,4193,Nice One Beauty Digital Marketing,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1879468,yes,yes
+MSCI,2026-02,2026-02-10,2026-02-26,small,down,4210,Saudi Research and Media Group (SRMG),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1879468,yes,yes
+MSCI,2026-02,2026-02-10,2026-02-26,small,delete,4323,Sumou Real Estate,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Feb26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1879468,yes,yes
+FTSE,2026-03,2026-02-20,2026-03-24,micro,down,1202,MEPCO,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,micro,down,3003,City Cement,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,micro,add,4070,Tihama,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,micro,add,4145,OGC (Obeikan Glass),https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,micro,down,4162,Almunajem Foods,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,micro,add,4194,Build Station (Marketing Home Group),https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,micro,add,4326,Al Majdiah (Dar Al Majed),https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,micro,delete,6012,Raydan,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,micro,add,7211,Saudi Azm,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,micro,delete,8190,UCA (United Cooperative Assurance),https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,micro,delete,8311,Saudi Enaya,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,mid,up,1303,Electrical Industries,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,mid,down,7202,Solutions by stc,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,small,down,1830,Leejam,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,small,down,3020,Yamama Cement,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,small,down,3030,Saudi Cement,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,small,down,3040,Qassim Cement,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,small,down,4001,Al Othaim Markets,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,small,down,4020,Al Akaria (Saudi Real Estate),https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,small,down,4161,BinDawood,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+FTSE,2026-03,2026-02-20,2026-03-24,small,down,4220,Emaar EC,https://www.argaam.com/en/article/articledetail/id/1882522,https://www.argaam.com/en/article/articledetail/id/1890237,yes,no
+MSCI,2026-05,2026-05-12,2026-05-21,small,delete,1834,Saudi Manpower Solutions (SMASCO),https://app2.msci.com/eqb/gimi/smallcap/MSCI_May26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1905154,derived,yes
+MSCI,2026-05,2026-05-12,2026-05-21,small,delete,3080,Eastern Province Cement,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1905154,derived,yes
+MSCI,2026-05,2026-05-12,2026-05-21,small,delete,4240,AFG International (formerly Cenomi Retail),https://app2.msci.com/eqb/gimi/smallcap/MSCI_May26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1905154,derived,yes
+MSCI,2026-05,2026-05-12,2026-05-21,small,delete,4261,Theeb Rent A Car,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1905154,derived,yes
+MSCI,2026-05,2026-05-12,2026-05-21,small,delete,4262,Lumi Rental,https://app2.msci.com/eqb/gimi/smallcap/MSCI_May26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1905154,derived,yes
+MSCI,2026-05,2026-05-12,2026-05-21,small,delete,7204,Perfect Presentation for Commercial Services (2P),https://app2.msci.com/eqb/gimi/smallcap/MSCI_May26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1905154,derived,yes
+FTSE,2026-06,2026-05-24,2026-06-18,micro,add,4147,CGS (Consolidated Grunenfelder Saady),https://www.argaam.com/en/article/articledetail/id/1908344,https://www.argaam.com/en/article/articledetail/id/1913654,yes,no
+FTSE,2026-06,2026-05-24,2026-06-18,micro,add,4265,Cherry Trading,https://www.argaam.com/en/article/articledetail/id/1908344,https://www.argaam.com/en/article/articledetail/id/1913654,yes,no
+FTSE,2026-06,2026-05-24,2026-06-18,micro,add,4327,Alramz Real Estate,https://www.argaam.com/en/article/articledetail/id/1908344,https://www.argaam.com/en/article/articledetail/id/1913654,yes,no
+FTSE,2026-06,2026-05-24,2026-06-18,micro,add,6019,Almasar Alshamil Education,https://www.argaam.com/en/article/articledetail/id/1908344,https://www.argaam.com/en/article/articledetail/id/1913654,yes,no
+MSCI,2026-08,2026-08-12,2026-08-31,small,down,1020,Bank AlJazira,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1928999,yes,yes
+MSCI,2026-08,2026-08-12,2026-08-31,small,down,1111,Saudi Tadawul Group Holding,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1928999,yes,yes
+MSCI,2026-08,2026-08-12,2026-08-31,small,delete,2084,Miahona,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1928999,yes,yes
+MSCI,2026-08,2026-08-12,2026-08-31,small,delete,2240,Advanced Building Industries (formerly Zamil Industrial),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1928999,yes,yes
+MSCI,2026-08,2026-08-12,2026-08-31,small,delete,2284,Modern Mills,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1928999,yes,yes
+MSCI,2026-08,2026-08-12,2026-08-31,small,delete,2380,Rabigh Refining and Petrochemical (Petro Rabigh),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1928999,yes,yes
+MSCI,2026-08,2026-08-12,2026-08-31,small,down,4002,Mouwasat Medical Services,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1928999,yes,yes
+MSCI,2026-08,2026-08-12,2026-08-31,small,delete,4016,Middle East Pharmaceutical Industries (Avalon Pharma),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1928999,yes,yes
+MSCI,2026-08,2026-08-12,2026-08-31,small,down,4263,SAL Saudi Logistics Services,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1928999,yes,yes
+MSCI,2026-08,2026-08-12,2026-08-31,small,delete,4292,Ataa Educational,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1928999,yes,yes
+MSCI,2026-08,2026-08-12,2026-08-31,small,delete,4342,Jadwa REIT Saudi Fund,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Aug26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1928999,yes,yes
+MSCI,2026-08,2026-08-12,2026-08-31,standard,delete,7202,Arabian Internet and Communications Services (solutions by stc),https://app2.msci.com/eqb/gimi/stdindex/MSCI_Aug26_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1928999,yes,yes
+FTSE,2026-09,2026-08-23,2026-09-17,micro,add,1324,Saleh Al Rashed & Sons,https://www.cnbcarabia.com/156024/2026/23/08/,,yes,no
+FTSE,2026-09,2026-08-23,2026-09-17,micro,add,2288,Nofoth Food Products,https://www.cnbcarabia.com/156024/2026/23/08/,,yes,no
+FTSE,2026-09,2026-08-23,2026-09-17,micro,add,4021,Canadian Medical Center (CMCER),https://www.cnbcarabia.com/156024/2026/23/08/,https://www.argaam.com/en/article/articledetail/id/1931258,yes,no
+FTSE,2026-09,2026-08-23,2026-09-17,micro,add,4146,Gas Arabian Services,https://www.cnbcarabia.com/156024/2026/23/08/,https://www.argaam.com/en/article/articledetail/id/1931258,yes,no
+FTSE,2026-09,2026-08-23,2026-09-17,micro,add,4148,Alwasail Industrial,https://www.cnbcarabia.com/156024/2026/23/08/,https://www.argaam.com/en/article/articledetail/id/1931258,yes,no
+FTSE,2026-09,2026-08-23,2026-09-17,micro,delete,4160,Thimar Development,https://www.cnbcarabia.com/156024/2026/23/08/,,yes,no
+FTSE,2026-09,2026-08-23,2026-09-17,micro,down,7204,2P (Perfect Presentation),https://www.cnbcarabia.com/156024/2026/23/08/,https://www.argaam.com/en/article/articledetail/id/1931258,yes,no
+FTSE,2026-09,2026-08-23,2026-09-17,micro,delete,8150,ACIG (Allied Cooperative Insurance),https://www.cnbcarabia.com/156024/2026/23/08/,,yes,no
+FTSE,2026-09,2026-08-23,2026-09-17,mid,up,8313,Rasan,https://www.cnbcarabia.com/156024/2026/23/08/,https://www.argaam.com/en/article/articledetail/id/1931258,yes,yes
+FTSE,2026-09,2026-08-23,2026-09-17,small,down,4071,Al Arabia (Arabian Contracting Services),https://www.cnbcarabia.com/156024/2026/23/08/,https://www.argaam.com/en/article/articledetail/id/1931258,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,1302,Bawan,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,1831,Maharah Human Resources,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,2040,Saudi Ceramic,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,2300,Saudi Paper Manufacturing,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,3010,Arabian Cement,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,3060,Yanbu Cement,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,3092,Riyadh Cement,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,4009,Middle East Healthcare (Saudi German Health),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,4071,Arabian Contracting Services (Al Arabia),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,4083,United International Holding (Tasheel),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,down,4100,Makkah Construction and Development,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,add,4142,Riyadh Cables Group,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,4192,Al-Saif Stores (Alsaif Gallery),https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,4340,Al Rajhi REIT Fund,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,small,delete,6017,Jahez International,https://app2.msci.com/eqb/gimi/smallcap/MSCI_Nov26_SCPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+MSCI,2026-11,2026-11-11,2026-11-30,standard,delete,2382,ADES Holding,https://app2.msci.com/eqb/gimi/stdindex/MSCI_Nov26_STPublicList.pdf,https://www.argaam.com/en/article/articledetail/id/1957578,yes,yes
+FTSE,2026-12,2026-12-02,2026-12-17,micro,add,7205,Dar AlBalad for Business Solutions (DBS),https://www.argaam.com/en/article/articledetail/id/1961764,https://research.ftserussell.com/products/index-notices/home/getnotice/?id=2622726,yes,no

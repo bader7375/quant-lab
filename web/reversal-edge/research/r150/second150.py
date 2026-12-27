@@ -49,7 +49,7 @@ def rule(w, late=0, first=-5, last=0, sell_close=True, keep=lambda r: r["complet
 w = world(); T = rule(w); L = rule(w, late=1); since = lambda T, d="2023-01-01": [x for x in T if x[0] >= d]; O = {"rule 2020-26": result(T), "rule since 2023": result(since(T)), "0.8% 2020-26": result(T, .008), "0.8% since 2023": result(since(T), .008), "one session late": result(L), "one session late, since 2023": result(since(L)), "without 2024": result([x for x in T if x[0][:4] != "2024"])}
 O["sold at the next open"] = result(rule(w, last=1, sell_close=False)); O["the five sessions after"] = result(rule(w, first=1, last=6, sell_close=False)); O["deleted, the five sessions after"] = result(rule(w, first=1, last=6, sell_close=False, keep=lambda r: r["action"] == "delete" and r["segment"] in ("standard", "small", "large", "mid")))
 B = []; at = {d: i for i, d in enumerate(w["day"])}
-for d in sorted({r["index_day"] for r in rows if r["index_day"] in at}):                                    # part B
+for d in sorted({r["index_day"] for r in csv.DictReader(open(os.path.join(HERE, "indexdays150.csv"), encoding="utf-8")) if r["index_day"] in at}):      # part B: every index day of both families
     x = at[d]
     if x + 6 >= len(w["day"]): continue
     p, q = w["f"].iloc[x - 1], w["c"].iloc[x]; r = (q / p - 1).where((np.log(q / p)).abs() <= .25); g = w["ok"].iloc[x - 1] & r.notna(); avg = r[g].mean()
