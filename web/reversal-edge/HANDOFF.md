@@ -141,7 +141,9 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 | **"Hot, wait one session"**: a share that jumped on heavy trading is cheaper a day later | 148 | True for nineteen years (0.38 to 0.47 points), 0.23 in 2020-26, 0.00 since 2023 |
 | **The free-share crowd**: buy five sessions before the meeting, sell on its morning | 149 | +1.74% a trade in 2013-19, +0.23% in 2020-26, -0.52% since 2023. What stayed: in the week after the shares are cut, 71 of 100 fell |
 | Stopped by the boss without an exam: a gauge for stormy evenings; the night before results; a bought option instead of the share; buying a promise back when its line breaks; selling "the wobble, not the crash"; the Saudi share that falls to its limit alone; new listings from day four; "money is back" with more signs | - | Reasons card by card in `research/team26/boss.md` and on the page (Proof > Ideas > Six analysts, one boss) |
-| Waiting for data: gold, silver, oil and bond options (no real quotes here); the jump on results day (needs new years); buying what index funds dumped | - | see `research/team26/README.md` |
+| **Before the index funds must buy**: a share that joins an MSCI or FTSE index, bought five sessions before the day the funds must buy, sold to them at that close | 150 | The push is real: +2.40 points over the average share (t 3.0), since 2023 +2.52 (t 2.3). But the market itself fell around 18 of the 31 index days: +1.05% after costs with t 1.2 (2.5 was asked), and one day made 33% of it. A share is better not bought right after it joined: 62 of 100 fell in the next five sessions |
+| **Buying what the index funds had just dumped**, held five sessions | 150 | -0.98% a trade in 2020-26, -0.65% since 2023; worst fall 21.5 |
+| Waiting for data: gold, silver, oil and bond options (no real quotes here); the jump on results day (needs new years) | - | see `research/team26/README.md` |
 
 **Running mistakes not to repeat:**
 - **Yahoo can drop a stock's past.** A refresh overwrote PSNL's history on 2026-12-03, and there was no other copy. `fetch_us.py`
@@ -189,6 +191,10 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 - **The gap between bid and ask decides.** It takes 6% to 12% of an option's price; the forecast's best sorting brought 3.6 for each 100 of expected move (round 142).
 - **Saudi money jumps by itself** after long holidays and on the days on which index funds trade (up to 11 times the usual money). A sign built on traded money must leave these evenings out.
 - **Habits of a crowd fade.** Hot shares (r148) and free shares (r149) paid for years and stopped around 2022. Old practice years say little about them; ask for the years since 2023 every time.
+- **Beating the average share is not yet money.** The shares that join an index beat the average share by 2.4 points in a week (r150), but a buyer also carries the market, and that fell around 18 of 31 index days. Nothing here can be sold short, so ask for both: money after costs, and the average share.
+- **The Saudi price file has holes.** Prices for fewer than 60 of 100 shares on 27 February 2020, 30 November and 1 December 2022, 17 September 2023, 30 May 2024 and 28 January 2025; partly missing on 4 March 2020, 2 December 2021, 21 August 2022, 29 March and 8 June 2023, 29 January and 23 April 2025; whole sessions missing, for example 6, 7, 9, 12, 13 and 19 March 2023, 2 June 2024 and 20 March 2025.
+  Yahoo's monthly record repeats the day before on such days, so it cannot fill them. A rule about one named day must say before its exam what it does with a hole.
+- **A list of events needs a proof that it is complete.** For round 150 a review counts only when the number of new names in the list equals a number stated by a second source: 28 of 28 MSCI reviews, 16 of 28 FTSE reviews. The proof was made before any price was opened.
 - **Practice results that come from the shares of a file made today are too good.** The old Saudi files hold only companies that stayed listed.
 - **Bad outcomes come together.** Ten floors that hold 90 of 100 times each are not ten bets. Never show one success rate without the one for a hard fall of the market.
 - **One wrong price can make a year:** DHY +903% in a day (ten shares put together). Every new price file needs a jump check before the numbers are read.
@@ -218,7 +224,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
     stock model alone; what the map's colours rest on). The night of 24 December: `research/r123/RESULTS.md` (the January rebound), `r124` (the whole account part by
     part), `r114` (the discount rebound), `r129` (the yearly payout climb). The US side of the map: `research/r135/RESULTS.md` (what may be shown and why), `r131` to `r134` (what failed). US options: `research/r136/RESULTS.md` (the forecast), `research/r137/RESULTS.md` (why selling does not pay), `r138` to `r143` (the other eight ways; `r139` is the nearest miss), `r144` (**the joined forecast, passed**), `r145` to `r150` (the team's ideas), `research/team26/` (the team's reports and the boss's verdict).
 - **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
-  - Its page is version `1798349579-8586` (27 Dec 2026, the class "Saudi short", the better US options, the team's cards), built from `fable/terminal/src/` by `python3 build.py` (never edit
+  - Its page is version `1798352235-fa0a` (27 Dec 2026, the class "Saudi short" with the index days, the better US options, the team's cards), built from `fable/terminal/src/` by `python3 build.py` (never edit
     `fable/terminal/reversal-edge-fable.html` by hand). Update it with the claude-artifacts publish tools and that version as the base.
   - Screens: **Today**, **Stocks** (Saudi and US 200: Map | Blocks | List | Companies; Saudi short: Tomorrow | Trades | Proof | Ideas, link `#stocks-short`; US options: Find (Picture, List) | My risk | Proof (before and after, "Does selling pay?", "What earns?") | How, link `#stocks-options`), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
     rule, the mixer), **Proof** (Tests | Ideas | Storms | Leaders | Choices | Record), and four pages opened from Strategies: **Build your account** (`#account`), **The January rebound** (`#january`),
@@ -236,7 +242,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   - `lab/january` (version 3, final for this winter): 21 winters, the exam, and the list of 40 funds for Mon 28 Dec. Made by `fable/january.py fetch | list` (proof numbers: `january_proof.json`, from
     `research/r123/doc123.py`). Its field `paper` is empty: nothing is started (`START = None` in `january.py`).
   - `lab/discount` (version 1): the discount rebound's exam and trades (`fable/discount.py`, `FIRST = None`: not started). `lab/whole` (version 1): 176 accounts for "Build your account"
-    (`research/r124/account124.py`). `lab/ideas` (version 5): the ideas since 24 December, the team's 19 cards and the payout climb (`fable/ideas.py`; it refuses to write a number that does not stand in its round's results).
+    (`research/r124/account124.py`). `lab/ideas` (version 6): the ideas since 24 December, the team's 19 cards and the payout climb (`fable/ideas.py`; it refuses to write a number that does not stand in its round's results).
   - `lab/usiv` (version 1, evening of 24 Dec 2026): what option prices expect for 115 of the 198 US shares, for the joined forecast. Made by `research/r144/page144.py iv` from DoltHub. **Nothing renews it yet:** after five sessions (about 5 January 2027) the page goes back to formula A by itself
     and says so. The cure is decision f below.
   - Always re-read the versions from a listing before writing. `prefs/*` are the user's own bookmarks: leave them.
@@ -276,7 +282,7 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 
 ### The Saudi short class (rounds 100-103 and 146-150, 27 December 2026; paper only)
 - **What it shows** (`#stocks-short`): "Do nothing with real money" as long as no rule has passed; what the relief rule does on paper (its three shares, evening by evening against past trades); what close tomorrow would wake it; every trade since 2004; the proof by years; the tested ideas, each with
-  practice against exam years, and the week after free shares. One visual code: dashed = on paper, green = proven, struck through = stopped.
+  practice against exam years, the week after free shares, and what shares do around the day they join an index. One visual code: dashed = on paper, green = proven, struck through = stopped.
 - **The one rule on trial:** Relief day, 10 sessions (`relief10`, round 102, watched since 17 December 2026; `relief10s` at half size). The average trade after 0.4%: +3.8% in 2013-19, +2.6% in 2020-26, +1.3% since 2023, but those years are not evidence, they were used to choose it. Review at 30 closed trades or on 31 December 2027.
   On paper now: 6017, 3008 and 4270, bought at the open of 21 December 2026, sold at the open of 4 January 2027.
 - **The code:** `495-ssnumbers.js` (written by `fable/short_page.py`, never by hand; `short_page.py tests` renews only the outcomes of the rounds), `496-ssview.js` (the screen). It reads the documents `fable/s_short_*`, `chart/*` and `fable/latest`, which the 16:55 refresh writes: no new document, no new task.
