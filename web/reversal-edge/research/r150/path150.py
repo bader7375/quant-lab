@@ -12,6 +12,7 @@ def path(p, E, a, b):
     for j, x, r in E:
         if x - BEFORE < 1 or x + AFTER >= len(p.dates) or not (np.datetime64(a) <= p.dates.values[x] <= np.datetime64(b)): continue
         w = slice(x - BEFORE, x + AFTER + 1); f = p.F[w, j]
+        if I.holes(p)[x] and not np.isfinite(p.C[x, j]): continue
         if not np.isfinite(f).all() or np.abs(np.diff(np.log(f))).max() > .25: continue
         z = x + ZERO; e = p.el[z] & np.isfinite(p.F[w]).all(0); m = p.F[w][:, e] / p.F[z, e] - 1; m = np.where(np.abs(m) < .6, m, np.nan); D.setdefault(x, []).append(100 * (f / p.F[z, j] - 1 - np.nanmean(m, 1)))
     M = np.array([np.mean(v, 0) for v in D.values()]); return dict(days=len(M), shares=sum(map(len, D.values())), path=[round(float(v), 2) for v in M.mean(0)], up=[int(round(100 * float(v))) for v in (M > 0).mean(0)]) if len(M) > 3 else dict(days=len(M))

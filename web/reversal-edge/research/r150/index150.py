@@ -26,12 +26,19 @@ def events(p, L, families=("MSCI", "FTSE"), actions=("add", "up"), segments=("st
     return keep, miss
 
 
+def holes(p):
+    """sessions for which our price file has prices for fewer than 60 of 100 shares that had one in the five sessions before: a hole in the file, not a halt of the market"""
+    if not hasattr(p, "hole"): h = np.isfinite(p.C); p.hole = h.sum(1) < .6 * pd.DataFrame(h).rolling(6, min_periods=1).max().values.sum(1)
+    return p.hole
+
+
 def trades(p, E, first=-B4, last=0, sell="close", cost=.004, late=0, liquid=False, start=None):
     """one row a share and index day. The average share: all easily traded shares from the same open to the same close (or open)."""
-    T = len(p.dates); L = []; why = dict(edge=0, notice=0, no_open=0, locked=0, broken=0, too_small=0)
+    T = len(p.dates); L = []; H = holes(p); why = dict(edge=0, hole=0, notice=0, no_open=0, locked=0, broken=0, too_small=0)
     for j, x, r in E:
         n0 = getattr(r, "notice", None); i0 = x + first + late if start is None else int(np.searchsorted(p.dates.values, np.datetime64(n0), side="right")); k = x + last + (1 if sell == "open" else 0)
         if i0 < 1 or k >= T or i0 > k: why["edge"] += 1; continue
+        if H[x] and not np.isfinite(p.C[x, j]): why["hole"] += 1; continue                                # no closing price on the index day because the file has a hole: not judged
         if isinstance(n0, str) and n0 and np.datetime64(n0) >= p.dates.values[i0]: why["notice"] += 1; continue
         if liquid and not p.el[i0 - 1, j]: why["too_small"] += 1; continue
         o0 = p.O[i0, j]

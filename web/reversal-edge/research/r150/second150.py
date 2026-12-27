@@ -7,7 +7,7 @@ rows = [r for r in csv.DictReader(open(os.path.join(HERE, "list150.csv"), encodi
 
 def world(last=None):
     c = S["PC"].astype(float); c = c.where(c > 0); c = c.loc[:last] if last else c; o = S["O"].reindex(index=c.index, columns=c.columns).astype(float); o = o.where((o > 0) & c.notna()); v = S["VAL"].reindex(index=c.index, columns=c.columns).astype(float); usual = v.rolling(60, min_periods=20).median()
-    ok = S["elig"].reindex(index=c.index, columns=c.columns).fillna(False).astype(bool) & (usual >= 3e6) & c.notna(); return dict(c=c, o=o, v=v.fillna(0), usual=usual, ok=ok, f=c.ffill(), day=[str(d.date()) for d in c.index], who={str(k).split("~")[0].split(".")[0]: k for k in reversed(c.columns)})
+    ok = S["elig"].reindex(index=c.index, columns=c.columns).fillna(False).astype(bool) & (usual >= 3e6) & c.notna(); return dict(c=c, o=o, v=v.fillna(0), usual=usual, ok=ok, f=c.ffill(), hole=c.notna().sum(axis=1) < .6 * c.ffill(limit=5).notna().sum(axis=1), day=[str(d.date()) for d in c.index], who={str(k).split("~")[0].split(".")[0]: k for k in reversed(c.columns)})
 
 
 def one(w, code, at, buy, sell_close, late=0):
@@ -39,7 +39,9 @@ def rule(w, late=0, first=-5, last=0, sell_close=True, keep=lambda r: r["complet
         if not keep(r) or r["index_day"] not in at: continue
         x = at[r["index_day"]]; b = x + first + late
         if (x, r["code"]) in seen or x + last >= len(w["day"]) or (r["notice"] and r["notice"] >= w["day"][max(b, 0)]): continue
-        seen.add((x, r["code"])); q = one(w, r["code"], x + last, x + first, sell_close, late)
+        seen.add((x, r["code"]))
+        if w["hole"].iloc[x] and r["code"] in w["who"] and pd.isna(w["c"][w["who"][r["code"]]].iloc[x]): continue      # a hole in the price file on the index day
+        q = one(w, r["code"], x + last, x + first, sell_close, late)
         if q: T.append((w["day"][x], *q))
     return T
 
