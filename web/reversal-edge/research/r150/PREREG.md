@@ -42,6 +42,8 @@ All shares of one index day are one test: one number a day. All lines are needed
 
 **Reported in any case:** every year; 0.8%; a session late; bought 3, 7 and 10 sessions before, and at the first open after the notice; sold at the open of the index day, and at the next open after it; the five sessions after; MSCI and FTSE apart; standard and small cap apart; new names and moved up; easily traded shares only; early entries; when the average share rose or fell; the shares that were deleted, before and after; a cut-data test; a second calculation written apart.
 
+**A picture, no rule (`path150.py`, run only after the exam):** the average path of these shares from ten sessions before the index day to ten after, less the average share. Nothing on it may become a rule on these years.
+
 **Part B, card 2 of the same analyst, "Buy what the index funds dumped", opened with it because the days are the same.** On the evening of every index day (MSCI and FTSE, complete list or not): easily traded shares with three times their usual money and a close at least 1.5 points weaker than the average share that day. Buy at the next open, sell at the open five sessions later. The same lines 0 to 6. The head of research gave it 6 in 100.
 
 **If a part passes:** a dashed card "on paper" in the class Saudi short, with the next index day, after the user's yes. No real money before 30 more trades on paper. **If it fails:** the page says "tested, failed", and there is no second version on 2020-26.

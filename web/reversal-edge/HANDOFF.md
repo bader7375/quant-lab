@@ -428,8 +428,8 @@ The user answered on 2026-12-25: **"Keep these pending ask me later."** So none 
 
 - **f. (PENDING 32, asked for the first time on 2026-12-25) The report days of the US options page with the 07:20 morning update.** Today the page guesses each next report from last year's. With a yes: a small program (not written yet) asks `data.sec.gov` for the newest report days of the 165 companies that have some, and changes only
   those days in `lab/usopt`; the formula stays frozen. Check first that the morning task's environment may reach `data.sec.gov`. It goes well together with e (the same change of the same task).
-  **Since 27 December also the evening option prices** (`lab/usiv`, PENDING 34): without them the better forecast sleeps from about 5 January 2027. With a yes: a small program (not written yet) asks DoltHub for the evening quotes of the 198 shares (the evening of day t is there at 06:33 UTC of day t+1, so the 07:20 Riyadh
-  run takes the evening before), with the frozen level and chance table of `page144.py`. Check that the morning task's environment may reach `www.dolthub.com`. e and f are one change of one task.
+  **Since 27 December also the evening option prices** (`lab/usiv`, PENDING 34): without them the better forecast sleeps from about 5 January 2027. The program is ready but **no task calls it**: `fable/usiv.py` asks DoltHub for the evening quotes of the 198 shares (the evening of day t is there at 06:33 UTC of day t+1, so the 07:20 Riyadh
+  run takes the evening before) and keeps the frozen level and chance table of `page144.py`. On ten evenings of 2026 it gave the same figures as the research code. With a yes: call it from `morning.py` and add `us/latest` to what the task's prompt reads. Check that the morning task's environment may reach `www.dolthub.com`. e and f are one change of one task.
 
 **Older:**
 0. **Rebound 100** (PENDING 28, 2026-12-24; the user is "not deciding yet"): its daily paper list
