@@ -192,7 +192,7 @@ function mShort() {
   if (SD.tab === "next") Promise.all(sdHeld().map(p => loadStock(p.sym, "sa"))).then(() => { if (!here() || SD.tab !== "next") return; redraw("sdlife"); const t = $("#sddaysay"); if (t) t.innerHTML = sdDaySay(); });
 }
 const SDTAP = {
-  sdtab: v => { SD.tab = v; sdKeep(); paint(true); },
+  sdtab: (v, el) => { SD.tab = v; sdKeep(); paint(!el.classList.contains("link")); },
   sdpos: v => { SD.pos = v; SD.ev = 0; const y = scrollY; paint(true); scrollTo(0, y); },
   sdall: v => { SD.all = +v; const y = scrollY; paint(true); scrollTo(0, y); },
   sdper: (v, el) => { SD.per = v; sdKeep(); press(el); redraw("sdpile"); $("#sdpilesay").innerHTML = sdPileSay(); },

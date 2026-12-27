@@ -1,4 +1,4 @@
-"""The document lab/ideas for the terminal's page Proof > Ideas: every idea since the night of 24 December 2026 (rounds 113 to 143), where it stopped, what the learned scores could do, and the yearly payout climb.
+"""The document lab/ideas for the terminal's page Proof > Ideas: every idea since the night of 24 December 2026 (rounds 113 to 149), where it stopped, what the learned scores could do, the yearly payout climb, and the cards of the research team of 26 December 2026.
 
     python3 ideas.py          checks every number and writes $RE_WORK/fable/lab_ideas.json
 
@@ -83,11 +83,21 @@ IDEAS = [
      "A small gain that can be luck. One evening of delay turned it into a loss.", "opearn"),
     ("reading", "i", 2, "143", "", "Reading option prices", "Five signs from published studies, for example calls that cost more than puts. Do they tell which shares rise?",
      "No. The shares they liked best made the same as the average share: −0.01 points in two weeks. 1 of 6 lines held.", "opearn"),
+    ("badmonth", "m", 1, "145", "", "One number for the bad month", "Ten sold promises break together. How much do they cost together on the worst 5 of 100 evenings?",
+     "Learned before 2008, it was half of what 2008 brought: the loss came on 11.4 of 100 evenings. So the page has crash buttons instead. You say how far the market falls, it adds up what your promises cost.", "team:risk"),
+    ("saudimove", "i", 2, "146", "", "How far does a Saudi share move?", "The forecast of the moves, for Saudi shares.",
+     "It told calm shares from wild ones. But of the floors that sounded like 84.3 of 100, only 81.7 held since 2023. I had allowed 2 less. So the page gives no chances for Saudi shares.", "team:short"),
+    ("moneyback", "t", 2, "147", "", "Money is back", "The average Saudi share rises and far more money than usual is traded. Buy ten shares, sell them five sessions later.",
+     "+2.13% a trade in the practice years, +0.01% in 2020–26. Ten shares drawn by chance did better than the ten chosen ones.", "team:short"),
+    ("hot", "i", 2, "148", "", "Hot, wait one session", "A Saudi share jumps on heavy trading. Is it cheaper one day later?",
+     "For nineteen years it was. In 2020–26 still by 0.23 points against the average share, but since 2023 by 0.00.", "team:short"),
+    ("freeshares", "t", 2, "149", "", "Before free shares", "Small buyers love free shares. Buy five sessions before the owners meet, sell on the morning of the meeting.",
+     "+1.74% a trade in 2013–19, −0.52% since 2023. What stayed true: in the week after, the share fell in 71 of 100 cases.", "team:short"),
     ("discount", "s", 3, "114", "Discount rebound", "The discount rebound", "A score with 51 indicators picks US funds of bonds that cost much less than what is inside them.",
      "The strongest learned score so far: +11.0% a year in 2020–26 with a worst fall of 14.8%. But together with Rebound 100 the account fell 23.2%, and 16.9% was the limit. Both fall in the same weeks.", "discount"),
     ("payout1", "t", 3, "128", "Payouts, first rule", "Payouts, the first rule", "Buy seven sessions before the payout of a company that pays once or twice a year.",
      "+1.34% a trade on Saudi stocks since 2020. But 3 of the first 11 dates I looked up were public only after the purchase. Nobody could have traded that.", ""),
-    ("january", "t", 4, "123 125", "January rebound", "The January rebound", "US income funds that savers sell in December to pay less tax. Bought at the end of December, sold at the start of February.",
+    ("january", "t", 4, "123 125", "January", "The January rebound", "US income funds that savers sell in December to pay less tax. Bought at the end of December, sold at the start of February.",
      "+2.30% a winter in the years it had never seen, 6 of 7 up. A copy that needs only prices lost money in 3 of 37 winters since 1989.", "january"),
     ("climb", "t", 4, "129", "Payout climb", "The yearly payout climb", "Companies that pay once a year. Bought seven sessions before the payout date, sold that morning.",
      "+1.18% a trade after costs in Kuwait, Dubai and Qatar, 45 to 55 trades a year. Close to nothing in Saudi Arabia since 2020.", "climb"),
@@ -95,6 +105,8 @@ IDEAS = [
      "+1.73% a purchase after costs in 2020–26, against +1.06% for the average share. A small gain: 1 in 3 purchases loses money, and costs decide.", "usmap"),
     ("swing", "i", 4, "136", "Size of moves", "How far will a share move?", "A forecast of the size of the moves, not of the direction: which US shares will most likely not fall or rise more than the percentage you choose.",
      "The 20 safest broke a floor of 10% in 3.5 of 100 cases in 2020–26, all shares in 16.0. Its first promises were up to 3 points too kind, so the page shows the lower figure that really came true. It helps to judge a share. It does not earn by itself.", "usopt"),
+    ("joined", "i", 4, "144", "Better forecast", "The forecast also hears option prices", "Buyers of options pay for the movement they expect. Half my formula, half their prices.",
+     "Fewer wrong chances in 7 of 7 years it had never seen. The 20 safest floors did not get safer: 3.5 of 100 broke. But where option prices ask half as much again as my formula, 24 of 100 floors broke, not the 10 I had said. Now the page warns.", "team:works"),
     ("safe", "m", 4, "113 124", "Safe fund", "A safe fund for the waiting money", "Most of your money waits for the next storm. In a safe fund it earns what the central bank pays.",
      "No skill needed. Your plan alone made +1.1% a year in 2020–26. With a safe fund it would have been +3.7%.", "account"),
 ]
@@ -105,12 +117,36 @@ LESSONS = [["A reason beats a pattern.", "The trades that came through have a re
            ["Your stock score needs new facts, not a cleverer machine.", "Longer history, nine more facts, neural nets, foreign lessons: none of them passed its exam. The lessons from the Gulf came closest."],
            ["What the buyer knows too earns nothing.", "How far a share will move can be forecast. But the price of an option holds that forecast already. I tried nine ways to earn from it with real prices, and none passed."],
            ["What everybody knows gets used up.", "The January rebound in single shares was strong before 2004 and is a lottery now. Company reports told where a US share would go until 2019, and nothing since."],
+           ["Old habits fade.", "For nineteen years a Saudi share that jumped on heavy trading was cheaper a day later. Until 2022 small buyers paid up before free shares. Both are gone. So every rule needs new proof, again and again."],
            ["The surest extra money is the dullest.", "Let the waiting money rest in a safe fund, for example a riyal murabaha fund. It needs no forecast at all."]]
 MISTAKES = [["Payouts counted twice.", "In Dubai 22 payouts were in my prices two times. The first number for the Gulf, +1.77% a trade, was too good. It is +1.36%, and +1.18% in the strictest count.", "129"],
             ["Payouts that were missing.", "The price files of Kuwait held every payout 1000 times too small. All Gulf tests were run again. GULF3", "121"],
             ["Dates from the future.", "3 of 11 payout dates were not public yet when my first rule bought. So that rule failed, and a stricter one took its place.", "128"],
             ["One wrong price.", "It rose +903% in a day and made one January look like +23.5%. The true number was +1.0%.", "125"],
             ["The wrong list.", "My US tests used the shares with the most trading. The map shows others: those with the busiest options. So the rule was checked again on that kind of list before anything was painted.", "135"]]
+# the research team of 26 December 2026 (research/team26): pile, market, name, the idea, what came of it, where to go on, rounds beside the team's own papers
+PILES = [["Passed its exam", "passed its exam"], ["Failed its exam", "failed its exam"], ["Built into the page", "built into the page"], ["Waits for data", "waits for data"], ["Stopped by the boss", "stopped by the boss"]]
+TEAM = [
+    (0, "us", "Ask the options too", "Mix the forecast of the moves with what buyers of options expect.", "The boss asked for three changes. Then it passed. It is the new forecast on the page.", "works", "144"),
+    (1, "sa", "Money is back", "Buy on an evening when the market rises and far more money than usual comes in.", "The boss made it stricter and gave it 12 in 100. +2.13% a trade in the practice years, +0.01% in 2020–26.", "short", "147"),
+    (1, "sa", "Do not chase", "A share that jumped on heavy trading is cheaper one session later.", "True for nineteen years, gone since 2023.", "short", "148"),
+    (1, "sa", "The free-share crowd", "Small buyers love free shares. Buy five sessions before they come.", "+1.74% a trade in the practice years, −0.52% since 2023.", "short", "149"),
+    (2, "us", "How many break together?", "Ten promises are not ten bets. In a crash they break together.", "It earns nothing, but one bad month can eat years. On the page “My risk” you can draw such a month.", "risk", ""),
+    (2, "us", "Never show one number alone", "Beside the usual chance, say how often a line held when the whole market fell hard.", "It is the second big number on every card now.", "find", ""),
+    (2, "us", "Pay less", "The gap between the buying and the selling price is the only sure loss. Show what it costs, and how to ask for a better price.", "It saves money, it does not earn any. The page says what the gap costs, and how to sell slowly.", "find", ""),
+    (3, "sa", "Sell to the index funds", "Big funds must buy a share on the day it joins their list. Buy it before them.", "The best reason of all Saudi cards. But the lists since 2020 are not complete, and without them a test proves nothing.", "short", ""),
+    (3, "sa", "Buy what the funds dumped", "The same funds must sell what leaves their list, at any price.", "Only 40 trades on 7 days. It waits for the same lists.", "", ""),
+    (3, "us", "Gold, silver, oil and bonds", "Sell insurance on things that do not fall together with shares.", "There are no real option prices for these funds here yet, and a formula proves nothing.", "", ""),
+    (3, "us", "The jump on results day", "Read from option prices how far a share will jump when its company publishes results.", "Its practice years were needed for the better forecast. It needs new ones.", "", ""),
+    (4, "us", "A storm warning", "A gauge that names the stormy evenings.", "65 to 73 of 100 big falls began on other evenings.", "", ""),
+    (4, "us", "The night before results", "Sell the options of the biggest companies for one night, when they are dearest.", "1.7% to win, and a gap of 3.7 to 12% to pay.", "", ""),
+    (4, "us", "A bet with a floor", "Buy one option instead of the share, for a dangerous night.", "It costs money by design.", "", ""),
+    (4, "us", "Buy back when the line breaks", "Pay to get out of a promise on the first evening below its line.", "The best of about 50 settings, and one year, 2008, carried it. Selling half as many does the same for free.", "", ""),
+    (4, "us", "Sell the wobble, not the crash", "Sell only the promises that pay much for each dollar a crash would cost.", "No honest test exists. There are no real prices before 2019, and the years since are used.", "", ""),
+    (4, "sa", "The lone fall", "Do not buy a share that fell to its limit all alone.", "Only 15 cases a year. Seven years cannot show it.", "", ""),
+    (4, "sa", "New listings", "Ignore a new share for three days, then buy it for five sessions.", "A few big winners made the average. The analyst would not test it either.", "", ""),
+    (4, "sa", "Money is back, with more signs", "The same ten shares, bought after two more signs.", "The signs were joined after seeing the results, and once it fell 56%.", "", ""),
+]
 ACCT = [["your plan alone", [2.6, 5.9], [1.1, 3.8], [.9, 3.4]], ["with the Saudi payouts", [3.3, 6.0], [1.1, 3.8], [.9, 3.4]], ["with the Gulf payouts", [3.6, 6.0], [3.1, 4.0], [3.3, 3.4]], ["the same at double costs", [3.2, 6.3], [2.5, 4.2], [2.7, 3.4]], ["the same, sold at the close", [3.4, 6.0], [2.1, 4.4], [2.1, 3.4]]]
 
 
@@ -122,6 +158,9 @@ def gulf():
 def plain(t): return t.replace("−", "-").replace("–", "-").replace("**", "").replace(",", "")
 
 
+def papers(): d = os.path.join(R, "team26"); return "".join(plain(open(os.path.join(d, f), encoding="utf-8").read()) + "\n" for f in sorted(os.listdir(d)))
+
+
 def source(rounds, more={}):
     """the results of the rounds, as plain text; for the scores also the exam's own printout, which has the third digit"""
     return "".join(plain(open(os.path.join(R, "r" + r, f), encoding="utf-8").read()) for r in rounds.split() for f in ["RESULTS.md"] + more.get(r, []))
@@ -131,9 +170,9 @@ EXAMS = {"114": ["exam114_train.out"], "117": ["exam117_train.out"]}
 ALLOW = {"100", "500", "40", "2020-26", "2006-12"}     # names (Rebound 100, S&P 500), 40 funds or shares, and the years
 
 
-def unknown(text, rounds):
+def unknown(text, rounds, more=""):
     """the numbers of a text that do not stand in the results of its rounds"""
-    t = plain(text); src = source(rounds); bad = []
+    t = plain(text); src = source(rounds) + more; bad = []
     for n in re.findall(r"[+-]?\d[\d.]*\d|\d", re.sub(r"\b(19|20)\d\d(-\d\d)?\b", " ", t)):
         n = n.rstrip("."); k = n.lstrip("+-")
         if k in ALLOW: continue
@@ -147,9 +186,10 @@ def build():
         out = fill(out); bad += [(i, n) for n in unknown(what + " " + out, rd)]; rows.append({"id": i, "k": k, "gate": g, "r": rd.split()[0], "short": sh, "name": nm, "what": what, "out": out, "go": go})
     mis = [[a, fill(b), r] for a, b, r in MISTAKES]; bad += [(a, n) for a, b, r in mis for n in unknown(b, r)]; sc = [list(s) for s in SCORES]; sc[2][1], sc[3][1], sc[4][1] = w["link_both"], w["link_saudi"], w["link_gulf"]
     bad += [(s[0], s[1]) for s in sc if not re.search(rf"(?<!\d){s[1]:.3f}(?!\d)", source(s[4], EXAMS))]; bad += [(a[0], x) for a in ACCT for p in a[1:] for x in [f"{p[0]:+.1f} / {p[1]:.1f}"] if x not in source("129")]
+    pap = papers(); bad += [(c[2], n) for c in TEAM for n in unknown(c[3] + " " + c[4], c[6], pap)]; team = {"piles": PILES, "cards": [{"p": p, "m": m, "name": nm, "what": a, "out": b, "go": go} for p, m, nm, a, b, go, rd in TEAM]}
     P = json.load(open(os.path.join(R, "r129", "path129.json"), encoding="utf-8")); a, b = P["k"].index(-10), P["k"].index(6) + 1; cut = lambda v: v[a:b]
     climb = {"k": cut(P["k"]), "gulf": cut(P["all"]["gulf"]), "saudi": cut(P["all"]["saudi"]), "gulf20": cut(P["since20"]["gulf"]), "saudi20": cut(P["since20"]["saudi"]), "n": P["n"], "trades": P["trades"], "acct": ACCT, "per": ["2013-19", "2020-26", "2023-26"]}
-    return {"v": 1, "asof": "2026-12-25", "made": "2026-12-25", "kinds": KINDS, "gates": GATES, "rows": rows, "scores": sorted(sc, key=lambda s: -s[1]), "climb": climb, "lessons": LESSONS, "mistakes": mis}, bad
+    return {"v": 1, "asof": "2026-12-27", "made": "2026-12-27", "team": team, "kinds": KINDS, "gates": GATES, "rows": rows, "scores": sorted(sc, key=lambda s: -s[1]), "climb": climb, "lessons": LESSONS, "mistakes": mis}, bad
 
 
 if __name__ == "__main__":
