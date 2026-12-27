@@ -1,9 +1,12 @@
 /* ---------- US options, the numbers: how likely is a share to stay above a floor, or below a ceiling, until a date? The frozen forecast of round 136, worked out here from the daily prices.
-   What stands still comes from the document lab/usopt: the formula, the tail table, the days of results. Checked against research/r136 by src/test_usopt.py. ---------- */
-const UO = { doc: null, t0: 0, F: null, err: "" };
+   What stands still comes from the document lab/usopt: the formula, the tail table, the days of results. Checked against research/r136 by src/test_usopt.py.
+   Since round 144 the forecast also listens to the option prices of the evening (document lab/usiv): where they are at most five sessions old, the expected swing is half the formula's and half the one buyers pay for,
+   less what they usually pay too much. Without them, or later, the formula of round 136 stands alone. ---------- */
+const UO = { doc: null, iv: null, t0: 0, F: null, err: "" }, UOAGE = 5;
 const UOH = [5, 10, 21, 42], UOW = [5, 10, 21, 63, 250], UOLV = [.012, .022, .04, .07].map(Math.log), UOGK = 2 * Math.LN2 - 1, UOCAP = .35 * .35;
-const loadUO = () => !G.db || UO.doc ? Promise.resolve(UO.doc) : once("usopt", () => readDoc("lab/usopt").then(d => { if (!d) { UO.err = "The forecast has not been written yet."; return null; } uoSet(d); return d; }));
-function uoSet(d) { UO.doc = d; UO.F = null; UO.T = {}; for (const h of UOH) UO.T[h] = d.T[h].map(r => { const o = new Float64Array(601).fill(1), a = r[0]; o.fill(0, 0, Math.max(0, a)); for (let i = 1; i < r.length; i++) if (a + i - 1 >= 0) o[a + i - 1] = Math.min(1, r[i] / 1e5); return o; }); }
+const loadUO = () => !G.db || UO.doc ? Promise.resolve(UO.doc) : once("usopt", () => Promise.all([readDoc("lab/usopt"), readDoc("lab/usiv").catch(() => null)]).then(([d, v]) => { if (!d) { UO.err = "The forecast has not been written yet."; return null; } uoSet(d, v); return d; }));
+const uoTable = T => Object.fromEntries(UOH.map(h => [h, T[h].map(r => { const o = new Float64Array(601).fill(1), a = r[0]; o.fill(0, 0, Math.max(0, a)); for (let i = 1; i < r.length; i++) if (a + i - 1 >= 0) o[a + i - 1] = Math.min(1, r[i] / 1e5); return o; })]));
+function uoSet(d, v) { UO.doc = d; UO.F = null; UO.T = uoTable(d.T); UO.iv = v && v.T && v.sh && v.level ? { ...v, tab: uoTable(v.T) } : null; }
 
 /* the sessions of New York before and after the last close: x.d[i] is the date of session i, also for days to come */
 function uoCal(m) { const d = m.d.map(ymd); for (let i = 0; i < 330; i++) d.push(nyAdd(d[d.length - 1], 1)); return d; }
@@ -51,27 +54,32 @@ function uoInside(r, h) {
   const a = uoG(-r.u0), b = uoG(r.s - r.u0), left = Math.max(1 - a, .02), c = uoG(r.s - r.u2); return clamp((uoG(h + r.s - r.u0) - b) / left + clamp((b - a) / left, 0, 1) * clamp((uoG(h + r.s - r.u2) - c) / Math.max(1 - c, .02), 0, 1), 0, 1);
 }
 
-/* everything about one evening: a line of facts for each share */
-function uoEve(t) {
-  const F = uoFacts(); if (!F) return null; if (F.ev[t]) return F.ev[t]; const E = { t, rows: [], by: {} }, own = F.L.map(q => UOW.map(k => uoQuiet(q, t, k))), count = F.L.map(q => q.has[t] && q.sd[t] > 0), mid = UOW.map((k, i) => uoMid(own.filter((o, j) => count[j]).map(o => o[i])) - UO.doc.off[i]), i21 = Math.log(Math.max(uoStd(F.av, t, 21), 1e-4)), i63 = Math.log(Math.max(uoStd(F.av, t, 63), 1e-4)), nz = (v, d) => v === v ? v : d;
+/* the option prices that count on evening t for one share: the swing they expect until seven dates, and by how much they usually expect too much. null = none, or too old */
+const uoQuoteAge = (F, t) => { const v = UO.iv; if (!v) return null; if (F.q0 == null) F.q0 = uoFrom(F.cal, v.asof); return F.cal[F.q0] === v.asof ? t - F.q0 : null; };
+function uoQuote(F, sym, t) { const v = UO.iv, age = uoQuoteAge(F, t), s = v && v.sh[sym]; if (!s || !s.o || age == null || age < 0 || age > UOAGE) return null; const d = F.cal[t], L = v.level[d.slice(0, 4) + "Q" + Math.ceil(+d.slice(5, 7) / 3)]; return L ? { o: s.o, L, age, g: s.g } : null; }
+/* everything about one evening: a line of facts for each share. plain = the sealed formula alone, without option prices (its record on the page, and the price of a promise) */
+function uoEve(t, plain) {
+  const F = uoFacts(); if (!F) return null; const key = plain ? "a" + t : t; if (F.ev[key]) return F.ev[key]; const E = { t, rows: [], by: {} }, own = F.L.map(q => UOW.map(k => uoQuiet(q, t, k))), count = F.L.map(q => q.has[t] && q.sd[t] > 0), mid = UOW.map((k, i) => uoMid(own.filter((o, j) => count[j]).map(o => o[i])) - UO.doc.off[i]), i21 = Math.log(Math.max(uoStd(F.av, t, 21), 1e-4)), i63 = Math.log(Math.max(uoStd(F.av, t, 63), 1e-4)), nz = (v, d) => v === v ? v : d;
   F.L.forEach((q, j) => {
     const o = own[j], base = o[3] === o[3] ? o[3] : o[4]; if (!q.has[t] || base !== base) return; const z = k => t < k || uoBack(q.C, t, k) < Math.max(1, Math.floor(.8 * k)) ? NaN : uoBack(q.R1, t, k) / (q.sd[t - k] * Math.sqrt(k)), S = (z(10) + z(20) + z(60)) / 3;
     let top = -1e9, n = 0; for (let i = Math.max(0, t - 249); i <= t; i++) if (q.lc[i] === q.lc[i]) { n++; if (q.lc[i] > top) top = q.lc[i]; } const c = Math.max(1, uoBack(q.C, t, 250)), rep = uoReport(F, q, t);
     const jump = Math.log(Math.max(Math.sqrt(uoBack(q.R2, t, 250) / c), 1e-5) / Math.max(1.2533 * uoBack(q.RA, t, 250) / c, 1e-5)), night = uoBack(q.O, t, 63) / Math.max(uoBack(q.V, t, 63), 1e-9);
-    const p = { q, sym: q.sym, r: q.r, t, c: Math.exp(q.lc[t]), rep, year: Math.exp(nz(o[4], base)), own: o, x: o.map(v => nz(v, base)).concat(mid.map(v => nz(v, -4)), [0, rep.known ? 0 : 1, nz(S, 0), Math.abs(nz(S, 0)), n >= 200 ? q.lc[t] - top : 0, Math.max(q.lc[t], Math.log(.1)), q.money, jump, night, nz(i21, -4.6), nz(i63, -4.6), nz(z(3), 0), 1]) }; p.w = (rep.e4 + 3 * UO.doc.m) / (rep.n4 + 3);
+    const p = { iv: plain ? null : uoQuote(F, q.sym, t), q, sym: q.sym, r: q.r, t, c: Math.exp(q.lc[t]), rep, year: Math.exp(nz(o[4], base)), own: o, x: o.map(v => nz(v, base)).concat(mid.map(v => nz(v, -4)), [0, rep.known ? 0 : 1, nz(S, 0), Math.abs(nz(S, 0)), n >= 200 ? q.lc[t] - top : 0, Math.max(q.lc[t], Math.log(.1)), q.money, jump, night, nz(i21, -4.6), nz(i63, -4.6), nz(z(3), 0), 1]) }; p.w = (rep.e4 + 3 * UO.doc.m) / (rep.n4 + 3);
     E.rows.push(p); E.by[p.sym] = p;
   });
-  return F.ev[t] = E;
+  return F.ev[key] = E;
 }
 const uoNear = h => { if (UOH.includes(h)) return [h, h, 0]; h = clamp(h, UOH[0], UOH[3]); const a = Math.max(...UOH.filter(k => k <= h)), b = Math.min(...UOH.filter(k => k >= h)); return [a, b, b > a ? (Math.log(h) - Math.log(a)) / (Math.log(b) - Math.log(a)) : 0]; };
-/* the expected swing of one day until the date, and the chance of a report until then */
+/* half and half: a = the formula's swing (ln), v = the option prices of the evening */
+function uoJoin(v, h, a) { const L = UO.iv.times, n = L.length, x = clamp(h, L[0], L[n - 1]); let i = 0; while (i < n - 2 && x > L[i + 1]) i++; const w = Math.log(x / L[i]) / Math.log(L[i + 1] / L[i]), at = T => (1 - w) * T[i] + w * T[i + 1], o = at(v.o) / 1000; return [a + UO.iv.share * (o - a) + at(v.L), o]; }
+/* the expected swing of one day until the date, and the chance of a report until then. A = the formula alone, o = the option prices alone */
 function uoSwing(p, h) {
   const k = p.k || (p.k = {}); if (k[h]) return k[h]; const [a, b, w] = uoNear(h), P = uoInside(p.rep, h), x = p.x; x[10] = .5 * Math.log1p(P * Math.max(p.w - 2, 0) / h); const dot = g => UO.doc.b[g].reduce((s, v, i) => s + v * x[i], 0);
-  const s = w ? (1 - w) * dot(a) + w * dot(b) : dot(a), y = clamp(s, UOLV[0], UOLV[3]); let i = 0; while (i < 2 && y >= UOLV[i + 1]) i++; const f = (y - UOLV[i]) / (UOLV[i + 1] - UOLV[i]); return k[h] = { h, s, day: Math.exp(s), vol: Math.exp(s) * Math.sqrt(h), P, a, b, w, i, f };
+  const A = w ? (1 - w) * dot(a) + w * dot(b) : dot(a), [s, o] = p.iv ? uoJoin(p.iv, h, A) : [A, null], y = clamp(s, UOLV[0], UOLV[3]); let i = 0; while (i < 2 && y >= UOLV[i + 1]) i++; const f = (y - UOLV[i]) / (UOLV[i + 1] - UOLV[i]); return k[h] = { h, s, A, o, T: p.iv ? UO.iv.tab : UO.T, day: Math.exp(s), vol: Math.exp(s) * Math.sqrt(h), P, a, b, w, i, f };
 }
 /* the chance that the price ends below today's price times e^y */
 function uoBelow(v, y) {
-  const x = clamp((y / v.vol + 15) / .05, 0, 600 - 1e-9), n = Math.floor(x), g = x - n, one = T => { let o = 0; for (let r = 0; r < 2; r++) { const q = r ? v.P : 1 - v.P; if (q) for (let j = 0; j < 2; j++) { const l = j ? v.f : 1 - v.f, R = T[4 * r + v.i + j]; o += q * l * (R[n] * (1 - g) + R[n + 1] * g); } } return o; }, A = one(UO.T[v.a]); return v.w ? (1 - v.w) * A + v.w * one(UO.T[v.b]) : A;
+  const x = clamp((y / v.vol + 15) / .05, 0, 600 - 1e-9), n = Math.floor(x), g = x - n, one = T => { let o = 0; for (let r = 0; r < 2; r++) { const q = r ? v.P : 1 - v.P; if (q) for (let j = 0; j < 2; j++) { const l = j ? v.f : 1 - v.f, R = T[4 * r + v.i + j]; o += q * l * (R[n] * (1 - g) + R[n + 1] * g); } } return o; }, A = one(v.T[v.a]); return v.w ? (1 - v.w) * A + v.w * one(v.T[v.b]) : A;
 }
 /* the promise: the chance (0 to 1) that the floor x below today's price holds (side d), the ceiling x above it (u), or both (b) */
 const uoHold = (p, h, x, side) => { const v = uoSwing(p, h), c = q => clamp(q, .0005, .9995); return side === "b" ? Math.max(0, c(1 - uoBelow(v, Math.log(1 - x))) + c(uoBelow(v, Math.log(1 + x))) - 1) : c(side === "d" ? 1 - uoBelow(v, Math.log(1 - x)) : uoBelow(v, Math.log(1 + x))); };

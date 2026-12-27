@@ -16,6 +16,7 @@ function route() { if (CT.full) fullChart(false); const p = location.hash.replac
   if (G.view === "chart" && G.arg && G.D) { if (G.D.chart.index[G.arg] != null) pick(G.arg, "sa"); else if (((G.U || {}).chart || {}).index && G.U.chart.index[G.arg] != null) pick(G.arg, "us"); }
   if (G.view === "proof" && ["works", "ideas", "storms", "leaders", "choices", "record"].includes(G.arg)) { PF.tab = G.arg; store.set("prooftab", G.arg); }
   if (G.view === "stocks" && G.arg === "options") { G.mkt = "us"; store.set("mkt", "us"); OV.on = 1; ovKeep(); }
+  if (G.view === "stocks" && G.arg === "short") { G.mkt = "sa"; store.set("mkt", "sa"); SD.on = 1; sdKeep(); }
   closeSheet(); paint(); }                                                     /* #chart-2222 opens one stock, #proof-storms one part, #strategies-trendR one rule */
 const go = v => { if (location.hash === "#" + v) route(); else location.hash = v; };
 function pick(sym, mk = G.mkt) { G.mkt = mk; G.sym[mk] = sym; store.set("mkt", mk); store.set(mk === "us" ? "usym" : "sym", sym); }
@@ -23,7 +24,7 @@ function toggleFav(sym) { const k = G.fav.indexOf(sym); if (k >= 0) G.fav.splice
 
 const press = el => $$("button", el.parentElement).forEach(b => b.setAttribute("aria-pressed", b === el));
 const TAP = {                                                                /* what a tap on a data-<name> button does; the later views add theirs */
-  mkt: v => { if ((ovOn() ? "op" : G.mkt) === v) return; OV.on = v === "op" ? 1 : 0; ovKeep(); G.mkt = v === "sa" ? "sa" : "us"; store.set("mkt", G.mkt); mapStop(); MP.k = 0; MP.wx = MP.patch = null; ST.sec = ""; ST.q = ""; ST.filt = "all"; ST.sort = "near"; paint(true); },
+  mkt: v => { if (clsNow() === v) return; OV.on = v === "op" ? 1 : 0; ovKeep(); SD.on = v === "sd" ? 1 : 0; sdKeep(); G.mkt = v === "sa" || v === "sd" ? "sa" : "us"; store.set("mkt", G.mkt); mapStop(); MP.k = 0; MP.wx = MP.patch = null; ST.sec = ""; ST.q = ""; ST.filt = "all"; ST.sort = "near"; paint(true); },
   stmode: v => { mapStop(); MP.k = 0; MP.wx = MP.patch = null; ST.mode = v; ST.n = 40; ST.sec = ""; ST.q = ""; store.set("stmode", v); paint(true); },
   stfilt: (v, el) => { ST.filt = v; ST.n = 40; press(el); refill(); },
   met: v => { ST.met = v; ST.n = 40; paint(true); },
@@ -58,12 +59,12 @@ const TAP = {                                                                /* 
   kind: (v, el) => { CT.kind = v; store.set("kind", v); press(el); chartRepaint(); },
   layer: (v, el) => { CT.on.has(v) ? CT.on.delete(v) : CT.on.add(v); el.setAttribute("aria-checked", CT.on.has(v)); CT.pre = "own"; store.set("preset", "own"); store.set("layers", JSON.stringify([...CT.on])); chartLayers(true); }
 };
-Object.assign(TAP, IDTAP, RBTAP, DSTAP, JNTAP, ACTAP, MPTAP, OVTAP);
+Object.assign(TAP, IDTAP, RBTAP, DSTAP, JNTAP, ACTAP, MPTAP, OVTAP, SDTAP);
 const chartLayers = keep => { if (!keep) CT.on = layersNow(); $("#ctpre").innerHTML = presetSeg(); $("#ctkey").innerHTML = chartKey(); $("#ro")._k = null; setRange(rangeNow()); };
 main.addEventListener("click", tapped); $("#sheetin").addEventListener("click", tapped); $("#fullin").addEventListener("click", tapped);
 function tapped(e) {
   const o = e.target.closest("[data-open]"); if (o) { pick(o.dataset.open, o.dataset.mk || "sa"); closeSheet(); go("chart"); return; }
-  const g = e.target.closest("[data-goto]"); if (g) { if (g.dataset.mk) { G.mkt = g.dataset.mk; store.set("mkt", G.mkt); ovOff(); } go(g.dataset.goto); return; }
+  const g = e.target.closest("[data-goto]"); if (g) { if (g.dataset.mk) { G.mkt = g.dataset.mk; store.set("mkt", G.mkt); ovOff(); sdOff(); } go(g.dataset.goto); return; }
   for (let el = e.target; el && el !== e.currentTarget; el = el.parentElement) for (const k in el.dataset || {}) if (TAP[k]) { TAP[k](el.dataset[k], el); return; }
 }
 main.addEventListener("change", e => {
