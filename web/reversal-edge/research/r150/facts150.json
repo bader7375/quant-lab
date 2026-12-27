@@ -1,0 +1,158 @@
+{
+ "joined, the five sessions before": {
+  "2020-26": {
+   "shares": 97,
+   "days": 31,
+   "share": 1.46,
+   "over": 2.4,
+   "rose": 60,
+   "fell": 39,
+   "behind": 49,
+   "market": -0.94,
+   "market_fell": 18
+  },
+  "2023-26": {
+   "shares": 58,
+   "days": 19,
+   "share": 1.34,
+   "over": 2.52,
+   "rose": 57,
+   "fell": 41,
+   "behind": 48,
+   "market": -1.18,
+   "market_fell": 12
+  }
+ },
+ "joined, the five sessions after": {
+  "2020-26": {
+   "shares": 100,
+   "days": 32,
+   "share": -1.25,
+   "over": -1.76,
+   "rose": 38,
+   "fell": 62,
+   "behind": 73,
+   "market": 0.51,
+   "market_fell": 16
+  },
+  "2023-26": {
+   "shares": 61,
+   "days": 20,
+   "share": -0.61,
+   "over": -1.17,
+   "rose": 41,
+   "fell": 59,
+   "behind": 67,
+   "market": 0.56,
+   "market_fell": 11
+  }
+ },
+ "left, the five sessions before": {
+  "2020-26": {
+   "shares": 59,
+   "days": 13,
+   "share": -3.26,
+   "over": -2.71,
+   "rose": 22,
+   "fell": 78,
+   "behind": 80,
+   "market": -0.55,
+   "market_fell": 7
+  },
+  "2023-26": {
+   "shares": 58,
+   "days": 12,
+   "share": -2.99,
+   "over": -2.37,
+   "rose": 22,
+   "fell": 78,
+   "behind": 79,
+   "market": -0.62,
+   "market_fell": 7
+  }
+ },
+ "left, until the open of the index day": {
+  "2020-26": {
+   "shares": 59,
+   "days": 13,
+   "share": -1.16,
+   "over": -0.49,
+   "rose": 34,
+   "fell": 66,
+   "behind": 69,
+   "market": -0.67,
+   "market_fell": 7
+  },
+  "2023-26": {
+   "shares": 58,
+   "days": 12,
+   "share": -0.83,
+   "over": -0.02,
+   "rose": 34,
+   "fell": 66,
+   "behind": 69,
+   "market": -0.82,
+   "market_fell": 7
+  }
+ },
+ "left, the five sessions after": {
+  "2020-26": {
+   "shares": 59,
+   "days": 13,
+   "share": -0.07,
+   "over": 0.7,
+   "rose": 47,
+   "fell": 53,
+   "behind": 46,
+   "market": -0.77,
+   "market_fell": 7
+  },
+  "2023-26": {
+   "shares": 58,
+   "days": 12,
+   "share": 1.05,
+   "over": 1.28,
+   "rose": 48,
+   "fell": 52,
+   "behind": 45,
+   "market": -0.23,
+   "market_fell": 6
+  }
+ },
+ "moved down, the five sessions before": {
+  "2020-26": {
+   "shares": 40,
+   "days": 19,
+   "share": -2.48,
+   "over": -2.73,
+   "rose": 48,
+   "fell": 52,
+   "behind": 68,
+   "market": 0.25,
+   "market_fell": 6
+  },
+  "2023-26": {
+   "shares": 28,
+   "days": 13,
+   "share": -3.04,
+   "over": -2.98,
+   "rose": 54,
+   "fell": 46,
+   "behind": 57,
+   "market": -0.06,
+   "market_fell": 4
+  }
+ },
+ "joined, the index day alone": {
+  "days": 32,
+  "over": 0.03
+ },
+ "left, the index day alone": {
+  "days": 13,
+  "over": -2.24
+ },
+ "moved down, the index day alone": {
+  "days": 20,
+  "over": -2.28
+ }
+}

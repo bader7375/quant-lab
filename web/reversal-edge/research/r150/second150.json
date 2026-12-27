@@ -1,0 +1,116 @@
+{
+ "rule 2020-26": {
+  "trades": 97,
+  "days": 31,
+  "net": 1.05,
+  "t": 1.2,
+  "over": 2.4,
+  "t_over": 3.0,
+  "won": 58
+ },
+ "rule since 2023": {
+  "trades": 58,
+  "days": 19,
+  "net": 0.94,
+  "t": 0.8,
+  "over": 2.52,
+  "t_over": 2.3,
+  "won": 53
+ },
+ "0.8% 2020-26": {
+  "trades": 97,
+  "days": 31,
+  "net": 0.65,
+  "t": 0.7,
+  "over": 2.4,
+  "t_over": 3.0,
+  "won": 47
+ },
+ "0.8% since 2023": {
+  "trades": 58,
+  "days": 19,
+  "net": 0.53,
+  "t": 0.5,
+  "over": 2.52,
+  "t_over": 2.3,
+  "won": 45
+ },
+ "one session late": {
+  "trades": 100,
+  "days": 32,
+  "net": 0.64,
+  "t": 0.9,
+  "over": 1.37,
+  "t_over": 2.1,
+  "won": 51
+ },
+ "one session late, since 2023": {
+  "trades": 61,
+  "days": 20,
+  "net": 0.85,
+  "t": 1.0,
+  "over": 1.61,
+  "t_over": 2.0,
+  "won": 52
+ },
+ "without 2024": {
+  "trades": 83,
+  "days": 26,
+  "net": 0.59,
+  "t": 0.6,
+  "over": 2.1,
+  "t_over": 2.4,
+  "won": 57
+ },
+ "sold at the next open": {
+  "trades": 97,
+  "days": 31,
+  "net": 0.91,
+  "t": 0.9,
+  "over": 2.31,
+  "t_over": 2.9,
+  "won": 55
+ },
+ "the five sessions after": {
+  "trades": 100,
+  "days": 32,
+  "net": -1.64,
+  "t": -1.5,
+  "over": -1.76,
+  "t_over": -2.3,
+  "won": 32
+ },
+ "deleted, the five sessions after": {
+  "trades": 59,
+  "days": 13,
+  "net": -0.47,
+  "t": -0.3,
+  "over": 0.7,
+  "t_over": 0.8,
+  "won": 44
+ },
+ "part B 2020-26": {
+  "trades": 252,
+  "days": 47,
+  "net": -0.99,
+  "t": -1.7,
+  "over": -0.68,
+  "t_over": -1.8,
+  "won": 40
+ },
+ "part B since 2023": {
+  "trades": 122,
+  "days": 23,
+  "net": -0.65,
+  "t": -0.7,
+  "over": -0.48,
+  "t_over": -0.8,
+  "won": 34
+ },
+ "cut-data test": {
+  "2021-09-30": true,
+  "2023-02-15": true,
+  "2024-12-31": true,
+  "2026-06-15": true
+ }
+}

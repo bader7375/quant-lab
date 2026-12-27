@@ -1,0 +1,1039 @@
+{
+ "missing in our price file": [
+  [
+   "2021-05",
+   "2002",
+   "National Petrochemical (Petrochem)"
+  ]
+ ],
+ "exam": {
+  "list": 118,
+  "rule": {
+   "trades": 97,
+   "days": 31,
+   "net": 1.05,
+   "t": 1.2,
+   "over": 2.4,
+   "t_over": 3.0,
+   "on": 2.0,
+   "t_on": 2.5,
+   "trade": 1.47,
+   "middle": 0.3,
+   "won": 58,
+   "days_won": 65,
+   "worst": -11.3,
+   "best": 30.9
+  },
+  "rule since": {
+   "trades": 58,
+   "days": 19,
+   "net": 0.94,
+   "t": 0.8,
+   "over": 2.52,
+   "t_over": 2.3,
+   "on": 2.12,
+   "t_on": 1.9,
+   "trade": 1.09,
+   "middle": 0.21,
+   "won": 53,
+   "days_won": 68,
+   "worst": -11.3,
+   "best": 30.9
+  },
+  "years": {
+   "2020": [
+    9,
+    2,
+    7.95,
+    5.27
+   ],
+   "2021": [
+    13,
+    5,
+    -1.89,
+    -1.48
+   ],
+   "2022": [
+    17,
+    5,
+    1.68,
+    4.68
+   ],
+   "2023": [
+    15,
+    4,
+    1.04,
+    1.64
+   ],
+   "2024": [
+    14,
+    5,
+    3.44,
+    3.94
+   ],
+   "2025": [
+    25,
+    7,
+    -1.96,
+    0.34
+   ],
+   "2026": [
+    4,
+    3,
+    3.38,
+    6.41
+   ]
+  },
+  "luck": [
+   100.0,
+   0.19,
+   1.37
+  ],
+  "luck since": [
+   99.6,
+   0.26,
+   1.79
+  ],
+  "biggest day's part of the profit": 33,
+  "account": [
+   2.0,
+   6.6
+  ],
+  "account since": [
+   1.54,
+   6.6
+  ],
+  "account 0.8%": [
+   [
+    1.44,
+    7.3
+   ],
+   [
+    0.95,
+    7.3
+   ]
+  ],
+  "without 2024": [
+   {
+    "trades": 83,
+    "days": 26,
+    "net": 0.59,
+    "t": 0.6,
+    "over": 2.1,
+    "t_over": 2.4,
+    "on": 1.7,
+    "t_on": 1.9,
+    "trade": 1.12,
+    "middle": 0.3,
+    "won": 57,
+    "days_won": 62,
+    "worst": -11.3,
+    "best": 19.5
+   },
+   {
+    "trades": 44,
+    "days": 14,
+    "net": 0.04,
+    "t": 0.0,
+    "over": 2.01,
+    "t_over": 1.5,
+    "on": 1.61,
+    "t_on": 1.2,
+    "trade": 0.3,
+    "middle": 0.05,
+    "won": 50,
+    "days_won": 64,
+    "worst": -11.3,
+    "best": 19.5
+   }
+  ],
+  "lines": {
+   "0 enough": true,
+   "1 earns after costs": false,
+   "2 beats the average share": true,
+   "3 better than luck": true,
+   "4 one session late": true,
+   "5 not a few lucky ones": false,
+   "6 the account": true,
+   "7 without 2024": true
+  },
+  "all": false
+ },
+ "beside": {
+  "0.8% costs": [
+   {
+    "trades": 97,
+    "days": 31,
+    "net": 0.65,
+    "t": 0.7,
+    "over": 2.4,
+    "t_over": 3.0,
+    "on": 1.59,
+    "t_on": 2.0,
+    "trade": 1.07,
+    "middle": -0.1,
+    "won": 47,
+    "days_won": 58,
+    "worst": -11.7,
+    "best": 30.4
+   },
+   {
+    "trades": 58,
+    "days": 19,
+    "net": 0.53,
+    "t": 0.5,
+    "over": 2.52,
+    "t_over": 2.3,
+    "on": 1.71,
+    "t_on": 1.6,
+    "trade": 0.68,
+    "middle": -0.19,
+    "won": 45,
+    "days_won": 58,
+    "worst": -11.7,
+    "best": 30.4
+   }
+  ],
+  "bought one session late": [
+   {
+    "trades": 100,
+    "days": 32,
+    "net": 0.64,
+    "t": 0.9,
+    "over": 1.37,
+    "t_over": 2.1,
+    "on": 0.97,
+    "t_on": 1.5,
+    "trade": 0.76,
+    "middle": 0.1,
+    "won": 51,
+    "days_won": 53,
+    "worst": -9.6,
+    "best": 16.6
+   },
+   {
+    "trades": 61,
+    "days": 20,
+    "net": 0.85,
+    "t": 1.0,
+    "over": 1.61,
+    "t_over": 2.0,
+    "on": 1.21,
+    "t_on": 1.5,
+    "trade": 0.64,
+    "middle": 0.39,
+    "won": 52,
+    "days_won": 55,
+    "worst": -9.6,
+    "best": 16.6
+   }
+  ],
+  "bought 3 sessions before": [
+   {
+    "trades": 100,
+    "days": 32,
+    "net": 0.41,
+    "t": 0.7,
+    "over": 1.2,
+    "t_over": 2.0,
+    "on": 0.8,
+    "t_on": 1.3,
+    "trade": 0.48,
+    "middle": -0.15,
+    "won": 48,
+    "days_won": 59,
+    "worst": -10.2,
+    "best": 12.4
+   },
+   {
+    "trades": 61,
+    "days": 20,
+    "net": 0.82,
+    "t": 1.1,
+    "over": 1.52,
+    "t_over": 1.9,
+    "on": 1.11,
+    "t_on": 1.4,
+    "trade": 0.62,
+    "middle": 0.17,
+    "won": 52,
+    "days_won": 70,
+    "worst": -10.2,
+    "best": 12.4
+   }
+  ],
+  "bought 7 sessions before": [
+   {
+    "trades": 97,
+    "days": 31,
+    "net": 0.59,
+    "t": 0.6,
+    "over": 2.35,
+    "t_over": 2.7,
+    "on": 1.95,
+    "t_on": 2.2,
+    "trade": 0.98,
+    "middle": 0.19,
+    "won": 52,
+    "days_won": 58,
+    "worst": -13.4,
+    "best": 33.2
+   },
+   {
+    "trades": 61,
+    "days": 20,
+    "net": 1.87,
+    "t": 1.4,
+    "over": 3.52,
+    "t_over": 3.0,
+    "on": 3.11,
+    "t_on": 2.7,
+    "trade": 1.64,
+    "middle": 0.88,
+    "won": 59,
+    "days_won": 75,
+    "worst": -13.4,
+    "best": 33.2
+   }
+  ],
+  "bought 10 sessions before": [
+   {
+    "trades": 88,
+    "days": 26,
+    "net": 2.22,
+    "t": 1.8,
+    "over": 3.47,
+    "t_over": 2.8,
+    "on": 3.06,
+    "t_on": 2.5,
+    "trade": 1.39,
+    "middle": 0.53,
+    "won": 58,
+    "days_won": 65,
+    "worst": -15.7,
+    "best": 33.4
+   },
+   {
+    "trades": 58,
+    "days": 17,
+    "net": 3.93,
+    "t": 2.4,
+    "over": 5.26,
+    "t_over": 3.3,
+    "on": 4.84,
+    "t_on": 3.1,
+    "trade": 2.32,
+    "middle": 1.91,
+    "won": 64,
+    "days_won": 76,
+    "worst": -15.7,
+    "best": 33.4
+   }
+  ],
+  "bought at the first open after the notice": [
+   {
+    "trades": 100,
+    "days": 32,
+    "net": 2.87,
+    "t": 2.2,
+    "over": 4.45,
+    "t_over": 3.9,
+    "on": 4.04,
+    "t_on": 3.6,
+    "trade": 2.27,
+    "middle": 2.08,
+    "won": 59,
+    "days_won": 69,
+    "worst": -15.7,
+    "best": 32.3
+   },
+   {
+    "trades": 61,
+    "days": 20,
+    "net": 3.41,
+    "t": 2.3,
+    "over": 5.54,
+    "t_over": 4.1,
+    "on": 5.13,
+    "t_on": 3.8,
+    "trade": 2.01,
+    "middle": 2.9,
+    "won": 61,
+    "days_won": 75,
+    "worst": -15.7,
+    "best": 32.3
+   }
+  ],
+  "sold at the open of the index day": [
+   {
+    "trades": 97,
+    "days": 31,
+    "net": 0.89,
+    "t": 1.2,
+    "over": 2.36,
+    "t_over": 3.5,
+    "on": 1.96,
+    "t_on": 2.9,
+    "trade": 1.39,
+    "middle": 0.02,
+    "won": 51,
+    "days_won": 58,
+    "worst": -9.2,
+    "best": 31.7
+   },
+   {
+    "trades": 58,
+    "days": 19,
+    "net": 0.38,
+    "t": 0.4,
+    "over": 2.14,
+    "t_over": 2.2,
+    "on": 1.74,
+    "t_on": 1.8,
+    "trade": 0.75,
+    "middle": -0.47,
+    "won": 43,
+    "days_won": 53,
+    "worst": -9.2,
+    "best": 31.7
+   }
+  ],
+  "sold at the next open after it": [
+   {
+    "trades": 97,
+    "days": 31,
+    "net": 0.91,
+    "t": 0.9,
+    "over": 2.31,
+    "t_over": 2.9,
+    "on": 1.91,
+    "t_on": 2.4,
+    "trade": 1.5,
+    "middle": 0.5,
+    "won": 55,
+    "days_won": 58,
+    "worst": -11.4,
+    "best": 32.4
+   },
+   {
+    "trades": 58,
+    "days": 19,
+    "net": 0.49,
+    "t": 0.4,
+    "over": 2.3,
+    "t_over": 2.1,
+    "on": 1.9,
+    "t_on": 1.7,
+    "trade": 0.84,
+    "middle": 0.26,
+    "won": 52,
+    "days_won": 53,
+    "worst": -11.4,
+    "best": 32.4
+   }
+  ],
+  "the five sessions after": [
+   {
+    "trades": 100,
+    "days": 32,
+    "net": -1.64,
+    "t": -1.5,
+    "over": -1.76,
+    "t_over": -2.3,
+    "on": -2.15,
+    "t_on": -2.9,
+    "trade": -0.89,
+    "middle": -1.98,
+    "won": 32,
+    "days_won": 22,
+    "worst": -19.1,
+    "best": 37.1
+   },
+   {
+    "trades": 61,
+    "days": 20,
+    "net": -1.01,
+    "t": -0.6,
+    "over": -1.17,
+    "t_over": -1.1,
+    "on": -1.57,
+    "t_on": -1.4,
+    "trade": -0.1,
+    "middle": -1.48,
+    "won": 38,
+    "days_won": 25,
+    "worst": -19.1,
+    "best": 37.1
+   }
+  ],
+  "easily traded shares only": [
+   {
+    "trades": 61,
+    "days": 24,
+    "net": 3.04,
+    "t": 2.7,
+    "over": 3.97,
+    "t_over": 3.7,
+    "on": 3.55,
+    "t_on": 3.3,
+    "trade": 2.24,
+    "middle": 0.72,
+    "won": 66,
+    "days_won": 79,
+    "worst": -10.1,
+    "best": 30.9
+   },
+   {
+    "trades": 34,
+    "days": 14,
+    "net": 3.11,
+    "t": 2.1,
+    "over": 4.65,
+    "t_over": 3.2,
+    "on": 4.23,
+    "t_on": 2.9,
+    "trade": 2.54,
+    "middle": 0.5,
+    "won": 62,
+    "days_won": 86,
+    "worst": -10.1,
+    "best": 30.9
+   }
+  ],
+  "MSCI": [
+   {
+    "trades": 77,
+    "days": 20,
+    "net": 0.78,
+    "t": 0.7,
+    "over": 1.43,
+    "t_over": 1.5,
+    "on": 1.02,
+    "t_on": 1.1,
+    "trade": 1.28,
+    "middle": 0.24,
+    "won": 55,
+    "days_won": 65,
+    "worst": -11.3,
+    "best": 30.9
+   },
+   {
+    "trades": 45,
+    "days": 13,
+    "net": -0.35,
+    "t": -0.3,
+    "over": 0.77,
+    "t_over": 0.7,
+    "on": 0.37,
+    "t_on": 0.3,
+    "trade": 0.33,
+    "middle": -0.16,
+    "won": 47,
+    "days_won": 62,
+    "worst": -11.3,
+    "best": 30.9
+   }
+  ],
+  "FTSE": [
+   {
+    "trades": 20,
+    "days": 11,
+    "net": 1.55,
+    "t": 1.2,
+    "over": 4.17,
+    "t_over": 3.0,
+    "on": 3.77,
+    "t_on": 2.7,
+    "trade": 2.21,
+    "middle": 1.71,
+    "won": 70,
+    "days_won": 64,
+    "worst": -4.7,
+    "best": 10.7
+   },
+   {
+    "trades": 13,
+    "days": 6,
+    "net": 3.72,
+    "t": 2.3,
+    "over": 6.32,
+    "t_over": 3.5,
+    "on": 5.9,
+    "t_on": 3.3,
+    "trade": 3.69,
+    "middle": 2.45,
+    "won": 77,
+    "days_won": 83,
+    "worst": -1.9,
+    "best": 10.7
+   }
+  ],
+  "standard, large or mid": [
+   {
+    "trades": 33,
+    "days": 22,
+    "net": 1.99,
+    "t": 1.6,
+    "over": 3.14,
+    "t_over": 2.5,
+    "on": 2.73,
+    "t_on": 2.2,
+    "trade": 2.44,
+    "middle": 1.45,
+    "won": 64,
+    "days_won": 59,
+    "worst": -10.1,
+    "best": 19.1
+   },
+   {
+    "trades": 17,
+    "days": 11,
+    "net": 0.93,
+    "t": 0.6,
+    "over": 2.52,
+    "t_over": 1.4,
+    "on": 2.12,
+    "t_on": 1.2,
+    "trade": 1.09,
+    "middle": 0.51,
+    "won": 59,
+    "days_won": 55,
+    "worst": -10.1,
+    "best": 10.7
+   }
+  ],
+  "small cap": [
+   {
+    "trades": 64,
+    "days": 20,
+    "net": 0.58,
+    "t": 0.5,
+    "over": 0.99,
+    "t_over": 1.0,
+    "on": 0.58,
+    "t_on": 0.6,
+    "trade": 0.97,
+    "middle": 0.23,
+    "won": 55,
+    "days_won": 60,
+    "worst": -11.3,
+    "best": 30.9
+   },
+   {
+    "trades": 41,
+    "days": 14,
+    "net": 0.39,
+    "t": 0.3,
+    "over": 1.26,
+    "t_over": 1.1,
+    "on": 0.86,
+    "t_on": 0.7,
+    "trade": 1.08,
+    "middle": 0.19,
+    "won": 51,
+    "days_won": 64,
+    "worst": -11.3,
+    "best": 30.9
+   }
+  ],
+  "new names": [
+   {
+    "trades": 87,
+    "days": 28,
+    "net": 0.59,
+    "t": 0.6,
+    "over": 1.84,
+    "t_over": 2.3,
+    "on": 1.43,
+    "t_on": 1.8,
+    "trade": 1.36,
+    "middle": 0.29,
+    "won": 57,
+    "days_won": 61,
+    "worst": -11.3,
+    "best": 30.9
+   },
+   {
+    "trades": 55,
+    "days": 18,
+    "net": 0.65,
+    "t": 0.6,
+    "over": 2.11,
+    "t_over": 2.1,
+    "on": 1.71,
+    "t_on": 1.7,
+    "trade": 1.08,
+    "middle": 0.22,
+    "won": 55,
+    "days_won": 67,
+    "worst": -11.3,
+    "best": 30.9
+   }
+  ],
+  "moved up": [
+   {
+    "trades": 10,
+    "days": 9,
+    "net": 2.7,
+    "t": 1.3,
+    "over": 3.15,
+    "t_over": 1.3,
+    "on": 2.74,
+    "t_on": 1.1,
+    "trade": 2.42,
+    "middle": 1.98,
+    "won": 60,
+    "days_won": 56,
+    "worst": -6.7,
+    "best": 11.7
+   },
+   {
+    "trades": 3,
+    "days": 3,
+    "net": 1.21,
+    "t": 0.3,
+    "over": 2.1,
+    "t_over": 0.4,
+    "on": 1.7,
+    "t_on": 0.3,
+    "trade": 1.21,
+    "middle": -1.66,
+    "won": 33,
+    "days_won": 33,
+    "worst": -3.3,
+    "best": 8.6
+   }
+  ],
+  "the average share rose meanwhile": [
+   {
+    "trades": 58,
+    "days": 13,
+    "net": 2.93,
+    "t": 2.6,
+    "over": 1.68,
+    "t_over": 1.6,
+    "on": 1.27,
+    "t_on": 1.2,
+    "trade": 3.33,
+    "middle": 1.15,
+    "won": 67,
+    "days_won": 85,
+    "worst": -6.7,
+    "best": 30.9
+   },
+   {
+    "trades": 31,
+    "days": 7,
+    "net": 3.1,
+    "t": 2.8,
+    "over": 2.22,
+    "t_over": 2.2,
+    "on": 1.81,
+    "t_on": 1.8,
+    "trade": 3.18,
+    "middle": 1.45,
+    "won": 65,
+    "days_won": 100,
+    "worst": -4.2,
+    "best": 30.9
+   }
+  ],
+  "the average share fell meanwhile": [
+   {
+    "trades": 39,
+    "days": 18,
+    "net": -0.31,
+    "t": -0.3,
+    "over": 2.92,
+    "t_over": 2.5,
+    "on": 2.52,
+    "t_on": 2.1,
+    "trade": -1.29,
+    "middle": -2.01,
+    "won": 44,
+    "days_won": 50,
+    "worst": -11.3,
+    "best": 10.7
+   },
+   {
+    "trades": 27,
+    "days": 12,
+    "net": -0.33,
+    "t": -0.2,
+    "over": 2.7,
+    "t_over": 1.6,
+    "on": 2.3,
+    "t_on": 1.4,
+    "trade": -1.32,
+    "middle": -2.01,
+    "won": 41,
+    "days_won": 50,
+    "worst": -11.3,
+    "best": 10.7
+   }
+  ],
+  "early entries": [
+   {
+    "trades": 0
+   },
+   {
+    "trades": 0
+   }
+  ],
+  "moved down": [
+   {
+    "trades": 40,
+    "days": 19,
+    "net": -2.87,
+    "t": -2.6,
+    "over": -2.73,
+    "t_over": -3.4,
+    "on": -3.12,
+    "t_on": -3.9,
+    "trade": -1.97,
+    "middle": -1.24,
+    "won": 40,
+    "days_won": 32,
+    "worst": -26.3,
+    "best": 11.1
+   },
+   {
+    "trades": 28,
+    "days": 13,
+    "net": -3.43,
+    "t": -2.2,
+    "over": -2.98,
+    "t_over": -2.7,
+    "on": -3.37,
+    "t_on": -3.0,
+    "trade": -2.1,
+    "middle": -0.1,
+    "won": 46,
+    "days_won": 38,
+    "worst": -26.3,
+    "best": 11.1
+   }
+  ],
+  "deleted, before the index day": [
+   {
+    "trades": 59,
+    "days": 13,
+    "net": -3.65,
+    "t": -4.1,
+    "over": -2.71,
+    "t_over": -3.7,
+    "on": -3.1,
+    "t_on": -4.2,
+    "trade": -3.38,
+    "middle": -3.62,
+    "won": 20,
+    "days_won": 8,
+    "worst": -12.3,
+    "best": 12.2
+   },
+   {
+    "trades": 58,
+    "days": 12,
+    "net": -3.37,
+    "t": -3.7,
+    "over": -2.37,
+    "t_over": -3.3,
+    "on": -2.76,
+    "t_on": -3.9,
+    "trade": -3.32,
+    "middle": -3.61,
+    "won": 21,
+    "days_won": 8,
+    "worst": -12.3,
+    "best": 12.2
+   }
+  ],
+  "deleted, the five sessions after": [
+   {
+    "trades": 59,
+    "days": 13,
+    "net": -0.47,
+    "t": -0.3,
+    "over": 0.7,
+    "t_over": 0.8,
+    "on": 0.3,
+    "t_on": 0.3,
+    "trade": 0.19,
+    "middle": -0.7,
+    "won": 44,
+    "days_won": 38,
+    "worst": -13.8,
+    "best": 25.3
+   },
+   {
+    "trades": 58,
+    "days": 12,
+    "net": 0.64,
+    "t": 0.5,
+    "over": 1.28,
+    "t_over": 1.6,
+    "on": 0.88,
+    "t_on": 1.1,
+    "trade": 0.43,
+    "middle": -0.63,
+    "won": 45,
+    "days_won": 42,
+    "worst": -7.4,
+    "best": 25.3
+   }
+  ],
+  "all reviews, complete or not": [
+   {
+    "trades": 131,
+    "days": 37,
+    "net": 0.74,
+    "t": 0.9,
+    "over": 1.71,
+    "t_over": 2.2,
+    "on": 1.3,
+    "t_on": 1.7,
+    "trade": 1.43,
+    "middle": 0.6,
+    "won": 59,
+    "days_won": 62,
+    "worst": -11.3,
+    "best": 30.9
+   },
+   {
+    "trades": 87,
+    "days": 23,
+    "net": 0.62,
+    "t": 0.6,
+    "over": 1.79,
+    "t_over": 1.7,
+    "on": 1.38,
+    "t_on": 1.4,
+    "trade": 1.15,
+    "middle": 0.39,
+    "won": 55,
+    "days_won": 65,
+    "worst": -11.3,
+    "best": 30.9
+   }
+  ]
+ },
+ "index days": 54,
+ "part B": {
+  "list": 256,
+  "rule": {
+   "trades": 251,
+   "days": 47,
+   "net": -0.98,
+   "t": -1.7,
+   "over": -0.67,
+   "t_over": -1.8,
+   "on": -1.07,
+   "t_on": -2.9,
+   "trade": -0.15,
+   "middle": -0.91,
+   "won": 40,
+   "days_won": 32,
+   "worst": -13.7,
+   "best": 28.3
+  },
+  "rule since": {
+   "trades": 122,
+   "days": 23,
+   "net": -0.65,
+   "t": -0.7,
+   "over": -0.48,
+   "t_over": -0.8,
+   "on": -0.88,
+   "t_on": -1.4,
+   "trade": -0.01,
+   "middle": -1.15,
+   "won": 34,
+   "days_won": 26,
+   "worst": -12.0,
+   "best": 28.3
+  },
+  "years": {
+   "2020": [
+    44,
+    8,
+    -0.1,
+    0.22
+   ],
+   "2021": [
+    46,
+    8,
+    -0.45,
+    -1.77
+   ],
+   "2022": [
+    39,
+    8,
+    -3.33,
+    -1.03
+   ],
+   "2023": [
+    25,
+    5,
+    -2.56,
+    -2.37
+   ],
+   "2024": [
+    38,
+    6,
+    0.53,
+    0.56
+   ],
+   "2025": [
+    30,
+    6,
+    -3.69,
+    -1.87
+   ],
+   "2026": [
+    29,
+    6,
+    2.8,
+    1.44
+   ]
+  },
+  "luck": [
+   0.6,
+   0.16,
+   0.89
+  ],
+  "luck since": [
+   10.2,
+   0.16,
+   1.19
+  ],
+  "biggest day's part of the profit": null,
+  "account": [
+   -1.08,
+   21.5
+  ],
+  "account since": [
+   -0.22,
+   13.6
+  ],
+  "account 0.8%": [
+   [
+    -2.42,
+    25.7
+   ],
+   [
+    -1.42,
+    16.6
+   ]
+  ],
+  "lines": {
+   "0 enough": true,
+   "1 earns after costs": false,
+   "2 beats the average share": false,
+   "3 better than luck": false,
+   "4 one session late": false,
+   "5 not a few lucky ones": false,
+   "6 the account": "False"
+  },
+  "all": false
+ }
+}

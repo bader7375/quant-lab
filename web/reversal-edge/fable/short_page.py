@@ -1,6 +1,6 @@
 """Numbers for the class "Saudi short" on the Fable terminal: where past trades of a short rule stood on each evening, from the purchase to the sale.
 Ten figures for each evening: the middles of ten equal groups of past trades (5, 15, ... 95 of 100), before costs, in percent. Only counts and summaries, no prices.
-And the outcome of the tested ideas (rounds 146 to 149), read from the result files of these rounds.
+And the outcome of the tested ideas (rounds 146 to 150), read from the result files of these rounds.
 RE_WORK=<work folder> python3 short_page.py      -> terminal/src/js/495-ssnumbers.js
 python3 short_page.py tests                      only the outcomes of the tests anew; the evenings stay as they are in the file"""
 import os, sys, json, time, numpy as np, pandas as pd, warnings; warnings.filterwarnings("ignore")
@@ -19,11 +19,14 @@ def paths(B, X, s, start, a, b):
 
 
 def tests():
-    """average result of one trade after 0.4% [practice 2013-19, 2020-26, since 2023] and how many [evenings or trades]; the free-share week: [years, cases, share, less the average share, of 100 fell]"""
+    """average result of one trade after 0.4% [practice 2013-19, 2020-26, since 2023] and how many [evenings or trades]; the free-share week: [years, cases, share, less the average share, of 100 fell];
+    index: the shares that joined an index [2020-26, since 2023]: result after 0.4%, over the average share, trades, index days, on how many of them the average share fell, the biggest day's part of the profit, of 100 fell in the week after, of 100 leavers fell in the week before, and the path from ten sessions before the index day to ten after"""
     R = lambda f: json.load(open(os.path.join(HERE, "..", "research", f))); m, p = R("r147/exam147.json")["rule"], R("r147/practice147b.json"); a, b = p["2013-16"][0], p["2017-19"][0]; n = a[3] + b[3]; c, q = R("r149/exam149.json")["exam"], R("r149/rehearsal149.json")["practice as an exam"]["rule"]
     h, k = R("r148/exam148.json"), R("r148/practice148.json"); d = R("r146/exam146.json")["honest"]; far = [d[f"mix d 10 {w}"][2][3:5] for w in ("2020-26", "2023-26")]; s = R("r149/second149.json"); o = R("r149/practice149.json")["2010-12"]["the five sessions after"]
     week = [["2010–12", o["meetings"], round(100 * ((1 + o["net"] / 100) / .996 - 1), 1), round(o["over"], 1), 100 - o["won"]]] + [[lab] + [s[f"the five sessions after | {w}"][x] if x in ("trades", "fell") else round(s[f"the five sessions after | {w}"][x], 1) for x in ("trades", "raw", "over", "fell")] for lab, w in (("2013–19", "2013-19"), ("2020–26", "2020-26"), ("since 2023", "2023-26"))]
-    return dict(money=[[round((a[2] * a[3] + b[2] * b[3]) / n, 2), m["0.4% 2020-26"]["average"], m["0.4% 2023-26"]["average"]], [n, m["0.4% 2020-26"]["evenings"], m["0.4% 2023-26"]["evenings"]]], crowd=[[q["net"], c["rule"]["net"], c["rule since"]["net"]], [q["meetings"], c["rule"]["meetings"], c["rule since"]["meetings"]]],
+    e, z, u = R("r150/exam150.json"), R("r150/path150.json"), R("r150/facts150.json"); r = [e["exam"]["rule"], e["exam"]["rule since"]]; g = lambda lab, k: [u[lab][w][k] for w in ("2020-26", "2023-26")]; b4, af, lf = "joined, the five sessions before", "joined, the five sessions after", "left, the five sessions before"
+    ix = dict(net=[x["net"] for x in r], over=[x["over"] for x in r], n=[x["trades"] for x in r], days=[x["days"] for x in r], fell=g(b4, "market_fell"), day=e["exam"]["biggest day's part of the profit"], after=g(af, "fell"), left=g(lf, "fell"), dumped=[e["part B"]["rule"]["net"], e["part B"]["rule since"]["net"]], start=z["from"], path=[z["added 2020-26"]["path"], z["added 2023-26"]["path"]])
+    return dict(index=ix, money=[[round((a[2] * a[3] + b[2] * b[3]) / n, 2), m["0.4% 2020-26"]["average"], m["0.4% 2023-26"]["average"]], [n, m["0.4% 2020-26"]["evenings"], m["0.4% 2023-26"]["evenings"]]], crowd=[[q["net"], c["rule"]["net"], c["rule since"]["net"]], [q["meetings"], c["rule"]["meetings"], c["rule since"]["meetings"]]],
                 hot=[[k["2013-16"]["less"], k["2017-19"]["less"]], h["2020-26"]["less"], h["2023-26"]["less"]], far=far, week=week)
 
 
@@ -38,7 +41,7 @@ def main():
 
 
 def write(F, O):
-    js = ("/* ---------- numbers of the Saudi short class: made by fable/short_page.py, never by hand. SN.life[rule] = {n trades, hold, q: for each evening ten typical results in %, before costs; the last line is the sale at the open, low, up}. SN.tests: the outcomes of rounds 146 to 149 ---------- */\n"
+    js = ("/* ---------- numbers of the Saudi short class: made by fable/short_page.py, never by hand. SN.life[rule] = {n trades, hold, q: for each evening ten typical results in %, before costs; the last line is the sale at the open, low, up}. SN.tests: the outcomes of rounds 146 to 150 ---------- */\n"
           f"const SN = {{ life: {json.dumps(O, separators=(',', ':'))},\n  tests: {json.dumps(tests(), separators=(',', ':'), ensure_ascii=False)} }};\n")
     open(F, "w", encoding="utf-8").write(js); print(len(js), "bytes")
 
