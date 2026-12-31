@@ -1,4 +1,4 @@
-"""The document lab/ideas for the terminal's page Proof > Ideas: every idea since the night of 24 December 2026 (rounds 113 to 153), where it stopped, what the learned scores could do, the yearly payout climb, and the cards of the research team of 26 December 2026.
+"""The document lab/ideas for the terminal's page Proof > Ideas: every idea since the night of 24 December 2026 (rounds 113 to 154), where it stopped, what the learned scores could do, the yearly payout climb, and the cards of the research team of 26 December 2026.
 
     python3 ideas.py          checks every number and writes $RE_WORK/fable/lab_ideas.json
 
@@ -85,6 +85,8 @@ IDEAS = [
      "No. The shares they liked best made the same as the average share: −0.01 points in two weeks. 1 of 6 lines held.", "opearn"),
     ("badmonth", "m", 1, "145", "", "One number for the bad month", "Ten sold promises break together. How much do they cost together on the worst 5 of 100 evenings?",
      "Learned before 2008, it was half of what 2008 brought: the loss came on 11.4 of 100 evenings. So the page has crash buttons instead. You say how far the market falls, it adds up what your promises cost.", "team:risk"),
+    ("vwapin", "t", 1, "154", "", "The VWAP inside your own rule", "Let the average price paid choose, delay or end the trades of Strategy A, in eleven ways. Among them: wait for the turn, set a stop, take the gain early.",
+     "None passed the old years. Waiting for the turn made 2.50 points less a trade in Saudi and 1.65 less in other countries. A stop made 1.46 and 1.70 less. So your rule stays as it is.", "walk"),
     ("bookrules", "t", 1, "153", "", "Ten rules from famous books", "Narrow days, false openings, climax volume, bases, flags, last year's losers, the calmest shares, the strongest shares.",
      "None beat the average Saudi share in the old years beyond luck. The strongest shares did it in 32 of 39 other countries, +0.31 points a month. At home it was −0.52.", "books"),
     ("ladder", "t", 1, "153", "", "The ladder of 1901", "Buy a little more after every fall of 1%, sell all when the price is back. Robots sell the same today and call it a grid.",
