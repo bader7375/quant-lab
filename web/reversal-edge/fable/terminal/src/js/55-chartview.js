@@ -4,7 +4,7 @@ const ownOf = sym => G.mkt === "us" ? null : holdings().find(h => h.sym === sym)
 const paperUS = sym => { const b = G.U && G.U.swing.book; return b ? (b.held || []).concat(b.due || []).find(p => p.sym === sym) || null : null; };
 const stockOrder = () => { const own = G.mkt === "us" ? [] : holdings().map(h => h.sym); return own.concat((X().scan || []).map(r => r.sym).filter(s => !own.includes(s))); };
 const ICON = { full: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', turn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 20v-4.5h4.5"/></svg>', prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>', next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg>', down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>', lines: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h2M10 12h10M4 17h8M16 17h4"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></svg>' };
-const presetSeg = () => seg("pre", Object.keys(PRESET).map(k => [k, PRESET[k][0]]).concat(CT.pre === "own" ? [["own", "My choice"]] : []), presetNow(), "What the chart shows");
+const presetSeg = () => seg("pre", Object.keys(PRESET).filter(k => k !== "vwap" || CT.mk === "sa").map(k => [k, PRESET[k][0]]).concat(CT.pre === "own" ? [["own", "My choice"]] : []), presetNow(), "What the chart shows");
 
 function vChart() {
   const d = X(); if (!d) return `<section class="sec"><div class="wrap"><h2>Chart</h2><p class="sub">${G.err.us ? "The US figures could not be loaded." : "Loading the US figures…"}</p></div></section>`;
@@ -14,7 +14,7 @@ function vChart() {
     <div id="ctbox"><div class="row ctbar"><div class="gr" id="ctpre">${presetSeg()}</div><button type="button" class="ic turn" data-turn aria-label="Turn the chart sideways">${ICON.turn}</button><button type="button" class="ic" data-full aria-label="Full screen">${ICON.full}</button></div>
     <div id="ro" aria-live="off"></div><div id="cvbox"><canvas id="cv" tabindex="0" role="img" aria-label="Price chart. Drag to move, pinch to zoom, tap or hold to read a day. Arrow keys read day by day."></canvas><p id="ctnote" class="note">Loading prices…</p></div>
     <div class="row ctfoot"><div class="gr">${seg("rng", [["63", "3 mo"], ["126", "6 mo"], ["250", "1 yr"], ["380", "All"]], String(rangeNow()), "How much time")}</div><button type="button" class="ic" data-lines aria-label="Choose what the chart shows">${ICON.lines}</button></div></div>
-    <div id="ctkey"></div><div id="cttry"></div></div></section><div id="ctcards"></div>`;
+    <div id="ctkey"></div><div id="ctvw"></div><div id="cttry"></div></div></section><div id="ctcards"></div>`;
 }
 function chartHead() {
   const sym = G.sym[G.mkt], r = scanRow(sym), us = G.mkt === "us", star = G.fav.includes(sym);
@@ -31,7 +31,7 @@ function chartLoad() {
   loadStock(sym, mk).then(S => {
     if (G.view !== "chart" || CT.want !== mk + sym) return;
     if (!S || !G.M[mk]) { CT.S = null; note.hidden = false; note.textContent = "The prices for this chart could not be loaded. Choose the stock again to retry."; return; }
-    note.hidden = true; const r = scanRow(sym, mk); Object.assign(CT, { S, sym, mk, own: mk === "us" ? null : ownOf(sym), marks: marksOf(sym, mk, S), hover: null, hy: null, lo: null, hi: null, what: null, dates: null, vel: 0, goal: null });
+    note.hidden = true; const r = scanRow(sym, mk); Object.assign(CT, { S, sym, mk, own: mk === "us" ? null : ownOf(sym), marks: marksOf(sym, mk, S), hover: null, pin: null, hy: null, lo: null, hi: null, what: null, dates: null, vel: 0, goal: null });
     const e = edgeOf(r, mk), last = S.c[S.c.length - 1]; CT.edge = e; CT.cone = null;
     if (e && e.u != null && last != null) { const q = {}, q0 = {}; for (const n in e.cone) { q[n] = e.cone[n].map(v => v * e.u); q0[n] = [0].concat(q[n]); } CT.cone = { p0: last, h: e.h, q, q0 }; }
     $("#ro")._k = null; setRange(rangeNow(), true); chartCards();
@@ -40,26 +40,30 @@ function chartLoad() {
   });
 }
 function chartGo(sym) { pick(sym); $("#cthead").innerHTML = chartHead(); chartLoad(); }
-function chartCards() { const k = $("#ctkey"), t = $("#cttry"), c = $("#ctcards"); if (!c) return; k.innerHTML = chartKey(); t.innerHTML = tryBox(); c.innerHTML = CT.mk === "us" ? cardsUS() : cardsSA(); }
+function chartCards() { const k = $("#ctkey"), t = $("#cttry"), c = $("#ctcards"); if (!c) return; k.innerHTML = chartKey(); vwSync(); t.innerHTML = tryBox(); c.innerHTML = CT.mk === "us" ? cardsUS() : cardsSA(); }
 function chartKey() {
   const on = [...CT.on].filter(k => !PANE[k]), it = []; const add = (k, s, c) => it.push([`var(--${LAYER[k][2]})`, s, c]);
   if (on.includes("buy")) add("buy", CT.mk === "us" ? "buy price of the paper book" : "buy price of your plan"); if (on.includes("m100")) add("m100", "100-day average"); if (on.includes("m200")) add("m200", "200-day average"); if (on.includes("h120")) it.push(["var(--ink2)", "6-month high"]);
   if ((on.includes("trA") && CT.marks.A.length) || (on.includes("trP") && CT.marks.P.length)) it.push(["var(--pet)", CT.mk === "us" ? "the paper book bought" : "Strategy A bought (tested)", "dt"]); if (on.includes("trT") && CT.marks.T.length) it.push(["var(--plum)", "the trend book bought (tested)", "dt"]);
+  if (on.includes("vw") && vwNow()) { it.push(["var(--plum)", "average price paid"], ["var(--mut)", "plain average", "da"]); if (VW.how !== "n") it.push(["color-mix(in srgb,var(--plum) 34%,var(--bg))", VW.how === "a" ? "1 and 2 usual daily ranges" : "1 and 2 standard deviations", "bx"]); }
+  if (on.includes("vh") && vwNow()) it.push(["color-mix(in srgb,var(--up) 50%,var(--bg))", "holders in profit", "bx"], ["color-mix(in srgb,var(--dn) 50%,var(--bg))", "holders under water", "bx"]);
   if (on.includes("bb")) it.push(["var(--mut)", "Bollinger bands"]); if (on.includes("div") && G.fin && (G.fin.divs[CT.sym] || []).length) it.push(["var(--up)", "dividend", "dt"]);
-  if (on.includes("pos") && CT.own) it.push(["var(--w1)", "where past storm buys stood by day", "bx"]); else if (on.includes("cone") && CT.cone) it.push(["var(--w1)", "where similar cases went next", "bx"]);
+  if (on.includes("vw") && vwNow()) { /* no fan under the band */ } else if (on.includes("pos") && CT.own) it.push(["var(--w1)", "where past storm buys stood by day", "bx"]); else if (on.includes("cone") && CT.cone) it.push(["var(--w1)", "where similar cases went next", "bx"]);
   if (on.includes("pe")) it.push(["var(--plum)", "Hold Edge line"]);
   return it.length ? legend(it) : "";
 }
 
 /* the read-out over the chart: the day under your finger, or the last one */
 function readout(k) {
-  const el = $("#ro"), S = CT.S, M = G.M[CT.mk]; if (!el || !S || !M) return; const n = S.c.length - 1, i = k == null ? n : k, id = CT.sym + i + (k == null) + (G.fin ? 1 : 0); if (el._k === id) return; el._k = id;
+  const el = $("#ro"), S = CT.S, M = G.M[CT.mk]; if (!el || !S || !M) return; const n = S.c.length - 1, i = k == null ? n : k, V = vwNow(), id = CT.sym + i + (k == null) + (G.fin ? 1 : 0) + (V ? V.key : ""); if (el._k === id) return; el._k = id;
   const c = S.c[i]; let p = null; for (let j = i - 1; j >= 0 && p == null; j--) p = S.c[j]; const w = M.wx[i], ev = [], T = (list, who) => list.forEach(t => { if (t.k0 === i) ev.push(`${who} bought at ${px(t.p0)}`); if (t.k1 === i) ev.push(`${who} sold at ${px(t.p1)}, <b class="${tone(t.ret)}">${pct(t.ret)}</b>`); });
   if (CT.own && CT.own.k0 === i) ev.push(`<b>You bought at ${px(CT.own.entry)}</b>`); if (CT.on.has("trA")) T(CT.marks.A, "Strategy A (tested)"); if (CT.on.has("trT")) T(CT.marks.T, "Trend book (paper)"); if (CT.on.has("trP")) T(CT.marks.P, "Paper book");
   if (CT.on.has("trA") || CT.on.has("trP")) CT.marks.sig.forEach(s => { if (s.k === i) ev.push("Signal not bought: " + (s.gb != null ? gbSay(s.gb) : NOTBUY[s.act] || "not bought")); });
   if (G.fin && CT.mk === "sa") { const dv = G.fin.divs[CT.sym] || []; for (let j = 0; j + 1 < dv.length; j += 2) if (M.ix[dv[j]] === i) ev.push(`Dividend ${px(dv[j + 1])} left the price`); }
+  if (V && CT.on.has("vw") && c != null && V.m[i] != null && k != null) ev.unshift(`The average buyer paid ${px(V.m[i])}, now <b class="${tone(c / V.m[i] - 1)}">${pct(c / V.m[i] - 1)}</b>`);
+  const start = !V || k == null || c == null || i > V.B.last || !CT.on.has("vw") ? "" : VW.from === "d" && VW.at === M.d[i] ? '<em class="vwat">The line starts here</em>' : `<button type="button" class="vwat" data-vwat="${M.d[i]}">Start the line here</button>`;
   const f = (l, v, t) => `<span><small>${l}</small><b class="tn ${t || ""}">${v}</b></span>`;
-  el.innerHTML = `<p class="roday"><b>${dfull(barDate(i))}</b><span>${WX[w] ? WX[w] : ""}</span></p>${c == null ? '<p class="mut">No trade that day.</p>' : `<div class="ohlc">${f("Open", px(S.o[i] == null ? c : S.o[i]))}${f("High", px(S.h[i]))}${f("Low", px(S.l[i]))}${f("Close", px(c))}${f("Change", p ? pct(c / p - 1) : "n/a", p ? tone(c / p - 1) : "")}</div>`}<p class="roev">${ev.length ? ev.join(" · ") : k == null ? '<span class="mut">Drag, pinch to zoom, tap a day to read it.</span>' : "&nbsp;"}</p>`;
+  el.innerHTML = `<p class="roday"><b>${dfull(barDate(i))}</b>${start}<span>${WX[w] ? WX[w] : ""}</span></p>${c == null ? '<p class="mut">No trade that day.</p>' : `<div class="ohlc">${f("Open", px(S.o[i] == null ? c : S.o[i]))}${f("High", px(S.h[i]))}${f("Low", px(S.l[i]))}${f("Close", px(c))}${f("Change", p ? pct(c / p - 1) : "n/a", p ? tone(c / p - 1) : "")}</div>`}<p class="roev">${ev.length ? ev.join(" · ") : k == null ? '<span class="mut">Drag, pinch to zoom, tap a day to read it.</span>' : "&nbsp;"}</p>`;
 }
 
 /* ---- try tomorrow's close ---- */

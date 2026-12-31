@@ -12,7 +12,7 @@ Opened once on 31 December 2026, after `PREREG.md` was pushed. Panel up to 23 De
 | | 2016-26 | 2020-26 | 2023-26 |
 |---|---|---|---|
 | today's rule | +2.4 / 3.8 | +1.2 / 3.8 | +1.1 / 3.1 |
-| **the walk: every January the best setting of the past** | **+0.7 / 4.6** | **+0.5 / 4.6** | **+0.1 / 1.6** |
+| **the walk: every January the best setting of the past** | **+0.8 / 4.6** | **+0.5 / 4.6** | **+0.1 / 1.6** |
 | the walk, last five years only | +1.1 / 4.1 | +1.0 / 1.5 | +0.7 / 1.5 |
 | the walk, a setting together with its neighbours | +1.7 / 3.4 | +0.8 / 3.4 | +0.1 / 1.6 |
 | the middle setting of all 1,536 | +2.0 / 4.2 | +1.2 / 4.1 | +1.3 / 2.5 |
@@ -22,7 +22,7 @@ Opened once on 31 December 2026, after `PREREG.md` was pushed. Panel up to 23 De
 
 | Line of the plan | Came | |
 |---|---|---|
-| 1. The walk makes money in all three windows | +0.7, +0.5, +0.1 | holds, barely |
+| 1. The walk makes money in all three windows | +0.8, +0.5, +0.1 | holds, barely |
 | 2. It keeps half of today's growth per worst fall, 2016-26 | 0.16 against 0.63 | **fails** |
 | 3. Choices close to today's in 6 of 11 Januaries | 6 | holds, barely |
 | 4. The best of one half is below the middle in the other half in under 40 of 100 splits | 41.8 of 100 (3,432 splits) | **fails** |

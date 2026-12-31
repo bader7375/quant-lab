@@ -29,7 +29,15 @@ def fan():
         out[a[:4]] = dict(d=[int(x.strftime("%Y%m%d")) for x in dd], today=r3(np.cumprod(1 + R[L][m])[ix]), walk=r3(np.cumprod(1 + w[m])[ix]), p5=r3(pc[0]), p25=r3(pc[1]), p50=r3(pc[2]), p75=r3(pc[3]), p95=r3(pc[4]))
     p = {k: LV.perf(w, d, *v) for k, v in LV.WIN.items()}
     for k in p: assert abs(100 * p[k][0] - A["walk_all"][k][0]) < .011, (k, p[k], A["walk_all"][k])                # the same walk as in the exam
-    return out, A, len(S_)
+    def walk(c_):
+        z = np.zeros(len(d))
+        for c in c_: m = d.year == c["year"]; z[m] = R[c["setting"]][m] if c["promised"] > 0 else 0.
+        return z
+    two = lambda r, k: [round(100 * float(np.median(x)), 4) for x in LV.perf(r, d, *LV.WIN[k])[:2]]; K = tuple(LV.WIN)     # four decimals, so that a rounded number on the page is rounded once
+    T = dict(today={k: two(R[L], k) for k in K}, walk_all={k: two(w, k) for k in K}, walk_five={k: two(walk(A["choices_five"]), k) for k in K}, walk_near={k: two(walk(A["choices_near"]), k) for k in K}, middle_of_menu={k: two(R, k) for k in K})
+    for n in T:
+        for k in K: assert all(abs(x - y) < .0051 for x, y in zip(T[n][k], A[n][k][:2])), (n, k, T[n][k], A[n][k])          # the exam's own numbers, before they were rounded
+    return out, dict(A, **T), len(S_)
 
 
 def table(A):

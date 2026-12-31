@@ -12,15 +12,19 @@ const LAYER = {                                                              /* 
   div: ["Dividends", "The day a cash dividend left the price.", "up", "sa"],
   bb: ["Bollinger bands", "The 20-session average with a band around it. Most closes fall inside the band.", "mut", ""],
   cone: ["What usually followed", "For a stock that fell too far: where similar past cases stood up to 40 sessions later. The dark part is the middle half, the light part 8 in 10.", "w1", ""],
+  vw: ["Average price paid (VWAP)", "What the average buyer paid since a day you choose. A price counts more when many shares changed hands at it. The band around it shows how far prices usually stray, and the dashed line is the plain average without volume.", "plum", "sa"],
+  vh: ["Who holds at what price", "Bars at the right edge: how many of today's holders bought at each price, worked out from the volumes. Green is in profit, red is under water.", "up", "sa"],
+  vo: ["Money traded", "Riyals that changed hands each day. The busiest day of the last year is purple.", "mut", "sa"],
+  vz: ["Distance from the average buyer", "How many bands the price stands above or below the average price paid. Beyond 2 is unusually far.", "plum", "sa"],
   pz: ["Stretch", "How far the price is from its normal. At −2.22 or lower the plan buys, in a storm.", "ink2", ""],
   pm: ["Stock model", "The score from 0 to 100 on each day. The plan needs 50 or more.", "pet", "sa"],
   ps: ["Strength", "The stock's last 60 sessions against the whole market's.", "up", ""],
   pe: ["Rebound and Hold Edge", "For a stretched stock, what a buy made on average in similar past cases; for a stock already bought, what the rest of the trade made. They describe the past.", "pet", ""],
   pb: ["Place in the Bollinger bands", "0 is the lower band, 1 the upper band.", "plum", ""]
 };
-const PRESET = { simple: ["Simple", ["pos"]], storm: ["Storm plan", ["pos", "buy", "trA", "trP", "cone", "pz", "pm"]], trend: ["Trend", ["pos", "m100", "m200", "h120", "trT", "div", "ps", "pm"]], all: ["All", Object.keys(LAYER)] };
-const CT = { S: null, sym: "", mk: "sa", own: null, cone: null, marks: null, cv: null, on: new Set(), r: 0, n: 90, goal: null, vel: 0, vt: 0, hover: null, hy: null, lo: null, hi: null, raf: 0, full: false, rot: false, what: null, range: +(store.get("range") || 0), pre: store.get("preset") || "", kind: store.get("kind") || "candles" };
-const presetNow = () => CT.pre === "own" || PRESET[CT.pre] ? CT.pre : wxOf((X(CT.mk) || G.D).weather.ms) >= 2 ? "storm" : "trend";
+const PRESET = { simple: ["Simple", ["pos"]], storm: ["Storm", ["pos", "buy", "trA", "trP", "cone", "pz", "pm"]], trend: ["Trend", ["pos", "m100", "m200", "h120", "trT", "div", "ps", "pm"]], vwap: ["VWAP", ["pos", "vw", "vh", "vo"]], all: ["All", Object.keys(LAYER)] };
+const CT = { S: null, sym: "", mk: "sa", own: null, cone: null, marks: null, cv: null, on: new Set(), r: 0, n: 90, goal: null, vel: 0, vt: 0, hover: null, pin: null, hy: null, lo: null, hi: null, raf: 0, full: false, rot: false, what: null, range: +(store.get("range") || 0), pre: store.get("preset") || "", kind: store.get("kind") || "candles" };
+const presetNow = () => CT.pre === "own" || (PRESET[CT.pre] && !(CT.pre === "vwap" && CT.mk === "us")) ? CT.pre : wxOf((X(CT.mk) || G.D).weather.ms) >= 2 ? "storm" : "trend";
 function layersNow() {
   const p = presetNow(); let a = p === "own" ? null : PRESET[p][1];
   if (!a) { try { a = JSON.parse(store.get("layers") || "[]"); } catch (e) { a = []; } }
@@ -65,8 +69,10 @@ function edgeOf(r, mk) {
 }
 
 /* ---- the panes under the price ---- */
+const VWNONE = { B: { mon: [] }, z: [] };
 const PANE = {
   pz: { f: S => S.z, lo: -3.3, hi: 2.4, say: v => num(v, 2) }, pm: { f: S => S.ml || [], lo: 0, hi: 100, fix: 1, say: v => String(Math.round(v)) }, ps: { f: (S, P) => P.rs, lo: -.1, hi: .1, say: v => pct(v, 0) },
+  vo: { f: () => (vwNow() || VWNONE).B.mon, lo: 0, hi: 0, say: v => "SAR " + riyals(v) }, vz: { f: () => (vwNow() || VWNONE).z, lo: -2.4, hi: 2.4, say: v => num(v, 1) + " bands" },
   pe: { f: (S, P) => P.reb, g: (S, P) => P.hold, lo: -.03, hi: .06, say: v => pct(v) }, pb: { f: (S, P) => P.bb.p, lo: -.15, hi: 1.15, say: v => num(v, 2) }
 };
 
@@ -103,8 +109,8 @@ function draw() {
   /* the price scale: the bars on screen, then everything else that lies near them */
   let lo = Infinity, hi = -Infinity; for (let k = a; k <= b; k++) { const l = lineMode ? S.c[k] : S.l[k], h = lineMode ? S.c[k] : S.h[k]; if (l != null) lo = Math.min(lo, l); if (h != null) hi = Math.max(hi, h); }
   if (!isFinite(lo)) { g.fillStyle = C.mut; g.fillText("No prices in this part of the chart.", 10, 30); return; }
-  const lo0 = lo, hi0 = hi, near = (v, t) => { if (ok(v) && v > lo0 * (1 - t) && v < hi0 * (1 + t)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } };
-  for (let k = a; k <= b; k++) { if (on("buy")) near(P.buy[k], .1); if (on("m100")) near(P.m100[k], .16); if (on("m200")) near(P.m200[k], .16); if (on("h120")) near(P.h120[k], .16); if (on("bb")) { near(P.bb.u[k], .16); near(P.bb.l[k], .16); } }
+  const VV = vwNow(), lo0 = lo, hi0 = hi, near = (v, t) => { if (ok(v) && v > lo0 * (1 - t) && v < hi0 * (1 + t)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } };
+  for (let k = a; k <= b; k++) { if (on("buy")) near(P.buy[k], .1); if (on("m100")) near(P.m100[k], .16); if (on("m200")) near(P.m200[k], .16); if (on("h120")) near(P.h120[k], .16); if (on("bb")) { near(P.bb.u[k], .16); near(P.bb.l[k], .16); } if (VV && on("vw")) { near(VV.m[k], .14); if (VW.how !== "n") { near(VV.u2[k], .07); near(VV.l2[k], .07); } } }
   const own = on("pos") && CT.own && CT.own.k0 != null ? CT.own : null, seeEnd = CT.r > N - .5, target = us ? S.nbl : nextClose(S, LINE_A), FN = G.D.expect && G.D.expect.fan;
   if (own) { near(own.entry, .3); if (FN && seeEnd) { near(own.entry * (1 + Math.min(...FN.p25)), .2); near(own.entry * (1 + Math.max(...FN.p75)), .28); } }
   if (seeEnd) { near(target, .12); if (CT.what != null) near(CT.what, .15); if (CT.cone && on("cone") && !own) { near(CT.cone.p0 * (1 + Math.min(...CT.cone.q.q25)), .25); near(CT.cone.p0 * (1 + Math.max(...CT.cone.q.q75)), .3); } }
@@ -128,9 +134,11 @@ function draw() {
   /* a fan of past cases, from its first day on */
   const fan = (k0, base, days, q, col, mid) => { const pts = n => days.map((d, i) => [x(k0 + d), y(base * (1 + q[n][i]))]), fill = (u, l, al) => { g.globalAlpha = al; g.fillStyle = col; g.beginPath(); pts(u).forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); pts(l).reverse().forEach(p => g.lineTo(p[0], p[1])); g.closePath(); g.fill(); g.globalAlpha = 1; };
     fill(mid[4], mid[0], .13); fill(mid[3], mid[1], .2); g.strokeStyle = C.mut; g.lineWidth = 1.3; g.setLineDash([4, 4]); g.beginPath(); pts(mid[2]).forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.setLineDash([]); };
-  if (own && FN) fan(own.k0 - 1, own.entry, FN.p50.map((_, i) => i), FN, C.w1, ["p5", "p25", "p50", "p75", "p95"]);
+  if (VV && on("vw")) { /* the band of what buyers paid takes the place of the fan: two clouds over each other cannot be read */ }
+  else if (own && FN) fan(own.k0 - 1, own.entry, FN.p50.map((_, i) => i), FN, C.w1, ["p5", "p25", "p50", "p75", "p95"]);
   else if (CT.cone && on("cone") && seeEnd) fan(N - 1, CT.cone.p0, [0].concat(CT.cone.h), CT.cone.q0, C.w1, ["q10", "q25", "q50", "q75", "q90"]);
   if (on("bb")) { g.fillStyle = C.mut; g.globalAlpha = .1; g.beginPath(); let up = []; for (let k = a; k <= b; k++) if (ok(P.bb.u[k])) up.push(k); up.forEach((k, i) => i ? g.lineTo(x(k), y(P.bb.u[k])) : g.moveTo(x(k), y(P.bb.u[k]))); up.reverse().forEach(k => g.lineTo(x(k), y(P.bb.l[k]))); g.fill(); g.globalAlpha = 1; line(P.bb.u, C.mut, 1); line(P.bb.l, C.mut, 1); line(P.bb.m, C.mut, 1, [3, 4]); }
+  if (VV) vwDraw({ g, C, x, y, a, b, N, PW, PB, line, tags, lastOf, font });
   if (on("h120")) { line(P.h120, C.ink2, 1.3, [2, 4]); tags.push({ v: lastOf(P.h120), c: C.ink2 }); }
   if (on("m200")) { line(P.m200, C.pet, 2); tags.push({ v: lastOf(P.m200), c: C.pet }); }
   if (on("m100")) { line(P.m100, C.plum, 2); tags.push({ v: lastOf(P.m100), c: C.plum }); }
@@ -178,6 +186,8 @@ function draw() {
     if (q.k === "pm") { rule(50, [5, 4]); fillTo(v, 50, t => t >= 50, C.pet, .22); fillTo(v, 50, t => t < 50, C.mut, .13); curve(v, C.pet, 1.7); axis.push([50, "50"], [100, "100"]); }
     if (q.k === "ps") { rule(0); fillTo(v, 0, t => t > 0, C.up, .3); fillTo(v, 0, t => t < 0, C.dn, .3); curve(v, C.ink2, 1.5); axis.push([0, "0%"], [steps(l, h, 2).filter(t => t > 0).pop(), null], [steps(l, h, 2).filter(t => t < 0)[0], null]); }
     if (q.k === "pe") { rule(0); g.lineWidth = 1; for (let k = a; k <= b; k++) { if (ok(v[k])) { g.fillStyle = C.pet; g.globalAlpha = .75; g.fillRect(x(k) - bw * .33, Math.min(Y(0), Y(v[k])), Math.max(1, bw * .66), Math.abs(Y(0) - Y(v[k]))); g.globalAlpha = 1; } } if (v2) curve(v2, C.plum, 2); axis.push([0, "0%"], [steps(l, h, 2).filter(t => t > 0).pop(), null]); }
+    if (q.k === "vo") { const big = VV && VV.B.big; for (let k = a; k <= b; k++) { if (ok(v[k])) { g.fillStyle = k === big ? C.plum : C.mut; g.globalAlpha = k === big ? 1 : .6; g.fillRect(x(k) - bw * .36, Y(v[k]), Math.max(1, bw * .72), Math.max(.8, Y(0) - Y(v[k]))); g.globalAlpha = 1; } else if (S.c[k] != null) { g.fillStyle = C.line2; g.fillRect(x(k) - bw * .36, Y(0) - 2, Math.max(1, bw * .72), 2); } } axis.push([steps(0, h, 2).filter(t => t > 0).pop(), null]); axis.forEach(t => { if (ok(t[0])) t[1] = riyals(t[0]); }); }
+    if (q.k === "vz") { rule(0); rule(2, [5, 4]); rule(-2, [5, 4]); fillTo(v, 0, t => t > 0, C.up, .22); fillTo(v, 0, t => t < 0, C.dn, .22); curve(v, C.plum, 1.7); axis.push([2, "2"], [0, "0"], [-2, "−2"]); }
     if (q.k === "pb") { rule(0, [5, 4]); rule(1, [5, 4]); curve(v, C.plum, 1.7); axis.push([0, "0"], [1, "1"]); }
     const k_ = HK != null ? HK : N - 1, val = ok(v[k_]) ? D_.say(v[k_]) : v2 && ok(v2[k_]) ? D_.say(v2[k_]) : "none", name = LAYER[q.k][0] + "  "; font(500); const w1 = g.measureText(name).width; font(600); const w2 = g.measureText(val).width; g.fillStyle = C.bg; g.globalAlpha = .82; rr(0, q.y0 + 3, w1 + w2 + 8, 18, 4); g.fill(); g.globalAlpha = 1; g.textAlign = "left"; g.textBaseline = "middle"; font(500); g.fillStyle = C.mut; g.fillText(name, 2, q.y0 + 12.5); font(600); g.fillStyle = C.ink; g.fillText(val, 2 + w1, q.y0 + 12.5); g.restore(); font();
     let yl = -99; g.fillStyle = C.mut; g.textAlign = "right"; g.textBaseline = "middle"; axis.filter(t => ok(t[0])).sort((m, n) => Y(m[0]) - Y(n[0])).forEach(t => { const Y_ = clamp(Y(t[0]), q.y0 + 9, yb - 6); if (Y_ - yl < 14) return; g.fillText(t[1] || D_.say(t[0]), W - 6, Y_); yl = Y_; });
@@ -208,14 +218,14 @@ function bindChart(cv) {
   cv.addEventListener("pointermove", e => { if (!CT.S || !CT.geo) return; const p = loc(e);
     if (at[e.pointerId] == null) { if (e.pointerType === "mouse") read(p); return; } at[e.pointerId] = p; const ids = Object.keys(at);
     if (pinch && ids.length >= 2) { const [m, n] = ids.map(i => at[i]), d = Math.max(20, Math.hypot(m[0] - n[0], m[1] - n[1])), mid = (m[0] + n[0]) / 2; CT.n = clamp(pinch.n * pinch.d / d, 16, N() + ahead()); CT.r = pinch.k + (1 - mid / CT.geo.PW) * CT.n; CT.hover = null; chartRepaint(); return; }
-    if (scrub) { read(p); return; } if (!s) return; const dx = p[0] - s.x; if (!s.moved && Math.abs(dx) > 5) { s.moved = true; clearTimeout(timer); CT.hover = null; } if (s.moved) { CT.r = s.r - dx / CT.geo.bw; const t = performance.now(); trail.push([p[0], t]); while (trail.length > 2 && t - trail[0][1] > 90) trail.shift(); chartRepaint(); } });
+    if (scrub) { read(p); return; } if (!s) return; const dx = p[0] - s.x; if (!s.moved && Math.abs(dx) > 5) { s.moved = true; clearTimeout(timer); CT.hover = CT.pin = null; } if (s.moved) { CT.r = s.r - dx / CT.geo.bw; const t = performance.now(); trail.push([p[0], t]); while (trail.length > 2 && t - trail[0][1] > 90) trail.shift(); chartRepaint(); } });
   const end = e => { if (at[e.pointerId] == null) return; const p = at[e.pointerId]; delete at[e.pointerId]; clearTimeout(timer); const left = Object.keys(at).length;
     if (pinch) { if (left < 2) { pinch = null; const id = Object.keys(at)[0]; s = id ? { x: at[id][0], r: CT.r, moved: true } : null; trail = []; } return; } if (left) return;
     if (scrub) { scrub = false; s = null; return; }
     if (s && s.moved && trail.length > 1) { const m = trail[0], n = trail[trail.length - 1], dt = n[1] - m[1]; if (dt > 12 && performance.now() - n[1] < 60 && !calm()) { CT.vel = clamp(-(n[0] - m[0]) / dt / CT.geo.bw, -4, 4); CT.vt = performance.now(); chartRepaint(); } }
-    else if (s && e.type === "pointerup") { const t = performance.now(); if (t - tapT < 320 && Math.abs(p[0] - tapX) < 30) { CT.hover = null; setRange(rangeNow()); tapT = 0; } else { if (e.pointerType === "mouse") read(p); else if (CT.hover != null && Math.abs(xToBar(p[0]) - CT.hover) < 2) { CT.hover = null; chartRepaint(); } else read(p); tapT = t; tapX = p[0]; } } s = null; };
-  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end); cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && at[e.pointerId] == null) { CT.hover = null; chartRepaint(); } });
+    else if (s && e.type === "pointerup") { const t = performance.now(); if (t - tapT < 320 && Math.abs(p[0] - tapX) < 30) { CT.hover = CT.pin = null; setRange(rangeNow()); tapT = 0; } else { if (e.pointerType === "mouse") { read(p); CT.pin = CT.pin === CT.hover ? null : CT.hover; } else if (CT.hover != null && Math.abs(xToBar(p[0]) - CT.hover) < 2) { CT.hover = null; chartRepaint(); } else read(p); tapT = t; tapX = p[0]; } } s = null; };
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end); cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && at[e.pointerId] == null) { CT.hover = CT.pin; chartRepaint(); } });
   cv.addEventListener("touchmove", e => { if (scrub || pinch) e.preventDefault(); }, { passive: false }); cv.addEventListener("contextmenu", e => e.preventDefault());
   cv.addEventListener("wheel", e => { if (!CT.S || !CT.geo) return; const side = Math.abs(e.deltaX) > Math.abs(e.deltaY); if (!side && !(e.ctrlKey || e.metaKey || CT.full)) return; e.preventDefault(); CT.goal = null; if (side) CT.r += e.deltaX / CT.geo.bw; else { const p = loc(e), k = CT.geo.left + p[0] / CT.geo.bw; CT.n = clamp(CT.n * Math.exp(e.deltaY * (e.ctrlKey ? .01 : .0022)), 16, N() + ahead()); CT.r = k + (1 - p[0] / CT.geo.PW) * CT.n; } chartRepaint(); }, { passive: false });
-  cv.addEventListener("keydown", e => { if (!CT.S) return; const k = e.key, h = CT.hover == null ? N() - 1 : CT.hover; if (k === "ArrowLeft" || k === "ArrowRight") { CT.hover = clamp(h + (k === "ArrowLeft" ? -1 : 1), 0, N() - 1); if (CT.hover < CT.geo.left + 1) CT.r -= 3; if (CT.hover > CT.r - 1) CT.r += 3; } else if (k === "+" || k === "=") CT.n *= .8; else if (k === "-") CT.n *= 1.25; else if (k === "Escape" && CT.hover != null) CT.hover = null; else return; e.preventDefault(); chartRepaint(); });
+  cv.addEventListener("keydown", e => { if (!CT.S) return; const k = e.key, h = CT.hover == null ? N() - 1 : CT.hover; if (k === "ArrowLeft" || k === "ArrowRight") { CT.hover = clamp(h + (k === "ArrowLeft" ? -1 : 1), 0, N() - 1); if (CT.hover < CT.geo.left + 1) CT.r -= 3; if (CT.hover > CT.r - 1) CT.r += 3; } else if (k === "+" || k === "=") CT.n *= .8; else if (k === "-") CT.n *= 1.25; else if (k === "Escape" && CT.hover != null) CT.hover = CT.pin = null; else return; e.preventDefault(); chartRepaint(); });
 }

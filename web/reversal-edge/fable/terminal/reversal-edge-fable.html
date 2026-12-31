@@ -147,7 +147,7 @@ table.even{table-layout:fixed}table.even th{white-space:normal}table.even th:fir
 .lay u{width:46px;height:28px;border-radius:14px;background:var(--line2);position:relative;transition:background .15s}.lay u::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}.lay[aria-checked=true] u{background:var(--pet)}.lay[aria-checked=true] u::after{transform:translateX(18px)}
 #full{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;overflow:hidden}#fullin{height:100%;padding:calc(10px + var(--notch)) max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 #full #ctbox{height:100%;display:flex;flex-direction:column}#full #cvbox{flex:1;height:auto!important;min-height:0}#full #cv{touch-action:none}#full .turn{display:grid}#full #ro{margin-top:4px}
-@media(max-width:559px){#ctbox .seg button{padding:0 11px}}
+@media(max-width:559px){#ctbox .seg button{padding:0 11px}}@media(max-width:430px){#ctpre .seg{gap:2px}#ctpre .seg button{padding:0 8px}}@media(max-width:379px){#ctpre .seg button{padding:0 6px;font-size:14px}}
 /* full screen on a low, wide window or a phone turned sideways: one row of controls, one line of numbers, the rest is chart */
 #full.rot #ctbox{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:10px}#full.rot .ctbar{grid-area:1/2;margin:0}#full.rot .ctfoot{grid-area:1/1;margin:0}#full.rot #ro{grid-area:2/1/3/3;display:flex;gap:18px;align-items:baseline;margin:4px 0 0}#full.rot #cvbox{grid-area:3/1/4/3}
 #full.rot .roday{gap:12px}#full.rot .ohlc{display:flex;gap:14px;margin:0}#full.rot .ohlc span{display:flex;gap:5px;align-items:baseline}#full.rot .roev{flex:1;margin:0}#full.rot .roev .mut{display:none}
@@ -292,6 +292,27 @@ body.onsky #tabs a{color:rgb(255 255 255/.86)}body.onsky #tabs a[aria-current=pa
 .sdrule{padding:18px 0}.sdrule+.sdrule{border-top:1px solid var(--line)}.sdrule h3{display:flex;justify-content:space-between;gap:10px;align-items:center}.chip.trialc{border:1.5px dashed var(--och);color:var(--ochink);background:none;white-space:nowrap}.sdrule.off h3>span:first-child{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1.5px}.sdrule .note{margin-top:12px}
 .sdgate{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;position:relative}.sdgate>div{display:grid;justify-items:center;text-align:center;gap:6px;font-size:14px;line-height:1.35;color:var(--ink2)}.sdgate b{display:block;color:var(--ink);font-size:15px}.sdgate::before{content:"";position:absolute;left:16.7%;right:16.7%;top:17px;height:2px;background:var(--line2)}.sdgate svg{position:relative;background:var(--bg);box-shadow:0 0 0 6px var(--bg);border-radius:50%}
 @media(min-width:900px){.sdtop>.sdbox:nth-child(2){border-top:0;padding-top:0;margin-top:0}.sdif>b{font-size:52px}}
+/* ---- what buyers paid (VWAP), and the footprints ---- */
+.vwp{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.vwl{font-size:14px;color:var(--mut)}
+.vwch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.vwch button{min-height:42px;padding:0 13px;border-radius:11px;background:var(--surf);color:var(--ink2);font-size:15px}.vwch button[aria-pressed=true]{background:var(--plum);color:var(--bg);font-weight:600}
+.vwbd{margin-top:14px;gap:6px 12px}.vwsay{font-size:18px;line-height:1.45;margin-top:18px;text-wrap:pretty;letter-spacing:-.004em}.vwp .note{margin-top:10px}.vwp details{margin-top:6px}
+.vwat{flex:1;color:var(--plumink);font-weight:600;font-style:normal;white-space:nowrap}button.vwat{padding:13px 10px;margin:-13px -10px;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.ftbig{display:flex;align-items:center;gap:14px;margin-top:8px}.ftbig>b{font-size:50px;line-height:1;letter-spacing:-.03em}.ftbig span{line-height:1.35}.ftbig small{line-height:1.3}
+.fts{margin-top:14px}.fts li{display:grid;gap:9px;padding:13px 0;border-top:1px solid var(--line)}.fts li:last-child{border-bottom:1px solid var(--line)}.fts small{color:var(--ink2);line-height:1.45}.fth{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.fth b{font-weight:500}.vwp h4,.hbh4{font-size:15px;font-weight:600;margin:18px 0 0}
+.ftk{position:relative;display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--surf2) calc(50% - 1px),var(--mut) calc(50% - 1px) calc(50% + 1px),var(--surf2) calc(50% + 1px))}.ftk i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--mut);border:3px solid var(--bg)}.ftk i.hi{background:var(--up)}.ftk i.lo{background:var(--dn)}.ftk.two i{background:var(--pet)}.ftk.two i.old{background:var(--bg);border:2px solid var(--mut);width:14px;height:14px;margin:-7px 0 0 -7px}
+@media(min-width:900px){.vwp{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}}
+/* ---- Habits: how a share usually behaves ---- */
+.seg.five{gap:2px}@media(max-width:430px){.seg.five button{padding:0 5px;font-size:14px}}@media(max-width:379px){.seg.five button{padding:0 4px;font-size:13px}}
+.hbcols{margin-top:18px;align-items:start}.hbhead{margin-top:0}.hbh{font-size:clamp(25px,7vw,34px);line-height:1.12;margin-top:12px}
+.hbout{margin-top:14px}.hbout li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);line-height:1.45}.hbout li:last-child{border-bottom:1px solid var(--line)}.hbout .chip{justify-self:start}
+.hbgo{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.hbrows{margin-top:10px}.hbrows li+li{border-top:1px solid var(--line)}
+.hbr{display:grid;gap:9px;width:calc(100% + 20px);margin-inline:-10px;padding:12px 10px 11px;border-radius:12px}.hbr[aria-expanded=true]{background:var(--surf)}.hbr .a{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.hbr .a b{font-weight:500}.hbr .a span{color:var(--ink2);font-size:15px;font-variant-numeric:tabular-nums}.hbr .e{display:grid;grid-template-columns:68px minmax(0,1fr) 76px;gap:14px;align-items:center;font-size:13px;color:var(--mut);line-height:1.2}.hbr .e>span:last-child{text-align:right}.sec .hbx{margin:2px 0 14px;font-size:15px;color:var(--ink2)}
+.hbaxes{margin:12px 0 14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hbaxes small{display:block;margin-bottom:5px}.hbl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--mut)}.hbl .chip{min-height:42px;padding:0 13px;border-radius:11px;color:var(--ink)}
+.stats.twoby{grid-template-columns:repeat(2,minmax(0,1fr))}.hbm{margin-top:8px}.hbm li{padding:9px 0;border-top:1px solid var(--line)}.hbm li:last-child{border-bottom:1px solid var(--line)}
+/* ---- the walk-forward page and the bookshelf ---- */
+.wkexp{margin-top:18px;padding:15px 16px;border-radius:var(--r);background:var(--petbg)}.wkexp b{display:block;font-size:17px;line-height:1.35;color:var(--petink)}.wkexp span{display:block;margin-top:5px;color:var(--ink2);font-size:15px}tr.dim td{color:var(--ink2);font-size:14px;padding-block:8px}
+.idkinds .bkk{width:12px;height:12px;border-radius:3px;background:var(--c)}.bkcols{margin-top:18px}.bkcard .d{font-size:16px;line-height:1.5}.bksheet{display:grid;gap:12px;line-height:1.5}.bksheet .idnav{margin:0}
+@media(max-width:899px){.bkcard{display:none}}@media(min-width:900px){.seg.fit:has([data-ptab]){max-width:800px}.bkcols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.bkcard{position:sticky;top:92px}}
 </style>
 </head>
 <body>
@@ -616,7 +637,7 @@ function mToday() { updDraw(); holdings().forEach(h => { if (!stockNow(h.sym, "s
 /* ---------- stocks: the map, the list, the companies ---------- */
 const CHANGE = {}, INPUT = {};
 const ST = { mode: store.get("stmode") || "map", sort: "near", filt: "all", q: "", sec: "", sel: { sa: null, us: null }, met: "pe", cf: "all", n: 40 };
-const clsNow = () => ovOn() ? "op" : sdOn() ? "sd" : G.mkt, mktSeg = () => seg("mkt", [["sa", "Saudi"], ["sd", "Saudi short"], ["us", "US 200"], ["op", "US options"]], clsNow(), "Market");
+const clsNow = () => ovOn() ? "op" : sdOn() ? "sd" : hbOn() ? "hb" : G.mkt, mktSeg = () => seg("mkt", [["sa", "Saudi"], ["sd", "Saudi short"], ["hb", "Habits"], ["us", "US 200"], ["op", "US options"]], clsNow(), "Market").replace('class="seg"', 'class="seg five"');
 const needOf = r => { if (G.mkt === "us") { const u = usRow(r.sym), n = u && (usBadThen() ? u.needB : u.needC); return n ? n[1] : null; } const p = closeAt(r, LINE_A); return p ? p / r.c - 1 : null; };
 const lineNow = () => LINE_A;
 const passes = r => !r.loss && r.ml != null && r.ml >= .5;
@@ -660,7 +681,7 @@ function facts(sym) {
 const secSelect = list => `<label class="mut" for="st-sec" style="display:none">Sector</label><select id="st-sec" class="fld" aria-label="Sector"><option value="">Every sector</option>${list.map(s => `<option${s === ST.sec ? " selected" : ""}>${esc(s)}</option>`).join("")}</select>`;
 
 function vStocks() {
-  if (ovOn()) return vOptions(); if (sdOn()) return vShort();
+  if (ovOn()) return vOptions(); if (sdOn()) return vShort(); if (hbOn()) return vHabits();
   const us = G.mkt === "us", d = X(); if (us && ST.mode === "co") ST.mode = "map"; const M = ST.mode;
   let h = `<section class="sec"><div class="wrap"><div class="row wrapx" style="justify-content:space-between"><h1>${M === "co" ? "Companies" : M === "list" ? "Every stock" : M === "blocks" ? "The market" : "The map"}</h1>${mktSeg()}</div><div style="margin-top:14px">${seg("stmode", [["map", "Map"], ["blocks", "Blocks"], ["list", "List"]].concat(us ? [] : [["co", "Companies"]]), M, "Show as")}</div>`;
   if (!d) return h + `<p class="sub">${G.err.us ? "The US figures could not be loaded." : "Loading the US figures…"}</p></div></section>`;
@@ -683,7 +704,7 @@ const stockList = () => { const R = rowsNow(), us = G.mkt === "us"; return `<p c
 const finList = () => { const R = finRows(); return `<p class="note" style="margin:12px 0 0">${ways(R.length, "company", "companies")}, ${MET[ST.met][7]}.${MET[ST.met][3] ? " " + esc(MEAN[MET[ST.met][3]][1]) : ""}</p><ul class="list">${R.slice(0, ST.n).map(finRow).join("") || `<li class="item"><span class="s">No company fits.</span></li>`}</ul>${R.length > ST.n ? `<button type="button" class="btn quiet" data-more style="margin-top:14px;width:100%">Show ${Math.min(60, R.length - ST.n)} more</button>` : ""}`; };
 const refill = () => { const r = $("#rows"); if (r) r.innerHTML = ST.mode === "co" ? finList() : stockList(); redraw("map", "blocks"); const l = $("#lens"); if (l) { l.hidden = !LENS[ST.filt]; l.innerHTML = lensSay(); } };
 function mStocks() {
-  if (ovOn()) { mOptions(); return; } if (sdOn()) { mShort(); return; }
+  if (ovOn()) { mOptions(); return; } if (sdOn()) { mShort(); return; } if (hbOn()) { mHabits(); return; }
   if (!G.fin && ST.mode === "co") loadFin().then(() => { if (G.view === "stocks") paint(true); });
   if (G.mkt === "us" && !G.U && !G.err.us) setTimeout(() => { if (G.view === "stocks") paint(true); }, 1200);
   if (ST.mode === "co" || !X()) return; const mk = G.mkt, sel = ST.sel[mk], here = () => G.view === "stocks" && G.mkt === mk && ST.mode !== "co"; loadStock(sel, mk).then(() => { if (here() && !MP.k) redraw("map"); });
@@ -2368,6 +2389,115 @@ function ldJoined() {
 function ldAge() { const F = uoFacts(), v = UO.iv; if (!F || !v) return ""; const a = uoQuoteAge(F, F.T - 1); return a != null && a >= 0 && a <= UOAGE ? `Option prices from ${dfull(v.asof)} (DoltHub, for ${Object.keys(v.sh).length} of the shares).` : `The option prices are from ${dfull(v.asof)}, too old now: the forecast stands on my formula alone.`; }
 Object.assign(OVTAP, { ldplay: v => ldPlay(v), opmv: v => { OV.mv = v; ovKeep(); const y = scrollY; ovPut("#oppay", ovPay()); scrollTo(0, y); }, opjera: v => { OV.jera = v; const y = scrollY; ovPut("#opworks", ovWorks()); scrollTo(0, y); } });
 
+/* ---------- Habits on the Stocks page: how each Saudi share usually behaves, measured on its own past (round 152, document lab/habits). It describes; no list and no rule uses it ---------- */
+const HB = Object.assign({ on: 0, sym: "", x: "alone", y: "calm" }, (() => { try { return JSON.parse(store.get("habits") || "{}"); } catch (e) { return {}; } })(), { row: "", q: "" });
+const hbKeep = () => store.set("habits", JSON.stringify({ on: HB.on, sym: HB.sym, x: HB.x, y: HB.y })), hbOn = () => G.mkt === "sa" && !!HB.on && !SD.on, hbOff = () => { if (HB.on) { HB.on = 0; hbKeep(); } };
+const loadHabits = () => !G.db || G.hb ? Promise.resolve(G.hb) : once("hb", () => readDoc("lab/habits").then(d => { if (!d) throw new Error("not written yet"); return G.hb = d; }));
+/* name, the low end, the high end, how its value reads, what a high place means for you, what a low place means */
+const HBW = {
+  calm: ["Usual day", "quiet", "wild", v => pct(v, 1, false) + " a day", "Even on a usual day it moves a lot. The same money swings more here.", "It hardly moves on a usual day. Gains and losses come slowly."],
+  beta: ["Pull of the market", "goes easy", "exaggerates", v => `market 1%, it ${num(v, 1)}%`, "It exaggerates the market. In a sell-off it falls harder than the others.", "It goes easy when the market falls. It also rises less with it."],
+  alone: ["Its own life", "follows", "own life", v => pct(v, 0, false) + " its own", "Most of its moves have nothing to do with the market. Its own news counts.", "It mostly does what the market does. Watch the market, not only the company."],
+  limit: ["Limit days", "no limits", "limit days", v => v < .5 ? "none a year" : ways(Math.round(v), "day") + " a year", "It often closes at the daily limit. On such a day you may not get in or out.", "It hardly ever reaches the daily limit."],
+  lumps: ["Sleeps, then wakes", "steady", "in bursts", v => pct(v, 0, false) + " on 10 days", "Money comes in bursts: a big part of a year's trading falls on ten days. Then it sleeps again.", "Money comes evenly, day after day."],
+  night: ["Moves at night", "by day", "at night", v => pct(v, 0, false) + " at night", "A big part of its moves happens while the exchange is closed. A stop order does not protect you there.", "It moves while you can trade, not overnight."],
+  fill: ["Closes its gaps", "gaps stay", "gaps close", v => Math.round(100 * v) + " of 100", "When it opens 1% away, it usually comes back the same day. Do not run after the opening price.", "When it opens 1% away, it usually stays away."],
+  push: ["The last minutes", "sold late", "lifted late", null, "It is usually lifted into the close: the evening price flatters it.", "It is usually sold into the close. The evening price is often the weak price of the day."],
+  wick: ["During the day", "rises sold", "falls bought", null, "Falls during the day are usually bought back before the evening.", "Rises during the day are usually sold again before the evening."],
+  spread: ["Cost to trade", "cheap", "dear", v => "gap about " + pct(v, 1, false), "The gap between buyers and sellers is wide. Use limit orders, and trade it seldom.", "Cheap to trade: buyers and sellers stand close together."],
+  illiq: ["Moved by money", "deep", "thin", v => "SAR 1 m: " + pct(v, v < .001 ? 3 : 2, false), "Little money moves it. A larger order pushes the price against you.", "It takes a lot of money to move it."]
+};
+const HBL = { jumps: "A few wild days", shake: "False break down, then up", trap: "False break up, then down", snap: "Wins back a 3% fall", turn1: "Tomorrow the opposite", keep: "Keeps its big jumps", defend: "Held up on bad days" };
+const HBF = { MS: "Morgan Stanley", ML: "Merrill Lynch", SN: "SNB Capital", RI: "Riyad Capital", RA: "Al Rajhi Capital" };
+Object.assign(MEAN, {
+  habit: ["Habit", "Something a share did more than the others in 2020–22 and did again in 2023–26. Measured on daily prices and volumes. A habit is a description, not a forecast of where the price goes."],
+  place: ["Place", "All measured Saudi shares stand in a row, from the lowest to the highest. Place 90 means that 90 of 100 shares are lower."],
+  maker: ["Official market maker", "A bank that signed a contract with the exchange to offer a buying and a selling price all day. It earns the small gap between the two. It is not a hidden hand that moves the price."],
+  dip: ["Dip", "Here: a close two standard deviations under the average price paid in the last 20 sessions. Bought at the next open, sold when the price is back at that average, or after 20 sessions."],
+  lasts: ["How well it lasts", "Put all shares in a row in one period and again in the next. 1 means the same order again, 0 means the second row has nothing to do with the first."]
+});
+const hbRow = s => G.hb && G.hb.stocks[s] || null, hbList = () => HB._l && HB._of === G.hb ? HB._l : (HB._of = G.hb, HB._l = Object.keys(G.hb.stocks).filter(s => G.hb.stocks[s].p).sort((a, b) => hbName(a).localeCompare(hbName(b))));
+const hbName = s => { const n = nameOf(s); return n === s && hbRow(s) ? tidy(hbRow(s).n) : n; };
+const hbSym = () => { if (hbRow(HB.sym)) return HB.sym; const h = holdings().map(p => p.sym).find(hbRow); return HB.sym = h || (hbRow(G.sym.sa) ? G.sym.sa : "2222"); };
+/* the habits that stand out: among the 20 highest or the 20 lowest of 100, in both periods */
+function hbOut(s) {
+  const r = hbRow(s); if (!r || !r.p) return []; const K = G.hb.keys, o = [];
+  K.forEach((k, i) => { const a = r.p[i], b = r.q ? r.q[i] : a; if (a == null || b == null) return; if (a >= 80 && b >= 80) o.push([k, 1, Math.min(a, b) - 50]); else if (a <= 20 && b <= 20) o.push([k, 0, 50 - Math.max(a, b)]); }); return o.sort((a, b) => b[2] - a[2]);
+}
+const hbAlike = s => { const r = hbRow(s); if (!r || !r.p) return []; return hbList().filter(t => t !== s).map(t => { const p = hbRow(t).p; let d = 0, n = 0; p.forEach((v, i) => { if (v != null && r.p[i] != null) { d += (v - r.p[i]) ** 2; n++; } }); return [t, n >= 8 ? Math.sqrt(d / n) : 999]; }).sort((a, b) => a[1] - b[1]).slice(0, 5); };
+
+/* ---- the picture of all shares by two habits ---- */
+FIG.hbmap = (el, W) => {
+  const D = G.hb, K = D.keys, ix = K.indexOf(HB.x), iy = K.indexOf(HB.y), s0 = hbSym(), like = new Set(hbAlike(s0).map(a => a[0])), H = Math.round(clamp(W * .92, 300, 440)), L = 8, R = W - 8, T = 30, B = H - 34, x = v => L + 10 + (R - L - 20) * v / 100, y = v => B - 10 - (B - T - 20) * v / 100, rad = t => clamp(2.6 + Math.sqrt(t || 0) * .62, 3.4, 11);
+  const P = hbList().map(s => ({ s, a: hbRow(s).p[ix], b: hbRow(s).p[iy], t: hbRow(s).t })).filter(p => p.a != null && p.b != null).map(p => Object.assign(p, { X: x(p.a), Y: y(p.b), r: rad(p.t) })).sort((a, b) => b.r - a.r);
+  let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" rx="12" fill="var(--surf)"/><path d="M${f1(x(50))} ${T}V${B}M${L} ${f1(y(50))}H${R}" stroke="var(--line2)" stroke-dasharray="3 5" fill="none"/>`;
+  g += txt(L, T - 10, "↑ " + HBW[HB.y][2]) + txt(L, B + 18, "↓ " + HBW[HB.y][1]) + txt(R, B + 18, HBW[HB.x][2] + " →", { a: "end" }) + txt(R, T - 10, "← " + HBW[HB.x][1], { a: "end" });
+  P.forEach(p => { if (p.s !== s0) g += `<circle cx="${f1(p.X)}" cy="${f1(p.Y)}" r="${f1(p.r)}" fill="var(--${like.has(p.s) ? "och" : "pet"})" fill-opacity="${like.has(p.s) ? .95 : .5}" stroke="var(--surf)" stroke-width="1.2"/>`; });
+  const me = P.find(p => p.s === s0); if (me) { const n = hbName(s0), right = me.X < W * .56, most = W < 430 ? 22 : 34; g += `<circle cx="${f1(me.X)}" cy="${f1(me.Y)}" r="${f1(me.r + 4)}" fill="var(--ink)" stroke="var(--bg)" stroke-width="2.5"/><text x="${f1(right ? me.X + me.r + 10 : me.X - me.r - 10)}" y="${f1(me.Y + 5)}" class="strong halo"${right ? "" : ' text-anchor="end"'} style="stroke:var(--surf)">${esc(n.length > most ? n.slice(0, most - 1) + "…" : n)}</text>`; }
+  el.innerHTML = svg(W, H, g, `Every Saudi share as a dot: from ${HBW[HB.x][1]} to ${HBW[HB.x][2]} across, from ${HBW[HB.y][1]} to ${HBW[HB.y][2]} upwards`);
+  const s = $("svg", el), hit = e => { const b = s.getBoundingClientRect(), X = (e.clientX - b.left) * W / b.width, Y = (e.clientY - b.top) * W / b.width; let m = null, d = 26; P.forEach(p => { const q = Math.hypot(p.X - X, p.Y - Y) - p.r * .5; if (q < d) { d = q; m = p; } }); return m; };
+  s.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const p = hit(e); s.style.cursor = p ? "pointer" : ""; if (!p) return untip(); const b = s.getBoundingClientRect(); tip(`<b>${esc(hbName(p.s))}</b><br>${esc(HBW[HB.x][0])}: place ${p.a}<br>${esc(HBW[HB.y][0])}: place ${p.b}`, b.left + p.X, b.top + p.Y - p.r); });
+  s.addEventListener("pointerleave", untip); s.addEventListener("click", e => { const p = hit(e); if (p) { untip(); hbGo(p.s); } });
+};
+/* ---- its dips of the last five years ---- */
+FIG.hbdips = (el, W) => {
+  const r = hbRow(hbSym()), D = r && r.dips || []; if (!D.length) { el.innerHTML = '<p class="note">No dip in the last five years.</p>'; return; } const H = 178, L = 40, R = W - 10, T = 10, B = H - 24, t = d => { const s = String(d); return +s.slice(0, 4) + (+s.slice(4, 6) - 1 + (+s.slice(6) - 1) / 31) / 12; }, t0 = 2022, t1 = Math.max(2027, t(D[D.length - 1][0]) + .05), m = clamp(Math.max(...D.map(d => Math.abs(d[1]) / 10)) * 1.12, 4, 26), x = v => L + (R - L) * (v - t0) / (t1 - t0), y = v => T + (B - T) * (1 - (clamp(v, -m, m) + m) / 2 / m);
+  let g = steps(-m, m, 4).map(v => `<path d="M${L} ${f1(y(v))}H${R}" class="grid"${v === 0 ? ' style="stroke:var(--mut)"' : ""}/>` + txt(L - 6, y(v) + 4.5, (v > 0 ? "+" : "") + minus(v) + "%", { a: "end" })).join(""); for (let a = t0; a < t1 - .2; a++) g += txt(x(a + .5), H - 5, a, { a: "middle" }) + (a > t0 ? `<path d="M${f1(x(a))} ${T}V${B}" class="grid"/>` : "");
+  D.forEach(d => { const v = d[1] / 10; g += `<path d="M${f1(x(t(d[0])))} ${f1(y(0))}V${f1(y(v))}" stroke="var(--${v >= 0 ? "up" : "dn"})" stroke-width="2" opacity=".55"/><circle cx="${f1(x(t(d[0])))}" cy="${f1(y(v))}" r="4.6" fill="var(--${v >= 0 ? "up" : "dn"})" stroke="var(--bg)" stroke-width="1.4"/>`; });
+  el.innerHTML = svg(W, H, g, `${D.length} dips since 2022 and what a buyer made with each, after costs`); cross(el, D.length, i => x(t(D[i][0])), T, B, i => ({ html: `<b>${dfull(ymd(D[i][0]))}</b><br>${pct(D[i][1] / 1000)} after costs, ${ways(D[i][3], "session")}<br>${num(Math.abs(D[i][2] / 10), 1)} points ${D[i][2] >= 0 ? "better" : "worse"} than the average share`, y: y(D[i][1] / 10), dots: [[y(D[i][1] / 10), "var(--ink)"]] }));
+};
+/* ---- which habits last ---- */
+FIG.hblast = (el, W) => {
+  const D = G.hb.last.slice().sort((a, b) => b[3] - a[3] || Math.min(b[1], b[2]) - Math.min(a[1], a[2])), n1 = D.filter(r => r[3]).length, L = Math.min(196, W * .5), R = W - 12, rh = 27, top = 24, gap = 34, y = i => top + i * rh + (i >= n1 ? gap : 0) + 14, x = v => L + (R - L) * (v + .05) / 1.05, H = y(D.length - 1) + 30, nm = k => HBW[k] ? HBW[k][0] : HBL[k];
+  let g = txt(0, 14, "These last", { c: "strong" }) + txt(0, y(n1) - 24, "These do not", { c: "strong" }) + [0, .5, 1].map(v => `<path d="M${f1(x(v))} ${top}V${H - 22}" class="grid"/>` + txt(x(v), H - 5, v, { a: "middle" })).join("") + `<path d="M${f1(x(.25))} ${top}V${H - 22}" stroke="var(--och)" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+  D.forEach((r, i) => { const c = r[3] ? "var(--up)" : "var(--mut)", a = x(r[1]), b = x(r[2]); g += txt(0, y(i) + 4.5, nm(r[0]), { c: r[3] ? "ink2" : "" }) + `<path d="M${f1(a)} ${y(i)}H${f1(b)}" stroke="${c}" stroke-width="2" opacity=".5"/><circle cx="${f1(a)}" cy="${y(i)}" r="4.6" fill="var(--bg)" stroke="${c}" stroke-width="2"/><circle cx="${f1(b)}" cy="${y(i)}" r="5.2" fill="${c}"/>`; });
+  el.innerHTML = svg(W, H, g, D.map(r => `${nm(r[0])}: ${r[1]} then ${r[2]}`).join(". "));
+  const s = $("svg", el), go_ = e => { const b = s.getBoundingClientRect(), Y = (e.clientY - b.top) * W / b.width; let k = 0; D.forEach((r, i) => { if (Math.abs(y(i) - Y) < Math.abs(y(k) - Y)) k = i; }); const r = D[k]; tip(`<b>${esc(nm(r[0]))}</b><br>${num(r[1], 2)} from 2017–19 to 2020–22<br>${num(r[2], 2)} from 2020–22 to 2023–26`, b.left + (x(Math.max(r[1], r[2]))) * b.width / W, b.top + y(k) * b.width / W); }; s.addEventListener("pointerdown", go_); s.addEventListener("pointermove", e => { if (e.pointerType === "mouse") go_(e); }); s.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") untip(); });
+};
+
+/* ---- the card of one share ---- */
+function hbCard() {
+  const D = G.hb, s = hbSym(), r = hbRow(s), O = hbOut(s), star = G.fav.includes(s), n = O.length;
+  const rows = r.p ? D.keys.map((k, i) => { const w = HBW[k], a = r.p[i], b = r.q ? r.q[i] : null, on = HB.row === k, hi = a >= 50; return a == null ? "" : `<li><button type="button" class="hbr" data-hbrow="${k}" aria-expanded="${on}"><span class="a"><b>${w[0]}</b><span>${w[3] ? w[3](r.r[i]) : hi ? w[2] : w[1]}</span></span><span class="e"><span>${w[1]}</span><span class="ftk two" role="img" aria-label="place ${a} of 100 in 2023 to 2026${b == null ? "" : `, ${b} in 2020 to 2022`}">${b == null ? "" : `<i class="old" style="left:${clamp(b, 2, 98)}%"></i>`}<i style="left:${clamp(a, 2, 98)}%"></i></span><span>${w[2]}</span></span></button>${on ? `<p class="note hbx">${a >= 80 ? w[4] : a <= 20 ? w[5] : "Close to the others. Nothing special here."} The middle share: ${w[3] ? w[3](D.middle[i]) : "in between"}.</p>` : ""}</li>`; }).join("") : "";
+  return `<div class="cthead hbhead"><button type="button" class="ic" data-hbstep="-1" aria-label="Previous share">${ICON.prev}</button><button type="button" class="who" data-hbpick="1"><span class="nm"><span>${esc(hbName(s))}</span>${ICON.down}</span><span class="s">${esc(s)} · ${esc(r.c)}${r.t ? ` · SAR ${r.t >= 10 ? Math.round(r.t) : num(r.t, 1)} m a day` : ""}</span></button><button type="button" class="ic" data-hbstep="1" aria-label="Next share">${ICON.next}</button></div>
+<h2 class="hbh">${!r.p ? "Too young to know" : n ? hbTitle(O) : "Nothing stands out"}</h2>${!r.p ? `<p class="sub">It has not traded long enough, or too little, to measure its habits.</p>` : n ? `<ul class="hbout">${O.slice(0, 4).map(o => `<li><span class="chip ${["wild", "exaggerates", "limit days", "dear", "thin"].includes(HBW[o[0]][o[1] ? 2 : 1]) ? "look" : "pet"}">${HBW[o[0]][o[1] ? 2 : 1]}</span><span>${HBW[o[0]][o[1] ? 4 : 5]}</span></li>`).join("")}</ul>` : `<p class="sub">In none of the eleven habits is it among the 20 highest or the 20 lowest of 100 shares in both periods. It behaves like the average share.</p>`}
+${r.p && !r.q ? '<p class="note">Measured since 2023 only. It was too young before, so nobody knows yet whether this lasts.</p>' : ""}
+<p class="hbgo"><button type="button" class="btn quiet" data-open="${esc(s)}" data-mk="sa">Open its chart</button><button type="button" class="btn quiet" data-star="${esc(s)}" aria-pressed="${star}">${star ? "★ Saved" : "☆ Save"}</button></p>
+${rows ? `<h3 style="margin-top:26px">All eleven ${term("habit", "habits")}</h3><p class="note" style="margin-top:4px">The ${term("place", "place")} among all measured shares. Tap one to read what it means.</p><ul class="hbrows">${rows}</ul><div class="key"><span><i class="dt ho" style="--c:var(--mut)"></i>2020–22</span><span><i class="dt" style="--c:var(--pet)"></i>2023–26</span></div>` : ""}`;
+}
+/* one line that sums the share up */
+function hbTitle(O) {
+  const W_ = { calm: ["Quiet", "Wild"], beta: ["Goes easy with the market", "Exaggerates the market"], alone: ["Follows the market", "Lives its own life"], limit: ["Hardly ever at the limit", "Often at the limit"], lumps: ["Steady money", "Sleeps, then wakes"], night: ["Moves by day", "Moves at night"], fill: ["Its gaps stay", "Closes its gaps"], push: ["Sold into the close", "Lifted into the close"], wick: ["Rises are sold", "Falls are bought"], spread: ["Cheap to trade", "Dear to trade"], illiq: ["Deep", "Thin"] };
+  const a = W_[O[0][0]][O[0][1]], b = O[1] ? W_[O[1][0]][O[1][1]] : ""; return b ? `${a}. ${b}.` : a + ".";
+}
+function hbSide() {
+  const D = G.hb, s = hbSym(), r = hbRow(s), like = hbAlike(s), dips = r.dips || [], won = dips.filter(d => d[1] > 0).length, avg = i => dips.reduce((t, d) => t + d[i], 0) / dips.length / 10, now = (r.m || []).filter(m => !m[2]), old = (r.m || []).filter(m => m[2]), th = D.dip.thirds;
+  const maker = m => `<li><b>${HBF[m[0]] || esc(m[0])}</b> <span class="mut">${m[1] ? (m[2] ? dfull(ymd(m[1])) + " to " + dfull(ymd(m[2])) : "since " + dfull(ymd(m[1]))) : "start not known"}</span></li>`;
+  return `${r.p ? `<h3>Where it stands among the others</h3><div class="pair hbaxes">${[["x", "Across"], ["y", "Up"]].map(([k, n]) => `<label><small class="mut">${n}</small><select class="fld" id="hb-${k}">${D.keys.map(q => `<option value="${q}"${HB[k] === q ? " selected" : ""}>${HBW[q][0]}</option>`).join("")}</select></label>`).join("")}</div>${fig("hbmap", "All Saudi shares by two habits")}${legend([["var(--ink)", "this share", "dt"], ["var(--och)", "most alike in all eleven", "dt"], ["var(--pet)", "the others; a big dot is traded a lot", "dt"]])}
+<p class="hbl">Most alike: ${like.map(a => `<button type="button" class="chip" data-hb="${a[0]}">${esc(hbName(a[0]))}</button>`).join(" ")}</p>` : ""}
+<h3 style="margin-top:30px">What its ${term("dip", "dips")} were worth</h3>${fig("hbdips", "Every dip since 2022 and its result")}${dips.length ? `<p class="sub">${ways(dips.length, "dip")} since 2022. ${won} made money, ${pct(avg(1) / 100)} on average after costs. That is ${num(Math.abs(avg(2)), 1)} points ${avg(2) >= 0 ? "better" : "worse"} than the average share on the same days.${r.d ? ` Its record is in the <b>${["worst", "middle", "best"][r.d[1]]} third</b>.` : ""}</p><p class="note"><b>A good record is real, but small.</b> On 2020–26 the next dip of the best third did ${num(th[0][2], 1)} points against the average share, of the worst third ${num(th[0][0], 1)}. So “good” means less bad. It is no reason to buy a dip on an ordinary day.</p>` : ""}
+<h3 style="margin-top:30px">Its ${term("maker", "official market maker")}</h3>${now.length ? `<ul class="hbm">${now.map(maker).join("")}</ul>` : `<p class="sub">None known on ${dfull(D.maker.asof)}.</p>`}${old.length ? `<p class="note">Ended: ${old.map(m => `${HBF[m[0]]} (${dfull(ymd(m[2]))})`).join(", ")}.</p>` : ""}`;
+}
+function vHabits() {
+  const D = G.hb, top = `<section class="sec"><div class="wrap"><div class="row wrapx" style="justify-content:space-between"><h1>Habits</h1>${mktSeg()}</div><p class="sub">How each Saudi share usually behaves. A habit stays for years, so it is worth knowing before you buy. It does not tell you what to buy.</p>`;
+  if (!D) return top + `<p class="sub">${G.err.hb ? "The habits could not be opened (" + esc(G.err.hb) + "). Reload the page to try again." : "Opening the habits…"}</p></div></section>`;
+  const M = D.maker;
+  return top + `<div class="cols two hbcols"><div id="hbcard">${hbCard()}</div><div id="hbside">${hbSide()}</div></div></div></section>
+<section class="sec"><div class="wrap cols two"><div><h2>What lasts, and what does not</h2><p class="sub">I measured 18 habits of every Saudi share in three periods. Eleven come back in the same order (${term("lasts", "how well it lasts")}: 1 is perfect, 0 is chance).</p><p class="sub">The famous tricks of “the market maker” do not: shaking weak hands out under a low, trapping buyers over a high, defending a price. A share that did it for three years does not do it in the next three. So nobody can sell you a list of “manipulated shares” that works.</p>${legend([["var(--mut)", "2017–19 to 2020–22", "dt ho"], ["var(--mut)", "2020–22 to 2023–26", "dt"], ["var(--och)", "my line: 0.25", "da"]])}</div><div>${fig("hblast", "How well each habit lasts")}</div></div></section>
+<section class="sec"><div class="wrap cols two"><div><h2>What an official market maker changes</h2><p class="sub">Since the end of 2022 banks may sign up as ${term("maker", "official market makers")} in Riyadh. On ${dfull(M.asof)} ${M.main} shares of the main market had one. I looked at ${M.studied} starts, before and after.</p><div class="stats twoby">${stat(pct(-M.range / 100, 1, false), "smaller daily range", "the days become a little calmer")}${stat(-M.gap + " points", "smaller gap", "between buyers and sellers")}${stat(`${M.after["20"] > 0 ? "+" : ""}${minus(M.after["20"])} points`, "after 20 sessions", "against the average share: chance")}${stat(`+${M.after["60"]} points`, "after 60 sessions", "chance too")}</div></div><div><h3>So what?</h3><ul class="list limits"><li><b>He makes it cheaper to trade.</b> That helps you a little every time you buy or sell.</li><li><b>He does not lift the price, and he does not defend it.</b> “A market maker has started” is no reason to buy.</li><li><b>The big hands leave other traces.</b> You find them on the chart of each share under VWAP: the footprints.</li></ul><p class="note">Start and end dates come from the exchange's announcements as Argaam reported them. Dates I could not find are marked.</p></div></div></section>`;
+}
+function mHabits() { if (!G.hb && !G.err.hb) loadHabits().then(() => { if (G.view === "stocks" && hbOn()) paint(true); }); }
+function hbShow(keep) { const c = $("#hbcard"), d = $("#hbside"); if (!c) return; c.innerHTML = hbCard(); if (!keep) { d.innerHTML = hbSide(); mountFigs(d); } }
+const hbGo = s => { HB.sym = s; HB.row = ""; hbKeep(); hbShow(); };
+const hbPkList = () => { const q = HB.q.trim().toLowerCase(), L = Object.keys(G.hb.stocks).filter(s => !q || s.includes(q) || hbName(s).toLowerCase().includes(q) || String(hbRow(s).n).toLowerCase().includes(q)).sort((a, b) => hbName(a).localeCompare(hbName(b))), row = s => `<li><button type="button" class="item" data-hb="${s}"><span><span class="t">${esc(hbName(s))}</span><br><span class="s">${s} · ${esc(hbRow(s).c)}</span></span><span class="s">${hbRow(s).p ? hbOut(s).slice(0, 2).map(o => HBW[o[0]][o[1] ? 2 : 1]).join(", ") : "too young"}</span></button></li>`; return L.length ? `<ul class="list">${L.map(row).join("")}</ul>` : '<p class="note" style="margin-top:14px">No share with that name or number.</p>'; };
+INPUT["hb-q"] = v => { HB.q = v; $("#hbpk").innerHTML = hbPkList(); };
+for (const k of ["x", "y"]) CHANGE["hb-" + k] = v => { HB[k] = v; hbKeep(); redraw("hbmap"); };
+const HBTAP = {
+  hb: v => { closeSheet(); hbGo(v); }, hbpick: () => { HB.q = ""; openSheet("Choose a share", `<input id="hb-q" class="fld" type="search" placeholder="Name or number" aria-label="Find a share" autocomplete="off"><div id="hbpk">${hbPkList()}</div>`); },
+  hbstep: v => { const L = hbList(), k = L.indexOf(hbSym()); hbGo(L[(k + +v + L.length) % L.length]); const b = $(`[data-hbstep="${v}"]`); if (b) b.focus({ preventScroll: true }); },
+  hbrow: v => { HB.row = HB.row === v ? "" : v; hbShow(true); const b = $(`[data-hbrow="${v}"]`); if (b) b.focus({ preventScroll: true }); }
+};
+
 /* ---------- the chart: one canvas drawn by hand. Prices, your position with its planned sale, buy prices, trades, and the panes below ----------
    Every number is worked out here from the closes in the chart documents, with the same formulas the daily list and the research use. */
 const LAYER = {                                                              /* name, what it is, its colour, its market ("" = both) */
@@ -2382,15 +2512,19 @@ const LAYER = {                                                              /* 
   div: ["Dividends", "The day a cash dividend left the price.", "up", "sa"],
   bb: ["Bollinger bands", "The 20-session average with a band around it. Most closes fall inside the band.", "mut", ""],
   cone: ["What usually followed", "For a stock that fell too far: where similar past cases stood up to 40 sessions later. The dark part is the middle half, the light part 8 in 10.", "w1", ""],
+  vw: ["Average price paid (VWAP)", "What the average buyer paid since a day you choose. A price counts more when many shares changed hands at it. The band around it shows how far prices usually stray, and the dashed line is the plain average without volume.", "plum", "sa"],
+  vh: ["Who holds at what price", "Bars at the right edge: how many of today's holders bought at each price, worked out from the volumes. Green is in profit, red is under water.", "up", "sa"],
+  vo: ["Money traded", "Riyals that changed hands each day. The busiest day of the last year is purple.", "mut", "sa"],
+  vz: ["Distance from the average buyer", "How many bands the price stands above or below the average price paid. Beyond 2 is unusually far.", "plum", "sa"],
   pz: ["Stretch", "How far the price is from its normal. At −2.22 or lower the plan buys, in a storm.", "ink2", ""],
   pm: ["Stock model", "The score from 0 to 100 on each day. The plan needs 50 or more.", "pet", "sa"],
   ps: ["Strength", "The stock's last 60 sessions against the whole market's.", "up", ""],
   pe: ["Rebound and Hold Edge", "For a stretched stock, what a buy made on average in similar past cases; for a stock already bought, what the rest of the trade made. They describe the past.", "pet", ""],
   pb: ["Place in the Bollinger bands", "0 is the lower band, 1 the upper band.", "plum", ""]
 };
-const PRESET = { simple: ["Simple", ["pos"]], storm: ["Storm plan", ["pos", "buy", "trA", "trP", "cone", "pz", "pm"]], trend: ["Trend", ["pos", "m100", "m200", "h120", "trT", "div", "ps", "pm"]], all: ["All", Object.keys(LAYER)] };
-const CT = { S: null, sym: "", mk: "sa", own: null, cone: null, marks: null, cv: null, on: new Set(), r: 0, n: 90, goal: null, vel: 0, vt: 0, hover: null, hy: null, lo: null, hi: null, raf: 0, full: false, rot: false, what: null, range: +(store.get("range") || 0), pre: store.get("preset") || "", kind: store.get("kind") || "candles" };
-const presetNow = () => CT.pre === "own" || PRESET[CT.pre] ? CT.pre : wxOf((X(CT.mk) || G.D).weather.ms) >= 2 ? "storm" : "trend";
+const PRESET = { simple: ["Simple", ["pos"]], storm: ["Storm", ["pos", "buy", "trA", "trP", "cone", "pz", "pm"]], trend: ["Trend", ["pos", "m100", "m200", "h120", "trT", "div", "ps", "pm"]], vwap: ["VWAP", ["pos", "vw", "vh", "vo"]], all: ["All", Object.keys(LAYER)] };
+const CT = { S: null, sym: "", mk: "sa", own: null, cone: null, marks: null, cv: null, on: new Set(), r: 0, n: 90, goal: null, vel: 0, vt: 0, hover: null, pin: null, hy: null, lo: null, hi: null, raf: 0, full: false, rot: false, what: null, range: +(store.get("range") || 0), pre: store.get("preset") || "", kind: store.get("kind") || "candles" };
+const presetNow = () => CT.pre === "own" || (PRESET[CT.pre] && !(CT.pre === "vwap" && CT.mk === "us")) ? CT.pre : wxOf((X(CT.mk) || G.D).weather.ms) >= 2 ? "storm" : "trend";
 function layersNow() {
   const p = presetNow(); let a = p === "own" ? null : PRESET[p][1];
   if (!a) { try { a = JSON.parse(store.get("layers") || "[]"); } catch (e) { a = []; } }
@@ -2435,8 +2569,10 @@ function edgeOf(r, mk) {
 }
 
 /* ---- the panes under the price ---- */
+const VWNONE = { B: { mon: [] }, z: [] };
 const PANE = {
   pz: { f: S => S.z, lo: -3.3, hi: 2.4, say: v => num(v, 2) }, pm: { f: S => S.ml || [], lo: 0, hi: 100, fix: 1, say: v => String(Math.round(v)) }, ps: { f: (S, P) => P.rs, lo: -.1, hi: .1, say: v => pct(v, 0) },
+  vo: { f: () => (vwNow() || VWNONE).B.mon, lo: 0, hi: 0, say: v => "SAR " + riyals(v) }, vz: { f: () => (vwNow() || VWNONE).z, lo: -2.4, hi: 2.4, say: v => num(v, 1) + " bands" },
   pe: { f: (S, P) => P.reb, g: (S, P) => P.hold, lo: -.03, hi: .06, say: v => pct(v) }, pb: { f: (S, P) => P.bb.p, lo: -.15, hi: 1.15, say: v => num(v, 2) }
 };
 
@@ -2473,8 +2609,8 @@ function draw() {
   /* the price scale: the bars on screen, then everything else that lies near them */
   let lo = Infinity, hi = -Infinity; for (let k = a; k <= b; k++) { const l = lineMode ? S.c[k] : S.l[k], h = lineMode ? S.c[k] : S.h[k]; if (l != null) lo = Math.min(lo, l); if (h != null) hi = Math.max(hi, h); }
   if (!isFinite(lo)) { g.fillStyle = C.mut; g.fillText("No prices in this part of the chart.", 10, 30); return; }
-  const lo0 = lo, hi0 = hi, near = (v, t) => { if (ok(v) && v > lo0 * (1 - t) && v < hi0 * (1 + t)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } };
-  for (let k = a; k <= b; k++) { if (on("buy")) near(P.buy[k], .1); if (on("m100")) near(P.m100[k], .16); if (on("m200")) near(P.m200[k], .16); if (on("h120")) near(P.h120[k], .16); if (on("bb")) { near(P.bb.u[k], .16); near(P.bb.l[k], .16); } }
+  const VV = vwNow(), lo0 = lo, hi0 = hi, near = (v, t) => { if (ok(v) && v > lo0 * (1 - t) && v < hi0 * (1 + t)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } };
+  for (let k = a; k <= b; k++) { if (on("buy")) near(P.buy[k], .1); if (on("m100")) near(P.m100[k], .16); if (on("m200")) near(P.m200[k], .16); if (on("h120")) near(P.h120[k], .16); if (on("bb")) { near(P.bb.u[k], .16); near(P.bb.l[k], .16); } if (VV && on("vw")) { near(VV.m[k], .14); if (VW.how !== "n") { near(VV.u2[k], .07); near(VV.l2[k], .07); } } }
   const own = on("pos") && CT.own && CT.own.k0 != null ? CT.own : null, seeEnd = CT.r > N - .5, target = us ? S.nbl : nextClose(S, LINE_A), FN = G.D.expect && G.D.expect.fan;
   if (own) { near(own.entry, .3); if (FN && seeEnd) { near(own.entry * (1 + Math.min(...FN.p25)), .2); near(own.entry * (1 + Math.max(...FN.p75)), .28); } }
   if (seeEnd) { near(target, .12); if (CT.what != null) near(CT.what, .15); if (CT.cone && on("cone") && !own) { near(CT.cone.p0 * (1 + Math.min(...CT.cone.q.q25)), .25); near(CT.cone.p0 * (1 + Math.max(...CT.cone.q.q75)), .3); } }
@@ -2498,9 +2634,11 @@ function draw() {
   /* a fan of past cases, from its first day on */
   const fan = (k0, base, days, q, col, mid) => { const pts = n => days.map((d, i) => [x(k0 + d), y(base * (1 + q[n][i]))]), fill = (u, l, al) => { g.globalAlpha = al; g.fillStyle = col; g.beginPath(); pts(u).forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); pts(l).reverse().forEach(p => g.lineTo(p[0], p[1])); g.closePath(); g.fill(); g.globalAlpha = 1; };
     fill(mid[4], mid[0], .13); fill(mid[3], mid[1], .2); g.strokeStyle = C.mut; g.lineWidth = 1.3; g.setLineDash([4, 4]); g.beginPath(); pts(mid[2]).forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.setLineDash([]); };
-  if (own && FN) fan(own.k0 - 1, own.entry, FN.p50.map((_, i) => i), FN, C.w1, ["p5", "p25", "p50", "p75", "p95"]);
+  if (VV && on("vw")) { /* the band of what buyers paid takes the place of the fan: two clouds over each other cannot be read */ }
+  else if (own && FN) fan(own.k0 - 1, own.entry, FN.p50.map((_, i) => i), FN, C.w1, ["p5", "p25", "p50", "p75", "p95"]);
   else if (CT.cone && on("cone") && seeEnd) fan(N - 1, CT.cone.p0, [0].concat(CT.cone.h), CT.cone.q0, C.w1, ["q10", "q25", "q50", "q75", "q90"]);
   if (on("bb")) { g.fillStyle = C.mut; g.globalAlpha = .1; g.beginPath(); let up = []; for (let k = a; k <= b; k++) if (ok(P.bb.u[k])) up.push(k); up.forEach((k, i) => i ? g.lineTo(x(k), y(P.bb.u[k])) : g.moveTo(x(k), y(P.bb.u[k]))); up.reverse().forEach(k => g.lineTo(x(k), y(P.bb.l[k]))); g.fill(); g.globalAlpha = 1; line(P.bb.u, C.mut, 1); line(P.bb.l, C.mut, 1); line(P.bb.m, C.mut, 1, [3, 4]); }
+  if (VV) vwDraw({ g, C, x, y, a, b, N, PW, PB, line, tags, lastOf, font });
   if (on("h120")) { line(P.h120, C.ink2, 1.3, [2, 4]); tags.push({ v: lastOf(P.h120), c: C.ink2 }); }
   if (on("m200")) { line(P.m200, C.pet, 2); tags.push({ v: lastOf(P.m200), c: C.pet }); }
   if (on("m100")) { line(P.m100, C.plum, 2); tags.push({ v: lastOf(P.m100), c: C.plum }); }
@@ -2548,6 +2686,8 @@ function draw() {
     if (q.k === "pm") { rule(50, [5, 4]); fillTo(v, 50, t => t >= 50, C.pet, .22); fillTo(v, 50, t => t < 50, C.mut, .13); curve(v, C.pet, 1.7); axis.push([50, "50"], [100, "100"]); }
     if (q.k === "ps") { rule(0); fillTo(v, 0, t => t > 0, C.up, .3); fillTo(v, 0, t => t < 0, C.dn, .3); curve(v, C.ink2, 1.5); axis.push([0, "0%"], [steps(l, h, 2).filter(t => t > 0).pop(), null], [steps(l, h, 2).filter(t => t < 0)[0], null]); }
     if (q.k === "pe") { rule(0); g.lineWidth = 1; for (let k = a; k <= b; k++) { if (ok(v[k])) { g.fillStyle = C.pet; g.globalAlpha = .75; g.fillRect(x(k) - bw * .33, Math.min(Y(0), Y(v[k])), Math.max(1, bw * .66), Math.abs(Y(0) - Y(v[k]))); g.globalAlpha = 1; } } if (v2) curve(v2, C.plum, 2); axis.push([0, "0%"], [steps(l, h, 2).filter(t => t > 0).pop(), null]); }
+    if (q.k === "vo") { const big = VV && VV.B.big; for (let k = a; k <= b; k++) { if (ok(v[k])) { g.fillStyle = k === big ? C.plum : C.mut; g.globalAlpha = k === big ? 1 : .6; g.fillRect(x(k) - bw * .36, Y(v[k]), Math.max(1, bw * .72), Math.max(.8, Y(0) - Y(v[k]))); g.globalAlpha = 1; } else if (S.c[k] != null) { g.fillStyle = C.line2; g.fillRect(x(k) - bw * .36, Y(0) - 2, Math.max(1, bw * .72), 2); } } axis.push([steps(0, h, 2).filter(t => t > 0).pop(), null]); axis.forEach(t => { if (ok(t[0])) t[1] = riyals(t[0]); }); }
+    if (q.k === "vz") { rule(0); rule(2, [5, 4]); rule(-2, [5, 4]); fillTo(v, 0, t => t > 0, C.up, .22); fillTo(v, 0, t => t < 0, C.dn, .22); curve(v, C.plum, 1.7); axis.push([2, "2"], [0, "0"], [-2, "−2"]); }
     if (q.k === "pb") { rule(0, [5, 4]); rule(1, [5, 4]); curve(v, C.plum, 1.7); axis.push([0, "0"], [1, "1"]); }
     const k_ = HK != null ? HK : N - 1, val = ok(v[k_]) ? D_.say(v[k_]) : v2 && ok(v2[k_]) ? D_.say(v2[k_]) : "none", name = LAYER[q.k][0] + "  "; font(500); const w1 = g.measureText(name).width; font(600); const w2 = g.measureText(val).width; g.fillStyle = C.bg; g.globalAlpha = .82; rr(0, q.y0 + 3, w1 + w2 + 8, 18, 4); g.fill(); g.globalAlpha = 1; g.textAlign = "left"; g.textBaseline = "middle"; font(500); g.fillStyle = C.mut; g.fillText(name, 2, q.y0 + 12.5); font(600); g.fillStyle = C.ink; g.fillText(val, 2 + w1, q.y0 + 12.5); g.restore(); font();
     let yl = -99; g.fillStyle = C.mut; g.textAlign = "right"; g.textBaseline = "middle"; axis.filter(t => ok(t[0])).sort((m, n) => Y(m[0]) - Y(n[0])).forEach(t => { const Y_ = clamp(Y(t[0]), q.y0 + 9, yb - 6); if (Y_ - yl < 14) return; g.fillText(t[1] || D_.say(t[0]), W - 6, Y_); yl = Y_; });
@@ -2578,17 +2718,136 @@ function bindChart(cv) {
   cv.addEventListener("pointermove", e => { if (!CT.S || !CT.geo) return; const p = loc(e);
     if (at[e.pointerId] == null) { if (e.pointerType === "mouse") read(p); return; } at[e.pointerId] = p; const ids = Object.keys(at);
     if (pinch && ids.length >= 2) { const [m, n] = ids.map(i => at[i]), d = Math.max(20, Math.hypot(m[0] - n[0], m[1] - n[1])), mid = (m[0] + n[0]) / 2; CT.n = clamp(pinch.n * pinch.d / d, 16, N() + ahead()); CT.r = pinch.k + (1 - mid / CT.geo.PW) * CT.n; CT.hover = null; chartRepaint(); return; }
-    if (scrub) { read(p); return; } if (!s) return; const dx = p[0] - s.x; if (!s.moved && Math.abs(dx) > 5) { s.moved = true; clearTimeout(timer); CT.hover = null; } if (s.moved) { CT.r = s.r - dx / CT.geo.bw; const t = performance.now(); trail.push([p[0], t]); while (trail.length > 2 && t - trail[0][1] > 90) trail.shift(); chartRepaint(); } });
+    if (scrub) { read(p); return; } if (!s) return; const dx = p[0] - s.x; if (!s.moved && Math.abs(dx) > 5) { s.moved = true; clearTimeout(timer); CT.hover = CT.pin = null; } if (s.moved) { CT.r = s.r - dx / CT.geo.bw; const t = performance.now(); trail.push([p[0], t]); while (trail.length > 2 && t - trail[0][1] > 90) trail.shift(); chartRepaint(); } });
   const end = e => { if (at[e.pointerId] == null) return; const p = at[e.pointerId]; delete at[e.pointerId]; clearTimeout(timer); const left = Object.keys(at).length;
     if (pinch) { if (left < 2) { pinch = null; const id = Object.keys(at)[0]; s = id ? { x: at[id][0], r: CT.r, moved: true } : null; trail = []; } return; } if (left) return;
     if (scrub) { scrub = false; s = null; return; }
     if (s && s.moved && trail.length > 1) { const m = trail[0], n = trail[trail.length - 1], dt = n[1] - m[1]; if (dt > 12 && performance.now() - n[1] < 60 && !calm()) { CT.vel = clamp(-(n[0] - m[0]) / dt / CT.geo.bw, -4, 4); CT.vt = performance.now(); chartRepaint(); } }
-    else if (s && e.type === "pointerup") { const t = performance.now(); if (t - tapT < 320 && Math.abs(p[0] - tapX) < 30) { CT.hover = null; setRange(rangeNow()); tapT = 0; } else { if (e.pointerType === "mouse") read(p); else if (CT.hover != null && Math.abs(xToBar(p[0]) - CT.hover) < 2) { CT.hover = null; chartRepaint(); } else read(p); tapT = t; tapX = p[0]; } } s = null; };
-  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end); cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && at[e.pointerId] == null) { CT.hover = null; chartRepaint(); } });
+    else if (s && e.type === "pointerup") { const t = performance.now(); if (t - tapT < 320 && Math.abs(p[0] - tapX) < 30) { CT.hover = CT.pin = null; setRange(rangeNow()); tapT = 0; } else { if (e.pointerType === "mouse") { read(p); CT.pin = CT.pin === CT.hover ? null : CT.hover; } else if (CT.hover != null && Math.abs(xToBar(p[0]) - CT.hover) < 2) { CT.hover = null; chartRepaint(); } else read(p); tapT = t; tapX = p[0]; } } s = null; };
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end); cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && at[e.pointerId] == null) { CT.hover = CT.pin; chartRepaint(); } });
   cv.addEventListener("touchmove", e => { if (scrub || pinch) e.preventDefault(); }, { passive: false }); cv.addEventListener("contextmenu", e => e.preventDefault());
   cv.addEventListener("wheel", e => { if (!CT.S || !CT.geo) return; const side = Math.abs(e.deltaX) > Math.abs(e.deltaY); if (!side && !(e.ctrlKey || e.metaKey || CT.full)) return; e.preventDefault(); CT.goal = null; if (side) CT.r += e.deltaX / CT.geo.bw; else { const p = loc(e), k = CT.geo.left + p[0] / CT.geo.bw; CT.n = clamp(CT.n * Math.exp(e.deltaY * (e.ctrlKey ? .01 : .0022)), 16, N() + ahead()); CT.r = k + (1 - p[0] / CT.geo.PW) * CT.n; } chartRepaint(); }, { passive: false });
-  cv.addEventListener("keydown", e => { if (!CT.S) return; const k = e.key, h = CT.hover == null ? N() - 1 : CT.hover; if (k === "ArrowLeft" || k === "ArrowRight") { CT.hover = clamp(h + (k === "ArrowLeft" ? -1 : 1), 0, N() - 1); if (CT.hover < CT.geo.left + 1) CT.r -= 3; if (CT.hover > CT.r - 1) CT.r += 3; } else if (k === "+" || k === "=") CT.n *= .8; else if (k === "-") CT.n *= 1.25; else if (k === "Escape" && CT.hover != null) CT.hover = null; else return; e.preventDefault(); chartRepaint(); });
+  cv.addEventListener("keydown", e => { if (!CT.S) return; const k = e.key, h = CT.hover == null ? N() - 1 : CT.hover; if (k === "ArrowLeft" || k === "ArrowRight") { CT.hover = clamp(h + (k === "ArrowLeft" ? -1 : 1), 0, N() - 1); if (CT.hover < CT.geo.left + 1) CT.r -= 3; if (CT.hover > CT.r - 1) CT.r += 3; } else if (k === "+" || k === "=") CT.n *= .8; else if (k === "-") CT.n *= 1.25; else if (k === "Escape" && CT.hover != null) CT.hover = CT.pin = null; else return; e.preventDefault(); chartRepaint(); });
 }
+
+/* ---------- what buyers paid: the average price paid (VWAP) with its band, who holds at what price, how much money changed hands, and the footprints of the big players.
+   Prices come from the chart's own documents, the shares traded from lab/vol (fable/footprints.py). Same formulas as research/r151/lines151.py; test_vwap.py compares them. For reading a share, not for trading: no rule of round 151 beat the average share reliably ---------- */
+const VW = Object.assign({ from: "q", how: "s", at: 0 }, (() => { try { return JSON.parse(store.get("vwap") || "{}"); } catch (e) { return {}; } })(), { hint: 0 });
+const vwKeep = () => store.set("vwap", JSON.stringify({ from: VW.from, how: VW.how, at: VW.at }));
+const VWF = { m: "1 month", q: "3 months", y: "1 year", c: "January", l: "The low", b: "Busiest day", d: "My day" }, VWN = { m: 20, q: 60, y: 250 }, VWL = ["vw", "vh", "vo", "vz"];
+const vwOn = () => CT.mk === "sa" && VWL.some(k => CT.on.has(k));
+Object.assign(MEAN, {
+  vwap: ["Average price paid (VWAP)", "Add up all the money paid for the share since a starting day and divide it by the number of shares. A price at which many shares changed hands counts more than a price at which few did. So it is what the average buyer paid."],
+  sdev: ["Standard deviation", "The usual distance of the prices paid from their average. The dark band is one of these distances wide on each side, the light band two. It grows when buyers paid very different prices."],
+  atr: ["ATR", "The usual daily range: from the lowest to the highest price of a day, averaged over 14 sessions. The dark band is one such range wide on each side, the light band two."],
+  foot: ["Footprints", "Three signs that big money leaves behind, found and tested in round 151. Each gives the share a place among all busy Saudi shares of that evening. The mark is their average. 100 is the best place, 50 the middle."]
+});
+
+/* the shares traded: two letters a session */
+const loadVol = () => !G.db || G.vol ? Promise.resolve(G.vol) : once("vol", () => readDoc("lab/vol").then(d => { if (!d) throw new Error("not written yet"); const ix = {}; d.d.forEach((v, k) => { ix[v] = k; }); return G.vol = Object.assign({}, d, { ix }); }));
+function vwBase(S) {
+  const v = G.vol, r = v && v.stocks[CT.sym]; if (!r || !G.M.sa) return null; if (S._vb && S._vb.doc === v) return S._vb;
+  const d = G.M.sa.d, n = S.c.length, none = () => new Array(n).fill(null), q = new Array(n).fill(0), P = none(), mon = none(), A = none(), w = new Array(n).fill(0), at = k => { const c = r.v.charCodeAt(k); return c < 92 ? c - 35 : c - 36; }; let last = -1, pc = null, lo = Infinity, hi = -Infinity; const tr = [];
+  for (let i = 0; i < n; i++) {
+    const c = S.c[i], k = v.ix[d[i]]; if (k != null) last = i; if (c == null) { tr.push(null); continue; } const h = S.h[i] == null ? c : S.h[i], l = S.l[i] == null ? c : S.l[i]; P[i] = (h + l + c) / 3; lo = Math.min(lo, l); hi = Math.max(hi, h);
+    if (k != null) { const s = Math.expm1((90 * at(2 * k) + at(2 * k + 1)) / 8099 * 25); if (s > 0) { mon[i] = s * c; q[i] = mon[i] / P[i]; } }
+    tr.push(pc == null ? h - l : Math.max(h, pc) - Math.min(l, pc)); pc = c;
+  }
+  for (let i = 0; i < n; i++) { let s = 0, m = 0; for (let j = Math.max(0, i - 13); j <= i; j++) if (tr[j] != null) { s += tr[j]; m++; } if (m >= 7) A[i] = s / m; }
+  /* every day the buyers replace the same part of all holders: the day's shares against a usual year of trading */
+  for (let i = 0; i <= last; i++) { if (!q[i]) continue; let s = 0, m = 0; const b = Math.min(last, Math.max(i, 249)); for (let j = Math.max(0, b - 249); j <= b; j++) if (q[j]) { s += q[j]; m++; } w[i] = Math.min(q[i] / (s / m * 250), .5); }
+  let big = null; for (let i = Math.max(0, last - 249); i <= last; i++) if (mon[i] != null && (big == null || mon[i] >= mon[big])) big = i;
+  return S._vb = { doc: v, q, P, mon, A, w, last, lo, hi, big };
+}
+/* the line: over the last 20, 60 or 250 sessions, since 1 January, or since one fixed day */
+function vwLine(S, B, from, at) {
+  const d = G.M.sa.d, n = S.c.length, z = B.last, none = () => new Array(n).fill(null), m = none(), s = none(), p = none(), c0 = [0], c1 = [0], c2 = [0], cn = [0], cp = [0]; let a = null, least = 1;
+  for (let i = 0; i < n; i++) { const q = B.q[i], P = B.P[i] || 0; c0.push(c0[i] + q); c1.push(c1[i] + q * P); c2.push(c2[i] + q * P * P); cn.push(cn[i] + (q > 0 ? 1 : 0)); cp.push(cp[i] + (q > 0 ? P : 0)); }
+  if (from === "l") { for (let i = Math.max(0, z - 249); i <= z; i++) if (S.l[i] != null && (a == null || S.l[i] <= S.l[a])) a = i; least = 5; } else if (from === "b") { a = B.big; least = 3; } else if (from === "d") a = G.M.sa.ix[at]; else if (from === "c") least = 10; else least = Math.floor(.8 * VWN[from]);
+  const first = k => VWN[from] ? k - VWN[from] + 1 : from === "c" ? jan : a; let jan = null;
+  for (let k = 0; k <= z; k++) {
+    if (k && Math.floor(d[k] / 1e4) !== Math.floor(d[k - 1] / 1e4)) jan = k; const f = first(k); if (f == null || f < 0 || k < f) continue; const w = c0[k + 1] - c0[f], c = cn[k + 1] - cn[f]; if (!(w > 0) || c < least) continue;
+    m[k] = (c1[k + 1] - c1[f]) / w; s[k] = Math.max(Math.sqrt(Math.max(0, (c2[k + 1] - c2[f]) / w - m[k] * m[k])), .5 * (B.A[k] || 0)); p[k] = (cp[k + 1] - cp[f]) / c;
+  }
+  return { a: VWN[from] ? null : from === "c" ? jan : a, m, s, p, least };
+}
+function vwNow() {
+  const S = CT.S; if (!S || !vwOn()) return null; const B = vwBase(S); if (!B) return null; const key = VW.from + VW.how + (VW.from === "d" ? VW.at : ""); if (S._vw && S._vw.key === key && S._vw.B === B) return S._vw;
+  const L = vwLine(S, B, VW.from, VW.at), w = VW.how === "a" ? B.A : L.s, off = t => L.m.map((v, k) => v == null || w[k] == null ? null : v + t * w[k]);
+  return S._vw = Object.assign(L, { key, B, w, u1: off(1), l1: off(-1), u2: off(2), l2: off(-2), z: S.c.map((c, k) => c == null || L.m[k] == null || !(w[k] > 0) ? null : (c - L.m[k]) / w[k]) });
+}
+/* who holds on day T: the buyers of every day before it, less those who were replaced since */
+function vwHold(S, B, T) {
+  if (B.h && B.h.T === T) return B.h; const N = 72, step = (B.hi - B.lo) / N || 1, bins = new Array(N).fill(0); let left = 1, sum = 0, cost = 0, below = 0, c = null; for (let i = T; i >= 0 && c == null; i--) c = S.c[i];
+  for (let i = Math.min(T, B.last); i >= 0; i--) {
+    const w = B.w[i]; if (!w) continue; const h = w * left, l = S.l[i] == null ? B.P[i] : S.l[i], u = Math.max(S.h[i] == null ? B.P[i] : S.h[i], l + step * .01), a = clamp(Math.floor((l - B.lo) / step), 0, N - 1), b = clamp(Math.floor((u - B.lo) / step), 0, N - 1); left *= 1 - w;
+    for (let j = a; j <= b; j++) bins[j] += h * Math.max(0, Math.min(u, B.lo + (j + 1) * step) - Math.max(l, B.lo + j * step)) / (u - l); below += h * clamp((c - l) / (u - l), 0, 1); sum += h; cost += h * B.P[i];
+  }
+  return B.h = { T, bins, step, lo: B.lo, c, older: left, win: sum ? below / sum : null, avg: sum ? cost / sum : null, max: Math.max(...bins) };
+}
+
+/* ---- on the canvas ---- */
+function vwDraw({ g, C, x, y, a, b, N, PW, PB, line, tags, lastOf, font }) {
+  const S = CT.S, V = vwNow(); if (!V) return;
+  if (CT.on.has("vh")) { const H = vwHold(S, V.B, CT.hover != null ? clamp(CT.hover, 0, N - 1) : N - 1), full = Math.min(170, PW * .34);
+    if (H.max > 0) H.bins.forEach((v, i) => { const p = H.lo + i * H.step, y0 = y(p + H.step), y1 = y(p), w = full * v / H.max; if (w < .6 || y1 < 0 || y0 > PB) return; g.fillStyle = p + H.step / 2 <= H.c ? C.up : C.dn; g.globalAlpha = .34; g.fillRect(PW - w, y0 + .4, w, Math.max(1, y1 - y0 - .8)); g.globalAlpha = 1; }); }
+  if (!CT.on.has("vw")) return;
+  const ribbon = (u, l, al) => { g.fillStyle = C.plum; g.globalAlpha = al; let run = []; const end = () => { if (run.length > 1) { g.beginPath(); run.forEach((k, i) => i ? g.lineTo(x(k), y(u[k])) : g.moveTo(x(k), y(u[k]))); run.reverse().forEach(k => g.lineTo(x(k), y(l[k]))); g.closePath(); g.fill(); } run = []; }; for (let k = Math.max(0, a - 1); k <= Math.min(N - 1, b + 1); k++) ok(u[k]) ? run.push(k) : end(); end(); g.globalAlpha = 1; };
+  if (VW.how !== "n") { ribbon(V.u2, V.l2, .1); ribbon(V.u1, V.l1, .13); line(V.u2, C.plum, 1); line(V.l2, C.plum, 1); }
+  line(V.p, C.mut, 1.5, [4, 4]); line(V.m, C.plum, 2.6); tags.push({ v: lastOf(V.m), c: C.plum });
+  if (V.a != null && x(V.a) > 2 && x(V.a) < PW) { const X_ = x(V.a), t = dshort(ymd(G.M.sa.d[V.a])); g.strokeStyle = C.plum; g.lineWidth = 1.4; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(X_, 22); g.lineTo(X_, PB); g.stroke(); g.setLineDash([]); font(600); const w = g.measureText(t).width, X0 = clamp(X_ - w / 2, 4, PW - w - 4); g.fillStyle = C.bg; g.globalAlpha = .85; g.fillRect(X0 - 3, 2, w + 6, 19); g.globalAlpha = 1; g.fillStyle = C.ink; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(t, X0, 12); font(); }
+}
+const riyals = v => v >= 1e9 ? (v / 1e9).toFixed(1) + " bn" : v >= 1e7 ? Math.round(v / 1e6) + " m" : v >= 1e5 ? (v / 1e6).toFixed(1) + " m" : Math.round(v / 1e3) + " k";
+
+/* ---- under the chart: where the line starts, how the band is measured, and what it all says ---- */
+const vwSince = V => { const s = V.a != null ? dshort(ymd(G.M.sa.d[V.a])) : ""; return { m: "of the last month", q: "of the last three months", y: "of the last year", c: "since 1 January", l: `since the low of ${s}`, b: `since the busiest day, ${s}`, d: `since ${s}` }[VW.from]; };
+function vwSay() {
+  const S = CT.S, V = vwNow(), n = S.c.length - 1; if (!V) return `<p class="sub">No trading volumes for this share yet.</p>`; let c = null; for (let i = n; i >= 0 && c == null; i--) c = S.c[i];
+  let k = V.B.last; while (k >= 0 && V.m[k] == null && k > V.B.last - 5) k--; const m = V.m[k], w = V.w[k], H = vwHold(S, V.B, n), old = Math.round(100 * H.older), win = Math.round(100 * H.win);
+  const far = ok(m) && w > 0 ? Math.abs(c - m) / w : null, up = c >= m, say = m == null ? `<b>Too few days yet.</b> This line needs ${V.least} sessions.` : `<b>The average buyer ${vwSince(V)} paid ${px(m)}.</b> At ${px(c)} that buyer is <b class="${up ? "up" : "dn"}">${pct(Math.abs(c / m - 1), 1, false)} ${up ? "in profit" : "under water"}</b>. ${VW.how === "n" || far == null ? "" : far > 2 ? `The price stands ${up ? "above" : "below"} the light band: unusually far.` : far > 1 ? "The price stands in the light band: a bit far." : "The price stands in the dark band: nothing unusual."}`;
+  return `<p class="vwsay">${say}</p>${CT.on.has("vh") && H.win != null ? `<p class="sub">About <b>${win} of 100</b> holders are in profit at this price. That is an estimate from the volumes: nobody publishes who holds. ${old} of 100 bought before this chart begins. Slide over the chart and the bars show an earlier day.</p>` : ""}${V.B.last < n ? `<p class="note">Volumes are known up to ${dfull(ymd(G.M.sa.d[V.B.last]))}.</p>` : ""}`;
+}
+function vwPanel() {
+  if (!vwOn()) return ""; if (!CT.S || !G.M.sa) return ""; if (!G.vol) return `<p class="note" style="margin-top:14px">${G.err.vol ? "The volumes could not be opened (" + esc(G.err.vol) + "). Reload the page to try again." : "Opening the volumes…"}</p>`;
+  const lab = k => k === "d" && VW.at && G.M.sa.ix[VW.at] != null ? "My day: " + dshort(ymd(VW.at)) : VWF[k], chips = CT.on.has("vw") || CT.on.has("vz");
+  return `<div class="vwp"><div>${chips ? `<p class="vwl" id="vwl1">Start the ${term("vwap", "average price")} at</p><div class="vwch" role="group" aria-labelledby="vwl1">${Object.keys(VWF).map(k => `<button type="button" data-vwfrom="${k}" aria-pressed="${VW.from === k}">${lab(k)}</button>`).join("")}</div>${VW.hint ? '<p class="note" style="margin-top:8px"><b>Tap a day on the chart first.</b> Then press “Start the line here” above the chart.</p>' : ""}
+<div class="row wrapx vwbd"><span class="vwl">Band</span>${seg("vwhow", [["s", "Standard deviation"], ["a", "ATR"], ["n", "None"]], VW.how, "How the band is measured")}</div>` : ""}<div id="vwsay">${vwSay()}</div>
+<details><summary>Can I trade with it?</summary><p class="note" style="margin-top:0">Not alone. I tested 576 rules around such lines (touching, crossing, bouncing, breaking out; ${term("sdev", "standard deviation")} and ${term("atr", "ATR")} bands). Coming back into the band from below lost against the average share in every year since 2017. Breaking out above it was better in 8 of those 10 years, but that is the same trend the Leaders already follow on paper. And weighing by volume was no better than the plain average (the dashed line).</p><button type="button" class="link" data-goto="proof-walk">See the test ›</button></details></div>
+<div id="footc">${footCard()}</div></div>`;
+}
+/* the footprints of round 151, beside the picture they belong to */
+FIG.ftweeks = (el, W) => {
+  const v = G.vol, r = v && v.stocks[CT.sym]; if (!r || !r.w) { el.innerHTML = ""; return; } const n = v.week.length, w = W / n, C = ["", "var(--dn)", "color-mix(in srgb,var(--dn) 45%,var(--surf2))", "var(--surf2)", "color-mix(in srgb,var(--up) 45%,var(--surf2))", "var(--up)"]; let g = "";
+  v.week.forEach((d, i) => { const k = +r.w[i] || 0; g += `<rect x="${f1(i * w + .5)}" y="0" width="${f1(Math.max(1, w - 1))}" height="26" rx="2" fill="${k ? C[k] : "none"}"${k ? "" : ' stroke="var(--line)"'}/>`; });
+  g += txt(0, 44, dshort(ymd(v.week[0])) + " " + String(v.week[0]).slice(0, 4)) + txt(W, 44, dshort(ymd(v.week[n - 1])), { a: "end" });
+  el.innerHTML = svg(W, 48, g, "The mark of this share at the end of each of the last 52 weeks, from the lowest to the highest fifth"); const say = ["no mark: too little traded", "in the lowest fifth", "in the second lowest fifth", "in the middle fifth", "in the second highest fifth", "in the highest fifth"];
+  cross(el, n, i => (i + .5) * w, 0, 26, i => ({ html: `<b>${dfull(ymd(v.week[i]))}</b><br>${say[+r.w[i] || 0]}`, y: 0 }));
+};
+const track = (v, lab) => `<span class="ftk" role="img" aria-label="${esc(lab)}: place ${v} of 100"><i style="left:${clamp(v, 2, 98)}%" class="${v >= 60 ? "hi" : v <= 40 ? "lo" : ""}"></i></span>`;
+function footCard() {
+  const v = G.vol, r = v && v.stocks[CT.sym]; if (!r) return ""; const f = r.f || [], habits = `<button type="button" class="link" data-habits="${esc(CT.sym)}">The habits of this share ›</button>`;
+  if (f[0] == null) return `<h3>Footprints of the big players</h3><p class="sub">No mark: too little of this share is traded each day.</p>${habits}`;
+  const word = f[0] >= 80 ? "among the best fifth" : f[0] >= 60 ? "better than most" : f[0] > 40 ? "in the middle" : f[0] > 20 ? "worse than most" : "among the worst fifth", row = (n, p, t) => `<li><span class="fth"><b>${n}</b><span class="tn">${p == null ? "n/a" : p}</span></span>${p == null ? "" : track(p, n)}<small>${t}</small></li>`;
+  return `<h3>${term("foot", "Footprints")} of the big players</h3><p class="ftbig"><b class="tn">${f[0]}</b><span>of 100, ${word}<br><small class="mut">evening of ${dfull(ymd(v.last))}</small></span></p>
+<ul class="fts">${row("Where the month's shares changed hands", f[1], f[4] == null ? "" : f[4] <= -.05 ? `At its lower prices, ${num(-f[4], 1)}% under the plain average. Good.` : f[4] >= .05 ? `At its higher prices, ${num(f[4], 1)}% over the plain average. Those buyers are easily trapped.` : "Evenly, at high and low prices.")}
+${row(`Since its busiest day${f[7] ? ", " + dshort(ymd(f[7])) : ""}`, f[2], f[5] == null ? "" : f[5] >= 0 ? `The price stands ${num(f[5], 1)} bands above what its buyers paid. They are winning.` : `The price stands ${num(-f[5], 1)} bands under what its buyers paid. They are losing.`)}
+${row("False breaks", f[3], f[6] ? `${ways(f[6], "time")} in 60 sessions it fell under its month's low and was back the same day. Many are a bad sign, not a gift.` : "None in 60 sessions. Good.")}</ul>
+<h4>The mark, week by week</h4>${fig("ftweeks", "The mark week by week")}${legend([["var(--dn)", "lowest fifth", "bx"], ["var(--surf2)", "middle", "bx"], ["var(--up)", "highest fifth", "bx"]])}
+<p class="note"><b>How much it says: a little.</b> In 2020–26 the best fifth did 0.5 points better than the average share in the next 20 sessions, the worst fifth 0.5 points worse. One trade costs 0.4. So it is background for your eyes, never a reason to buy.</p>${habits}`;
+}
+/* put it on the page: after a new share, a new choice of lines, or when the volumes arrive */
+function vwSync(from) {
+  const el = $("#ctvw"); if (!el) return; el.innerHTML = vwPanel(); mountFigs(el); if (from) { const b = $(from, el); if (b) b.focus({ preventScroll: true }); }
+  if (vwOn() && !G.vol && !G.err.vol) loadVol().then(() => { if (G.view === "chart" && vwOn()) { vwSync(); const r = $("#ro"); if (r) r._k = null; $("#ctkey").innerHTML = chartKey(); chartRepaint(); } });
+}
+/* after another start or another band: the words, the legend, the read-out and the picture */
+const vwAgain = from => { vwKeep(); vwSync(from); $("#ctkey").innerHTML = chartKey(); $("#ro")._k = null; chartRepaint(); };
+const VWTAP = {
+  vwfrom: v => { VW.hint = 0; if (v === "d") { if (CT.hover != null) VW.at = G.M.sa.d[clamp(CT.hover, 0, G.M.sa.d.length - 1)]; if (!VW.at || G.M.sa.ix[VW.at] == null) { VW.hint = 1; vwSync('[data-vwfrom="d"]'); return; } } VW.from = v; vwAgain(`[data-vwfrom="${v}"]`); },
+  vwhow: v => { VW.how = v; vwAgain(`[data-vwhow="${v}"]`); },
+  vwat: v => { VW.at = +v; VW.from = "d"; VW.hint = 0; vwAgain(); },
+  habits: v => { HB.sym = v; HB.on = 1; hbKeep(); SD.on = 0; sdKeep(); G.mkt = "sa"; store.set("mkt", "sa"); go("stocks-habits"); }
+};
 
 /* ---------- the chart's screen: which stock, the read-out, the slider, the verdict, the company, its past signals ---------- */
 const rangeNow = () => CT.range || (innerWidth < 560 ? 63 : 126);
@@ -2596,7 +2855,7 @@ const ownOf = sym => G.mkt === "us" ? null : holdings().find(h => h.sym === sym)
 const paperUS = sym => { const b = G.U && G.U.swing.book; return b ? (b.held || []).concat(b.due || []).find(p => p.sym === sym) || null : null; };
 const stockOrder = () => { const own = G.mkt === "us" ? [] : holdings().map(h => h.sym); return own.concat((X().scan || []).map(r => r.sym).filter(s => !own.includes(s))); };
 const ICON = { full: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', turn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 20v-4.5h4.5"/></svg>', prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>', next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg>', down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>', lines: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h2M10 12h10M4 17h8M16 17h4"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></svg>' };
-const presetSeg = () => seg("pre", Object.keys(PRESET).map(k => [k, PRESET[k][0]]).concat(CT.pre === "own" ? [["own", "My choice"]] : []), presetNow(), "What the chart shows");
+const presetSeg = () => seg("pre", Object.keys(PRESET).filter(k => k !== "vwap" || CT.mk === "sa").map(k => [k, PRESET[k][0]]).concat(CT.pre === "own" ? [["own", "My choice"]] : []), presetNow(), "What the chart shows");
 
 function vChart() {
   const d = X(); if (!d) return `<section class="sec"><div class="wrap"><h2>Chart</h2><p class="sub">${G.err.us ? "The US figures could not be loaded." : "Loading the US figures…"}</p></div></section>`;
@@ -2606,7 +2865,7 @@ function vChart() {
     <div id="ctbox"><div class="row ctbar"><div class="gr" id="ctpre">${presetSeg()}</div><button type="button" class="ic turn" data-turn aria-label="Turn the chart sideways">${ICON.turn}</button><button type="button" class="ic" data-full aria-label="Full screen">${ICON.full}</button></div>
     <div id="ro" aria-live="off"></div><div id="cvbox"><canvas id="cv" tabindex="0" role="img" aria-label="Price chart. Drag to move, pinch to zoom, tap or hold to read a day. Arrow keys read day by day."></canvas><p id="ctnote" class="note">Loading prices…</p></div>
     <div class="row ctfoot"><div class="gr">${seg("rng", [["63", "3 mo"], ["126", "6 mo"], ["250", "1 yr"], ["380", "All"]], String(rangeNow()), "How much time")}</div><button type="button" class="ic" data-lines aria-label="Choose what the chart shows">${ICON.lines}</button></div></div>
-    <div id="ctkey"></div><div id="cttry"></div></div></section><div id="ctcards"></div>`;
+    <div id="ctkey"></div><div id="ctvw"></div><div id="cttry"></div></div></section><div id="ctcards"></div>`;
 }
 function chartHead() {
   const sym = G.sym[G.mkt], r = scanRow(sym), us = G.mkt === "us", star = G.fav.includes(sym);
@@ -2623,7 +2882,7 @@ function chartLoad() {
   loadStock(sym, mk).then(S => {
     if (G.view !== "chart" || CT.want !== mk + sym) return;
     if (!S || !G.M[mk]) { CT.S = null; note.hidden = false; note.textContent = "The prices for this chart could not be loaded. Choose the stock again to retry."; return; }
-    note.hidden = true; const r = scanRow(sym, mk); Object.assign(CT, { S, sym, mk, own: mk === "us" ? null : ownOf(sym), marks: marksOf(sym, mk, S), hover: null, hy: null, lo: null, hi: null, what: null, dates: null, vel: 0, goal: null });
+    note.hidden = true; const r = scanRow(sym, mk); Object.assign(CT, { S, sym, mk, own: mk === "us" ? null : ownOf(sym), marks: marksOf(sym, mk, S), hover: null, pin: null, hy: null, lo: null, hi: null, what: null, dates: null, vel: 0, goal: null });
     const e = edgeOf(r, mk), last = S.c[S.c.length - 1]; CT.edge = e; CT.cone = null;
     if (e && e.u != null && last != null) { const q = {}, q0 = {}; for (const n in e.cone) { q[n] = e.cone[n].map(v => v * e.u); q0[n] = [0].concat(q[n]); } CT.cone = { p0: last, h: e.h, q, q0 }; }
     $("#ro")._k = null; setRange(rangeNow(), true); chartCards();
@@ -2632,26 +2891,30 @@ function chartLoad() {
   });
 }
 function chartGo(sym) { pick(sym); $("#cthead").innerHTML = chartHead(); chartLoad(); }
-function chartCards() { const k = $("#ctkey"), t = $("#cttry"), c = $("#ctcards"); if (!c) return; k.innerHTML = chartKey(); t.innerHTML = tryBox(); c.innerHTML = CT.mk === "us" ? cardsUS() : cardsSA(); }
+function chartCards() { const k = $("#ctkey"), t = $("#cttry"), c = $("#ctcards"); if (!c) return; k.innerHTML = chartKey(); vwSync(); t.innerHTML = tryBox(); c.innerHTML = CT.mk === "us" ? cardsUS() : cardsSA(); }
 function chartKey() {
   const on = [...CT.on].filter(k => !PANE[k]), it = []; const add = (k, s, c) => it.push([`var(--${LAYER[k][2]})`, s, c]);
   if (on.includes("buy")) add("buy", CT.mk === "us" ? "buy price of the paper book" : "buy price of your plan"); if (on.includes("m100")) add("m100", "100-day average"); if (on.includes("m200")) add("m200", "200-day average"); if (on.includes("h120")) it.push(["var(--ink2)", "6-month high"]);
   if ((on.includes("trA") && CT.marks.A.length) || (on.includes("trP") && CT.marks.P.length)) it.push(["var(--pet)", CT.mk === "us" ? "the paper book bought" : "Strategy A bought (tested)", "dt"]); if (on.includes("trT") && CT.marks.T.length) it.push(["var(--plum)", "the trend book bought (tested)", "dt"]);
+  if (on.includes("vw") && vwNow()) { it.push(["var(--plum)", "average price paid"], ["var(--mut)", "plain average", "da"]); if (VW.how !== "n") it.push(["color-mix(in srgb,var(--plum) 34%,var(--bg))", VW.how === "a" ? "1 and 2 usual daily ranges" : "1 and 2 standard deviations", "bx"]); }
+  if (on.includes("vh") && vwNow()) it.push(["color-mix(in srgb,var(--up) 50%,var(--bg))", "holders in profit", "bx"], ["color-mix(in srgb,var(--dn) 50%,var(--bg))", "holders under water", "bx"]);
   if (on.includes("bb")) it.push(["var(--mut)", "Bollinger bands"]); if (on.includes("div") && G.fin && (G.fin.divs[CT.sym] || []).length) it.push(["var(--up)", "dividend", "dt"]);
-  if (on.includes("pos") && CT.own) it.push(["var(--w1)", "where past storm buys stood by day", "bx"]); else if (on.includes("cone") && CT.cone) it.push(["var(--w1)", "where similar cases went next", "bx"]);
+  if (on.includes("vw") && vwNow()) { /* no fan under the band */ } else if (on.includes("pos") && CT.own) it.push(["var(--w1)", "where past storm buys stood by day", "bx"]); else if (on.includes("cone") && CT.cone) it.push(["var(--w1)", "where similar cases went next", "bx"]);
   if (on.includes("pe")) it.push(["var(--plum)", "Hold Edge line"]);
   return it.length ? legend(it) : "";
 }
 
 /* the read-out over the chart: the day under your finger, or the last one */
 function readout(k) {
-  const el = $("#ro"), S = CT.S, M = G.M[CT.mk]; if (!el || !S || !M) return; const n = S.c.length - 1, i = k == null ? n : k, id = CT.sym + i + (k == null) + (G.fin ? 1 : 0); if (el._k === id) return; el._k = id;
+  const el = $("#ro"), S = CT.S, M = G.M[CT.mk]; if (!el || !S || !M) return; const n = S.c.length - 1, i = k == null ? n : k, V = vwNow(), id = CT.sym + i + (k == null) + (G.fin ? 1 : 0) + (V ? V.key : ""); if (el._k === id) return; el._k = id;
   const c = S.c[i]; let p = null; for (let j = i - 1; j >= 0 && p == null; j--) p = S.c[j]; const w = M.wx[i], ev = [], T = (list, who) => list.forEach(t => { if (t.k0 === i) ev.push(`${who} bought at ${px(t.p0)}`); if (t.k1 === i) ev.push(`${who} sold at ${px(t.p1)}, <b class="${tone(t.ret)}">${pct(t.ret)}</b>`); });
   if (CT.own && CT.own.k0 === i) ev.push(`<b>You bought at ${px(CT.own.entry)}</b>`); if (CT.on.has("trA")) T(CT.marks.A, "Strategy A (tested)"); if (CT.on.has("trT")) T(CT.marks.T, "Trend book (paper)"); if (CT.on.has("trP")) T(CT.marks.P, "Paper book");
   if (CT.on.has("trA") || CT.on.has("trP")) CT.marks.sig.forEach(s => { if (s.k === i) ev.push("Signal not bought: " + (s.gb != null ? gbSay(s.gb) : NOTBUY[s.act] || "not bought")); });
   if (G.fin && CT.mk === "sa") { const dv = G.fin.divs[CT.sym] || []; for (let j = 0; j + 1 < dv.length; j += 2) if (M.ix[dv[j]] === i) ev.push(`Dividend ${px(dv[j + 1])} left the price`); }
+  if (V && CT.on.has("vw") && c != null && V.m[i] != null && k != null) ev.unshift(`The average buyer paid ${px(V.m[i])}, now <b class="${tone(c / V.m[i] - 1)}">${pct(c / V.m[i] - 1)}</b>`);
+  const start = !V || k == null || c == null || i > V.B.last || !CT.on.has("vw") ? "" : VW.from === "d" && VW.at === M.d[i] ? '<em class="vwat">The line starts here</em>' : `<button type="button" class="vwat" data-vwat="${M.d[i]}">Start the line here</button>`;
   const f = (l, v, t) => `<span><small>${l}</small><b class="tn ${t || ""}">${v}</b></span>`;
-  el.innerHTML = `<p class="roday"><b>${dfull(barDate(i))}</b><span>${WX[w] ? WX[w] : ""}</span></p>${c == null ? '<p class="mut">No trade that day.</p>' : `<div class="ohlc">${f("Open", px(S.o[i] == null ? c : S.o[i]))}${f("High", px(S.h[i]))}${f("Low", px(S.l[i]))}${f("Close", px(c))}${f("Change", p ? pct(c / p - 1) : "n/a", p ? tone(c / p - 1) : "")}</div>`}<p class="roev">${ev.length ? ev.join(" · ") : k == null ? '<span class="mut">Drag, pinch to zoom, tap a day to read it.</span>' : "&nbsp;"}</p>`;
+  el.innerHTML = `<p class="roday"><b>${dfull(barDate(i))}</b>${start}<span>${WX[w] ? WX[w] : ""}</span></p>${c == null ? '<p class="mut">No trade that day.</p>' : `<div class="ohlc">${f("Open", px(S.o[i] == null ? c : S.o[i]))}${f("High", px(S.h[i]))}${f("Low", px(S.l[i]))}${f("Close", px(c))}${f("Change", p ? pct(c / p - 1) : "n/a", p ? tone(c / p - 1) : "")}</div>`}<p class="roev">${ev.length ? ev.join(" · ") : k == null ? '<span class="mut">Drag, pinch to zoom, tap a day to read it.</span>' : "&nbsp;"}</p>`;
 }
 
 /* ---- try tomorrow's close ---- */
@@ -3017,15 +3280,15 @@ function filmDraw() {
 
 /* ---------- proof: what the tests showed, as questions with an answer and a picture ---------- */
 const PF = { tab: store.get("prooftab") || "works", n: "5", size: 0, rule: "", idea: null };
-const PTABS = () => [["works", "Tests"], ["ideas", "Ideas"], ["storms", "Storms"]].concat(G.lab && G.lab.blocks ? [["leaders", "Leaders"]] : [], [["choices", "Choices"], ["record", "Record"]]);
+const PTABS = () => [["works", "Tests"], ["walk", "Walk-forward"], ["books", "100 books"], ["ideas", "Ideas"], ["storms", "Storms"]].concat(G.lab && G.lab.blocks ? [["leaders", "Leaders"]] : [], [["choices", "Choices"], ["record", "Record"]]);
 const mday = s => s ? MON[+s.slice(5, 7) - 1] + " " + s.slice(0, 4) : "";
 /* what Strategy A added to the account in each storm: every bought signal between one storm's first day and the next one's, result times size */
 function stormSums() {
   const P = G.D.past || [], b = book("sa", "A"); if (!b) return null; const k = s => +s.replace(/-/g, "");
   return P.map((p, i) => { const a = k(p.start), z = i + 1 < P.length ? k(P[i + 1].start) : 99999999, t = b.rows.filter(r => r[5] === 1 && r[0] >= a && r[0] < z); return { p, n: t.length, won: t.filter(r => r[10] > 0).length, v: t.reduce((x, r) => x + (r[10] || 0) * (r[13] || 0), 0) }; });
 }
-const vProof = () => { const T = PTABS(), wait = PF.tab === "leaders" && !G.labDone; if (!wait && !T.some(t => t[0] === PF.tab)) PF.tab = "works"; if (wait) return `<section class="wrap" style="padding-top:26px"><h1>Proof</h1><p class="sub">Opening the Leaders' exam…</p></section>`; return `<section class="wrap" style="padding-top:26px"><h1>Proof</h1><div class="tools">${seg("ptab", T, PF.tab, "What to look at", true).replace("seg fit", "seg fit six")}</div></section>${({ works: pfWorks, ideas: pfIdeas, storms: pfStorms, leaders: pfLeaders, choices: pfChoices, record: pfRecord })[PF.tab]()}<section class="wrap sec"><button type="button" class="link" data-words="1">Every word on these screens, explained</button></section>`; };
-const mProof = () => { const on = $("[data-ptab][aria-pressed=true]"); if (on) on.parentElement.scrollLeft = on.offsetLeft - (on.parentElement.clientWidth - on.offsetWidth) / 2; if (PF.tab === "ideas") { if (G.ideas) idSay(); else if (!G.err.ideas) loadIdeas().then(() => { if (G.view === "proof" && PF.tab === "ideas") paint(true); }); return; } const need = ["sa", "short", "us"].filter(m => !G.SI[m] && !G.err["si" + m]); if (PF.tab === "works" && need.length) Promise.all(need.map(loadIndex)).then(() => { if (G.view === "proof" && PF.tab === "works") paint(true); }); };
+const vProof = () => { const T = PTABS(), wait = PF.tab === "leaders" && !G.labDone; if (!wait && !T.some(t => t[0] === PF.tab)) PF.tab = "works"; if (wait) return `<section class="wrap" style="padding-top:26px"><h1>Proof</h1><p class="sub">Opening the Leaders' exam…</p></section>`; return `<section class="wrap" style="padding-top:26px"><h1>Proof</h1><div class="tools">${seg("ptab", T, PF.tab, "What to look at", true).replace("seg fit", "seg fit six")}</div></section>${({ works: pfWorks, walk: pfWalk, books: pfBooks, ideas: pfIdeas, storms: pfStorms, leaders: pfLeaders, choices: pfChoices, record: pfRecord })[PF.tab]()}<section class="wrap sec"><button type="button" class="link" data-words="1">Every word on these screens, explained</button></section>`; };
+const mProof = () => { const on = $("[data-ptab][aria-pressed=true]"); if (on) on.parentElement.scrollLeft = on.offsetLeft - (on.parentElement.clientWidth - on.offsetWidth) / 2; if (PF.tab === "walk" || PF.tab === "books") { const k = PF.tab; if (!G[k] && !G.err[k]) (k === "walk" ? loadWalk : loadBooks)().then(() => { if (G.view === "proof" && PF.tab === k) paint(true); }); return; } if (PF.tab === "ideas") { if (G.ideas) idSay(); else if (!G.err.ideas) loadIdeas().then(() => { if (G.view === "proof" && PF.tab === "ideas") paint(true); }); return; } const need = ["sa", "short", "us"].filter(m => !G.SI[m] && !G.err["si" + m]); if (PF.tab === "works" && need.length) Promise.all(need.map(loadIndex)).then(() => { if (G.view === "proof" && PF.tab === "works") paint(true); }); };
 const openWords = () => openSheet("Every word, explained", `<dl class="words">${Object.keys(MEAN).sort((a, b) => MEAN[a][0].localeCompare(MEAN[b][0])).map(k => `<div><dt>${esc(MEAN[k][0])}</dt><dd>${esc(MEAN[k][1])}</dd></div>`).join("")}</dl>`);
 
 /* the years in which Strategy A bought two stocks or fewer */
@@ -3151,6 +3414,115 @@ function pfRecord() {
   const nights = L.length ? `<ul class="list">${L.slice(0, N).map(evening).join("")}</ul>${L.length > N ? `<details><summary>${L.length - N} earlier evenings</summary><ul class="list" style="margin-top:0">${L.slice(N).map(evening).join("")}</ul></details>` : ""}<p class="note">The number is ${term("momentum", "market momentum")}: −1.18 or lower is a storm. These are the evenings of the Fable swing, an older paper rule, not of Strategy A.</p>` : `<p class="sub">${G.err.log ? "The record could not be read (" + esc(G.err.log) + ")." : "No evening is stored yet."}</p>`;
   return `<section class="wrap sec"><div class="cols two"><div><h2>Written down every evening</h2><p class="sub">After each close this terminal stores what its paper rules would do the next morning, so nobody can improve the past later. Followed since ${dfull(S.start)}.</p>${paper}</div><div><h3>The last evenings</h3>${nights}</div></div></section>`;
 }
+
+/* ---------- Proof > Walk-forward (round 151, document lab/walk): what the past promised each January and what the next year paid, and the rule you trade among 1,536 versions of itself ---------- */
+const WK = { win: "2016" };
+const loadWalk = () => !G.db || G.walk ? Promise.resolve(G.walk) : once("walk", () => readDoc("lab/walk").then(d => { if (!d) throw new Error("not written yet"); return G.walk = d; }));
+Object.assign(MEAN, {
+  walkf: ["Walk forward", "Stand in January. Look only at the years before. Take the rule that did best in them and trade it for one year. Next January, choose again. Only the traded years count, because no choice had seen them."],
+  overavg: ["Points over the average share", "What a trade made minus what the average Saudi share made on the same days. 0 means: no better than buying anything."],
+  versions: ["1,536 versions", "The same idea with other settings: how deep the fall must be, how stormy the market, how many sessions to hold, which share first, how many places, how many buys a day. All combinations together are 1,536."]
+});
+const WKB = { r: "fell under the band", i: "came back into the band", a: "broke out above the band", t: "touched the rising line", x: "crossed the line upwards" }, WKL = { m: "1 month", q: "3 months", y: "1 year", c: "since January", l: "since the low", h: "since the high", b: "since the busiest day", k: "all holders" };
+const wkRule = r => `${WKB[r[0]]}, line: ${WKL[r[1]]}${r[4] === "any" ? "" : r[4] === "up" ? ", only in a rising market" : ", only in a falling market"}`;
+const wkMean = a => a.reduce((x, y) => x + y, 0) / a.length;
+
+FIG.wkpaid = (el, W) => {
+  const Y = G.walk.vwap.years, n = Y.length, H = 262, L = 34, R = W - 4, T = 14, B = H - 26, lo = -8, hi = 5, cw = (R - L) / n, x = i => L + (i + .5) * cw, y = v => T + (B - T) * (hi - clamp(v, lo, hi)) / (hi - lo);
+  let g = [4, 2, 0, -2, -4, -6].map(v => `<path d="M${L} ${f1(y(v))}H${R}" class="grid"${v ? "" : ' style="stroke:var(--mut)"'}/>` + txt(L - 6, y(v) + 4.5, v > 0 ? "+" + v : minus(v), { a: "end" })).join("");
+  Y.forEach((r, i) => { const a = y(r[1]), b = y(r[2]), up = r[2] >= 0, c = up ? "up" : "dn"; g += `<path d="M${f1(x(i))} ${f1(a)}V${f1(b)}" stroke="var(--${c})" stroke-width="3" opacity=".3"/><circle cx="${f1(x(i))}" cy="${f1(a)}" r="4.6" fill="var(--bg)" stroke="var(--och)" stroke-width="2.2"/>` + (r[2] < lo ? `<path d="M${f1(x(i) - 5.5)} ${f1(b - 8)}h11l-5.5 9z" fill="var(--dn)"/>` + txt(x(i) - 9, b - 1, num(r[2], 1), { a: "end", c: "ink2" }) : `<circle cx="${f1(x(i))}" cy="${f1(b)}" r="5.4" fill="var(--${c})" stroke="var(--bg)" stroke-width="1.5"/>`); if ((r[0] - 2009) % (W < 500 ? 4 : 2) === 0) g += txt(x(i), H - 6, r[0], { a: "middle" }); });
+  el.innerHTML = svg(W, H, g, "What the best rule of each January promised and what it paid in the year after: " + Y.map(r => `${r[0]}: ${r[1]} and ${r[2]}`).join("; "));
+  cross(el, n, x, T, B, i => { const r = Y[i]; return { html: `<b>${r[0]}</b><br>The past promised ${r[1] > 0 ? "+" : ""}${num(r[1], 1)}<br>The year paid <b class="${tone(r[2])}">${r[2] > 0 ? "+" : ""}${num(r[2], 1)}</b> (${ways(r[3], "trade")})<br><span class="mut">A share ${wkRule(r[4])}</span>`, y: y(Math.max(r[1], r[2])), dots: [] }; });
+};
+FIG.wkfan = (el, W) => {
+  const F = G.walk.fan[WK.win], d = F.d, n = d.length, H = W < 560 ? 268 : 330, L = 42, R = W - 52, T = 12, B = H - 24, all = [F.p5, F.p95, F.today, F.walk].flat(), lo = Math.min(0, ...all), hi = Math.max(...all), pad = (hi - lo) * .05, x = i => L + (R - L) * i / (n - 1), y = v => T + (B - T) * (hi + pad - v) / (hi - lo + 2 * pad), X_ = d.map((_, i) => x(i));
+  let g = steps(lo / 100, hi / 100, 5).map(v => `<path d="M${L} ${f1(y(v * 100))}H${R}" class="grid"${v === 0 ? ' style="stroke:var(--mut)"' : ""}/>` + txt(L - 6, y(v * 100) + 4.5, (v > 0 ? "+" : "") + minus(v) + "%", { a: "end" })).join("");
+  let last = 0; const ys = []; d.forEach((v, i) => { const a = Math.floor(v / 1e4); if (a !== last) { last = a; ys.push([i, a]); } }); const each = ys.length > 8 && W < 700 ? 2 : 1; ys.forEach(([i, a], k) => { if (k % each === 0 && x(i) < R - 26) g += txt(x(i), H - 5, a); });
+  g += `<path d="${band(X_, F.p5.map(y), F.p95.map(y))}" fill="var(--w1)" opacity=".16"/><path d="${band(X_, F.p25.map(y), F.p75.map(y))}" fill="var(--w1)" opacity=".26"/>`;
+  const ln = (v, c, w, da) => `<path d="${path(v.map((t, i) => [x(i), y(t)]))}" fill="none" stroke="var(--${c})" stroke-width="${w}"${da ? ` stroke-dasharray="${da}"` : ""} stroke-linejoin="round"/>`; g += ln(F.p50, "ink2", 1.8, "5 4") + ln(F.walk, "och", 2.6) + ln(F.today, "pet", 2.8);
+  const E = [["today", "pet"], ["p50", "ink2"], ["walk", "och"]].map(([k, c]) => ({ v: F[k][n - 1], c, y: y(F[k][n - 1]) })).sort((a, b) => a.y - b.y); for (let i = 1; i < E.length; i++) if (E[i].y - E[i - 1].y < 17) E[i].y = E[i - 1].y + 17;
+  E.forEach(e => { g += `<circle cx="${f1(R)}" cy="${f1(y(e.v))}" r="4" fill="var(--${e.c})" stroke="var(--bg)" stroke-width="1.5"/>` + txt(R + 9, e.y + 4.5, (e.v > 0 ? "+" : "") + num(e.v / 100, 0) + "%", { c: "strong" }); });
+  el.innerHTML = svg(W, H, g, `The whole account since ${WK.win}: today's rule ${num(F.today[n - 1] / 100, 1)}%, chosen each January ${num(F.walk[n - 1] / 100, 1)}%, the middle version ${num(F.p50[n - 1] / 100, 1)}%`);
+  cross(el, n, x, T, B, i => ({ html: `<b>${dfull(ymd(d[i]))}</b><br>your rule ${pct(F.today[i] / 1e4)}<br>the middle version ${pct(F.p50[i] / 1e4)}<br>chosen each January ${pct(F.walk[i] / 1e4)}<br><span class="mut">9 of 10 versions: ${pct(F.p5[i] / 1e4)} to ${pct(F.p95[i] / 1e4)}</span>`, y: y(F.today[i]), dots: [[y(F.today[i]), "var(--pet)"], [y(F.p50[i]), "var(--ink2)"], [y(F.walk[i]), "var(--och)"]] }));
+};
+/* every setting of every January: filled where the past chose what you trade today */
+const WKS = () => { const M = G.walk.menu; return [["d", "Depth of the fall", i => num(M.lines[i][0], 2)], ["m", "How stormy", i => num(M.gate[i], 2)], ["h", "How long to hold", i => M.hold[i] + " sessions"], ["o", "Which share first", i => ({ vol: "the wildest", deep: "the deepest", ranker: "the best model score", calm: "the calmest" })[M.order[i]]], ["p", "How many places", i => M.places[i][0]], ["b", "Buys a day", i => M.day[i] > 50 ? "no limit" : "at most " + M.day[i]]]; };
+FIG.wkgrid = (el, W) => {
+  const C = G.walk.choices, V = G.walk.live, S = WKS(), n = C.length, L = 134, R = W - 28, cw = (R - L) / n, rh = 34, T = 22, q = Math.min(cw - 3, rh - 8, 26), H = T + S.length * rh + 2; let g = C.map((c, i) => i % (W < 430 ? 2 : 1) === 0 ? txt(L + (i + .5) * cw, 13, "’" + String(c.y).slice(2), { a: "middle" }) : "").join("");
+  S.forEach(([k, nm], j) => { const y = T + j * rh, same = C.filter(c => c[k] === V[k]).length; g += txt(0, y + rh / 2 + 4.5, nm, { c: "ink2" }) + txt(W, y + rh / 2 + 4.5, same, { a: "end", c: "strong" }); C.forEach((c, i) => { const on = c[k] === V[k], by = !on && "dmhp".includes(k) && Math.abs(c[k] - V[k]) === 1, at = `x="${f1(L + (i + .5) * cw - q / 2)}" y="${f1(y + (rh - q) / 2)}" width="${f1(q)}" height="${f1(q)}" rx="5"`; g += `<rect ${at} fill="var(--${on ? "pet" : "surf2"})"/>${by ? `<rect ${at} fill="var(--pet)" opacity=".36"/>` : ""}`; }); });
+  el.innerHTML = svg(W, H, g, S.map(([k, nm]) => `${nm}: the past chose today's setting in ${C.filter(c => c[k] === V[k]).length} of ${n} Januaries`).join(". "));
+  const s = $("svg", el), go_ = e => { const b = s.getBoundingClientRect(), f = b.width / W, i = Math.floor(((e.clientX - b.left) / f - L) / cw), j = Math.floor(((e.clientY - b.top) / f - T) / rh); if (i < 0 || i >= n || j < 0 || j >= S.length) return untip(); const [k, nm, w] = S[j], c = C[i]; tip(`<b>January ${c.y}</b><br>${nm}: ${w(c[k])}<br><span class="mut">you trade: ${w(V[k])}</span>`, b.left + (L + (i + .5) * cw) * f, b.top + (T + j * rh) * f); };
+  s.addEventListener("pointerdown", go_); s.addEventListener("pointermove", e => { if (e.pointerType === "mouse") go_(e); }); s.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") untip(); });
+};
+/* five ways to use the line, year by year */
+FIG.wkheat = (el, W) => {
+  const Y = G.walk.vwap.years, NM = [["Fell under the band", 0], ["Came back into it", 1], ["Broke out above it", 2], ["Touched the line", 3], ["Crossed it upwards", 4]], n = Y.length, L = 140, cw = (W - L) / n, rh = 32, T = 4, H = T + NM.length * rh + 22, col = v => { const k = clamp(Math.abs(v) / 1.6, .12, 1) * 100; return `color-mix(in srgb,var(--${v >= 0 ? "up" : "dn"}) ${k.toFixed(0)}%,var(--surf2))`; };
+  let g = ""; NM.forEach(([nm, j], r) => { g += txt(0, T + r * rh + rh / 2 + 4.5, nm, { c: "ink2" }); Y.forEach((q, i) => { g += `<rect x="${f1(L + i * cw + .8)}" y="${T + r * rh + 2}" width="${f1(cw - 1.6)}" height="${rh - 4}" rx="3" fill="${col(q[6][j])}"/>`; }); }); Y.forEach((q, i) => { if ((q[0] - 2009) % (W < 500 ? 4 : 2) === 0) g += txt(L + (i + .5) * cw, H - 5, q[0], { a: "middle" }); });
+  el.innerHTML = svg(W, H, g, NM.map(([nm, j]) => `${nm}: above 0 in ${Y.filter(q => q[6][j] > 0).length} of ${n} years`).join(". "));
+  const s = $("svg", el), go_ = e => { const b = s.getBoundingClientRect(), f = b.width / W, i = Math.floor(((e.clientX - b.left) / f - L) / cw), r = Math.floor(((e.clientY - b.top) / f - T) / rh); if (i < 0 || i >= n || r < 0 || r >= NM.length) return untip(); const v = Y[i][6][NM[r][1]]; tip(`<b>${Y[i][0]}</b><br>${NM[r][0]}<br><b class="${tone(v)}">${v > 0 ? "+" : ""}${num(v, 1)} points a trade</b>`, b.left + (L + (i + .5) * cw) * f, b.top + (T + r * rh) * f); };
+  s.addEventListener("pointerdown", go_); s.addEventListener("pointermove", e => { if (e.pointerType === "mouse") go_(e); }); s.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") untip(); });
+};
+const wkWait = (k, w) => `<section class="wrap" style="padding-top:22px"><p class="sub">${G.err[k] ? `${w} could not be opened (${esc(G.err[k])}). Reload the page to try again.` : `Opening ${w.charAt(0).toLowerCase() + w.slice(1)}…`}</p></section>`;
+function pfWalk() {
+  const D = G.walk; if (!D) return wkWait("walk", "The walk-forward test"); const V = D.vwap.years, T = D.table, r1 = (n, k, b) => `<tr${b ? ' class="dim"' : ""}><td>${n}</td>${T[k].map(v => `<td><b class="${b ? "" : tone(v[0])}">${pct(v[0] / 100)}</b><br><small class="mut">${pct(v[1] / 100, 1, false)}</small></td>`).join("")}</tr>`, up = V.filter(r => r[2] > 0).length;
+  return `<section class="wrap sec"><div class="cols two"><div><h2>What the past promised, and what came</h2><p class="sub">You asked for a ${term("walkf", "walk-forward test")} and for VWAP ideas. So every January I took the best of ${D.vwap.n} VWAP rules by its past, and traded it for one year.</p><div class="stats four">${stat(`+${num(wkMean(V.map(r => r[1])), 1)}`, "points a trade promised", "average of 18 Januaries")}${stat(`<span class="dn">${num(wkMean(V.map(r => r[2])), 1)}</span>`, "points a trade paid", "average of the 18 years after")}${stat(`${up} of ${V.length}`, "years above 0")}${stat("0", "VWAP rules to trade", "none was good enough")}</div><p class="sub">The best rule of the past was mostly lucky. Luck does not come back. That is why I never show you only the best line of a test.</p></div>
+<div>${fig("wkpaid", "What the best rule of each January promised and what it paid")}${legend([["var(--och)", "promised by the past", "dt ho"], ["var(--up)", "paid: better than the average share", "dt"], ["var(--dn)", "paid: worse", "dt"]])}<p class="note">${term("overavg", "Points a trade over the average share")}, after 0.4% costs. Tap a year.</p></div></div></section>
+<section class="wrap sec"><div class="cols two"><div><h2>Your rule among ${D.n.toLocaleString("en-US")} versions of itself</h2><p class="sub">Is Strategy A good, or did we only find lucky settings? Here are ${term("versions", "all its versions")}. The dark band holds the middle half of them, the light band 9 of 10.</p><ul class="gates exam">
+<li>${mark(true)}<span><b>The idea is real</b><small>All versions made money in 2016–26. Buying deep falls in a storm works with almost any setting.</small></span></li>
+<li>${mark(false)}<span><b>Today's exact settings are not special</b><small>Since 2020 your rule beat ${T.better[1]} of 100 versions, since 2023 only ${T.better[2]}. That is ordinary.</small></span></li>
+<li>${mark(false)}<span><b>Choosing again every January is worse</b><small>It kept only a quarter of the growth for the same fall. The rule makes about 15 trades a year: too few to learn from.</small></span></li></ul></div>
+<div><div class="tools" style="margin-top:0">${seg("wkwin", [["2016", "Since 2016"], ["2020", "Since 2020"], ["2023", "Since 2023"]], WK.win, "From when", true)}</div>${fig("wkfan", "All versions of the rule and the three accounts")}${legend([["var(--pet)", "your rule"], ["var(--ink2)", "the middle version", "da"], ["var(--och)", "chosen again each January"]])}<p class="note">The whole account, idle money earning nothing, after costs.</p></div></div>
+<div class="cols two" style="margin-top:30px"><div><h3>Growth a year, worst fall below it</h3><table class="even" style="margin-top:8px"><thead><tr><th style="width:40%"></th>${T.win.map(p => `<th>${yrs(p)}</th>`).join("")}</tr></thead><tbody>${r1("<b>Your rule</b>", "today")}${r1("The middle version", "mid")}${r1("Chosen each January", "walk")}${r1("the same, from the last 5 years", "five", 1)}${r1("the same, judged with its neighbours", "near", 1)}</tbody></table>
+<div class="wkexp"><b>Expect the middle: about ${pct(T.mid[1][0] / 100)} a year on the whole account.</b><span>Not the best line. The rule stays as it is, and nobody should tune it.</span></div></div>
+<div><h3>What each January would have chosen</h3><p class="note" style="margin-top:4px">At the right: in how many of ${D.choices.length} Januaries the past chose what you trade today. Tap a square.</p>${fig("wkgrid", "Every setting chosen by the past, January by January")}${legend([["var(--pet)", "what you trade", "bx"], ["color-mix(in srgb,var(--pet) 36%,var(--surf2))", "one step beside it", "bx"], ["var(--surf2)", "farther away", "bx"]])}<p class="note">Never once did the past pick exactly your rule. In ${D.close} of ${D.choices.length} Januaries it picked something near it. Only one setting helped in every period: the wildest share first.</p></div></div></section>
+<section class="wrap sec"><div class="cols two"><div><h2>Five ways to use a VWAP line</h2><p class="sub">Each row is one way to buy, over all lines, bands and markets. Green years beat the average share, red years did not.</p><ul class="list limits"><li><b>Buying under the band loses.</b> It fell behind in every one of the last ten years. A single share that falls away from its average has a reason, more often than not.</li><li><b>Breaking out above it is better.</b> 8 of the last ten years. That is trend following, and the Leaders already do it on paper, with a brake.</li><li><b>Volume adds nothing to the line.</b> A plain average did as well.</li><li><b>But volume leaves footprints.</b> Three small signs of it held on years I had never looked at. You see them on the chart of a Saudi share, under VWAP.</li></ul></div><div>${fig("wkheat", "Five ways to use the line, year by year")}${legend([["var(--up)", "better than the average share", "bx"], ["var(--dn)", "worse", "bx"]])}<p class="note">Points a trade over the average share, after 0.4% costs. Full colour from 1.6 points. Tap a year.</p>
+<details><summary>All 18 Januaries in numbers</summary><table class="wrap3"><thead><tr><th>Year, rule</th><th>promised</th><th>paid</th></tr></thead><tbody>${V.map(r => `<tr><td>${r[0]}<br><small class="mut">A share ${wkRule(r[4])}</small></td><td>${r[1] > 0 ? "+" : ""}${num(r[1], 1)}</td><td><b class="${tone(r[2])}">${r[2] > 0 ? "+" : ""}${num(r[2], 1)}</b><br><small class="mut">${ways(r[3], "trade")}</small></td></tr>`).join("")}</tbody></table></details></div></div></section>`;
+}
+const WKTAP = { wkwin: (v, el) => { WK.win = v; press(el); redraw("wkfan"); } };
+
+/* ---------- Proof > 100 books (document lab/books, written by fable/books.py): one lesson each, and what our own tests say about it ---------- */
+const BK = { at: 0, v: "" };
+const loadBooks = () => !G.db || G.books ? Promise.resolve(G.books) : once("books", () => readDoc("lab/books").then(d => { if (!d) throw new Error("not written yet"); BK.at = Math.max(0, d.rows.findIndex(r => /^How to Trade in Stocks/.test(r[2]))); return G.books = d; }));
+const BKC = { h: ["up", "✓"], m: ["och", "~"], f: ["dn", "✕"], n: ["", "·"] };
+const bkWho = a => /López de Prado/.test(a) ? "López de Prado" : a.split(/ and |,| & /)[0].trim().split(" ").pop();
+const bkShown = () => G.books.rows.map((r, i) => i).filter(i => !BK.v || G.books.rows[i][1] === BK.v);
+FIG.shelf = (el, W) => {
+  const D = G.books, S = D.shelf, need = r => 27 + bkWho(r[3]).length * 7.1 + (r[8] ? 10 : 0), most = Math.max(...S.map((_, s) => D.rows.filter(r => r[0] === s).length)), gp = 3, w = Math.min(34, (W - (most - 1) * gp) / most), tall = Math.ceil(Math.max(112, ...D.rows.map(need))), sh = tall + 48, H = S.length * sh; let g = ""; const at = [];
+  S.forEach((nm, s) => { const base = s * sh + 26 + tall + 8; g += txt(0, s * sh + 15, nm, { c: "strong" }) + `<rect x="0" y="${base}" width="${W}" height="4" rx="2" fill="var(--line2)"/>`; let k = 0;
+    D.rows.forEach((r, i) => { if (r[0] !== s) return; const [c, sg] = BKC[r[1]], h = Math.min(tall, Math.max(86 + (r[2].length * 7 + r[4]) % 27, need(r))), on = i === BK.at, X = k++ * (w + gp), Y = base - h - (on ? 7 : 0), off = BK.v && r[1] !== BK.v, tx = c ? "var(--bg)" : "var(--ink2)"; at.push([i, X, base - tall - 8, w, tall + 12]);
+      g += `<g${off ? ' opacity=".16"' : ""}><rect x="${f1(X)}" y="${Y}" width="${f1(w)}" height="${h}" rx="3" fill="${c ? `var(--${c})` : "var(--surf2)"}"${on ? ' stroke="var(--ink)" stroke-width="2.6"' : ""}/>${r[8] ? `<path d="M${f1(X + 1)} ${Y + h - 11}h${f1(w - 2)}M${f1(X + 1)} ${Y + h - 6}h${f1(w - 2)}" stroke="${tx}" stroke-width="2"/>` : ""}<text x="${f1(X + w / 2)}" y="${Y + 15}" text-anchor="middle" style="fill:${tx};font-weight:600;font-size:13px">${sg}</text><text transform="translate(${f1(X + w / 2 + 4.4)} ${Y + h - (r[8] ? 16 : 7)}) rotate(-90)" style="fill:${tx};font-size:12.5px;font-weight:500">${esc(bkWho(r[3]))}</text></g>`; }); });
+  el.innerHTML = svg(W, H, g, "A shelf of 100 books, coloured by what our tests say"); const s = $("svg", el); s.style.cursor = "pointer";
+  s.addEventListener("click", e => { const b = s.getBoundingClientRect(), f = W / b.width, X = (e.clientX - b.left) * f, Y = (e.clientY - b.top) * f, q = at.find(a => X >= a[1] - 1.5 && X <= a[1] + a[3] + 1.5 && Y >= a[2] && Y <= a[2] + a[4] + 6); if (q) bkPick(q[0], 1); });
+};
+function bkSay() {
+  const D = G.books, r = D.rows[BK.at], v = D.verdict.find(x => x[0] === r[1]), c = { h: "good", m: "look", f: "bad", n: "" }[r[1]];
+  return `<div class="idhead"><b class="t">${esc(r[2])}</b><span class="idnav"><button type="button" class="ic" data-bkstep="-1" aria-label="The book before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ic" data-bkstep="1" aria-label="The next book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span></div>
+<span class="mut">${esc(r[3])}, ${r[4]}</span><span class="row wrapx" style="gap:6px 8px"><span class="chip ${c}">${BKC[r[1]][1]} ${esc(v[1])}</span>${r[8] ? `<span class="chip">${r[8] > 1 ? "read word for word" : "main chapters read word for word"}</span>` : ""}</span>
+<span class="d"><b>The lesson.</b> ${esc(r[5])}</span><span class="d"><b>Our tests.</b> ${esc(r[6])}</span>${r[7] ? `<small class="mut">Test round ${esc(r[7])}</small>` : ""}`;
+}
+/* wide screens keep the card beside the shelf; on a phone it comes up as a sheet */
+const bkPick = (i, open) => { BK.at = i; $("#bksay").innerHTML = bkSay(); redraw("shelf"); const s = $("#bksheet"); if (s) s.innerHTML = bkSay(); else if (open && innerWidth < 900) openSheet("One book", `<div id="bksheet" class="bksheet" aria-live="polite">${bkSay()}</div>`); };
+/* one hundred ladders, drawn from the averages of the test */
+FIG.ladder = (el, W) => {
+  const A = G.books.ladder, n = 100, H = 216, L = 38, R = W, T = 20, B = H - 8, lo = -22, hi = 7, cw = (R - L) / n, y = v => T + (B - T) * (hi - v) / (hi - lo), won = Math.round(A.won); let g = [0, -10, -20].map(v => `<path d="M${L} ${f1(y(v))}H${R}" class="grid"${v ? "" : ' style="stroke:var(--mut)"'}/>` + txt(L - 6, y(v) + 4.5, minus(v) + "%", { a: "end" })).join("");
+  for (let i = 0; i < n; i++) { const up = i < won, v = up ? A.gain_when_won : A.loss_when_not; g += `<rect x="${f1(L + i * cw + .4)}" y="${f1(Math.min(y(0), y(v)))}" width="${f1(Math.max(1, cw - .8))}" height="${f1(Math.abs(y(v) - y(0)))}" fill="var(--${up ? "up" : "dn"})"/>`; }
+  g += txt(L + won * cw / 2, y(A.gain_when_won) - 6, `${won} ladders: ${pct(A.gain_when_won / 100)} each`, { a: "middle", c: "strong" }) + txt(L + won * cw - 8, y(-12), `${n - won} ladders: ${pct(A.loss_when_not / 100)} each`, { a: "end", c: "strong" });
+  el.innerHTML = svg(W, H, g, `Of 100 ladders ${won} win ${A.gain_when_won}% on average, the others lose ${-A.loss_when_not}% on average`);
+};
+function pfBooks() {
+  const D = G.books; if (!D) return wkWait("books", "The bookshelf"); const n = v => D.rows.filter(r => r[1] === v).length, read = D.rows.filter(r => r[8]).length, A = D.ladder, Q = D.ladder_world;
+  return `<section class="wrap sec"><h2>100 books, one lesson each</h2><p class="sub">I took one lesson from each book and asked our own tests about it. ${n("h")} held, ${n("m")} held in part, ${n("f")} failed. The other ${n("n")} are wise, but nothing one can measure.</p><p class="note"><b>How I read them, honestly:</b> I know these books from my training. The words here are mine. The ${read} old ones with two lines at the foot are free for everyone, so I opened them this week and read them in the original.</p>
+<div class="idkinds" role="group" aria-label="Which books to show">${[["", "All", D.rows.length]].concat(D.verdict.map(v => [v[0], `${v[1]} ${BKC[v[0]][1]}`, n(v[0])])).map(k => `<button type="button" data-bkv="${k[0]}" aria-pressed="${BK.v === k[0]}">${k[0] ? `<i class="bkk" style="--c:var(--${BKC[k[0]][0] || "line2"})"></i>` : ""}${esc(k[1])} <span>${k[2]}</span></button>`).join("")}</div><p class="note">Tap a book to read its lesson.</p>
+<div class="cols two bkcols"><div>${fig("shelf", "The shelf")}</div><div><div id="bksay" class="mcard idcard bkcard" aria-live="polite">${bkSay()}</div></div></div>
+<details><summary>The whole list</summary>${D.verdict.map(v => `<h3 style="margin-top:20px">${esc(v[1])}: ${esc(v[2])}</h3><ul class="list limits" style="margin-top:4px">${D.rows.filter(r => r[1] === v[0]).map(r => `<li><b>${esc(r[2])}</b> <span class="mut">${esc(r[3])}, ${r[4]}.</span> ${esc(r[5])} <span class="idout">${esc(r[6])}</span></li>`).join("")}</ul>`).join("")}</details></section>
+<section class="wrap sec"><div class="cols two"><div><h2>What I take from the shelf</h2><ul class="list limits">${D.keep.map(k => `<li><b>${esc(k[0])}</b> ${esc(k[1])} <span class="mut">${k[2].map(i => esc(bkWho(D.rows[i][3]))).join(", ")}</span></li>`).join("")}</ul></div>
+<div><h2>“It has never failed to win”</h2><p class="sub">A broker's booklet of 1901 sold this: buy a little of a good share when it falls under its average. Buy a little more after every fall of 1%. Sell when it is back. Robots called “grid” sell the same today. I tested it on Saudi shares, 2004 to 2019.</p>${fig("ladder", "One hundred ladders: many small wins, a few large losses")}<p class="note">Drawn from the averages of ${A.ladders.toLocaleString("en-US")} ladders, in percent of the money set aside.</p>
+<p class="sub"><b>It wins ${Math.round(A.won)} times out of 100, and still it is a bad deal.</b> The few losers take back ${Math.round(A.part_of_all_gains_lost)} of every 100 riyals won. The deepest ladder stood ${num(-A.deepest, 0)}% under water. Simply holding the average share over the same days earned a bit more, and in 40 other countries clearly more.</p><p class="sub">So when somebody shows you a win rate, ask for the size of the losses.</p></div></div></section>`;
+}
+const BKTAP = {
+  bkv: (v, el) => { BK.v = v; press(el); const L = bkShown(); if (!L.includes(BK.at)) BK.at = L[0]; bkPick(BK.at); },
+  bkstep: v => { const L = bkShown(); bkPick(L[(L.indexOf(BK.at) + +v + L.length) % L.length]); const b = $(`${$("#bksheet") ? "#bksheet" : "#bksay"} [data-bkstep="${v}"]`); if (b) b.focus({ preventScroll: true }); }
+};
 
 /* ---------- the ideas (rounds 113 to 149, since the night of 24 December 2026): every idea as a drop of rain that falls through three sieves, what the learned scores could do, and the yearly payout climb. All words and numbers come from lab/ideas (fable/ideas.py) ---------- */
 const ID = { k: "", at: -1, fell: 0, yr: "all", tm: 0, dealt: 0 };
@@ -3918,9 +4290,10 @@ function paint(keep) {
 }
 function route() { if (CT.full) fullChart(false); const p = location.hash.replace("#", "").split("-"), h = ALIAS[p[0]] || p[0]; if (FM.play) filmStop(); mapStop(); G.view = VIEW[h] ? h : "today"; G.arg = p.slice(1).join("-");
   if (G.view === "chart" && G.arg && G.D) { if (G.D.chart.index[G.arg] != null) pick(G.arg, "sa"); else if (((G.U || {}).chart || {}).index && G.U.chart.index[G.arg] != null) pick(G.arg, "us"); }
-  if (G.view === "proof" && ["works", "ideas", "storms", "leaders", "choices", "record"].includes(G.arg)) { PF.tab = G.arg; store.set("prooftab", G.arg); }
+  if (G.view === "proof" && ["works", "walk", "books", "ideas", "storms", "leaders", "choices", "record"].includes(G.arg)) { PF.tab = G.arg; store.set("prooftab", G.arg); }
   if (G.view === "stocks" && G.arg === "options") { G.mkt = "us"; store.set("mkt", "us"); OV.on = 1; ovKeep(); }
-  if (G.view === "stocks" && G.arg === "short") { G.mkt = "sa"; store.set("mkt", "sa"); SD.on = 1; sdKeep(); }
+  if (G.view === "stocks" && G.arg === "short") { G.mkt = "sa"; store.set("mkt", "sa"); SD.on = 1; sdKeep(); hbOff(); }
+  if (G.view === "stocks" && G.arg === "habits") { G.mkt = "sa"; store.set("mkt", "sa"); sdOff(); HB.on = 1; hbKeep(); }
   closeSheet(); paint(); }                                                     /* #chart-2222 opens one stock, #proof-storms one part, #strategies-trendR one rule */
 const go = v => { if (location.hash === "#" + v) route(); else location.hash = v; };
 function pick(sym, mk = G.mkt) { G.mkt = mk; G.sym[mk] = sym; store.set("mkt", mk); store.set(mk === "us" ? "usym" : "sym", sym); }
@@ -3928,7 +4301,7 @@ function toggleFav(sym) { const k = G.fav.indexOf(sym); if (k >= 0) G.fav.splice
 
 const press = el => $$("button", el.parentElement).forEach(b => b.setAttribute("aria-pressed", b === el));
 const TAP = {                                                                /* what a tap on a data-<name> button does; the later views add theirs */
-  mkt: v => { if (clsNow() === v) return; OV.on = v === "op" ? 1 : 0; ovKeep(); SD.on = v === "sd" ? 1 : 0; sdKeep(); G.mkt = v === "sa" || v === "sd" ? "sa" : "us"; store.set("mkt", G.mkt); mapStop(); MP.k = 0; MP.wx = MP.patch = null; ST.sec = ""; ST.q = ""; ST.filt = "all"; ST.sort = "near"; paint(true); },
+  mkt: v => { if (clsNow() === v) return; OV.on = v === "op" ? 1 : 0; ovKeep(); SD.on = v === "sd" ? 1 : 0; sdKeep(); HB.on = v === "hb" ? 1 : 0; hbKeep(); G.mkt = v === "us" || v === "op" ? "us" : "sa"; store.set("mkt", G.mkt); mapStop(); MP.k = 0; MP.wx = MP.patch = null; ST.sec = ""; ST.q = ""; ST.filt = "all"; ST.sort = "near"; paint(true); },
   stmode: v => { mapStop(); MP.k = 0; MP.wx = MP.patch = null; ST.mode = v; ST.n = 40; ST.sec = ""; ST.q = ""; store.set("stmode", v); paint(true); },
   stfilt: (v, el) => { ST.filt = v; ST.n = 40; press(el); refill(); },
   met: v => { ST.met = v; ST.n = 40; paint(true); },
@@ -3963,12 +4336,12 @@ const TAP = {                                                                /* 
   kind: (v, el) => { CT.kind = v; store.set("kind", v); press(el); chartRepaint(); },
   layer: (v, el) => { CT.on.has(v) ? CT.on.delete(v) : CT.on.add(v); el.setAttribute("aria-checked", CT.on.has(v)); CT.pre = "own"; store.set("preset", "own"); store.set("layers", JSON.stringify([...CT.on])); chartLayers(true); }
 };
-Object.assign(TAP, IDTAP, RBTAP, DSTAP, JNTAP, ACTAP, MPTAP, OVTAP, SDTAP);
-const chartLayers = keep => { if (!keep) CT.on = layersNow(); $("#ctpre").innerHTML = presetSeg(); $("#ctkey").innerHTML = chartKey(); $("#ro")._k = null; setRange(rangeNow()); };
+Object.assign(TAP, IDTAP, RBTAP, DSTAP, JNTAP, ACTAP, MPTAP, OVTAP, SDTAP, VWTAP, HBTAP, WKTAP, BKTAP);
+const chartLayers = keep => { if (!keep) CT.on = layersNow(); $("#ctpre").innerHTML = presetSeg(); $("#ctkey").innerHTML = chartKey(); vwSync(); $("#ro")._k = null; setRange(rangeNow()); };
 main.addEventListener("click", tapped); $("#sheetin").addEventListener("click", tapped); $("#fullin").addEventListener("click", tapped);
 function tapped(e) {
   const o = e.target.closest("[data-open]"); if (o) { pick(o.dataset.open, o.dataset.mk || "sa"); closeSheet(); go("chart"); return; }
-  const g = e.target.closest("[data-goto]"); if (g) { if (g.dataset.mk) { G.mkt = g.dataset.mk; store.set("mkt", G.mkt); ovOff(); sdOff(); } go(g.dataset.goto); return; }
+  const g = e.target.closest("[data-goto]"); if (g) { if (g.dataset.mk) { G.mkt = g.dataset.mk; store.set("mkt", G.mkt); ovOff(); sdOff(); hbOff(); } go(g.dataset.goto); return; }
   for (let el = e.target; el && el !== e.currentTarget; el = el.parentElement) for (const k in el.dataset || {}) if (TAP[k]) { TAP[k](el.dataset[k], el); return; }
 }
 main.addEventListener("change", e => {

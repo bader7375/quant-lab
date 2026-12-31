@@ -1,0 +1,43 @@
+/* ---------- Proof > 100 books (document lab/books, written by fable/books.py): one lesson each, and what our own tests say about it ---------- */
+const BK = { at: 0, v: "" };
+const loadBooks = () => !G.db || G.books ? Promise.resolve(G.books) : once("books", () => readDoc("lab/books").then(d => { if (!d) throw new Error("not written yet"); BK.at = Math.max(0, d.rows.findIndex(r => /^How to Trade in Stocks/.test(r[2]))); return G.books = d; }));
+const BKC = { h: ["up", "✓"], m: ["och", "~"], f: ["dn", "✕"], n: ["", "·"] };
+const bkWho = a => /López de Prado/.test(a) ? "López de Prado" : a.split(/ and |,| & /)[0].trim().split(" ").pop();
+const bkShown = () => G.books.rows.map((r, i) => i).filter(i => !BK.v || G.books.rows[i][1] === BK.v);
+FIG.shelf = (el, W) => {
+  const D = G.books, S = D.shelf, need = r => 27 + bkWho(r[3]).length * 7.1 + (r[8] ? 10 : 0), most = Math.max(...S.map((_, s) => D.rows.filter(r => r[0] === s).length)), gp = 3, w = Math.min(34, (W - (most - 1) * gp) / most), tall = Math.ceil(Math.max(112, ...D.rows.map(need))), sh = tall + 48, H = S.length * sh; let g = ""; const at = [];
+  S.forEach((nm, s) => { const base = s * sh + 26 + tall + 8; g += txt(0, s * sh + 15, nm, { c: "strong" }) + `<rect x="0" y="${base}" width="${W}" height="4" rx="2" fill="var(--line2)"/>`; let k = 0;
+    D.rows.forEach((r, i) => { if (r[0] !== s) return; const [c, sg] = BKC[r[1]], h = Math.min(tall, Math.max(86 + (r[2].length * 7 + r[4]) % 27, need(r))), on = i === BK.at, X = k++ * (w + gp), Y = base - h - (on ? 7 : 0), off = BK.v && r[1] !== BK.v, tx = c ? "var(--bg)" : "var(--ink2)"; at.push([i, X, base - tall - 8, w, tall + 12]);
+      g += `<g${off ? ' opacity=".16"' : ""}><rect x="${f1(X)}" y="${Y}" width="${f1(w)}" height="${h}" rx="3" fill="${c ? `var(--${c})` : "var(--surf2)"}"${on ? ' stroke="var(--ink)" stroke-width="2.6"' : ""}/>${r[8] ? `<path d="M${f1(X + 1)} ${Y + h - 11}h${f1(w - 2)}M${f1(X + 1)} ${Y + h - 6}h${f1(w - 2)}" stroke="${tx}" stroke-width="2"/>` : ""}<text x="${f1(X + w / 2)}" y="${Y + 15}" text-anchor="middle" style="fill:${tx};font-weight:600;font-size:13px">${sg}</text><text transform="translate(${f1(X + w / 2 + 4.4)} ${Y + h - (r[8] ? 16 : 7)}) rotate(-90)" style="fill:${tx};font-size:12.5px;font-weight:500">${esc(bkWho(r[3]))}</text></g>`; }); });
+  el.innerHTML = svg(W, H, g, "A shelf of 100 books, coloured by what our tests say"); const s = $("svg", el); s.style.cursor = "pointer";
+  s.addEventListener("click", e => { const b = s.getBoundingClientRect(), f = W / b.width, X = (e.clientX - b.left) * f, Y = (e.clientY - b.top) * f, q = at.find(a => X >= a[1] - 1.5 && X <= a[1] + a[3] + 1.5 && Y >= a[2] && Y <= a[2] + a[4] + 6); if (q) bkPick(q[0], 1); });
+};
+function bkSay() {
+  const D = G.books, r = D.rows[BK.at], v = D.verdict.find(x => x[0] === r[1]), c = { h: "good", m: "look", f: "bad", n: "" }[r[1]];
+  return `<div class="idhead"><b class="t">${esc(r[2])}</b><span class="idnav"><button type="button" class="ic" data-bkstep="-1" aria-label="The book before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ic" data-bkstep="1" aria-label="The next book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span></div>
+<span class="mut">${esc(r[3])}, ${r[4]}</span><span class="row wrapx" style="gap:6px 8px"><span class="chip ${c}">${BKC[r[1]][1]} ${esc(v[1])}</span>${r[8] ? `<span class="chip">${r[8] > 1 ? "read word for word" : "main chapters read word for word"}</span>` : ""}</span>
+<span class="d"><b>The lesson.</b> ${esc(r[5])}</span><span class="d"><b>Our tests.</b> ${esc(r[6])}</span>${r[7] ? `<small class="mut">Test round ${esc(r[7])}</small>` : ""}`;
+}
+/* wide screens keep the card beside the shelf; on a phone it comes up as a sheet */
+const bkPick = (i, open) => { BK.at = i; $("#bksay").innerHTML = bkSay(); redraw("shelf"); const s = $("#bksheet"); if (s) s.innerHTML = bkSay(); else if (open && innerWidth < 900) openSheet("One book", `<div id="bksheet" class="bksheet" aria-live="polite">${bkSay()}</div>`); };
+/* one hundred ladders, drawn from the averages of the test */
+FIG.ladder = (el, W) => {
+  const A = G.books.ladder, n = 100, H = 216, L = 38, R = W, T = 20, B = H - 8, lo = -22, hi = 7, cw = (R - L) / n, y = v => T + (B - T) * (hi - v) / (hi - lo), won = Math.round(A.won); let g = [0, -10, -20].map(v => `<path d="M${L} ${f1(y(v))}H${R}" class="grid"${v ? "" : ' style="stroke:var(--mut)"'}/>` + txt(L - 6, y(v) + 4.5, minus(v) + "%", { a: "end" })).join("");
+  for (let i = 0; i < n; i++) { const up = i < won, v = up ? A.gain_when_won : A.loss_when_not; g += `<rect x="${f1(L + i * cw + .4)}" y="${f1(Math.min(y(0), y(v)))}" width="${f1(Math.max(1, cw - .8))}" height="${f1(Math.abs(y(v) - y(0)))}" fill="var(--${up ? "up" : "dn"})"/>`; }
+  g += txt(L + won * cw / 2, y(A.gain_when_won) - 6, `${won} ladders: ${pct(A.gain_when_won / 100)} each`, { a: "middle", c: "strong" }) + txt(L + won * cw - 8, y(-12), `${n - won} ladders: ${pct(A.loss_when_not / 100)} each`, { a: "end", c: "strong" });
+  el.innerHTML = svg(W, H, g, `Of 100 ladders ${won} win ${A.gain_when_won}% on average, the others lose ${-A.loss_when_not}% on average`);
+};
+function pfBooks() {
+  const D = G.books; if (!D) return wkWait("books", "The bookshelf"); const n = v => D.rows.filter(r => r[1] === v).length, read = D.rows.filter(r => r[8]).length, A = D.ladder, Q = D.ladder_world;
+  return `<section class="wrap sec"><h2>100 books, one lesson each</h2><p class="sub">I took one lesson from each book and asked our own tests about it. ${n("h")} held, ${n("m")} held in part, ${n("f")} failed. The other ${n("n")} are wise, but nothing one can measure.</p><p class="note"><b>How I read them, honestly:</b> I know these books from my training. The words here are mine. The ${read} old ones with two lines at the foot are free for everyone, so I opened them this week and read them in the original.</p>
+<div class="idkinds" role="group" aria-label="Which books to show">${[["", "All", D.rows.length]].concat(D.verdict.map(v => [v[0], `${v[1]} ${BKC[v[0]][1]}`, n(v[0])])).map(k => `<button type="button" data-bkv="${k[0]}" aria-pressed="${BK.v === k[0]}">${k[0] ? `<i class="bkk" style="--c:var(--${BKC[k[0]][0] || "line2"})"></i>` : ""}${esc(k[1])} <span>${k[2]}</span></button>`).join("")}</div><p class="note">Tap a book to read its lesson.</p>
+<div class="cols two bkcols"><div>${fig("shelf", "The shelf")}</div><div><div id="bksay" class="mcard idcard bkcard" aria-live="polite">${bkSay()}</div></div></div>
+<details><summary>The whole list</summary>${D.verdict.map(v => `<h3 style="margin-top:20px">${esc(v[1])}: ${esc(v[2])}</h3><ul class="list limits" style="margin-top:4px">${D.rows.filter(r => r[1] === v[0]).map(r => `<li><b>${esc(r[2])}</b> <span class="mut">${esc(r[3])}, ${r[4]}.</span> ${esc(r[5])} <span class="idout">${esc(r[6])}</span></li>`).join("")}</ul>`).join("")}</details></section>
+<section class="wrap sec"><div class="cols two"><div><h2>What I take from the shelf</h2><ul class="list limits">${D.keep.map(k => `<li><b>${esc(k[0])}</b> ${esc(k[1])} <span class="mut">${k[2].map(i => esc(bkWho(D.rows[i][3]))).join(", ")}</span></li>`).join("")}</ul></div>
+<div><h2>“It has never failed to win”</h2><p class="sub">A broker's booklet of 1901 sold this: buy a little of a good share when it falls under its average. Buy a little more after every fall of 1%. Sell when it is back. Robots called “grid” sell the same today. I tested it on Saudi shares, 2004 to 2019.</p>${fig("ladder", "One hundred ladders: many small wins, a few large losses")}<p class="note">Drawn from the averages of ${A.ladders.toLocaleString("en-US")} ladders, in percent of the money set aside.</p>
+<p class="sub"><b>It wins ${Math.round(A.won)} times out of 100, and still it is a bad deal.</b> The few losers take back ${Math.round(A.part_of_all_gains_lost)} of every 100 riyals won. The deepest ladder stood ${num(-A.deepest, 0)}% under water. Simply holding the average share over the same days earned a bit more, and in 40 other countries clearly more.</p><p class="sub">So when somebody shows you a win rate, ask for the size of the losses.</p></div></div></section>`;
+}
+const BKTAP = {
+  bkv: (v, el) => { BK.v = v; press(el); const L = bkShown(); if (!L.includes(BK.at)) BK.at = L[0]; bkPick(BK.at); },
+  bkstep: v => { const L = bkShown(); bkPick(L[(L.indexOf(BK.at) + +v + L.length) % L.length]); const b = $(`${$("#bksheet") ? "#bksheet" : "#bksay"} [data-bkstep="${v}"]`); if (b) b.focus({ preventScroll: true }); }
+};
