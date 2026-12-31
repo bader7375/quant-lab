@@ -91,3 +91,17 @@ The first run of line 5 gave no number because a mixed share list can leave fewe
 ## Correction (31 December 2026, while making the page)
 
 The plan and the first version of this file said that the best VWAP rule of each January 2009-19 had promised +4.4% a trade **over the average share**. That number was the promise in money after costs. Over the average share the promise was **+2.2%**; what it paid (-1.4%, above 0 in 4 of 11 years) is unchanged. Year by year, 2009-26: `walk151_years.json` (made by `page151.py`). No verdict changes.
+
+## A hole in the data, found while making the page (31 December 2026)
+On 31 evenings from March to May 2023 the source gives almost no volume for most Saudi shares (about 1/150 of the usual; four more evenings since July 2025 have none at all). On such days the average price paid simply skips the day. `holes151.py` fills the 31 evenings with each share's usual money and repeats the two exam parts that use volume. No verdict changes:
+
+| | exam | holes filled |
+|---|---|---|
+| footprint mark, rank link 2020-26 | +5.7 (t 4.4) | +5.7 |
+| the year 2023 alone | +5.5 | +5.9 |
+| beats shuffled names | 200 of 200 | 200 of 200 |
+| book of 20, points a year after 0.4% | +6.7 (t 1.9) | +6.4 (t 1.8) |
+| best VWAP rule of each January, 2020-26 | +0.61 (t 1.2) | +0.70 (t 1.4) |
+| the best 20, 2020-26 | +1.05 (t 2.7) | +1.06 (t 2.7) |
+
+The exam's own numbers stay the record.

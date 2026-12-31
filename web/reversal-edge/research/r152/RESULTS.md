@@ -62,7 +62,10 @@ Sources, read as search extracts on 31 December 2026: [189 securities at the end
 [25 shares left in June 2026](https://www.argaam.com/en/article/articledetail/id/1913123), [12 came back in November 2026](https://www.argaam.com/en/article/articledetail/id/1956236); the [framework of December 2022](https://www.zawya.com/en/press-release/companies-news/saudi-exchange-launches-market-making-framework-for-equity-and-derivatives-markets-b7onn0h8). The list by share and date: `makers152.py`.
 
 ## What goes on the page
-The character card of a Saudi share: the habits that last, the own dip record with its worth, the official market maker; and in one line that the tricks do not last. No list, no map, no rule uses it.
+The character card of a Saudi share: the habits that last, the own dip record with its worth, the official market maker; and in one line that the tricks do not last. No list of picks, not the stock map, no rule uses it. (The page also draws the shares as dots by two habits of your choice: a picture of habits, not of picks.)
 
 ## Files
 `habits152.py` (19 habits), `own152.py` (nine ways, the machine), `dips152.py`, `world152.py` (41 countries), `makers152.py`, `check152.py`, `exam152.py` + `.json`/`.out`.
+
+## Correction (31 December 2026, while making the page)
+On 31 evenings from March to May 2023 the source gives almost no volume for most Saudi shares (about 1/150 of the usual). One habit rested on them: "price moved per million riyals" was an average over all days, and those few evenings decided it (Aramco came out at place 14 of 100 instead of 0). The page now uses the middle day instead of the average day. The habit still lasts: 0.72, then 0.54 (the exam said 0.73 and 0.61). The other habits do not use volume, or only the busiest days.

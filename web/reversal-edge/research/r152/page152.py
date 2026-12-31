@@ -22,8 +22,16 @@ def makers():
     return o
 
 
+link = lambda u, v: round(float(u.corr(v, method="spearman")), 2)                                # the order of the shares, period to period
+
+
+def calm_ill(A, W, w):
+    """the habits of a period; "illiq" as the MIDDLE day instead of the average day: on 31 evenings of spring 2023 the source gives almost no volume, and those few evenings decide the average (RESULTS.md, "Correction")"""
+    h = H.year(A, w, least=(300, 200)); h["illiq"] = np.where(h["illiq"].notna(), np.nanmedian(np.where(W.V[w] > 0, A["ill"][w], np.nan), 0), np.nan); return h
+
+
 def main(charts, out):
-    W, D = X.saudi(); A = H.daily(W.O, W.H, W.L, W.C, W.V, W.el, W.up); y = W.year; w1, w2 = (H.year(A, (y >= a) & (y <= b), least=(300, 200)) for a, b in X.STEP[1:]); place = lambda s: (100 * (s.rank() - .5) / s.notna().sum()).round(); p, q = (pd.DataFrame({k: place(w[k]) for k in KEEP}) for w in (w2, w1)); cols = [str(c) for c in D.cols]
+    W, D = X.saudi(); A = H.daily(W.O, W.H, W.L, W.C, W.V, W.el, W.up); y = W.year; w0, w1, w2 = (calm_ill(A, W, (y >= a) & (y <= b)) for a, b in X.STEP); place = lambda s: (100 * (s.rank() - .5) / s.notna().sum()).round(); p, q = (pd.DataFrame({k: place(w[k]) for k in KEEP}) for w in (w2, w1)); cols = [str(c) for c in D.cols]
     T = OW.trades(W, {"dip": OW.signals(W)["dip"]}); R = X.record(T, 2027); G = pd.qcut(R.rank(method="first"), 3, labels=False); T = T[(T.y >= 2022)]; mk = makers(); info = {}
     for f in sorted(glob.glob(os.path.join(charts, "c[0-9]*.json"))): info.update({k: (v["name"], v["sec"]) for k, v in json.load(open(f))["stocks"].items()})
     n = lambda x: None if not np.isfinite(x) else int(x); sig = lambda x: None if not np.isfinite(x) else float(f"{x:.3g}"); S = {}; med = pd.DataFrame(np.where(W.V > 0, W.V, np.nan)).iloc[-60:].median().values
@@ -37,7 +45,7 @@ def main(charts, out):
         if s in mk: o["m"] = mk[s]
         S[s] = o
     z = T[T.ys < 2027]; dip = dict(all=[len(z), round(100 * float(z.net.mean()), 2), round(100 * float(z.on.mean()), 2), round(100 * float((z.net > 0).mean()))], thirds=[[DIP["2020-2026"]["thirds"][k][0] for k in ("worst", "middle", "best")], [DIP["2023-2026"]["thirds"][k][0] for k in ("worst", "middle", "best")]], gain=[DIP["2020-2026"]["best_minus_worst"], DIP["2023-2026"]["best_minus_worst"]], years=[[int(k), v] for k, v in DIP["by_year"].items()], world=[WORLD["2020-2026"]["difference"], WORLD["2020-2026"]["t"], WORLD["2020-2026"]["above"], WORLD["countries"]])
-    O = dict(v=1, asof=str(W.dates[-1].date()), win=["2020-22", "2023-26"], keys=KEEP, last=[[k, h["first"], h["second"], int(h["lasts"])] for k, h in EXAM["habits"].items()], measured=[int(q.calm.notna().sum()), int(p.calm.notna().sum())], middle=[sig(float(w2[k].median())) for k in KEEP], dip=dip, maker=dict(known=len(mk), range=-3.8, gap=-.03, after={"5": -.1, "20": -.6, "60": 1.6, "120": .9}, studied=129, main=142, asof="2026-12-28"), stocks=S)
+    O = dict(v=1, asof=str(W.dates[-1].date()), win=["2020-22", "2023-26"], keys=KEEP, last=[[k, *((link(w0[k], w1[k]), link(w1[k], w2[k])) if k == "illiq" else (h["first"], h["second"])), int(h["lasts"])] for k, h in EXAM["habits"].items()], measured=[int(q.calm.notna().sum()), int(p.calm.notna().sum())], middle=[sig(float(w2[k].median())) for k in KEEP], dip=dip, maker=dict(known=len(mk), range=-3.8, gap=-.03, after={"5": -.1, "20": -.6, "60": 1.6, "120": .9}, studied=129, main=142, asof="2026-12-28"), stocks=S)
     s = json.dumps(O, separators=(",", ":"), ensure_ascii=False); open(os.path.join(out, "habits.json"), "w").write(s); print(f"habits.json {len(s.encode()):,} bytes | {len(S)} chart shares, {sum('p' in v for v in S.values())} with habits, {sum('q' in v for v in S.values())} in both windows, {sum('d' in v for v in S.values())} with a dip record, {sum('m' in v for v in S.values())} with an official maker"); print("measured", O["measured"], "middle", dict(zip(KEEP, O["middle"]))); print("dips since 2022:", dip["all"]); return O
 
 
