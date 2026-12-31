@@ -55,6 +55,7 @@ def partB_sa():
     info = {}; TB = D2.table(W, depths=(1.5, 2., 2.5))
     for z in (1.5, 2.5): d = TB[TB.depth == z]; info[f"dips of {z}"] = [round(float(v), 2) for v in diff(thirds(d, {y: record(d, y) for y in Ys}, Ys), Y0)]
     for b in (3, 10): info[f"record of {b} years"] = [round(float(v), 2) for v in diff(thirds(D, {y: record(D, y, back=b) for y in Ys}, Ys), Y0)]
+    G = OW.signals(W)["dip"]; late = np.vstack([np.zeros((1, G[0].shape[1]), bool), G[0][:-1]]); DL = OW.trades(W, {"dip": (late, G[1], G[2])}); info["bought a day late"] = [round(float(v), 2) for v in diff(thirds(DL, {y: record(DL, y) for y in Ys}, Ys), Y0)]
     c = D.assign(on=F.net(D.raw, .008) - D.avg); z = thirds(c, own, Ys); info["best third after 0.8%"] = round(100 * float(z[z.g == 2].on.mean()), 2); O["shown too"] = info
     a, b = O[f"{Y0}-{Y1}"]["best_minus_worst"], O[f"{YC}-{Y1}"]["best_minus_worst"]; O["lines"] = {"1 best minus worst": a[0] > 0 and a[1] >= 2 and b[0] > 0, "2 better in 5 of 7 years": sum(v > 0 for v in yy.values()) >= 5, "3 other records under half": O["sorted by the other records"][0] < .5 * a[0], "4 real names beat 95 of 100": O["names mixed"]["beats"] >= 95}
     save("B_sa", O); [say(k, json.dumps(v)) for k, v in O.items()]; say(round(time.time() - T0), "s")
