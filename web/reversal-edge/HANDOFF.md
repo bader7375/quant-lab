@@ -1,4 +1,4 @@
-# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated 2026-12-27 after rounds 144-150: the research team with its boss, the class Saudi short, and the better forecast for US options)
+# Handoff: Reversal Edge, the Fable edition (written 2026-12-23, updated 2026-12-31 after rounds 151-154: walk-forward, VWAP, the habits of every Saudi share, 100 books)
 
 For a new conversation. It holds what is needed to carry on the work, not the story of how we got here. Every fact comes from
 the repo files or from the two 2026-12-23 sessions. Repo `bader7375/quant-lab`, branch **`claude/cool-franklin-k81mby`** (not merged
@@ -131,6 +131,19 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 | The whole market's moves sold against single shares' moves bought | 142 | +1.9 (t 0.5), since 2023 +5.3 (t 1.2); one evening late it lost. Can be luck |
 | **Reading option prices to choose shares** (five published signs) | 143 | The favourites did -0.01 points against the average share in two weeks (t -0.2), since 2023 -0.10 (t -1.5). 1 of 6 lines |
 
+**Walk-forward, VWAP and the books (rounds 151-154, 31 December 2026):**
+
+| Tried | Round | What happened |
+|---|---|---|
+| **Trading around the VWAP**: 576 rules (8 lines, standard deviation or ATR bands, 5 behaviours), each January the best of the last five years | 151 | Best rule 2020-26 +0.61 points a trade over the average share (t 1.2); it had promised +2.3 and paid -1.3 on average over 18 Januaries. Buying under the VWAP lost in every year 2020-26. Plain averages did as well as volume in 6 of 7 years. The breakouts of 2021-23 are the trend effect of 104-106 |
+| **VWAP lines inside Strategy A**: eleven ways to choose, delay or end its trades | 154 | None passed 2004-19; 2020-26 not opened for it. Points a trade, Saudi price only / 40 other countries: waiting for the first close above the 5-session VWAP -2.50 / -1.65, a stop -1.46 / -1.70, selling at the 60-session VWAP -4.90 / -0.34, letting winners run -3.85 / +1.86 (less than simply holding 80 sessions). Volume added nothing |
+| **Choosing Strategy A's settings again every January** (1,536 versions) | 151 | +0.8% a year in 2016-26 against +2.4% for today's setting and +2.0% for the middle version. Too few trades to learn from. Nobody should tune it |
+| **A share's own dip record as a reason to buy** | 152 | The record is real (best third minus worst third +0.52 points, t 2.2; 28 of 41 countries) but even the best third stayed 0.33 points behind the average share after costs, and it chose worse than "most volatile first" among Strategy A's signals |
+| **The five tricks of the "market maker"** (shake-outs, false breakouts up, falls won back, jumps kept, holding up on bad days) as habits of a share | 152 | None stays with a share: last year's tricks say nothing about next year's |
+| **An official market maker as good news for the price** | 152 | Day's range smaller, gap a little smaller, price unchanged (within luck). He makes a share cheaper to trade, he does not lift or defend it |
+| **Ten rules from famous books** (nr7, oops, stopping volume, no supply, stage 2, bases, flags, five-year losers, the calmest fifth, dual momentum) | 153 | None passed on 2004-19; 2020-26 not opened. Dual momentum paid abroad (+0.31 points a month, 32 of 39 countries), not here |
+| **The ladder of 1901** (a robot "grid": one more lot after every fall of 1%) | 153 | 86 of 100 won, the others took back 82 of every 100 won; the whole did worse than holding |
+
 **The research team of 26 December 2026 (rounds 145-150; the reports and the boss's verdict stand in `research/team26/`; round 144 passed, see section 4):**
 
 | Tried | Round | What happened |
@@ -196,6 +209,8 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   Yahoo's monthly record repeats the day before on such days, so it cannot fill them. A rule about one named day must say before its exam what it does with a hole.
 - **The older loader smooths wild openings.** `r72/wpanel.py` (the US export, the US rules of rounds 84 and 98) and `r107/clean107.py` (foreign files) take an opening price more than 25% away from the close for a mistake and write the close there. True jumps are caught too: 689 of 1,122,710 US bars, 14 of the 75,240 on the page.
   Checked on 27 December 2026 with the true openings: none of the 221 trades of the US favourites on the page touches such a day; the average trade of the four older US rules changes by -0.05 to +0.10 points, no verdict changes. Rebound 100's US loader (`r107/data107.py`) and rounds 131-144 keep jumps up to 60%, so they are not touched.
+- **Yahoo's Saudi volumes have holes.** On 31 evenings of March to May 2023 they are about 1/150 of the usual, for every share (prices are right). `research/r151` filled them (`holes151.py`) and ran both volume tests again: no verdict changed. Anything that divides by money traded should use the middle day, not the mean. On four more days (17 July and 25 September 2025, 4 May and 16 August 2026) there is no volume at all.
+- **The best of many rules keeps little of its promise.** Best of 576: promised +2.3, paid -1.3. Quote the middle of a family of rules as what to expect, never the best: for Strategy A about +1.2% a year on the whole account, not the +2.4% of 2016-26.
 - **A list of events needs a proof that it is complete.** For round 150 a review counts only when the number of new names in the list equals a number stated by a second source: 28 of 28 MSCI reviews, 16 of 28 FTSE reviews. The proof was made before any price was opened.
 - **Practice results that come from the shares of a file made today are too good.** The old Saudi files hold only companies that stayed listed.
 - **Bad outcomes come together.** Ten floors that hold 90 of 100 times each are not ten bets. Never show one success rate without the one for a hard fall of the market.
@@ -219,17 +234,17 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
 ### The Fable product (this branch)
 - **Code and records:**
   - `fable/README.md` lists every file.
-  - Rounds `research/r71` to `r150` each have a PREREG.md and a RESULTS.md (r115 holds only calculations; r145 stopped in practice and has only a RESULTS.md).
-  - The open decisions are in `research/PENDING.md` (items 22-34 are the newest).
+  - Rounds `research/r71` to `r154` each have a PREREG.md and a RESULTS.md (r115 holds only calculations; r145 stopped in practice and has only a RESULTS.md).
+  - The open decisions are in `research/PENDING.md` (items 22-35 are the newest).
   - The report is `fable/REPORT.md`; the newest results are `research/r106/RESULTS.md` (the Leaders), `research/r109/RESULTS.md` (Rebound 100, its exam) and
     `research/r111/RESULTS.md` (Rebound 100 on the complete list: the numbers to quote), and `research/r112/RESULTS.md` (weighing a stock: nothing beat the
     stock model alone; what the map's colours rest on). The night of 24 December: `research/r123/RESULTS.md` (the January rebound), `r124` (the whole account part by
     part), `r114` (the discount rebound), `r129` (the yearly payout climb). The US side of the map: `research/r135/RESULTS.md` (what may be shown and why), `r131` to `r134` (what failed). US options: `research/r136/RESULTS.md` (the forecast), `research/r137/RESULTS.md` (why selling does not pay), `r138` to `r143` (the other eight ways; `r139` is the nearest miss), `r144` (**the joined forecast, passed**), `r145` to `r150` (the team's ideas), `research/team26/` (the team's reports and the boss's verdict).
 - **Fable terminal:** https://claude.ai/artifact/ToMGcTrUag47xRoF1jEZv7 (slug `d9064f55-4724-483e-98d4-ee4f318271b0`), private.
-  - Its page is version `1798352235-fa0a` (27 Dec 2026, the class "Saudi short" with the index days, the better US options, the team's cards), built from `fable/terminal/src/` by `python3 build.py` (never edit
+  - Its page is version `1798717574-f811` (31 Dec 2026: the VWAP picture, Habits, Walk-forward with the eleven changes of the rule, 100 books), built from `fable/terminal/src/` by `python3 build.py` (never edit
     `fable/terminal/reversal-edge-fable.html` by hand). Update it with the claude-artifacts publish tools and that version as the base.
-  - Screens: **Today**, **Stocks** (Saudi and US 200: Map | Blocks | List | Companies; Saudi short: Tomorrow | Trades | Proof | Ideas, link `#stocks-short`; US options: Find (Picture, List) | My risk | Proof (before and after, "Does selling pay?", "What earns?") | How, link `#stocks-options`), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
-    rule, the mixer), **Proof** (Tests | Ideas | Storms | Leaders | Choices | Record), and four pages opened from Strategies: **Build your account** (`#account`), **The January rebound** (`#january`),
+  - Screens: **Today**, **Stocks** (Saudi and US 200: Map | Blocks | List | Companies; Saudi short: Tomorrow | Trades | Proof | Ideas, link `#stocks-short`; Habits: one Saudi share at a time, link `#stocks-habits`; US options: Find (Picture, List) | My risk | Proof (before and after, "Does selling pay?", "What earns?") | How, link `#stocks-options`), **Chart**, **Strategies** (Saudi | Saudi short | US 200, a page for each
+    rule, the mixer), **Proof** (Tests | Walk-forward | 100 books | Ideas | Storms | Leaders | Choices | Record), and four pages opened from Strategies: **Build your account** (`#account`), **The January rebound** (`#january`),
     **Rebound 100** (`#rebound`), **The discount rebound** (`#discount`). The page before the rebuild is in git at commit `5e0b868`.
 - **Its database:** Saudi to the Thu 24 Dec close; US 200 to the Wed 23 Dec New York close (written only by the 16:55 task). The documents outside that task:
   - `lab/rebound` (version 5): the picture book of Rebound 100 (55 years, 99 mixes, crash numbers, the last 60 trades), made by `fable/reboundbook.py`.
@@ -244,9 +259,11 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   - `lab/january` (version 3, final for this winter): 21 winters, the exam, and the list of 40 funds for Mon 28 Dec. Made by `fable/january.py fetch | list` (proof numbers: `january_proof.json`, from
     `research/r123/doc123.py`). Its field `paper` is empty: nothing is started (`START = None` in `january.py`).
   - `lab/discount` (version 1): the discount rebound's exam and trades (`fable/discount.py`, `FIRST = None`: not started). `lab/whole` (version 1): 176 accounts for "Build your account"
-    (`research/r124/account124.py`). `lab/ideas` (version 6): the ideas since 24 December, the team's 19 cards and the payout climb (`fable/ideas.py`; it refuses to write a number that does not stand in its round's results).
+    (`research/r124/account124.py`). `lab/ideas` (version 8): the 59 ideas since 24 December, the team's 19 cards and the payout climb (`fable/ideas.py`; it refuses to write a number that does not stand in its round's results).
   - `lab/usiv` (version 1, evening of 24 Dec 2026): what option prices expect for 115 of the 198 US shares, for the joined forecast. Made by `research/r144/page144.py iv` from DoltHub. **Nothing renews it yet:** after five sessions (about 5 January 2027) the page goes back to formula A by itself
     and says so. The cure is decision f below.
+  - `lab/vol` (volumes to 30 December 2026): shares traded of 143 Saudi shares, 380 sessions, and the footprints of the last evening. `lab/habits`: eleven habits, the own dip record and the official market maker of each. `lab/walk`: the walk-forward test and the eleven changes of round 154 (`r151/page151.py`, then `r154/page154.py`). `lab/books`: 100 books. **Nothing renews `lab/vol`** (decision f); `lab/habits`
+    may be made again once a year; the other two change only with the research.
   - Always re-read the versions from a listing before writing. `prefs/*` are the user's own bookmarks: leave them.
 - **The 24 Dec close** (read from `fable/latest`): deep storm, market momentum -2.59, the 63rd session. **The market model turned negative** (-0.016), so the plan
   waits even if a stock reaches its buy price. No signal. Nearest to the line: 1030 (stretch -2.20).
@@ -289,6 +306,16 @@ they run, and shown clearly every day in the Fable phone terminal. Nothing the u
   On paper now: 6017, 3008 and 4270, bought at the open of 21 December 2026, sold at the open of 4 January 2027.
 - **The code:** `495-ssnumbers.js` (written by `fable/short_page.py`, never by hand; `short_page.py tests` renews only the outcomes of the rounds), `496-ssview.js` (the screen). It reads the documents `fable/s_short_*`, `chart/*` and `fable/latest`, which the 16:55 refresh writes: no new document, no new task.
   Check: `python3 fable/terminal/src/test_short.py <store>` (three separate calculations of the evenings, the picks, the sales).
+
+### The VWAP picture, Habits, Walk-forward and the 100 books (rounds 151-154, 31 December 2026; nothing to trade)
+- **What passed:** the footprints of big money (r151 part C, all six lines). Three equal votes, nothing learned: where the month's shares changed hands (20-session VWAP over the plain average: low is good), who is winning since the busiest day (close against the VWAP since that day, in standard deviations: high is good),
+  false breaks of the low (few is good). Best fifth +0.51 points over the average share in 20 sessions in 2020-26, worst fifth -0.54; 33 of 41 countries. One trade costs 0.4. So it stands only beside the VWAP picture of a share, with that size in plain words: in no list, no map and no ranker.
+- **What is a description only:** the eleven habits of 138 shares (they keep their order for years), the own dip record, the official market makers.
+- **On the page:** Chart > VWAP (Saudi shares only; start: 1 month, 3 months, 1 year, January, the low, the busiest day, or a tapped day; band: standard deviation, ATR or none; who holds at what price; money traded), Stocks > Habits, Proof > Walk-forward, Proof > 100 books.
+  Code: `51-vwap.js`, `4995-habits.js`, `71-walk.js`, `72-books.js`. The lines on the page are checked against the research code by `terminal/src/test_vwap.py <store>`.
+- **To renew the volumes by hand:** `python3 fable/footprints.py fetch <NEW folder with symbols.json>` (after 17:15 Riyadh), then `make <that folder> <store>/chart <out>`, then write `vol.json` as `lab/vol`. Never fetch into the folder of an old study: it would change the numbers of finished rounds.
+- **The books:** I know them from training; seven old ones without copyright were opened in the original (public PG-19 library, `storage.googleapis.com/deepmind-gutenberg`; `www.gutenberg.org` is not allowed here). The page says so.
+- **All tests of the page in one command:** `sh fable/terminal/tests/run.sh <store>` (15 runs, about 80 seconds).
 
 ### The US options class (rounds 136-145, 25 to 27 December 2026; paper only)
 - **New on 27 December: the joined forecast (round 144, PASSED its one exam).** Half formula A (round 136), half the swing that buyers of options pay for, after taking out what they usually pay too much; quotes at most five sessions old, always from the evening before. 52,551 cases on 351 evenings:
@@ -438,6 +465,7 @@ The user answered on 2026-12-25: **"Keep these pending ask me later."** So none 
   those days in `lab/usopt`; the formula stays frozen. Check first that the morning task's environment may reach `data.sec.gov`. It goes well together with e (the same change of the same task).
   **Since 27 December also the evening option prices** (`lab/usiv`, PENDING 34): without them the better forecast sleeps from about 5 January 2027. The program is ready but **no task calls it**: `fable/usiv.py` asks DoltHub for the evening quotes of the 198 shares (the evening of day t is there at 06:33 UTC of day t+1, so the 07:20 Riyadh
   run takes the evening before) and keeps the frozen level and chance table of `page144.py`. On ten evenings of 2026 it gave the same figures as the research code. With a yes: call it from `morning.py` and add `us/latest` to what the task's prompt reads. Check that the morning task's environment may reach `www.dolthub.com`. e and f are one change of one task.
+  **Since 31 December also the traded volumes of the Saudi shares** (`lab/vol`, PENDING 35): `fable/footprints.py fetch` and `make`, about a minute. Without them the VWAP lines and the footprints stop at the last evening that was written, and the page says which one.
 
 **Older:**
 0. **Rebound 100** (PENDING 28, 2026-12-24; the user is "not deciding yet"): its daily paper list
@@ -462,9 +490,9 @@ The user answered on 2026-12-25: **"Keep these pending ask me later."** So none 
 
 **For a new session, in this order:**
 1. **Read** this file, then `FABLE_PROMPT.md` (the brief), `fable/README.md`, `research/PENDING.md`, `research/r106/RESULTS.md`,
-   `research/r109/RESULTS.md`, `research/r111/RESULTS.md`, `research/r112/RESULTS.md`, `research/r123/RESULTS.md`, `research/r124/RESULTS.md`, `research/r129/RESULTS.md`, `research/r135/RESULTS.md`, `research/r136/RESULTS.md`, `research/r137/RESULTS.md`, `research/r138/RESULTS.md` to `research/r150/RESULTS.md`, and `research/team26/boss.md`.
+   `research/r109/RESULTS.md`, `research/r111/RESULTS.md`, `research/r112/RESULTS.md`, `research/r123/RESULTS.md`, `research/r124/RESULTS.md`, `research/r129/RESULTS.md`, `research/r135/RESULTS.md`, `research/r136/RESULTS.md`, `research/r137/RESULTS.md`, `research/r138/RESULTS.md` to `research/r154/RESULTS.md`, and `research/team26/boss.md`.
 2. **Work on branch `claude/cool-franklin-k81mby`.** The daily task still takes its code from `claude/bold-hamilton-txnvqu` until decision 2.
-   New research goes in `research/r151` onward.
+   New research goes in `research/r155` onward.
 3. **Rebuild a work folder and reproduce first:** `planbook.py`'s live numbers, round 104's 704 trades (expect the June 2019 difference),
    and `fable/leadersbook.py check` (following the daily orders must give exactly the tested trades).
 4. **Write PREREG.md before any new rule.**
@@ -484,6 +512,7 @@ The user answered on 2026-12-25: **"Keep these pending ask me later."** So none 
      No second version of any of these on those years. **Still closed:** the forecast as the size of the rebound places (141) for 2020-26.
    - Rounds 144 to 150 opened 2020-26 for: the joined forecast (144, the third and last forecast on those years; its judge is the page's own record since 25 December 2026), the size of Saudi moves (146), "money is back" (147), hot shares (148), free-share meetings (149), index days (150). No second version of any of these on those years.
      **Still closed:** one number for the bad month of a whole list (145; the idea is dead).
+   - Rounds 151 and 152 opened 2020-26 for: every VWAP rule and its yearly re-choice, the yearly re-choice of Strategy A, the footprints, the habits, the own dip record, the days around an official market maker. No second version of any of these on those years. **Still closed:** the eleven book rules of round 153 and the eleven helpers of round 154 (they failed before).
    - 2020-26 has been opened for the trend family (104-105), the stock-model leaders (27, 45, 106), the short and relief-day family (100-103),
      and the swing's exit. New versions of those can be judged only on 2004-19 and on the forward record: the `days/` documents and the paper books.
 5. **Leads in the records** (notes, not orders):
