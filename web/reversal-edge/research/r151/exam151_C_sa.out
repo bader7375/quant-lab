@@ -1,0 +1,13 @@
+last "2026-12-23"
+5 sessions {"2020-26": {"ic": [3.66, 4.9], "beyond": [1.65, 3.5], "late": [3.96, 6.0], "day": [2.85, 3.2], "breaks": [-0.3, -0.5], "best": [0.15, 2.9], "worst": [-0.15, -3.4], "best_b": [0.04, 1.1], "evenings": 325}, "2023-26": {"ic": [3.21, 3.6], "beyond": [1.25, 2.0], "late": [3.29, 4.1], "day": [2.34, 2.3], "breaks": [0.08, 0.1], "best": [0.15, 2.3], "worst": [-0.1, -1.8], "best_b": [0.03, 0.7], "evenings": 178}}
+20 sessions {"2020-26": {"ic": [5.69, 4.4], "beyond": [2.0, 2.6], "late": [4.93, 4.4], "day": [5.98, 4.1], "breaks": [-0.77, -0.8], "best": [0.51, 2.7], "worst": [-0.54, -3.9], "best_b": [0.06, 0.5], "evenings": 322}, "2023-26": {"ic": [4.83, 3.5], "beyond": [1.2, 1.0], "late": [2.95, 2.9], "day": [5.84, 3.9], "breaks": [-0.08, -0.2], "best": [0.58, 3.0], "worst": [-0.46, -2.6], "best_b": [0.01, -0.0], "evenings": 175}}
+40 sessions {"2020-26": {"ic": [7.16, 3.9], "beyond": [2.43, 2.4], "late": [5.93, 3.6], "day": [7.61, 3.8], "breaks": [-0.63, -0.5], "best": [1.06, 2.9], "worst": [-0.88, -2.9], "best_b": [0.17, 0.8], "evenings": 318}, "2023-26": {"ic": [6.4, 3.8], "beyond": [1.95, 1.5], "late": [3.75, 2.5], "day": [8.1, 4.7], "breaks": [-0.31, -0.1], "best": [1.06, 3.0], "worst": [-0.82, -2.7], "best_b": [0.15, 0.7], "evenings": 171}}
+60 sessions {"2020-26": {"ic": [7.26, 3.4], "beyond": [1.74, 1.3], "late": [5.26, 2.5], "day": [8.27, 3.6], "breaks": [-0.22, -0.2], "best": [1.6, 3.0], "worst": [-1.1, -2.7], "best_b": [0.03, 0.0], "evenings": 314}, "2023-26": {"ic": [6.43, 3.1], "beyond": [1.85, 1.1], "late": [3.79, 1.6], "day": [8.07, 3.7], "breaks": [-0.04, -0.2], "best": [1.56, 2.7], "worst": [-0.85, -1.9], "best_b": [0.12, 0.0], "evenings": 167}}
+shares 164
+by_year {"2020": -0.8, "2021": 11.6, "2022": 9.6, "2023": 5.5, "2024": -0.2, "2025": 4.8, "2026": 9.7}
+luck {"real": 5.69, "beats": 200, "of": 200, "highest_mix": 1.98}
+one evening late [5.71, 4.6]
+next to the ranker {"2020-26": {"ranker": [11.8, 8.7], "footprints beyond the ranker": [3.5, 3.1], "ranker + half a vote": [12.3, 8.4]}, "2023-26": {"ranker": [9.0, 4.9], "footprints beyond the ranker": [2.7, 2.0], "ranker + half a vote": [9.5, 5.2]}}
+book of 20, points a year over holding every share (t) {"2020-26 at 0.4%": [6.7, 1.9], "2020-26 at 0.8%": [5.3, 1.5], "2023-26 at 0.4%": [8.7, 2.4], "2023-26 at 0.8%": [7.4, 2.0]}
+lines {"1 rank link": true, "2 beyond the usual signs": true, "3 best and worst fifth": true, "5 luck": true, "6 one evening late": true}
+7 s

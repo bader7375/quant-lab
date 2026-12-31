@@ -1,0 +1,7 @@
+countries 41
+left_out {}
+2020-2026 {"best": -0.25, "worst": -0.62, "difference": 0.38, "t": 3.4, "above": 28}
+2023-2026 {"best": -0.23, "worst": -0.58, "difference": 0.35, "t": 2.8, "above": 29}
+by_country {"austria": -0.3, "belgium": -0.16, "chile": 0.49, "denmark": 0.13, "finland": -0.02, "greece": 0.25, "israel": 0.63, "italy": 0.14, "netherlands": 0.58, "newzealand": 1.38, "norway": 0.49, "pakistan": 0.78, "poland": 1.06, "portugal": -0.67, "singapore": -0.09, "spain": -0.31, "sweden": 0.2, "vietnam": -0.13, "australia": 0.48, "brazil": -0.22, "canada": 1.48, "china": -0.06, "dubai": 3.4, "egypt": 0.76, "france": 0.19, "germany": 0.37, "hongkong": 0.52, "india": 0.25, "indonesia": 1.53, "japan": 0.21, "korea": 0.44, "kuwait": -0.1, "malaysia": 0.74, "mexico": -0.19, "qatar": 0.53, "southafrica": 0.91, "switzerland": -0.98, "taiwan": 0.35, "thailand": -0.23, "turkey": 0.4, "uk": 0.17}
+lines {"5 forty countries": true}
+17 s

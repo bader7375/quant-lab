@@ -1,0 +1,358 @@
+{
+ "last": "2026-12-23",
+ "windows": [
+  "2017-2019",
+  "2020-2022",
+  "2023-2026"
+ ],
+ "habits": {
+  "beta": {
+   "words": "moves with the market (a 1% market day moves it by this much)",
+   "first": 0.61,
+   "second": 0.65,
+   "shares": 165,
+   "by_year": [
+    0.36,
+    0.64,
+    0.75,
+    0.43,
+    0.25,
+    0.74,
+    0.72
+   ],
+   "year_to_year": 0.56,
+   "lasts": true,
+   "middle": 0.9011
+  },
+  "alone": {
+   "words": "part of its moves that has nothing to do with the market",
+   "first": 0.34,
+   "second": 0.37,
+   "shares": 165,
+   "by_year": [
+    0.34,
+    0.1,
+    0.59,
+    0.34,
+    0.16,
+    0.5,
+    0.43
+   ],
+   "year_to_year": 0.35,
+   "lasts": true,
+   "middle": 0.7892
+  },
+  "calm": {
+   "words": "usual daily move",
+   "first": 0.51,
+   "second": 0.47,
+   "shares": 165,
+   "by_year": [
+    0.26,
+    0.56,
+    0.51,
+    0.35,
+    0.62,
+    0.69,
+    0.71
+   ],
+   "year_to_year": 0.53,
+   "lasts": true,
+   "middle": 0.0103
+  },
+  "jumps": {
+   "words": "part of the year's movement made on its 5 wildest days",
+   "first": 0.12,
+   "second": 0.24,
+   "shares": 165,
+   "by_year": [
+    -0.33,
+    -0.19,
+    0.3,
+    0.26,
+    0.02,
+    0.05,
+    0.08
+   ],
+   "year_to_year": 0.03,
+   "lasts": false,
+   "middle": 0.0358
+  },
+  "limit": {
+   "words": "days it closed at the daily limit, per year",
+   "first": 0.52,
+   "second": 0.57,
+   "shares": 165,
+   "by_year": [
+    0.5,
+    0.43,
+    0.41,
+    0.23,
+    0.29,
+    0.41,
+    0.24
+   ],
+   "year_to_year": 0.36,
+   "lasts": true,
+   "middle": 3.0
+  },
+  "lumps": {
+   "words": "part of the year's money that came on its 10 busiest days",
+   "first": 0.28,
+   "second": 0.36,
+   "shares": 165,
+   "by_year": [
+    0.14,
+    0.48,
+    0.47,
+    0.33,
+    0.37,
+    0.45,
+    0.44
+   ],
+   "year_to_year": 0.38,
+   "lasts": true,
+   "middle": 0.0989
+  },
+  "night": {
+   "words": "part of its movement that happens between close and open",
+   "first": 0.31,
+   "second": 0.31,
+   "shares": 165,
+   "by_year": [
+    -0.08,
+    0.23,
+    0.31,
+    0.32,
+    0.27,
+    0.16,
+    0.25
+   ],
+   "year_to_year": 0.21,
+   "lasts": true,
+   "middle": 0.2738
+  },
+  "shake": {
+   "words": "false breaks downward: broke its 20-session low and was back above within 3 sessions",
+   "first": 0.19,
+   "second": 0.31,
+   "shares": 165,
+   "by_year": [
+    0.13,
+    0.11,
+    0.21,
+    0.18,
+    0.21,
+    0.25,
+    0.32
+   ],
+   "year_to_year": 0.2,
+   "lasts": false,
+   "middle": 0.6504
+  },
+  "trap": {
+   "words": "false breaks upward: broke its 20-session high and was back below within 3 sessions",
+   "first": 0.06,
+   "second": 0.02,
+   "shares": 165,
+   "by_year": [
+    0.06,
+    0.09,
+    0.2,
+    0.14,
+    -0.01,
+    0.13,
+    0.09
+   ],
+   "year_to_year": 0.1,
+   "lasts": false,
+   "middle": 0.7131
+  },
+  "fill": {
+   "words": "opening gaps of 1% or more closed the same day",
+   "first": 0.28,
+   "second": 0.46,
+   "shares": 165,
+   "by_year": [
+    -0.05,
+    0.28,
+    0.4,
+    0.3,
+    0.45,
+    0.41,
+    0.45
+   ],
+   "year_to_year": 0.32,
+   "lasts": true,
+   "middle": 0.4956
+  },
+  "push": {
+   "words": "how far the last price stands above the day's average price",
+   "first": 0.74,
+   "second": 0.68,
+   "shares": 165,
+   "by_year": [
+    0.46,
+    0.45,
+    0.7,
+    0.66,
+    0.25,
+    0.34,
+    0.43
+   ],
+   "year_to_year": 0.47,
+   "lasts": true,
+   "middle": -0.0244
+  },
+  "keep": {
+   "words": "part of a big jump (5% over the market on heavy money) still there 10 sessions later",
+   "first": 0.07,
+   "second": -0.03,
+   "shares": 133,
+   "by_year": [
+    NaN,
+    -0.05,
+    0.1,
+    0.27,
+    0.22,
+    0.01,
+    0.1
+   ],
+   "year_to_year": 0.11,
+   "lasts": false,
+   "middle": 0.9864
+  },
+  "snap": {
+   "words": "how much of a 3% fall against the market is won back in 5 sessions",
+   "first": 0.16,
+   "second": 0.18,
+   "shares": 159,
+   "by_year": [
+    NaN,
+    -0.28,
+    0.07,
+    0.19,
+    0.04,
+    -0.01,
+    0.19
+   ],
+   "year_to_year": 0.03,
+   "lasts": false,
+   "middle": 0.1466
+  },
+  "turn1": {
+   "words": "tomorrow answers today (minus = turns back, plus = goes on)",
+   "first": 0.27,
+   "second": 0.14,
+   "shares": 165,
+   "by_year": [
+    0.04,
+    -0.04,
+    0.13,
+    0.1,
+    0.2,
+    0.14,
+    0.14
+   ],
+   "year_to_year": 0.1,
+   "lasts": false,
+   "middle": -0.023
+  },
+  "defend": {
+   "words": "falls less on bad market days than it rises on good ones",
+   "first": 0.25,
+   "second": 0.13,
+   "shares": 165,
+   "by_year": [
+    -0.23,
+    -0.21,
+    0.15,
+    0.04,
+    -0.04,
+    0.04,
+    -0.11
+   ],
+   "year_to_year": -0.05,
+   "lasts": false,
+   "middle": 0.0412
+  },
+  "spread": {
+   "words": "estimated gap between buyer and seller",
+   "first": 0.62,
+   "second": 0.63,
+   "shares": 165,
+   "by_year": [
+    0.45,
+    0.66,
+    0.48,
+    0.44,
+    0.72,
+    0.66,
+    0.73
+   ],
+   "year_to_year": 0.59,
+   "lasts": true,
+   "middle": 0.0063
+  },
+  "illiq": {
+   "words": "price moved per million riyals",
+   "first": 0.73,
+   "second": 0.61,
+   "shares": 165,
+   "by_year": [
+    0.78,
+    0.63,
+    0.64,
+    0.48,
+    0.27,
+    0.83,
+    0.86
+   ],
+   "year_to_year": 0.64,
+   "lasts": true,
+   "middle": 0.0352
+  },
+  "wick": {
+   "words": "lower shadows longer than upper ones",
+   "first": 0.79,
+   "second": 0.75,
+   "shares": 165,
+   "by_year": [
+    0.62,
+    0.51,
+    0.63,
+    0.74,
+    0.52,
+    0.46,
+    0.54
+   ],
+   "year_to_year": 0.57,
+   "lasts": true,
+   "middle": -0.036
+  }
+ },
+ "lasted_again": [
+  "beta",
+  "alone",
+  "calm",
+  "limit",
+  "lumps",
+  "night",
+  "fill",
+  "push",
+  "spread",
+  "illiq",
+  "wick"
+ ],
+ "tricks_that_do_not_last": [
+  "shake",
+  "trap",
+  "snap",
+  "keep",
+  "defend"
+ ],
+ "lines": {
+  "1 at least 9 of 12 last again": true,
+  "2 at least 4 of 5 tricks do not last": true
+ }
+}

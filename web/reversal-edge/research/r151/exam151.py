@@ -113,7 +113,7 @@ def partC_sa():
     real = 100 * link(mk, res).mean(); rng = np.random.default_rng(151); mix = []
     zr = np.array([FT.place(np.where(np.isfinite(a), b, np.nan)) for a, b in zip(mk, res)])
     for _ in range(200):
-        p = rng.permutation(N); q = mk[:, p]; g = np.isfinite(q) & np.isfinite(zr); a = np.where(g, q, 0); b = np.where(g, zr, 0); n = g.sum(1); a = np.where(g, a - (a.sum(1) / n)[:, None], 0); b = np.where(g, b - (b.sum(1) / n)[:, None], 0); mix.append(100 * np.mean((a * b).sum(1) / np.sqrt((a * a).sum(1) * (b * b).sum(1))))
+        p = rng.permutation(N); q = mk[:, p]; g = np.isfinite(q) & np.isfinite(zr); a = np.where(g, q, 0); b = np.where(g, zr, 0); n = g.sum(1); a = np.where(g, a - (a.sum(1) / n)[:, None], 0); b = np.where(g, b - (b.sum(1) / n)[:, None], 0); mix.append(100 * np.nanmean(np.where(n >= 30, (a * b).sum(1) / np.sqrt((a * a).sum(1) * (b * b).sum(1)), np.nan)))          # an evening with too few pairs counts for nobody
     O["luck"] = dict(real=round(real, 2), beats=int((np.array(mix) < real).sum()), of=200, highest_mix=round(max(mix), 2))
     late = np.array([r[t + 22] / r[t + 2] - 1 for t in ev[:-1]]); late = np.where(np.abs(late) < .8, late, np.nan); z = 100 * link(mk[:-1], late); k = len(z) // 4; g = z[:k * 4].reshape(k, 4).mean(1); O["one evening late"] = [round(float(z.mean()), 2), round(float(g.mean() / g.std(ddof=1) * np.sqrt(k)), 1)]
     # information: beyond the live ranker, and the book of 20 places

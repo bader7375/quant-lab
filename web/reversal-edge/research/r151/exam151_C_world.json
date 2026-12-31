@@ -1,0 +1,150 @@
+{
+ "countries": 41,
+ "left_out": [],
+ "2020-26": {
+  "ic": [
+   2.45,
+   4.8,
+   33,
+   41
+  ],
+  "beyond": [
+   1.05,
+   3.7,
+   23,
+   38
+  ],
+  "late": [
+   1.53,
+   3.7,
+   30,
+   41
+  ],
+  "day": [
+   1.93,
+   4.1,
+   28,
+   41
+  ],
+  "breaks": [
+   0.92,
+   2.2,
+   27,
+   41
+  ],
+  "best": [
+   0.16,
+   2.3,
+   25,
+   41
+  ],
+  "worst": [
+   -0.27,
+   -3.8,
+   13,
+   41
+  ],
+  "best_b": [
+   0.07,
+   1.6,
+   21,
+   38
+  ]
+ },
+ "by_country": {
+  "austria": 3.5,
+  "belgium": 3.7,
+  "chile": 5.7,
+  "denmark": 2.9,
+  "finland": 4.0,
+  "greece": 5.2,
+  "israel": 3.4,
+  "italy": 4.3,
+  "netherlands": 1.6,
+  "newzealand": 2.8,
+  "norway": -3.5,
+  "pakistan": 5.3,
+  "poland": 6.3,
+  "portugal": 1.4,
+  "singapore": 2.4,
+  "spain": 1.4,
+  "sweden": -2.4,
+  "vietnam": 2.6,
+  "australia": 1.2,
+  "brazil": 2.0,
+  "canada": -4.0,
+  "china": 3.9,
+  "dubai": 11.6,
+  "egypt": 2.4,
+  "france": -1.5,
+  "germany": 0.2,
+  "hongkong": 2.6,
+  "india": -1.8,
+  "indonesia": -2.2,
+  "japan": 2.6,
+  "korea": 4.5,
+  "kuwait": 1.5,
+  "malaysia": 7.2,
+  "mexico": -1.8,
+  "qatar": 0.0,
+  "southafrica": 2.1,
+  "switzerland": 4.5,
+  "taiwan": 7.7,
+  "thailand": 1.0,
+  "turkey": 7.7,
+  "uk": -1.4
+ },
+ "2023-26": {
+  "ic": [
+   2.56,
+   4.3,
+   31,
+   41
+  ],
+  "beyond": [
+   0.65,
+   1.7,
+   21,
+   38
+  ],
+  "late": [
+   1.08,
+   2.1,
+   24,
+   41
+  ],
+  "day": [
+   2.63,
+   4.2,
+   28,
+   41
+  ],
+  "breaks": [
+   0.69,
+   1.3,
+   23,
+   41
+  ],
+  "best": [
+   0.15,
+   2.2,
+   24,
+   41
+  ],
+  "worst": [
+   -0.25,
+   -2.9,
+   12,
+   41
+  ],
+  "best_b": [
+   0.01,
+   0.3,
+   20,
+   38
+  ]
+ },
+ "lines": {
+  "4 forty countries": true
+ }
+}
