@@ -61,7 +61,7 @@ const TAP = {                                                                /* 
   layer: (v, el) => { CT.on.has(v) ? CT.on.delete(v) : CT.on.add(v); el.setAttribute("aria-checked", CT.on.has(v)); CT.pre = "own"; store.set("preset", "own"); store.set("layers", JSON.stringify([...CT.on])); chartLayers(true); }
 };
 Object.assign(TAP, IDTAP, RBTAP, DSTAP, JNTAP, ACTAP, MPTAP, OVTAP, SDTAP, VWTAP, HBTAP, WKTAP, BKTAP);
-const chartLayers = keep => { if (!keep) CT.on = layersNow(); $("#ctpre").innerHTML = presetSeg(); $("#ctkey").innerHTML = chartKey(); vwSync(); $("#ro")._k = null; setRange(rangeNow()); };
+const chartLayers = keep => { if (!keep) CT.on = layersNow(); $("#ctpre").innerHTML = presetSeg(); preSee(); $("#ctkey").innerHTML = chartKey(); vwSync(); $("#ro")._k = null; setRange(rangeNow()); };
 main.addEventListener("click", tapped); $("#sheetin").addEventListener("click", tapped); $("#fullin").addEventListener("click", tapped);
 function tapped(e) {
   const o = e.target.closest("[data-open]"); if (o) { pick(o.dataset.open, o.dataset.mk || "sa"); closeSheet(); go("chart"); return; }

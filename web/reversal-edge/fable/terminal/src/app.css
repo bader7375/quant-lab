@@ -301,4 +301,4 @@ body.onsky #tabs a{color:rgb(255 255 255/.86)}body.onsky #tabs a[aria-current=pa
 /* ---- the walk-forward page and the bookshelf ---- */
 .wkexp{margin-top:18px;padding:15px 16px;border-radius:var(--r);background:var(--petbg)}.wkexp b{display:block;font-size:17px;line-height:1.35;color:var(--petink)}.wkexp span{display:block;margin-top:5px;color:var(--ink2);font-size:15px}tr.dim td{color:var(--ink2);font-size:14px;padding-block:8px}
 .idkinds .bkk{width:12px;height:12px;border-radius:3px;background:var(--c)}.bkcols{margin-top:18px}.bkcard .d{font-size:16px;line-height:1.5}.bksheet{display:grid;gap:12px;line-height:1.5}.bksheet .idnav{margin:0}
-@media(max-width:899px){.bkcard{display:none}}@media(min-width:900px){.seg.fit:has([data-ptab]){max-width:800px}.bkcols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.bkcard{position:sticky;top:92px}}
+@media(max-width:899px){.bkcard{display:none}}@media(min-width:600px){.seg.fit:has([data-ptab]){max-width:800px}}@media(min-width:900px){.bkcols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.bkcard{position:sticky;top:92px}}

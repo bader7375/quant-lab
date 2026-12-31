@@ -5,6 +5,7 @@ const paperUS = sym => { const b = G.U && G.U.swing.book; return b ? (b.held || 
 const stockOrder = () => { const own = G.mkt === "us" ? [] : holdings().map(h => h.sym); return own.concat((X().scan || []).map(r => r.sym).filter(s => !own.includes(s))); };
 const ICON = { full: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', turn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 20v-4.5h4.5"/></svg>', prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg>', next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg>', down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>', lines: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h2M10 12h10M4 17h8M16 17h4"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></svg>' };
 const presetSeg = () => seg("pre", Object.keys(PRESET).filter(k => k !== "vwap" || CT.mk === "sa").map(k => [k, PRESET[k][0]]).concat(CT.pre === "own" ? [["own", "My choice"]] : []), presetNow(), "What the chart shows");
+const preSee = () => { const on = $("#ctpre [aria-pressed=true]"), b = on && on.parentElement; if (b) b.scrollLeft = on.offsetLeft - (b.clientWidth - on.offsetWidth) / 2; };      /* the row is wider than a small phone once "My choice" joins it */
 
 function vChart() {
   const d = X(); if (!d) return `<section class="sec"><div class="wrap"><h2>Chart</h2><p class="sub">${G.err.us ? "The US figures could not be loaded." : "Loading the US figures…"}</p></div></section>`;
@@ -40,7 +41,7 @@ function chartLoad() {
   });
 }
 function chartGo(sym) { pick(sym); $("#cthead").innerHTML = chartHead(); chartLoad(); }
-function chartCards() { const k = $("#ctkey"), t = $("#cttry"), c = $("#ctcards"); if (!c) return; k.innerHTML = chartKey(); vwSync(); t.innerHTML = tryBox(); c.innerHTML = CT.mk === "us" ? cardsUS() : cardsSA(); }
+function chartCards() { const k = $("#ctkey"), t = $("#cttry"), c = $("#ctcards"); if (!c) return; preSee(); k.innerHTML = chartKey(); vwSync(); t.innerHTML = tryBox(); c.innerHTML = CT.mk === "us" ? cardsUS() : cardsSA(); }
 function chartKey() {
   const on = [...CT.on].filter(k => !PANE[k]), it = []; const add = (k, s, c) => it.push([`var(--${LAYER[k][2]})`, s, c]);
   if (on.includes("buy")) add("buy", CT.mk === "us" ? "buy price of the paper book" : "buy price of your plan"); if (on.includes("m100")) add("m100", "100-day average"); if (on.includes("m200")) add("m200", "200-day average"); if (on.includes("h120")) it.push(["var(--ink2)", "6-month high"]);
@@ -164,5 +165,5 @@ function openLayers() {
 /* full screen: the same chart, moved into a dialog that covers the page; turned sideways on a phone if you like */
 function fullChart(onoff) {
   const d = $("#full"), b = $("#ctbox"); CT.full = onoff; CT.hover = null; CT.lo = null; if (onoff) { $("#fullin").append(b); d.showModal(); } else { CT.rot = false; d.classList.remove("rot"); $("#cthead").after(b); if (d.open) d.close(); $("#cvbox")._h = null; }
-  const i = $("[data-full]", b); i.innerHTML = onoff ? CROSS : ICON.full; i.setAttribute("aria-label", onoff ? "Close full screen" : "Full screen"); $("#ro")._k = null; setRange(rangeNow(), true);
+  const i = $("[data-full]", b); i.innerHTML = onoff ? CROSS : ICON.full; i.setAttribute("aria-label", onoff ? "Close full screen" : "Full screen"); $("#ro")._k = null; setRange(rangeNow(), true); preSee();
 }
