@@ -1,0 +1,12 @@
+40 {'kuwait': 'TypeError("\'NoneType\' object is not subscriptable")'}
+nr7       over -0.40 (t -24.4) above 0 in 1 of 40, 318669 trades
+oops      over -0.38 (t -24.4) above 0 in 0 of 40, 212359 trades
+stopvol   over -0.38 (t -3.9) above 0 in 10 of 40, 17132 trades
+nosupply  over -0.39 (t -3.8) above 0 in 11 of 39, 4047 trades
+stage2    over -0.77 (t -1.9) above 0 in 9 of 31, 1188 trades
+vcp       over -0.16 (t -2.1) above 0 in 13 of 40, 49435 trades
+flag      over +0.03 (t +0.2) above 0 in 16 of 40, 5220 trades
+losers    over -0.38 (t -0.6) above 0 in 16 of 39, 2148 trades
+calm      over -0.86 (t -6.9) above 0 in 5 of 39, 2355 trades
+dual      over +0.31 (t +5.3) above 0 in 32 of 39, 5591 trades
+18 s
