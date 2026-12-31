@@ -1,4 +1,4 @@
-"""The document lab/ideas for the terminal's page Proof > Ideas: every idea since the night of 24 December 2026 (rounds 113 to 149), where it stopped, what the learned scores could do, the yearly payout climb, and the cards of the research team of 26 December 2026.
+"""The document lab/ideas for the terminal's page Proof > Ideas: every idea since the night of 24 December 2026 (rounds 113 to 153), where it stopped, what the learned scores could do, the yearly payout climb, and the cards of the research team of 26 December 2026.
 
     python3 ideas.py          checks every number and writes $RE_WORK/fable/lab_ideas.json
 
@@ -85,6 +85,10 @@ IDEAS = [
      "No. The shares they liked best made the same as the average share: −0.01 points in two weeks. 1 of 6 lines held.", "opearn"),
     ("badmonth", "m", 1, "145", "", "One number for the bad month", "Ten sold promises break together. How much do they cost together on the worst 5 of 100 evenings?",
      "Learned before 2008, it was half of what 2008 brought: the loss came on 11.4 of 100 evenings. So the page has crash buttons instead. You say how far the market falls, it adds up what your promises cost.", "team:risk"),
+    ("bookrules", "t", 1, "153", "", "Ten rules from famous books", "Narrow days, false openings, climax volume, bases, flags, last year's losers, the calmest shares, the strongest shares.",
+     "None beat the average Saudi share in the old years beyond luck. The strongest shares did it in 32 of 39 other countries, +0.31 points a month. At home it was −0.52.", "books"),
+    ("ladder", "t", 1, "153", "", "The ladder of 1901", "Buy a little more after every fall of 1%, sell all when the price is back. Robots sell the same today and call it a grid.",
+     "86 of 100 ladders won. The few others took back 82 of every 100 riyals won. The average share earned more over the same days.", "books"),
     ("saudimove", "i", 2, "146", "", "How far does a Saudi share move?", "The forecast of the moves, for Saudi shares.",
      "It told calm shares from wild ones. But of the floors that sounded like 84.3 of 100, only 81.7 held since 2023. I had allowed 2 less. So the page gives no chances for Saudi shares.", "team:short"),
     ("moneyback", "t", 2, "147", "", "Money is back", "The average Saudi share rises and far more money than usual is traded. Buy ten shares, sell them five sessions later.",
@@ -97,10 +101,16 @@ IDEAS = [
      "The push is real: 2.40 points over the average share. But the average share fell around 18 of the 31 index days. What was left, +1.05% a trade, can still be luck.", "team:short"),
     ("dumped", "t", 2, "150", "", "What the funds dumped", "The same funds sell what leaves their list, at any price. Buy it the next morning, keep it five sessions.",
      "−0.98% a trade in 2020–26. What is dumped does not bounce within a week.", "team:short"),
+    ("vwap", "t", 2, "151", "", "Trading around the VWAP", "576 rules around the average price paid: touch, cross, bounce, break out, with bands of standard deviation or ATR.",
+     "Every January I took the best rule of the past. What it paid later could still be luck. Buying under the band lost in every year since 2020. A plain average did as well as one weighed by volume.", "walk"),
+    ("yearly", "m", 2, "151", "", "Choose your rule again every January", "Strategy A in 1,536 versions. Every January the best version of the past trades for one year.",
+     "+0.8% a year in 2016–26, your rule +2.4%, the middle version +2.0%. The rule trades too seldom to learn from. So nobody should tune it.", "walk"),
     ("discount", "s", 3, "114", "Discount rebound", "The discount rebound", "A score with 51 indicators picks US funds of bonds that cost much less than what is inside them.",
      "The strongest learned score so far: +11.0% a year in 2020–26 with a worst fall of 14.8%. But together with Rebound 100 the account fell 23.2%, and 16.9% was the limit. Both fall in the same weeks.", "discount"),
-    ("payout1", "t", 3, "128", "Payouts, first rule", "Payouts, the first rule", "Buy seven sessions before the payout of a company that pays once or twice a year.",
+    ("payout1", "t", 3, "128", "Payouts", "Payouts, the first rule", "Buy seven sessions before the payout of a company that pays once or twice a year.",
      "+1.34% a trade on Saudi stocks since 2020. But 3 of the first 11 dates I looked up were public only after the purchase. Nobody could have traded that.", ""),
+    ("diprecord", "i", 3, "152", "Own dips", "Does this share come back?", "Every share's own record: what were its last dips worth? Then prefer the shares whose dips came back.",
+     "The record is real: it held in 6 of 7 new years and in 28 of 41 other countries. But it is worth 0.52 points a trade, about what a trade costs. Even the best third stayed 0.33 points behind the average share.", "habits"),
     ("january", "t", 4, "123 125", "January", "The January rebound", "US income funds that savers sell in December to pay less tax. Bought at the end of December, sold at the start of February.",
      "+2.30% a winter in the years it had never seen, 6 of 7 up. A copy that needs only prices lost money in 3 of 37 winters since 1989.", "january"),
     ("climb", "t", 4, "129", "Payout climb", "The yearly payout climb", "Companies that pay once a year. Bought seven sessions before the payout date, sold that morning.",
@@ -111,6 +121,10 @@ IDEAS = [
      "The 20 safest broke a floor of 10% in 3.5 of 100 cases in 2020–26, all shares in 16.0. Its first promises were up to 3 points too kind, so the page shows the lower figure that really came true. It helps to judge a share. It does not earn by itself.", "usopt"),
     ("joined", "i", 4, "144", "Better forecast", "The forecast also hears option prices", "Buyers of options pay for the movement they expect. Half my formula, half their prices.",
      "Fewer wrong chances in 7 of 7 years it had never seen. The 20 safest floors did not get safer: 3.5 of 100 broke. But where option prices ask half as much again as my formula, 24 of 100 floors broke, not the 10 I had said. Now the page warns.", "team:works"),
+    ("feet", "i", 4, "151", "Footprints", "The footprints of the big players", "Three signs that big money leaves in the volumes: who bought too high, who is winning since the busiest day, how often a low was broken.",
+     "The best fifth of the shares did 0.51 points better than the average share in 20 sessions, the worst fifth 0.54 worse. It held in 33 of 41 other countries. Too small to trade, so it only stands beside the chart.", "feet"),
+    ("character", "i", 4, "152", "Habits", "Every share has its habits", "How wild it is, how much it follows the market, how it closes, how dear it is to trade.",
+     "11 of 12 habits came back in the same order years later. The five famous tricks of the market maker did not. It tells you how a share behaves, not where it goes.", "habits"),
     ("safe", "m", 4, "113 124", "Safe fund", "A safe fund for the waiting money", "Most of your money waits for the next storm. In a safe fund it earns what the central bank pays.",
      "No skill needed. Your plan alone made +1.1% a year in 2020–26. With a safe fund it would have been +3.7%.", "account"),
 ]
@@ -121,12 +135,15 @@ LESSONS = [["A reason beats a pattern.", "The trades that came through have a re
            ["Your stock score needs new facts, not a cleverer machine.", "Longer history, nine more facts, neural nets, foreign lessons: none of them passed its exam. The lessons from the Gulf came closest."],
            ["What the buyer knows too earns nothing.", "How far a share will move can be forecast. But the price of an option holds that forecast already. I tried nine ways to earn from it with real prices, and none passed."],
            ["What everybody knows gets used up.", "The January rebound in single shares was strong before 2004 and is a lottery now. Company reports told where a US share would go until 2019, and nothing since."],
-           ["Old habits fade.", "For nineteen years a Saudi share that jumped on heavy trading was cheaper a day later. Until 2022 small buyers paid up before free shares. Both are gone. So every rule needs new proof, again and again."],
+           ["The best of the past was mostly lucky.", "Every January I took the best of many rules and traded it for a year. It kept far less than it had promised. So I never show you only the best line of a test."],
+           ["A high win rate can hide a bad deal.", "A ladder of ever more purchases wins most of the time, and the few losers eat the gains. Ask for the size of the losses first."],
+           ["Crowd habits fade.", "For nineteen years a Saudi share that jumped on heavy trading was cheaper a day later. Until 2022 small buyers paid up before free shares. Both are gone. So every rule needs new proof, again and again."],
            ["The surest extra money is the dullest.", "Let the waiting money rest in a safe fund, for example a riyal murabaha fund. It needs no forecast at all."]]
 MISTAKES = [["Payouts counted twice.", "In Dubai 22 payouts were in my prices two times. The first number for the Gulf, +1.77% a trade, was too good. It is +1.36%, and +1.18% in the strictest count.", "129"],
             ["Payouts that were missing.", "The price files of Kuwait held every payout 1000 times too small. All Gulf tests were run again. GULF3", "121"],
             ["Dates from the future.", "3 of 11 payout dates were not public yet when my first rule bought. So that rule failed, and a stricter one took its place.", "128"],
             ["One wrong price.", "It rose +903% in a day and made one January look like +23.5%. The true number was +1.0%.", "125"],
+            ["Volumes that were missing.", "On 31 evenings in spring 2023 my source shows almost no trading. I filled the hole and ran both volume tests again. No verdict changed.", "151"],
             ["The wrong list.", "My US tests used the shares with the most trading. The map shows others: those with the busiest options. So the rule was checked again on that kind of list before anything was painted.", "135"]]
 # the research team of 26 December 2026 (research/team26): pile, market, name, the idea, what came of it, where to go on, rounds beside the team's own papers
 PILES = [["Passed its exam", "passed its exam"], ["Failed its exam", "failed its exam"], ["Built into the page", "built into the page"], ["Waits for data", "waits for data"], ["Stopped by the boss", "stopped by the boss"]]
@@ -193,7 +210,7 @@ def build():
     pap = papers(); bad += [(c[2], n) for c in TEAM for n in unknown(c[3] + " " + c[4], c[6], pap)]; team = {"piles": PILES, "cards": [{"p": p, "m": m, "name": nm, "what": a, "out": b, "go": go} for p, m, nm, a, b, go, rd in TEAM]}
     P = json.load(open(os.path.join(R, "r129", "path129.json"), encoding="utf-8")); a, b = P["k"].index(-10), P["k"].index(6) + 1; cut = lambda v: v[a:b]
     climb = {"k": cut(P["k"]), "gulf": cut(P["all"]["gulf"]), "saudi": cut(P["all"]["saudi"]), "gulf20": cut(P["since20"]["gulf"]), "saudi20": cut(P["since20"]["saudi"]), "n": P["n"], "trades": P["trades"], "acct": ACCT, "per": ["2013-19", "2020-26", "2023-26"]}
-    return {"v": 1, "asof": "2026-12-27", "made": "2026-12-27", "team": team, "kinds": KINDS, "gates": GATES, "rows": rows, "scores": sorted(sc, key=lambda s: -s[1]), "climb": climb, "lessons": LESSONS, "mistakes": mis}, bad
+    return {"v": 1, "asof": "2026-12-31", "made": "2026-12-31", "team": team, "kinds": KINDS, "gates": GATES, "rows": rows, "scores": sorted(sc, key=lambda s: -s[1]), "climb": climb, "lessons": LESSONS, "mistakes": mis}, bad
 
 
 if __name__ == "__main__":
