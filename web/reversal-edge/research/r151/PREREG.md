@@ -11,7 +11,7 @@ paid, weighted by how much was traded. **ATR** = the usual daily range. **Over t
 ## What the practice years said (nothing after 2019 was read for parts B and C)
 - **B, the VWAP family** (`family151.py`): 8 lines (last 20 / 60 / 250 sessions, since 1 January, since the year's low, since the year's high, since the day with the most money, the holders'
   average cost) x standard deviation or ATR bands x 3 widths x 5 behaviours (bounce, back inside the band, breakout, touch, cross) x 3 market states = 576 rules. Walk-forward in Saudi 2009-19:
-  the best rule of each January had promised +4.4% a trade over the average share and paid **-1.4%**; better than the average share in 4 of 11 years. Best 5, 20, 60: -1.6, -0.7, -0.7. No choosing at all: -0.6.
+  the best rule of each January had promised +4.4% a trade over the average share and paid **-1.4%** (correction of 31 December, after the exam: the promise over the average share was +2.2%; +4.4% was the promise in money); better than the average share in 4 of 11 years. Best 5, 20, 60: -1.6, -0.7, -0.7. No choosing at all: -0.6.
   US, 300 largest, 27 years: best rule -0.1%; it worked in 1993-2002 (+1.0) and stopped (-0.5, -1.2). **The practice gate failed, so no VWAP rule can become a candidate whatever 2020-26 says.**
 - **Does the V in VWAP help?** The same 576 rules with plain averages: Saudi 2013-19 -0.40 plain, -0.46 with volume; US -0.22 and -0.22. No.
 - **A machine that ranks shares by 40 volume and price facts**, taught anew each January: rank link +3.5 to +6.4, top ten +0.1% over the average share after costs (t 0.5). Not money.

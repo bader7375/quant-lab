@@ -23,3 +23,13 @@ Months count as groups for the single trades; for the three fifths every choosin
 A rule that passes both goes to one exam on 2020-26 with the same lines (t 2 in 2020-26, above 0 in 2023-26). All others stop here and go on the shelf with their numbers.
 `calm` is also shown as growth a year and worst fall against holding every share, because its author promises less risk, not more profit; that is a description.
 Ten rules are ten tries: with t 2 as the line about one in forty of them passes in Saudi by luck alone, and the second list of 40 countries is there for that.
+
+## Added on 31 December 2026, before it was run: an eleventh rule, the ladder of 1901
+
+Source, read in the original: Henry Voorce Brandenburg & Co., "Profitable Stock Exchange Investments", New York 1901 (free of copyright; text from the PG-19 library). The broker promises 25 to 50% a year, "it has never failed to win":
+buy a small lot of a good share, one more lot after every further fall of 1%, never sell at a loss, sell all when the price is back at its average. His table goes from 90 down to 70. Trading robots sell the same idea today as a "grid".
+
+One setting, his own: average price = the plain average of the last 250 sessions on the day the price first closes under it; 21 lots at most (1% of that average apart); every order at the next open; everything sold at the first open after a close at or above that average price.
+A ladder that has not come back after 750 sessions is closed at the market and counted. 0.4% a round trip. The money for all 21 lots is set aside from the first day (as his booklet says), idle money earns nothing.
+Told: how many ladders ended with a gain, the average gain, what the others lost, the deepest paper loss, and the result on the money set aside **against the average share held over the same days** (gate as for the others: above 0 with t 2 in Saudi and abroad).
+What I expect: nine of ten ladders win and the whole is still worse than simply holding, because the few that never come back hold all their lots.

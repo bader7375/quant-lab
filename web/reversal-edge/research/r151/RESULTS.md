@@ -2,7 +2,7 @@
 
 **In four sentences.** (1) Walk-forward test of the rule you trade: its idea stands (all 1,536 versions of it made money in 2016-26), but today's exact settings are partly hindsight:
 since 2020 they are an average version, so expect the middle, about +1.2% a year on the whole account. (2) No VWAP rule is worth trading: the rule that looked best each January
-promised +4.4% a trade and paid -1.4%. (3) Volume does not make a better line than a plain average. (4) But three footprints of big money, put together, do say which Saudi shares do a little better
+promised +2.2% a trade over the average share and paid -1.4% (2020-26: promised +2.3%, paid -1.2%). (3) Volume does not make a better line than a plain average. (4) But three footprints of big money, put together, do say which Saudi shares do a little better
 in the next weeks; that held on seven years never looked at before and in 33 of 41 other countries. It is a sign, not a trade.
 
 Opened once on 31 December 2026, after `PREREG.md` was pushed. Panel up to 23 December 2026.
@@ -87,3 +87,7 @@ The first run of line 5 gave no number because a mixed share list can leave fewe
 
 ## Files
 `lines151.py` (lines and bands), `family151.py` (576 rules), `walk151.py`, `facts151.py` (40 facts), `feet151.py` (the mark), `live151.py` (Strategy A's menu), `check151.py`, `exam151.py` + `.json`/`.out`, `spread151.py`, `second151.py`.
+
+## Correction (31 December 2026, while making the page)
+
+The plan and the first version of this file said that the best VWAP rule of each January 2009-19 had promised +4.4% a trade **over the average share**. That number was the promise in money after costs. Over the average share the promise was **+2.2%**; what it paid (-1.4%, above 0 in 4 of 11 years) is unchanged. Year by year, 2009-26: `walk151_years.json` (made by `page151.py`). No verdict changes.

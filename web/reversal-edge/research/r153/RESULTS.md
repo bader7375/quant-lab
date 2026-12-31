@@ -1,4 +1,4 @@
-# Round 153, results (31 December 2026): ten rules from the books that had not been tried here. None passed the gate; 2020-26 stays closed for all ten
+# Round 153, results (31 December 2026): eleven rules from the books that had not been tried here. None passed the gate; 2020-26 stays closed for all
 
 Result over the average easily traded share after 0.4% a round trip, practice years 2004-19. Gate: above 0 with t 2 in Saudi **and** in 40 other countries (above 0 in at least 60 of 100).
 
@@ -23,3 +23,24 @@ In plain words:
 
 `check153.py`: signals do not change when later days are cut away; five rules agree with plain loops on made-up prices. The first run of `nosupply` asked only two of the three days for less money than the day before; the plan says all three. Repaired and run again (Saudi -0.36 became -0.50, abroad -0.33 became -0.39); nothing else changed. Kuwait does not load.
 Nothing was tuned, nothing goes to the exam, nothing live changes.
+
+## The eleventh rule: the ladder of 1901 ("it has never failed to win")
+
+Read in the original: a New York broker's booklet of 1901 that promises 25 to 50% a year. Buy one lot when a good share falls under its average price, one more after every further fall of 1% (21 lots at most), sell all when the price is back. The same idea is sold today as a "grid" robot.
+
+| practice years 2004-19 | Saudi | 40 other countries |
+|---|---|---|
+| ladders | 3,180 | 49,804 |
+| ended with a gain | **86 of 100** | 86 of 100 |
+| average gain of those, on the money set aside | +4.08% | |
+| average loss of the others | **-19.81%** | |
+| of every 100 won, the losers take back | **82** | |
+| deepest paper loss of one ladder | -91.02% | not told: single old foreign prices may be wrong |
+| all ladders together | +0.64% | +1.4% |
+| the average share over the same days | +0.79% | +2.32% |
+| difference | -0.14 (t -0.4) | **-0.92** (t -14.0), above 0 in 2 of 40 | 
+
+What I had expected ("nine of ten win and the whole is worse than holding") came: 86 of 100. 15 of 100 ladders used all 21 lots; of those 64 of 100 won, after 384 sessions on average, and on average they gave -5.28% on the money set aside. Shares that never come back hold all the lots; that is where the loss sits.
+A ladder does not lower the risk. It moves it out of sight, into a few very large losses. **Fails the gate; Livermore's "never average losses" stands.**
+`second153.py` (plain loops, nothing shared but the prices) gives the same: 86 of 100, +4.08%, -19.81%, +0.64%, 82.
+
