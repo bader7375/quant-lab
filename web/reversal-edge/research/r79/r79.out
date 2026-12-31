@@ -1,0 +1,32 @@
+[     2s] US panel 1999-01-04 -> 2026-12-03 115 stocks; US signals 2249
+[    20s] accounts (2013-26, full Saudi rule):
+[    20s]    A0 Saudi 5x5%        2013-19 +3.00%/6.6% r0.45 worst yr -2.8% n33 | 2020-26 +5.16%/4.9% r1.06 worst yr -0.4% n39
+[    20s]    Saudi 5x7.5%         2013-19 +4.08%/9.9% r0.41 worst yr -4.2% n33 | 2020-26 +6.28%/7.2% r0.87 worst yr -0.6% n39
+[    20s]    Saudi 5x10%          2013-19 +5.14%/13.0% r0.40 worst yr -5.6% n33 | 2020-26 +7.38%/9.6% r0.77 worst yr -0.8% n39
+[    20s]    A1 Saudi+US1         2013-19 +4.83%/6.1% r0.80 worst yr -0.9% n59 | 2020-26 +8.27%/9.3% r0.88 worst yr -0.4% n74
+[    20s]    A2 Saudi+US2(SPY)    2013-19 +3.66%/5.9% r0.63 worst yr -1.2% n55 | 2020-26 +7.07%/7.0% r1.00 worst yr -0.4% n74
+[    20s]    A3 Saudi+DIP         2013-19 +2.76%/6.6% r0.42 worst yr -2.7% n87 | 2020-26 +5.31%/4.9% r1.09 worst yr +0.0% n104
+[    20s]    A4 Saudi+US1+DIP     2013-19 +4.59%/6.8% r0.67 worst yr -0.8% n113 | 2020-26 +8.42%/9.3% r0.90 worst yr +1.1% n139
+[    20s]    US1 alone            2013-19 +2.55%/4.4% r0.59 worst yr +0.0% n26 | 2020-26 +6.03%/6.1% r0.99 worst yr +0.0% n35
+[    20s]    US2 alone            2013-19 +1.40%/3.9% r0.35 worst yr +0.0% n22 | 2020-26 +4.82%/3.6% r1.33 worst yr +0.0% n35
+[    20s]    DIP alone            2013-19 +0.53%/1.9% r0.28 worst yr -0.6% n54 | 2020-26 +3.05%/2.2% r1.41 worst yr +1.0% n65
+[    28s] accounts (2004-12, simplified Saudi rule):
+[    28s]    A0 Saudi 5x5%        2004-12 +5.99%/19.1% r0.31 worst yr -10.1% n58
+[    28s]    Saudi 5x7.5%         2004-12 +7.66%/27.6% r0.28 worst yr -15.6% n58
+[    28s]    Saudi 5x10%          2004-12 +9.06%/35.4% r0.26 worst yr -21.0% n58
+[    28s]    A1 Saudi+US1         2004-12 +5.12%/28.4% r0.18 worst yr -15.8% n105
+[    28s]    A2 Saudi+US2(SPY)    2004-12 +6.01%/22.2% r0.27 worst yr -10.9% n102
+[    28s]    A3 Saudi+DIP         2004-12 +5.89%/17.6% r0.33 worst yr -10.1% n128
+[    28s]    A4 Saudi+US1+DIP     2004-12 +5.01%/27.0% r0.19 worst yr -15.8% n175
+[    28s]    US1 alone            2004-12 +0.94%/15.5% r0.06 worst yr -4.5% n47
+[    28s]    US2 alone            2004-12 +1.75%/6.5% r0.27 worst yr -2.3% n44
+[    28s]    DIP alone            2004-12 +1.58%/4.2% r0.37 worst yr -2.3% n70
+[    28s] drawdown inside crisis years: {"A0 Saudi 5x5%": {"2006": 12.4, "2008": 17.6, "2015": 4.4, "2020": 4.9, "2022": 4.0}, "A1 Saudi+US1": {"2006": 12.4, "2008": 27.0, "2015": 4.2, "2020": 9.3, "2022": 6.1}, "A2 Saudi+US2(SPY)": {"2006": 12.4, "2008": 21.9, "2015": 4.2, "2020": 7.0, "2022": 5.9}, "A3 Saudi+DIP": {"2006": 12.2, "2008": 17.6, "2015": 4.7, "2020": 4.9, "2022": 4.0}, "A4 Saudi+US1+DIP": {"2006": 12.2, "2008": 27.0, "2015": 4.2, "2020": 9.3, "2022": 6.1}, "Saudi 5x10%": {"2006": 24.1, "2008": 32.9, "2015": 8.6, "2020": 9.6, "2022": 8.2}}
+[    28s] decision: {"A1 Saudi+US1": {"ratio_both": false, "beats_scaling": true, "era1": false, "passes": false, "scaled_saudi_same_dd": {"2013-19": 0.028085790473143118, "2020-26": 0.07284353590449863}}, "A2 Saudi+US2(SPY)": {"ratio_both": false, "beats_scaling": true, "era1": false, "passes": false, "scaled_saudi_same_dd": {"2013-19": 0.02735823402366481, "2020-26": 0.061859591979505316}}, "A3 Saudi+DIP": {"ratio_both": false, "beats_scaling": false, "era1": true, "passes": false, "scaled_saudi_same_dd": {"2013-19": 0.02973295121402192, "2020-26": 0.05162693770209653}}, "A4 Saudi+US1+DIP": {"ratio_both": false, "beats_scaling": true, "era1": false, "passes": false, "scaled_saudi_same_dd": {"2013-19": 0.030643558737282278, "2020-26": 0.07284353590449852}}}
+[    28s] monthly return correlation 2013-26:
+               A0 Saudi 5x5%  US1 alone  US2 alone  DIP alone
+A0 Saudi 5x5%           1.00       0.21       0.26      -0.01
+US1 alone               0.21       1.00       0.86       0.08
+US2 alone               0.26       0.86       1.00       0.12
+DIP alone              -0.01       0.08       0.12       1.00
+[    28s] done

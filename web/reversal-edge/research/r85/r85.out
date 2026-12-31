@@ -1,0 +1,32 @@
+[     1s] full live rule (snapshot): the plan + the sleeve (25% at most):
+[     1s]    plan alone    2013-19 +3.10%/6.6% worst yr -2.8% in stocks 4%/max 30% | 2020-26 +5.22%/4.9% worst yr -0.4% in stocks 5%/max 29%
+[     1s]    sleeve        2013-19 +5.33%/12.3% (bigger live +5.06%) worst yr -3.4% in stocks 23%/max 55% | 2020-26 +6.99%/9.5% (bigger live +7.48%) worst yr +0.2% in stocks 22%/max 54% | sleeve trades 463
+[     1s]    sleeve alone  2013-19 +2.97%/8.7% worst yr -2.7% in stocks 19%/max 28% | 2020-26 +4.62%/6.7% worst yr +0.8% in stocks 17%/max 30%
+[     1s]    5 stocks      2013-19 +5.69%/12.9% (bigger live +5.28%) worst yr -2.3% in stocks 23%/max 55% | 2020-26 +7.81%/9.9% (bigger live +7.71%) worst yr +1.8% in stocks 22%/max 54% | sleeve trades 263
+[     1s]    20 stocks     2013-19 +4.84%/15.2% (bigger live +6.08%) worst yr -5.4% in stocks 23%/max 55% | 2020-26 +6.38%/9.4% (bigger live +7.44%) worst yr -0.6% in stocks 22%/max 54% | sleeve trades 765
+[     1s]    calmest 40%   2013-19 +4.77%/14.5% (bigger live +5.85%) worst yr -4.8% in stocks 23%/max 55% | 2020-26 +7.09%/8.4% (bigger live +6.95%) worst yr -0.1% in stocks 22%/max 54% | sleeve trades 415
+[     1s]    calmest 80%   2013-19 +5.46%/11.6% (bigger live +4.84%) worst yr -1.5% in stocks 23%/max 55% | 2020-26 +8.38%/9.5% (bigger live +7.50%) worst yr +1.5% in stocks 22%/max 54% | sleeve trades 487
+[     1s]    every 10      2013-19 +5.85%/14.0% (bigger live +5.69%) worst yr -5.1% in stocks 24%/max 55% | 2020-26 +7.97%/8.5% (bigger live +7.02%) worst yr +1.9% in stocks 23%/max 54% | sleeve trades 728
+[     1s]    every 40      2013-19 +5.73%/10.9% (bigger live +4.58%) worst yr -2.3% in stocks 22%/max 44% | 2020-26 +7.90%/10.2% (bigger live +7.84%) worst yr +1.2% in stocks 21%/max 54% | sleeve trades 275
+[     1s]    out at -0.5   2013-19 +5.64%/10.1% (bigger live +4.29%) worst yr -4.2% in stocks 19%/max 55% | 2020-26 +7.65%/9.5% (bigger live +7.48%) worst yr +3.0% in stocks 18%/max 54% | sleeve trades 391
+[     1s]    out at -2.0   2013-19 +5.93%/13.4% (bigger live +5.47%) worst yr -2.1% in stocks 26%/max 55% | 2020-26 +6.93%/9.8% (bigger live +7.64%) worst yr -3.6% in stocks 26%/max 53% | sleeve trades 476
+[     1s] monthly correlation, sleeve alone vs plan alone: {'2013-19': -0.03126177987464847, '2020-26': -0.1467002226764296}
+[     7s] era 1, library 2004-12 (simplified plan + the same sleeve):
+[     7s]    plan alone    2004-12 +5.62%/19.1% worst yr -10.1% in stocks 5%/max 41%
+[     7s]    sleeve        2004-12 +9.56%/19.6% (bigger live +5.72%) worst yr -12.9% in stocks 25%/max 64% | sleeve trades 555
+[     7s]    sleeve alone  2004-12 +5.27%/13.7% worst yr -5.3% in stocks 20%/max 32%
+[     7s]    5 stocks      2004-12 +8.95%/20.0% (bigger live +5.79%) worst yr -12.1% in stocks 25%/max 64% | sleeve trades 342
+[     7s]    20 stocks     2004-12 +9.92%/18.0% (bigger live +5.41%) worst yr -14.5% in stocks 25%/max 64% | sleeve trades 839
+[     7s]    calmest 40%   2004-12 +9.36%/19.1% (bigger live +5.63%) worst yr -15.2% in stocks 25%/max 64% | sleeve trades 493
+[     7s]    calmest 80%   2004-12 +10.19%/23.4% (bigger live +6.41%) worst yr -12.2% in stocks 25%/max 64% | sleeve trades 609
+[     7s]    every 10      2004-12 +10.24%/21.2% (bigger live +6.00%) worst yr -12.8% in stocks 26%/max 64% | sleeve trades 892
+[     7s]    every 40      2004-12 +9.87%/20.0% (bigger live +5.80%) worst yr -10.4% in stocks 24%/max 64% | sleeve trades 346
+[     7s]    out at -0.5   2004-12 +8.99%/21.7% (bigger live +6.11%) worst yr -14.6% in stocks 22%/max 64% | sleeve trades 516
+[     7s]    out at -2.0   2004-12 +8.79%/25.5% (bigger live +6.81%) worst yr -18.4% in stocks 27%/max 64% | sleeve trades 546
+[     7s] monthly correlation 2004-12, sleeve alone vs plan alone: 0.01
+[     7s]    crisis-year drawdown plan alone: modern {'2015': 0.04390365551679731, '2020': 0.048690633772420555, '2022': 0.04060634675939123} | era 1 {'2006': 0.1241598841232815, '2008': 0.17612366019067027, '2015': 0.0714245979284498, '2020': -0.0}
+[     7s]    crisis-year drawdown sleeve: modern {'2015': 0.04390365551679731, '2020': 0.09467966828189356, '2022': 0.06183319106400853} | era 1 {'2006': 0.1674524145554962, '2008': 0.17668089240461338, '2015': 0.17580788325305208, '2020': 0.038816806956120775}
+[     7s]    crisis-year drawdown sleeve alone: modern {'2015': -0.0, '2020': 0.06746348301576832, '2022': 0.04381671759385819} | era 1 {'2006': 0.12166459094981552, '2008': 0.04842678909266762, '2015': 0.11544994026716238, '2020': 0.04006020573859703}
+[    11s] noise: share of 100 replays where plan + sleeve beats that replay's bigger live: {'2013-19': 0.87, '2020-26': 0.0}
+[    11s] decision: {'beats_live_and_bigger': False, 'plateau': False, 'plateau_detail': {'5 stocks': True, '20 stocks': False, 'calmest 40%': False, 'calmest 80%': True, 'every 10': True, 'every 40': True, 'out at -0.5': True, 'out at -2.0': False}, 'noise': False, 'era1': True, 'passes': False}
+[    11s] done

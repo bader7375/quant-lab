@@ -1,0 +1,27 @@
+[     0s] checks: daily / weekly first touches rebuilt at the live lines differ from the plan book in 0 / 0 cells
+[     0s] 2013-19 quantiles (daily, weekly): {0.02: (-2.622, -2.078), 0.025: (-2.403, -1.961), 0.03: (-2.224, -1.874), 0.04: (-1.962, -1.726)} | shift used: False
+[     0s] lines used: {0.02: (-2.622, -2.078), 0.025: (-2.403, -1.961), 0.03: (-2.224, -1.874), 0.04: (-1.962, -1.726)}
+[     2s] full rule (snapshot); each candidate at its own size (2013-19 worst drawdown 6.0%):
+[     2s]    live           size 5.00% 2013-19 +3.10%/6.6% n33 w67% avg+9.9% stocks 4.0%/max 30% goal no | 2020-26 +5.22%/4.9% n39 w77% avg+8.4% stocks 4.9%/max 29% goal no
+[     2s]    G1             size 2.18% 2013-19 +2.28%/6.0% n58 w64% avg+8.3% stocks 3.0%/max 26% goal no | 2020-26 +4.22%/3.6% n61 w72% avg+7.0% stocks 3.3%/max 25% goal no
+[     2s]    G1 8 slots     size 3.02% 2013-19 +2.59%/6.0% n48 w67% avg+8.7% stocks 3.5%/max 29% goal no | 2020-26 +4.54%/4.2% n53 w74% avg+7.3% stocks 4.0%/max 28% goal no
+[     2s]    G1 15 slots    size 1.85% 2013-19 +2.91%/6.0% n83 w69% avg+9.7% stocks 3.7%/max 32% goal no | 2020-26 +4.03%/4.9% n76 w67% avg+5.7% stocks 3.5%/max 31% goal no
+[     2s]    G2             size 3.44% 2013-19 +5.38%/6.0% n52 w83% avg+17.9% stocks 4.4%/max 42% goal YES | 2020-26 +4.72%/5.2% n49 w78% avg+7.6% stocks 4.2%/max 37% goal no
+[     2s]    G2 1 a day     size 3.60% 2013-19 +5.20%/6.0% n46 w78% avg+18.6% stocks 4.1%/max 40% goal YES | 2020-26 +4.59%/4.5% n39 w79% avg+8.4% stocks 3.5%/max 40% goal no
+[     2s]    G2 3 a day     size 2.89% 2013-19 +4.51%/6.0% n55 w80% avg+16.3% stocks 3.9%/max 35% goal YES | 2020-26 +4.60%/4.0% n55 w78% avg+7.5% stocks 3.9%/max 32% goal no
+[     2s]    G3             size 2.48% 2013-19 +3.11%/6.0% n58 w74% avg+11.3% stocks 3.5%/max 29% goal YES | 2020-26 +4.57%/3.7% n59 w71% avg+8.0% stocks 3.6%/max 27% goal no
+[     2s]    G3 2.5% lines  size 2.62% 2013-19 +4.33%/6.0% n57 w79% avg+16.5% stocks 3.7%/max 32% goal YES | 2020-26 +4.62%/3.8% n52 w79% avg+8.8% stocks 3.4%/max 29% goal no
+[     2s]    G3 4% lines    size 2.94% 2013-19 +3.82%/6.0% n59 w71% avg+12.3% stocks 4.2%/max 36% goal YES | 2020-26 +4.89%/4.8% n70 w61% avg+6.9% stocks 5.1%/max 32% goal no
+[    11s] library check: first touches rebuilt at the live lines differ from round 78's library in 0 cells
+[    12s] era 1, library 2004-12, simplified rule, same sizes:
+[    12s]    live           size 5.00% 2004-12 +5.62%/19.1% n58 w50% avg+15.8% stocks 5.2%/max 41% goal no
+[    12s]    G1             size 2.18% 2004-12 +4.28%/11.4% n104 w49% avg+12.6% stocks 4.1%/max 29% goal no
+[    12s]    G2             size 3.44% 2004-12 +2.76%/18.7% n87 w47% avg+5.9% stocks 5.2%/max 40% goal no
+[    12s]    G3             size 2.48% 2004-12 +4.31%/14.2% n106 w55% avg+12.0% stocks 4.6%/max 36% goal no
+[    12s]    crisis-year drawdown live: modern {'2015': 0.04390365551679731, '2020': 0.048690633772420555, '2022': 0.04060634675939123} | era 1 {'2006': 0.1241598841232815, '2008': 0.17612366019067027, '2015': 0.0714245979284498, '2020': -0.0}
+[    12s]    crisis-year drawdown G1: modern {'2015': 0.036689914568955206, '2020': 0.03625645425933921, '2022': 0.030617128979982144} | era 1 {'2006': 0.09605233556027615, '2008': 0.11426450848562497, '2015': 0.04972448116787398, '2020': -0.0}
+[    12s]    crisis-year drawdown G2: modern {'2015': 0.03195853901972001, '2020': 0.04204103638810419, '2022': 0.03743575039183111} | era 1 {'2006': 0.18711576307171573, '2008': 0.1693501660837322, '2015': 0.06789530456605175, '2020': -0.0}
+[    12s]    crisis-year drawdown G3: modern {'2015': 0.02441909486639615, '2020': 0.03044593268380702, '2022': 0.036773275286268614} | era 1 {'2006': 0.12399003884710125, '2008': 0.14193409514156086, '2015': 0.0546528712999399, '2020': -0.0}
+[    15s] noise: share of 100 replays with less drawdown and more growth than that replay's live: {'G1': {'2013-19': 0.0, '2020-26': 0.0}, 'G2': {'2013-19': 0.86, '2020-26': 0.0}, 'G3': {'2013-19': 0.67, '2020-26': 0.0}}
+[    15s] decision: {'G1': {'goal_by_period': {'2013-19': False, '2020-26': False, '2004-12': False}, 'neighbours': {'G1 8 slots': False, 'G1 15 slots': False}, 'noise': False, 'meets_goal': False}, 'G2': {'goal_by_period': {'2013-19': True, '2020-26': False, '2004-12': False}, 'neighbours': {'G2 1 a day': False, 'G2 3 a day': False}, 'noise': False, 'meets_goal': False}, 'G3': {'goal_by_period': {'2013-19': True, '2020-26': False, '2004-12': False}, 'neighbours': {'G3 2.5% lines': False, 'G3 4% lines': False}, 'noise': False, 'meets_goal': False}}
+[    15s] done
