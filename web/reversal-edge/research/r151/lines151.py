@@ -2,7 +2,7 @@
 Everything at session t uses sessions up to t only. Price of a day = (high + low + close) / 3; weight = shares traded (money / price of the day). weight=False gives the plain average: the same machine without volume.
 Lines:  m = last 20 sessions, q = last 60, y = last 250, c = since the first session of the calendar year, l = since the lowest low of the last 250 sessions, h = since the highest high,
         b = since the day with the most money of the last 250 sessions, k = the holders' average cost (every day the day's buyers replace the same part of all holders; a usual year of trading replaces about two thirds)
-Widths: s = standard deviation of the prices paid around the line (at least half an ATR), a = ATR, the usual daily range of 14 sessions."""
+Widths: s = standard deviation of the prices paid around the line (at least half an ATR), a = ATR, the usual daily range of 14 sessions. A price that stands still has no width (unknown)."""
 import numpy as np
 LINES = "m q y c l h b k".split(); ROLL = dict(m=20, q=60, y=250); LOOK = 250
 
@@ -36,7 +36,7 @@ def extreme(X, n=LOOK, low=True):
 def lines(p, year, weight=True, which=LINES):
     """p: dict H L C V (money). year: calendar year of every session. -> {name: (line, sd)}, atr, the day's price"""
     P = price(p["H"], p["L"], p["C"]); g = np.isfinite(P) & (np.nan_to_num(p["V"]) > 0); q = np.where(g, np.nan_to_num(p["V"]) / np.where(g, P, 1.), 0.) if weight else g.astype(float); x = np.where(g, P, 0.); T, N = P.shape; A = atr(p["H"], p["L"], p["C"]); col = np.arange(N)
-    base = np.nanmedian(np.where(g, P, np.nan), 0); base = np.where(np.isfinite(base), base, 1.); z = np.where(g, x / base, 0.); c0 = np.vstack([np.zeros((1, N)), np.cumsum(q, 0)]); c1 = np.vstack([np.zeros((1, N)), np.cumsum(q * z, 0)]); c2 = np.vstack([np.zeros((1, N)), np.cumsum(q * z * z, 0)]); cn = np.vstack([np.zeros((1, N), int), np.cumsum(g, 0)])
+    base = np.where(g.any(0), P[g.argmax(0), col], 1.); z = np.where(g, x / base, 0.); c0 = np.vstack([np.zeros((1, N)), np.cumsum(q, 0)]); c1 = np.vstack([np.zeros((1, N)), np.cumsum(q * z, 0)]); c2 = np.vstack([np.zeros((1, N)), np.cumsum(q * z * z, 0)]); cn = np.vstack([np.zeros((1, N), int), np.cumsum(g, 0)])
     def span(a, least):                                                          # a: first session of the window, for every session and share
         t = np.arange(1, T + 1)[:, None]; w = c0[t, col] - c0[a, col]; m = (c1[t, col] - c1[a, col]) / np.where(w > 0, w, np.nan); v = (c2[t, col] - c2[a, col]) / np.where(w > 0, w, np.nan) - m * m; n = cn[t, col] - cn[a, col]; ok = n >= least; return np.where(ok, m * base, np.nan), np.where(ok, np.sqrt(np.maximum(v, 0)) * base, np.nan)
     O = {}
@@ -51,4 +51,4 @@ def lines(p, year, weight=True, which=LINES):
             for t in range(T):
                 go = ~np.isfinite(m) & (w[t] > 0); m[go], v[go] = z[t][go], z[t][go] ** 2; m = m + w[t] * (z[t] - m); v = v + w[t] * (z[t] ** 2 - v); M[t], V[t] = m, v
             born = np.cumsum(g, 0) >= 250; O[k] = np.where(born, M * base, np.nan), np.where(born, np.sqrt(np.maximum(V - M * M, 0)) * base, np.nan)
-    return {k: (m, np.fmax(s, .5 * A)) for k, (m, s) in O.items()}, A, P
+    return {k: (m, np.where(np.fmax(s, .5 * A) > 1e-4 * m, np.fmax(s, .5 * A), np.nan)) for k, (m, s) in O.items()}, np.where(A > 1e-4 * P, A, np.nan), P          # a price that does not move has no band

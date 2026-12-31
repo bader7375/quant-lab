@@ -49,3 +49,7 @@ Information without a verdict: the three votes one by one, 5 / 40 / 60 sessions,
 
 ## Checks
 `check151.py`: a second, slow calculation of the lines and the mark; cutting the data at six dates changes nothing before the cut.
+
+## Added before the exam was opened (31 December 2026)
+The truncation test found one fault: when a price stood completely still for weeks (one share in 2002) the band had no width and rounding decided. Such a day now has no band (unknown), and the scale used
+inside the calculation comes from a share's first price, not from its middle one. All practice numbers above were run again: not one of the 6,336 yearly results changed. `exam151.py` holds the exam as planned here.
